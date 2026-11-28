@@ -146,6 +146,9 @@ export const pt: Record<MessageKey, string> = {
   "appcard.aiHint":
     "O repositório tem instruções para assistentes de programação com IA, ou o README diz que ele foi feito com IA, então provavelmente foi desenvolvido com ajuda de IA. Isso não diz nada sobre qualidade ou segurança, e não ter o selo não significa que não se usou IA.",
   "appcard.aiFiles": "Provavelmente desenvolvido com ajuda de IA ({files})",
+  "appcard.newProject": "Projeto novo",
+  "appcard.newProjectHint":
+    "O repositório deste plugin no GitHub foi criado há menos de 30 dias. Isso não diz nada sobre sua qualidade ou segurança.",
   "appcard.rust": "Rust",
   "appcard.rustHint":
     "O repositório tem código Rust, então parte do plugin é escrita em Rust. Isso não diz nada sobre sua qualidade ou segurança.",

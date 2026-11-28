@@ -144,6 +144,9 @@ export const en = {
   "appcard.aiHint":
     "Its repository has instructions for AI coding assistants, or its README says it's made with AI, so it's likely developed with AI help. That says nothing about its quality or safety, and no badge doesn't mean no AI was used.",
   "appcard.aiFiles": "Likely developed with AI help ({files})",
+  "appcard.newProject": "New project",
+  "appcard.newProjectHint":
+    "This plugin's GitHub repository was created less than 30 days ago. That says nothing about its quality or safety.",
   "appcard.rust": "Rust",
   "appcard.rustHint":
     "Its repository has Rust code, so part of the plugin is written in Rust. That says nothing about its quality or safety.",
