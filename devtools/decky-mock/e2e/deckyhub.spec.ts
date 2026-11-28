@@ -2119,6 +2119,31 @@ test("Experimental's list rows show the plugin's badges", async ({ page }) => {
   }
 });
 
+test("A repository under 30 days old gets the New project badge, explained in the legend", async ({ page }) => {
+  const day = 24 * 60 * 60 * 1000;
+  await page.route(PLUGIN_STATS_URL, (route) =>
+    route.fulfill({
+      json: {
+        generatedAt: new Date().toISOString(),
+        plugins: {
+          "eugeniosegala/mako": { downloads: 20, created: new Date(Date.now() - 5 * day).toISOString() },
+          "mubaraknumann/unifideck": { downloads: 10, created: new Date(Date.now() - 40 * day).toISOString() },
+        },
+      },
+    }),
+  );
+  const app = mock(page);
+  await app.getByRole("button", { name: "/deckyhub/discover" }).click();
+  await browseAll(page);
+  await app.getByRole("button", { name: "Grid", exact: true }).click();
+  await app.getByLabel("Sort").selectOption("downloads");
+  const card = (name: string) => app.getByRole("heading", { name }).locator("..");
+  await expect(card("MAKO Decky").getByText("New project", { exact: true })).toBeVisible();
+  await expect(card("Unifideck").getByText("New project", { exact: true })).toHaveCount(0);
+  await app.locator(".deckyhub-badge-notice").getByRole("button", { name: "More", exact: true }).click();
+  await expect(app.locator(".deckyhub-new-project-legend")).toContainText("created less than 30 days ago");
+});
+
 test("Registry Channel: Pre-release reads the registry's develop data, says so on Discover, and switches back", async ({
   page,
 }) => {

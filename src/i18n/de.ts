@@ -148,6 +148,9 @@ export const de: Record<MessageKey, string> = {
   "appcard.aiHint":
     "Sein Repository enthält Anweisungen für KI-Programmierassistenten, oder seine README sagt, dass es mit KI erstellt wurde, also wurde es wahrscheinlich mit KI-Hilfe entwickelt. Das sagt nichts über Qualität oder Sicherheit aus, und ohne Abzeichen heißt nicht, dass keine KI verwendet wurde.",
   "appcard.aiFiles": "Wahrscheinlich mit KI-Hilfe entwickelt ({files})",
+  "appcard.newProject": "Neues Projekt",
+  "appcard.newProjectHint":
+    "Das GitHub-Repository dieses Plugins wurde vor weniger als 30 Tagen angelegt. Das sagt nichts über Qualität oder Sicherheit aus.",
   "appcard.rust": "Rust",
   "appcard.rustHint":
     "Das Repository enthält Rust-Code, ein Teil des Plugins ist also in Rust geschrieben. Das sagt nichts über Qualität oder Sicherheit aus.",

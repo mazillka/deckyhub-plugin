@@ -147,6 +147,9 @@ export const nl: Record<MessageKey, string> = {
   "appcard.aiHint":
     "De repository bevat instructies voor AI-programmeerassistenten, of de README zegt dat de plugin met AI is gemaakt, dus de plugin is waarschijnlijk met hulp van AI ontwikkeld. Dat zegt niets over kwaliteit of veiligheid, en geen badge betekent niet dat er geen AI is gebruikt.",
   "appcard.aiFiles": "Waarschijnlijk met hulp van AI ontwikkeld ({files})",
+  "appcard.newProject": "Nieuw project",
+  "appcard.newProjectHint":
+    "De GitHub-repository van deze plugin is minder dan 30 dagen geleden aangemaakt. Dat zegt niets over de kwaliteit of veiligheid.",
   "appcard.rust": "Rust",
   "appcard.rustHint":
     "De repository bevat Rust-code, dus een deel van de plugin is in Rust geschreven. Dat zegt niets over de kwaliteit of veiligheid.",

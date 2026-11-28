@@ -13,6 +13,7 @@ import {
   AUDIT_WARNINGS,
   ForkBadge,
   NoDescriptionBadge,
+  NewProjectBadge,
   PrereleaseOnlyBadge,
   RootBadge,
   WarningBadge,
@@ -125,6 +126,14 @@ export const badgeLegend = (t: TFunc): ReactElement[] => [
   >
     <AiBadge t={t} />
     <span>{t("appcard.aiHint")}</span>
+  </div>,
+  <div
+    key="deckyhub-new-project-legend"
+    className="deckyhub-new-project-legend"
+    style={{ display: "flex", alignItems: "center", gap: 4 }}
+  >
+    <NewProjectBadge t={t} />
+    <span>{t("appcard.newProjectHint")}</span>
   </div>,
   <div
     key="deckyhub-rust-legend"

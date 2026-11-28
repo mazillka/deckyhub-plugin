@@ -145,6 +145,9 @@ export const pl: Record<MessageKey, string> = {
   "appcard.aiHint":
     "Jego repozytorium zawiera instrukcje dla asystentów programowania AI albo jego README mówi, że powstał z AI, więc prawdopodobnie tworzono go z pomocą AI. Nie mówi to nic o jakości ani bezpieczeństwie, a brak odznaki nie oznacza, że AI nie użyto.",
   "appcard.aiFiles": "Prawdopodobnie tworzony z pomocą AI ({files})",
+  "appcard.newProject": "Nowy projekt",
+  "appcard.newProjectHint":
+    "Repozytorium tej wtyczki na GitHubie powstało mniej niż 30 dni temu. Nie mówi to nic o jej jakości ani bezpieczeństwie.",
   "appcard.rust": "Rust",
   "appcard.rustHint":
     "Jego repozytorium zawiera kod w Rust, więc część wtyczki jest napisana w Rust. To nic nie mówi o jakości ani bezpieczeństwie.",
