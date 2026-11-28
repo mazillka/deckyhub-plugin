@@ -148,6 +148,9 @@ export const fr: Record<MessageKey, string> = {
   "appcard.aiHint":
     "Son dépôt contient des instructions pour des assistants de programmation IA, ou son README dit qu’il est fait avec l’IA : il est donc probablement développé avec l’aide de l’IA. Cela ne dit rien de sa qualité ni de sa sécurité, et l’absence de badge ne veut pas dire qu’aucune IA n’a été utilisée.",
   "appcard.aiFiles": "Probablement développé avec l'aide de l'IA ({files})",
+  "appcard.newProject": "Nouveau projet",
+  "appcard.newProjectHint":
+    "Le dépôt GitHub de ce plugin a été créé il y a moins de 30 jours. Cela ne dit rien de sa qualité ni de sa sécurité.",
   "appcard.rust": "Rust",
   "appcard.rustHint":
     "Son dépôt contient du code Rust : une partie du plugin est écrite en Rust. Cela n'indique rien sur sa qualité ni sa sécurité.",

@@ -139,6 +139,8 @@ export const zhTW: Record<MessageKey, string> = {
   "appcard.aiHint":
     "它的儲存庫包含給 AI 程式設計助理的說明，或它的 README 說它是用 AI 做的，因此很可能是在 AI 協助下開發的。這不代表它的品質或安全性，沒有這個標記也不代表沒用過 AI。",
   "appcard.aiFiles": "很可能在 AI 協助下開發（{files}）",
+  "appcard.newProject": "新專案",
+  "appcard.newProjectHint": "此外掛程式的 GitHub 儲存庫建立不到 30 天。這與其品質或安全性無關。",
   "appcard.rust": "Rust",
   "appcard.rustHint": "其儲存庫含有 Rust 程式碼，因此外掛的一部分以 Rust 撰寫。這不代表其品質或安全性。",
   "appcard.scan.clean": "無標記",

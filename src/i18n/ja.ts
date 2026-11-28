@@ -146,6 +146,9 @@ export const ja: Record<MessageKey, string> = {
   "appcard.aiHint":
     "リポジトリに AI コーディングアシスタント向けの指示があるか、README に AI で作られたと書かれているため、AI の助けを借りて開発された可能性が高いです。品質や安全性については何も示しません。また、バッジがなくても AI が使われていないとは限りません。",
   "appcard.aiFiles": "AI の助けを借りて開発された可能性が高い ({files})",
+  "appcard.newProject": "新しいプロジェクト",
+  "appcard.newProjectHint":
+    "このプラグインの GitHub リポジトリは作成から 30 日未満です。品質や安全性を示すものではありません。",
   "appcard.rust": "Rust",
   "appcard.rustHint":
     "リポジトリに Rust のコードがあり、プラグインの一部は Rust で書かれています。品質や安全性については何も示しません。",

@@ -10,6 +10,7 @@ import { colors, tint } from "../styles";
 import { pillStyle } from "./badgeStyles";
 import { NotScannedBadge, ScanBadge, scanSummary, SCAN_COLORS } from "./ScanBadges";
 import { isStale, releasedAt } from "./AppStats";
+import { isNewProject } from "../sorting";
 
 // The Runs as root badge, also shown in Discover's legend that explains it.
 export const RootBadge = ({ t }: { t: TFunc }) => (
@@ -77,6 +78,17 @@ function AuditWarnings({ app, t }: { app: App; t: TFunc }) {
     </>
   );
 }
+
+// New project: the GitHub repository is under 30 days old. A fact about its age, nothing about quality or safety.
+// Also shown in Discover's legend.
+export const NewProjectBadge = ({ t, created }: { t: TFunc; created?: string }) => (
+  <span
+    title={created ? new Date(created).toLocaleDateString() : t("appcard.newProjectHint")}
+    style={{ ...pillStyle, whiteSpace: "nowrap", ...tint(colors.info) }}
+  >
+    {t("appcard.newProject")}
+  </span>
+);
 
 // The Fork badge: a fork the registry lists because it carries a plugin on after its
 // original stopped. Also shown in Discover's legend that explains it.
@@ -240,6 +252,7 @@ export function AppBadges({ app, t }: { app: App; t: TFunc }) {
         <InstalledRiskBadge t={t} risk={app.installedRisk} />
       )}
       {app.stats?.root && <RootBadge t={t} />}
+      {isNewProject(app.stats?.created) && <NewProjectBadge t={t} created={app.stats?.created} />}
       {app.stats?.fork && <ForkBadge t={t} repo={app.stats.fork} />}
       {app.stats?.store && <StoreBadge t={t} downloads={app.stats.store.downloads} />}
       {app.stats?.ai?.length ? <AiBadge t={t} files={app.stats.ai} /> : null}

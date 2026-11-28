@@ -143,6 +143,9 @@ export const ko: Record<MessageKey, string> = {
   "appcard.aiHint":
     "저장소에 AI 코딩 도우미용 지침이 있거나 README에 AI로 만들었다고 적혀 있어 AI의 도움으로 개발되었을 가능성이 높습니다. 품질이나 안전성에 대해서는 아무것도 알려 주지 않으며, 배지가 없다고 AI를 쓰지 않았다는 뜻은 아닙니다.",
   "appcard.aiFiles": "AI의 도움으로 개발되었을 가능성이 높음 ({files})",
+  "appcard.newProject": "새 프로젝트",
+  "appcard.newProjectHint":
+    "이 플러그인의 GitHub 저장소는 만들어진 지 30일이 지나지 않았습니다. 품질이나 안전성에 관한 정보는 아닙니다.",
   "appcard.rust": "Rust",
   "appcard.rustHint":
     "저장소에 Rust 코드가 있어 플러그인의 일부가 Rust로 작성되었습니다. 품질이나 안전성과는 무관합니다.",

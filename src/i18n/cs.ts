@@ -145,6 +145,9 @@ export const cs: Record<MessageKey, string> = {
   "appcard.aiHint":
     "Jeho repozitář obsahuje pokyny pro AI asistenty programování, nebo jeho README říká, že je vytvořen s AI, takže byl pravděpodobně vyvinut s pomocí AI. Neříká to nic o kvalitě ani bezpečnosti a chybějící odznak neznamená, že se AI nepoužila.",
   "appcard.aiFiles": "Pravděpodobně vyvinuto s pomocí AI ({files})",
+  "appcard.newProject": "Nový projekt",
+  "appcard.newProjectHint":
+    "Repozitář tohoto pluginu na GitHubu vznikl před méně než 30 dny. Neříká to nic o jeho kvalitě ani bezpečnosti.",
   "appcard.rust": "Rust",
   "appcard.rustHint":
     "Jeho repozitář obsahuje kód v Rustu, část pluginu je tedy napsaná v Rustu. To nic neříká o kvalitě ani bezpečnosti.",
