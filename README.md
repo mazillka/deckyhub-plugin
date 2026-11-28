@@ -90,7 +90,7 @@ No setup, no configuration — the plugin list shows up in Discover the moment y
 - **[Decky Extended Plugins](https://decky-extended-plugins.beallio.com/)** by [beallio](https://github.com/beallio): a community catalog of the Decky store plus community plugins, with a [security audit](https://decky-extended-plugins.beallio.com/audit).
 - **[Decky Plugins Explorer](https://safetzahirovic.github.io/decky-plugins-explorer/)** by [SafetZahirovic](https://github.com/SafetZahirovic): a nightly crawl of every public GitHub repository with a Decky `plugin.json`.
 
-A daily job checks both catalogs, plus its own search of GitHub for repositories tagged or named like Decky plugins, for plugins that aren't listed yet, skips ones that look unfinished (brand new, nobody using them yet, a placeholder version), and opens a pull request with the ones that qualify. Every plugin, however it was found, has to have a stable GitHub release with exactly one plugin ZIP whose `plugin.json` name matches. These are automatic checks for a working release: nobody reviews the plugins themselves, for safety or anything else; the [catalog](https://deckyhub.com/plugins/) and Discover flag plugins that run as root, haven't had a release in a year, or got a warning from the [security audit](https://decky-extended-plugins.beallio.com/audit) (see [Badges](https://deckyhub.com/guide.html#badges)).
+Every three hours, a job in the registry looks for Decky plugins that aren't listed yet: in both catalogs, in its own search of GitHub and, when the registry has access to it, on Reddit's r/deckyloader. It skips ones that look unfinished (a placeholder version such as `0.0.x`, or no description) and opens a pull request with the ones that qualify. Every plugin it adds has to have an installable GitHub release, stable or pre-release, with exactly one matching plugin ZIP whose `plugin.json` name matches. These are automatic checks for a working release: nobody reviews the plugins themselves, for safety or anything else; the [catalog](https://deckyhub.com/plugins/) and Discover flag plugins that run as root, haven't had a release in a year, or got a warning from the [security audit](https://decky-extended-plugins.beallio.com/audit) (see [Badges](https://deckyhub.com/guide.html#badges)).
 
 - **Credit:** the Decky store download counts shown for plugins come from the [Decky plugin store](https://plugins.deckbrew.xyz/plugins) (plugins.deckbrew.xyz).
 - **Browse it:** the [plugin catalog](https://deckyhub.com/plugins/) lists every plugin, searchable and by category, with downloads and stars.
@@ -221,6 +221,13 @@ DeckyHub is free and stays free: every feature works without paying, and nothing
 ## Disclaimer
 
 Not affiliated with Valve or the Decky Loader project. DeckyHub is a discovery and download tool: plugin information comes from public GitHub repositories, and every plugin belongs to its own authors. DeckyHub doesn't review, own or endorse any third-party plugin or its content, and isn't responsible for what one does. Plugins are installed at your own risk, so look at a plugin's repository before you install it, especially one found through Search.
+
+## Related projects
+
+- [deckyhub-registry](https://github.com/mazillka/deckyhub-registry): the plugin list, release data and virus scans DeckyHub reads
+- [deckyhub-site](https://github.com/mazillka/deckyhub-site): the website, [deckyhub.com](https://deckyhub.com/)
+- [deckyhub-ext](https://github.com/mazillka/deckyhub-ext): a browser extension that shows safety information on plugins' GitHub pages
+- [deckyhub](https://github.com/mazillka/deckyhub): all the DeckyHub repositories in one clone
 
 ## License
 
