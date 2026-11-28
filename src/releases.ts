@@ -9,7 +9,7 @@ import {
   type RepoPreference,
   type UpdateChannel,
 } from "./types";
-import { compareVersions, inChannel, installedRelease, releaseVersion, storeRule } from "./version";
+import { compareVersions, inChannel, installedRelease, releaseVersion, githubOffer, storeRule } from "./version";
 import { fetchNoCors } from "@decky/api";
 import { githubFetch, githubResponseError, githubToken } from "./github";
 import {
@@ -246,9 +246,10 @@ export async function installedRisk(app: App, force = false): Promise<App["insta
 }
 
 // The app with the Decky store rule for it; hydrate's cards have it, an app straight from the backend doesn't.
-export async function withStoreRule(app: App): Promise<App> {
+export async function withStoreRule(app: App, preference?: RepoPreference): Promise<App> {
   const versions = (await fetchPluginStats(false))[app.repo.toLowerCase()]?.store?.versions;
-  return { ...app, storeRule: storeRule(versions, app.installedVersion, app.identityUnverified) };
+  const rule = storeRule(versions, app.installedVersion, app.identityUnverified, preference?.storeSource);
+  return { ...app, storeRule: rule };
 }
 
 // Fills in a card's latest release for its channel and whether it's newer
@@ -259,8 +260,17 @@ export async function hydrate(app: App, force: boolean, preference?: RepoPrefere
   // An unverified plugin the user chose to trust, under the one name Decky can address it by, updates as a verified one.
   if (app.identityUnverified && app.uninstallName && preference?.trustedIdentity === app.uninstallName)
     app = { ...app, identityUnverified: false, identityTrusted: true, pluginName: app.uninstallName };
-  const [{ items, error }, ruled] = await Promise.all([listAppReleases(app, force), withStoreRule(app)]);
+  const [{ items, error }, ruled] = await Promise.all([listAppReleases(app, force), withStoreRule(app, preference)]);
   const rule = ruled.storeRule;
+  const offered = app.identityUnverified
+    ? undefined
+    : githubOffer(rule, app.installedVersion, items, preference?.channel ?? "stable");
+  const offer = offered && {
+    tag: offered.tag,
+    version: releaseVersion(offered),
+    prerelease: offered.prerelease,
+    dismissed: Boolean(preference?.storeKeep || preference?.pinVersion),
+  };
   // The saved channel stays as it is, so a first stable release brings the card back to it.
   const prereleaseOnly = items.length > 0 && items.every((item) => item.prerelease);
   const channel: UpdateChannel = prereleaseOnly ? "prerelease" : (preference?.channel ?? "stable");
@@ -269,6 +279,7 @@ export async function hydrate(app: App, force: boolean, preference?: RepoPrefere
     return {
       ...app,
       storeRule: rule,
+      githubOffer: offer,
       channel,
       prereleaseOnly,
       latestPrerelease: undefined,
@@ -280,6 +291,7 @@ export async function hydrate(app: App, force: boolean, preference?: RepoPrefere
   return {
     ...app,
     storeRule: rule,
+    githubOffer: offer,
     channel,
     prereleaseOnly,
     installedAssets: installed?.release.assets,

@@ -60,6 +60,21 @@ export function notifyUpdates(apps: App[]) {
   });
 }
 
+// A toast when a plugin the Decky store updates gets a newer release on GitHub: once per plugin and release. It's not
+// counted as an update: the user chooses on Updates, or stays on the store.
+export function notifyStoreOffers(apps: App[]) {
+  const offers = apps.filter((app) => app.githubOffer && !app.githubOffer.dismissed);
+  const notice = offers
+    .map((app) => `${app.repo}:${app.githubOffer!.version}`)
+    .sort()
+    .join("|");
+  if (!notice || !seenOnce("deckyhub-store-offer-notice", notice)) return;
+  toaster.toast({
+    title: tr("store.offer.title"),
+    body: tr("store.offer.toast", { names: offers.map((app) => app.name).join(", ") }),
+  });
+}
+
 // How many plugins have an update, for the dot on DeckyHub's Quick Access icon.
 let updateCount = 0;
 const updateCountListeners = new Set<() => void>();

@@ -14,6 +14,7 @@ import {
   log,
   notifyUpdates,
   scanFor,
+  notifyStoreOffers,
 } from "../utils";
 import { metaDefenderReportOf, virusTotalReportOf } from "../registryData";
 import { installedRisk } from "../releases";
@@ -85,11 +86,16 @@ async function hydrateAll(
   showBadges: boolean,
   scans: Record<string, VirusScan>,
   onChecked: (app: App) => boolean,
+  storeNotices = true,
 ) {
   const hydrated = [...tracked];
   await runPool(tracked.length, async (index) => {
     const repo = tracked[index].repo;
-    hydrated[index] = await hydrateOne(tracked[index], force, preferences[repo], showBadges, scans);
+    const checked = await hydrateOne(tracked[index], force, preferences[repo], showBadges, scans);
+    hydrated[index] =
+      storeNotices || !checked.githubOffer
+        ? checked
+        : { ...checked, githubOffer: { ...checked.githubOffer, dismissed: true } };
     return onChecked(hydrated[index]);
   });
   return hydrated;
@@ -214,17 +220,26 @@ export function useApps(view: View) {
         setLoading(false);
       }
       setChecked(0);
-      const hydrated = await hydrateAll(tracked, force, preferences, showBadges, scans, (fresh) => {
-        // A newer load took over: stop, rather than check the rest for nothing.
-        if (run !== loadRun.current) return false;
-        setApps((current) => current.map((app) => (app.id === fresh.id ? fresh : app)));
-        setChecked((count) => count + 1);
-        return true;
-      });
+      const hydrated = await hydrateAll(
+        tracked,
+        force,
+        preferences,
+        showBadges,
+        scans,
+        (fresh) => {
+          // A newer load took over: stop, rather than check the rest for nothing.
+          if (run !== loadRun.current) return false;
+          setApps((current) => current.map((app) => (app.id === fresh.id ? fresh : app)));
+          setChecked((count) => count + 1);
+          return true;
+        },
+        loadedSettings.storeGithubNotices !== false,
+      );
       if (run !== loadRun.current) return;
       loaded.current = true;
       setLoading(false);
       notifyUpdates(hydrated);
+      notifyStoreOffers(hydrated);
       notifyInstalledRisks(hydrated);
     } catch (error) {
       log(`Loading apps failed: ${error}`);

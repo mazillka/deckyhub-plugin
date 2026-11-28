@@ -74,6 +74,8 @@ def coerce_settings(settings: dict) -> dict:
         ],
         # Save a plugin's settings before DeckyHub updates, reinstalls or removes it (backups.py).
         "backupBeforeChange": settings.get("backupBeforeChange") is not False,
+        # Tell about a GitHub release newer than the Decky store's for a plugin the store updates. Installs nothing.
+        "storeGithubNotices": settings.get("storeGithubNotices") is not False,
         # Preserve the off state of installations that used the old two-switch setup (remoteInstallFeature, no longer saved).
         "remoteInstall": settings.get("remoteInstall") is True and settings.get("remoteInstallFeature", True) is True,
     }
@@ -96,6 +98,12 @@ def coerce_repo_settings(values) -> dict:
     trusted = values.get("trustedIdentity")
     if isinstance(trusted, str) and trusted.strip() and len(trusted) <= 200:
         item["trustedIdentity"] = trusted.strip()
+    # A Decky store plugin the user chose to update from GitHub, and "stay on the store, don't tell me". Only these
+    # exact values: anything else leaves the store as the source.
+    if values.get("storeSource") == "github":
+        item["storeSource"] = "github"
+    if values.get("storeKeep") is True:
+        item["storeKeep"] = True
     return item
 
 

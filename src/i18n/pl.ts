@@ -483,9 +483,32 @@ export const pl: Record<MessageKey, string> = {
 
   "github.error": "API GitHuba zwróciło {status}",
   "release.noMatch": "Nie znaleziono pasującego wydania.",
-  "storeRule.managed": "Instaluj i aktualizuj tę wtyczkę ze sklepu Decky.",
-  "storeRule.newer": "{version} jest w sklepie Decky. Zainstaluj ją stamtąd.",
-  "storeRule.github": "Aktualizacje z GitHuba: Twojej wersji nie ma w sklepie Decky.",
+  "storeRule.managed": "Źródło aktualizacji: Decky Store. Instaluj i aktualizuj tę wtyczkę tam.",
+  "storeRule.newer": "{version} jest w Decky Store. Zainstaluj ją stamtąd.",
+  "storeRule.github":
+    "Źródło aktualizacji: GitHub, twój wybór. DeckyHub proponuje nowsze wydania tej wtyczki z GitHuba.",
+  "install.source": "{name} {version}, z GitHuba: {repo}",
+  "store.offer.title": "Na GitHubie jest nowsza wersja niż w Decky Store",
+  "store.offer.explain":
+    "Te wtyczki aktualizują się z Decky Store. DeckyHub niczego dla nich nie instaluje, dopóki nie wybierzesz GitHuba dla wtyczki.",
+  "store.offer.line": "Zainstalowana {installed} · Decky Store {store} · GitHub {github} z {repo}",
+  "store.offer.choose": "Wybierz aktualizacje z GitHuba",
+  "store.offer.toast":
+    "{names}: wybierz na stronie Aktualizacje w DeckyHub. Dopóki nie wybierzesz, nic się nie zainstaluje.",
+  "store.offer.keep": "Zostań przy Decky Store",
+  "store.switch.title": "Aktualizować {name} z GitHuba?",
+  "store.switch.now":
+    "Teraz: wtyczka aktualizuje się z Decky Store. Zainstalowana {installed}; najnowsza wersja na liście Store to {store}.",
+  "store.switch.after": "Potem: DeckyHub będzie proponować wydania z github.com/{repo}. Najnowsze tam: {github}.",
+  "store.switch.facts":
+    "{github} nie ma na liście wersji tej wtyczki w Decky Store. DeckyHub dopasował wpis ze Store do tego repozytorium po nazwie, więc mogą to być różne kompilacje. Plakietki i skany pokazują oznaki znalezione przez testy w wydaniu z GitHuba; mogą coś przeoczyć i nie dowodzą, że jest bezpieczne.",
+  "store.switch.nothing":
+    "To niczego nie instaluje: każda aktualizacja najpierw zapyta. Do Decky Store możesz wrócić w Zarządzaj.",
+  "store.switch.ok": "Używaj GitHuba dla tej wtyczki",
+  "store.source.back": "Znów używaj Decky Store",
+  "settings.storeNotices": "Nowsze wydania wtyczek z Decky Store na GitHubie",
+  "settings.storeNoticesHint":
+    "Pokazuje je w Aktualizacjach, aby można było wybrać. Wyłączone: DeckyHub o nich nie informuje. W obu przypadkach nic się nie instaluje.",
   "release.inStore": "Zainstaluj tę wtyczkę ze sklepu Decky Loader.",
   "scan.notReviewed":
     "DeckyHub nie jest sklepem Decky i nie sprawdza tych wtyczek. Czysty skan oznacza tylko, że nie znaleziono znanego złośliwego oprogramowania.",

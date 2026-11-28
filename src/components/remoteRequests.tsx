@@ -6,6 +6,7 @@ import {
   decideRemoteRequest,
   getApps,
   getRemoteInstalledVersion,
+  getSettings,
 } from "../api";
 import { settleInstall } from "../remoteOutcome";
 import { installWarnings, type App, type AppReleaseOption, type RemoteInstallRequest } from "../types";
@@ -31,7 +32,7 @@ type Resolved = {
 async function resolveRequest(request: RemoteInstallRequest, t: TFunc, auto: boolean): Promise<Resolved> {
   const { apps } = await getApps();
   const listed = apps.find((item) => item.id === request.pluginId);
-  const app = listed && (await withStoreRule(listed));
+  const app = listed && (await withStoreRule(listed, (await getSettings()).repoSettings?.[listed.repo]));
   if (!app) throw new Error(t("appcard.noMatchingAsset"));
   if (request.action === "update" && (!app.installedVersion || app.repo !== request.repo))
     throw new Error(t("appcard.noMatchingAsset"));
@@ -78,6 +79,7 @@ async function confirmRequest(request: RemoteInstallRequest, t: TFunc, unattende
       note,
       asset: release.assets[0],
       warnings: installWarnings(warningApp),
+      sources: [{ name: app.name, version: release.tag, repo: app.repo }],
     },
   );
 }
@@ -87,7 +89,7 @@ async function confirmRequest(request: RemoteInstallRequest, t: TFunc, unattende
 async function reverify(request: RemoteInstallRequest, t: TFunc, found: Resolved) {
   const { app, release, action } = found;
   const listed = (await getApps()).apps.find((item) => item.id === request.pluginId);
-  const current = listed && (await withStoreRule(listed));
+  const current = listed && (await withStoreRule(listed, (await getSettings()).repoSettings?.[listed.repo]));
   if (!current || current.repo !== app.repo) throw new Error(t("appcard.noMatchingAsset"));
   const refreshed = (await listAppReleases(current, true)).items.find((item) => item.tag === release.tag);
   const freshAction = refreshed && installAction(current, refreshed);

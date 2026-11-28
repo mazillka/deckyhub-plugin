@@ -41,6 +41,9 @@ export type App = {
   updateAvailable?: boolean | null;
   // Set for a plugin the stable Decky store lists (storeRule in version.ts).
   storeRule?: StoreRule;
+  // A GitHub release newer than the store's, while the store is the update source (githubOffer in version.ts): told,
+  // never counted as an update. dismissed: the user chose to stay on the store (or pinned it, or turned notices off).
+  githubOffer?: { tag: string; version: string; prerelease: boolean; dismissed: boolean };
   // Pinned by the user (hydrate): its updates are hidden.
   pinned?: boolean;
   // From the registry's stats.json (fetchPluginStats); absent for repos it doesn't list.
@@ -189,6 +192,8 @@ export type Settings = {
   quickAccessTab: boolean;
   hideSupport: boolean;
   hideRemoteWhenOff: boolean;
+  // Tell about GitHub releases newer than the Decky store's (off: say nothing). Installs nothing either way.
+  storeGithubNotices?: boolean;
   uiStyle: UiStyle;
   hiddenButtons: HideableButton[];
   remoteInstall?: boolean;
@@ -249,6 +254,10 @@ export type RepoPreference = {
   pinVersion?: string;
   // The Decky name of an unverified plugin the user chose to trust: it then updates like a verified one.
   trustedIdentity?: string;
+  // A Decky store plugin the user chose to update from GitHub through DeckyHub. Missing: the store is the source.
+  storeSource?: "github";
+  // The user chose to stay on the store: don't tell them about its newer GitHub releases.
+  storeKeep?: boolean;
 };
 
 export type RemoteInstallRequest = {

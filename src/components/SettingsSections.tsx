@@ -149,6 +149,14 @@ export function DisplaySection({
         </PanelSectionRow>
         <PanelSectionRow>
           <ToggleField
+            label={t("settings.storeNotices")}
+            description={t("settings.storeNoticesHint")}
+            checked={settings.storeGithubNotices !== false}
+            onChange={(checked) => update({ storeGithubNotices: checked })}
+          />
+        </PanelSectionRow>
+        <PanelSectionRow>
+          <ToggleField
             label={t("settings.quickAccessTab")}
             description={t("settings.quickAccessTabHint")}
             checked={settings.quickAccessTab}

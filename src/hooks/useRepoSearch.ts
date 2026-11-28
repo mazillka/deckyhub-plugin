@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { withStoreRule } from "../releases";
-import { addCustomRepo, getApps, REGISTRY_UPDATED } from "../api";
+import { addCustomRepo, getApps, getSettings, REGISTRY_UPDATED } from "../api";
 import { inInstalledList } from "../discover";
 import type { App, SearchRepo } from "../types";
 import { githubFetch, githubResponseError, log, manifestName } from "../utils";
@@ -29,7 +29,8 @@ export function useRepoSearch() {
       // Read fresh each search, so a repo added or removed elsewhere shows right.
       const listedApps = (await getApps()).apps;
       const existing = lower(listedApps.map((app) => app.repo));
-      const ruled = await Promise.all(listedApps.map(withStoreRule));
+      const choices = (await getSettings()).repoSettings;
+      const ruled = await Promise.all(listedApps.map((app) => withStoreRule(app, choices?.[app.repo])));
       const storeOwned = ruled.filter((app) => app.store || app.storeRule?.blocked);
       setStoreApps(new Map(storeOwned.map((app) => [app.repo.toLowerCase(), { ...app, store: true }])));
       setExistingRepos(existing);

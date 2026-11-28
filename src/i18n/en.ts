@@ -479,9 +479,30 @@ export const en = {
 
   "github.error": "GitHub API returned {status}",
   "release.noMatch": "No matching release found.",
-  "storeRule.managed": "Install and update this plugin from the Decky Store.",
+  "storeRule.managed": "Update source: Decky Store. Install and update this plugin there.",
   "storeRule.newer": "{version} is in the Decky Store. Install it there.",
-  "storeRule.github": "Updates from GitHub: your version isn't in the Decky Store.",
+  "storeRule.github": "Update source: GitHub, your choice. DeckyHub offers this plugin's newer GitHub releases.",
+  "install.source": "{name} {version}, from GitHub: {repo}",
+  "store.offer.title": "Newer on GitHub than in the Decky Store",
+  "store.offer.explain":
+    "These plugins update from the Decky Store. DeckyHub installs nothing for them unless you choose GitHub for a plugin.",
+  "store.offer.line": "Installed {installed} · Decky Store {store} · GitHub {github} from {repo}",
+  "store.offer.choose": "Choose GitHub updates",
+  "store.offer.toast": "{names}: choose on DeckyHub's Updates page. Nothing is installed until you do.",
+  "store.offer.keep": "Stay on the Decky Store",
+  "store.switch.title": "Update {name} from GitHub?",
+  "store.switch.now":
+    "Now: it updates from the Decky Store. Installed {installed}; the Store's newest listed version is {store}.",
+  "store.switch.after": "After: DeckyHub offers releases from github.com/{repo}. Newest there: {github}.",
+  "store.switch.facts":
+    "{github} is not in the Decky Store's list of this plugin's versions. DeckyHub matched the Store listing to this repository by name, so the two may be different builds. Badges and scans show signs checks found in a GitHub release; they can miss things and don't show it is safe.",
+  "store.switch.nothing":
+    "This installs nothing: each update still asks first. You can go back to the Decky Store in Manage.",
+  "store.switch.ok": "Use GitHub for this plugin",
+  "store.source.back": "Use the Decky Store again",
+  "settings.storeNotices": "Newer GitHub releases of Decky Store plugins",
+  "settings.storeNoticesHint":
+    "Shows them on Updates so you can choose. Off: DeckyHub doesn't tell you. Nothing is installed either way.",
   "release.inStore": "Install this plugin from Decky Loader's Store.",
   "scan.notReviewed":
     "DeckyHub is not the Decky store and doesn't review these plugins. A clean scan only means no known malware was found.",

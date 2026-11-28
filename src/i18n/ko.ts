@@ -477,9 +477,32 @@ export const ko: Record<MessageKey, string> = {
 
   "github.error": "GitHub API가 {status}을(를) 반환했습니다",
   "release.noMatch": "일치하는 릴리스가 없습니다.",
-  "storeRule.managed": "이 플러그인은 Decky 스토어에서 설치하고 업데이트하세요.",
-  "storeRule.newer": "{version}이(가) Decky 스토어에 있습니다. 스토어에서 설치하세요.",
-  "storeRule.github": "GitHub에서 업데이트: 현재 버전은 Decky 스토어에 없습니다.",
+  "storeRule.managed": "업데이트 출처: Decky Store. 이 플러그인은 그곳에서 설치하고 업데이트하세요.",
+  "storeRule.newer": "{version}이(가) Decky Store에 있습니다. 그곳에서 설치하세요.",
+  "storeRule.github":
+    "업데이트 출처: GitHub(직접 선택). DeckyHub가 이 플러그인의 더 새로운 GitHub 릴리스를 안내합니다.",
+  "install.source": "{name} {version}, GitHub에서: {repo}",
+  "store.offer.title": "Decky Store보다 GitHub에 더 새로운 버전이 있음",
+  "store.offer.explain":
+    "이 플러그인들은 Decky Store에서 업데이트됩니다. 플러그인에 GitHub를 선택하지 않는 한 DeckyHub는 아무것도 설치하지 않습니다.",
+  "store.offer.line": "설치됨 {installed} · Decky Store {store} · GitHub {github} ({repo})",
+  "store.offer.choose": "GitHub 업데이트 선택",
+  "store.offer.toast":
+    "{names}: DeckyHub의 업데이트 페이지에서 선택하세요. 선택하기 전에는 아무것도 설치되지 않습니다.",
+  "store.offer.keep": "Decky Store 유지",
+  "store.switch.title": "{name}을(를) GitHub에서 업데이트할까요?",
+  "store.switch.now":
+    "현재: Decky Store에서 업데이트됩니다. 설치된 버전은 {installed}, Store 목록의 최신 버전은 {store}입니다.",
+  "store.switch.after": "변경 후: DeckyHub가 github.com/{repo}의 릴리스를 안내합니다. 그곳의 최신 버전: {github}.",
+  "store.switch.facts":
+    "{github}은(는) Decky Store의 이 플러그인 버전 목록에 없습니다. DeckyHub는 이름으로 Store 항목과 이 저장소를 연결했으므로 서로 다른 빌드일 수 있습니다. 배지와 검사는 GitHub 릴리스에서 확인 과정이 찾은 징후를 보여 줍니다. 놓치는 것이 있을 수 있으며 안전하다는 뜻은 아닙니다.",
+  "store.switch.nothing":
+    "이 선택으로는 아무것도 설치되지 않습니다. 업데이트할 때마다 먼저 묻습니다. 관리에서 Decky Store로 되돌릴 수 있습니다.",
+  "store.switch.ok": "이 플러그인에 GitHub 사용",
+  "store.source.back": "Decky Store 다시 사용",
+  "settings.storeNotices": "Decky Store 플러그인의 더 새로운 GitHub 릴리스",
+  "settings.storeNoticesHint":
+    "선택할 수 있도록 업데이트에 표시합니다. 끄면 DeckyHub가 알리지 않습니다. 어느 쪽이든 아무것도 설치되지 않습니다.",
   "release.inStore": "이 플러그인은 Decky Loader 스토어에서 설치하세요.",
   "scan.notReviewed":
     "DeckyHub는 Decky 스토어가 아니며 이 플러그인들을 검토하지 않습니다. 검사 결과가 깨끗하다는 것은 알려진 악성코드가 없다는 뜻일 뿐입니다.",

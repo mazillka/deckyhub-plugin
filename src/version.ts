@@ -99,27 +99,42 @@ export function installedRelease<T extends { tag: string; pluginVersion?: string
 export const inChannel = (release: { prerelease: boolean }, channel: "stable" | "prerelease") =>
   channel === "prerelease" || !release.prerelease;
 
-// A plugin the stable Decky store lists (versions: stats.json's store.versions) is the store's to install and update:
-// blocked. The exception is an installed version the store doesn't list (a GitHub pre-release, say), which stays on
-// GitHub, forward only (storeAllows). latest: the store's newest; newer: it is above the installed one.
+// A plugin the stable Decky store lists (versions: stats.json's store.versions) updates from the store: blocked, so
+// DeckyHub installs nothing for it. Only the user's own choice of GitHub for that plugin lifts it (source), for an
+// installed copy DeckyHub can verify, forward only (storeAllows). latest: the store's newest; newer: it is above the
+// installed one.
 export type StoreRule = { blocked: boolean; latest: string; newer: boolean };
 
 export function storeRule(
   versions: unknown,
   installed: string | null | undefined,
   unverified?: boolean,
+  source?: string,
 ): StoreRule | undefined {
   const listed = Array.isArray(versions) ? versions.filter((v): v is string => typeof v === "string") : [];
   if (!listed.length) return undefined;
   const latest = listed.reduce((a, b) => (compareVersions(b, a) === 1 ? b : a));
-  if (!installed) return { blocked: true, latest, newer: false };
-  // An unverified copy isn't known to be from this repository, so it gets no exception.
-  if (unverified) return { blocked: true, latest, newer: false };
   return {
-    blocked: listed.some((version) => sameVersion(version, installed)),
+    blocked: !(source === "github" && installed && !unverified),
     latest,
-    newer: compareVersions(latest, installed) === 1,
+    newer: Boolean(installed && !unverified && compareVersions(latest, installed) === 1),
   };
+}
+
+// The GitHub release to tell a store-source user about: newer than both the store's newest version and the installed
+// one. A pre-release only counts when the user chose that channel for the plugin themselves, never because the
+// repository has nothing else.
+export function githubOffer<T extends { tag: string; pluginVersion?: string; prerelease: boolean }>(
+  rule: StoreRule | undefined,
+  installed: string | null | undefined,
+  releases: T[],
+  channel: "stable" | "prerelease",
+): T | undefined {
+  if (!rule?.blocked || !installed) return undefined;
+  const release = releases.find((item) => inChannel(item, channel));
+  if (!release) return undefined;
+  const version = releaseVersion(release);
+  return compareVersions(version, rule.latest) === 1 && compareVersions(version, installed) === 1 ? release : undefined;
 }
 
 // Whether the store rule lets DeckyHub install this release.
@@ -171,4 +186,15 @@ export function restoreChoices<T extends ReleaseLike>(
     .filter((release) => !installed || !sameVersion(releaseVersion(release), installed))
     .map((release) => ({ release, saved: release === savedRelease, latest: release === latestRelease }));
   return { choices, savedUnavailable: Boolean(saved) && !savedRelease };
+}
+
+// The two choices of a Decky store plugin's update source, as saved preferences.
+export function chooseGithub<T extends { storeSource?: "github"; storeKeep?: boolean }>(preference: T): T {
+  const { storeKeep: _, ...rest } = preference;
+  return { ...rest, storeSource: "github" } as T;
+}
+// Back to the store, or staying on it: either way, don't tell about this plugin's GitHub releases again.
+export function chooseStore<T extends { storeSource?: "github"; storeKeep?: boolean }>(preference: T): T {
+  const { storeSource: _, ...rest } = preference;
+  return { ...rest, storeKeep: true } as T;
 }

@@ -7,6 +7,9 @@ import {
   inChannel,
   installedRelease,
   releaseVersion,
+  chooseGithub,
+  chooseStore,
+  githubOffer,
   storeAllows,
   storeRule,
 } from "../src/version.ts";
@@ -72,25 +75,52 @@ test("the installed version's release, and which audit covers it", () => {
   assert.deepEqual(installedRelease([{ tag: "nightly", prerelease: false }], "nightly")?.audit, "stable");
 });
 
-test("a plugin the Decky store lists is the store's, except a version the store doesn't list", () => {
+test("the Decky store is the source of its plugins until the user picks GitHub for one", () => {
   const versions = ["0.1.7", "0.2.1"];
-  // Not installed, or installed in a version the store lists: nothing to install from GitHub.
-  assert.deepEqual(storeRule(versions, null), { blocked: true, latest: "0.2.1", newer: false });
+  // Whatever is installed, listed or not: DeckyHub installs nothing.
+  for (const installed of [null, "0.2.1", "0.2.2-rc.1", "9.0.0"])
+    assert.equal(storeRule(versions, installed)?.blocked, true);
   assert.deepEqual(storeRule(versions, "v0.1.7"), { blocked: true, latest: "0.2.1", newer: true });
-  assert.equal(
-    storeAllows({ storeRule: storeRule(versions, "0.2.1"), installedVersion: "0.2.1" }, { tag: "0.3.0" }),
-    false,
-  );
-  assert.equal(storeAllows({ storeRule: storeRule(versions, null) }, { tag: "0.3.0" }), false);
-  // A GitHub pre-release (Wine Cellar) moves forward from GitHub, never back or sideways.
-  const copy = { storeRule: storeRule(versions, "0.2.2-rc.1"), installedVersion: "0.2.2-rc.1" };
-  assert.deepEqual(copy.storeRule, { blocked: false, latest: "0.2.1", newer: false });
-  assert.equal(storeAllows(copy, { tag: "0.2.2-rc.2" }), true);
-  assert.equal(storeAllows(copy, { tag: "0.2.2-rc.1" }), false);
-  assert.equal(storeAllows(copy, { tag: "0.2.1" }), false);
-  // An unverified copy gets no exception; a plugin the store doesn't list has no rule.
-  assert.equal(storeRule(versions, "9.9.9", true)?.blocked, true);
-  assert.equal(storeRule(undefined, "0.2.1"), undefined);
-  assert.equal(storeRule([], null), undefined);
+  // The choice lifts it for an installed, verified copy only, and forward only.
+  assert.equal(storeRule(versions, null, false, "github")?.blocked, true);
+  assert.equal(storeRule(versions, "0.2.1", true, "github")?.blocked, true);
+  const chosen = { storeRule: storeRule(versions, "0.2.1", false, "github"), installedVersion: "0.2.1" };
+  assert.equal(storeAllows(chosen, { tag: "0.3.0" }), true);
+  assert.equal(storeAllows(chosen, { tag: "0.2.1" }), false);
+  assert.equal(storeAllows(chosen, { tag: "0.1.7" }), false);
+  assert.equal(storeRule(undefined, "0.2.1", false, "github"), undefined);
   assert.equal(storeAllows({ installedVersion: "1.0.0" }, { tag: "0.9.0" }), true);
+});
+
+test("GitHub is offered only above the store and the installed copy, and pre-releases only on a chosen channel", () => {
+  const rule = storeRule(["0.2.1"], "0.2.1");
+  const rc = [{ tag: "0.2.2-rc.1", prerelease: true }];
+  // Wine Cellar (plugin issue 575): a test pre-release isn't offered on the stable channel.
+  assert.equal(githubOffer(rule, "0.2.1", rc, "stable"), undefined);
+  assert.equal(githubOffer(rule, "0.2.1", rc, "prerelease")?.tag, "0.2.2-rc.1");
+  assert.equal(githubOffer(rule, "0.2.1", [{ tag: "0.2.1", prerelease: false }], "stable"), undefined);
+  assert.equal(githubOffer(rule, "0.2.1", [{ tag: "0.3.0", prerelease: false }], "stable")?.tag, "0.3.0");
+  assert.equal(githubOffer(rule, null, [{ tag: "0.3.0", prerelease: false }], "stable"), undefined);
+  assert.equal(
+    githubOffer(storeRule(["0.2.1"], "0.4.0"), "0.4.0", [{ tag: "0.3.0", prerelease: false }], "stable"),
+    undefined,
+  );
+  // Once GitHub is chosen there is nothing to offer: it is simply the update.
+  assert.equal(
+    githubOffer(
+      storeRule(["0.2.1"], "0.2.1", false, "github"),
+      "0.2.1",
+      [{ tag: "0.3.0", prerelease: false }],
+      "stable",
+    ),
+    undefined,
+  );
+});
+
+test("choosing a source can be undone, and going back stops the telling", () => {
+  assert.deepEqual(chooseGithub({ channel: "stable", storeKeep: true }), { channel: "stable", storeSource: "github" });
+  assert.deepEqual(chooseStore({ channel: "stable", storeSource: "github" as const }), {
+    channel: "stable",
+    storeKeep: true,
+  });
 });
