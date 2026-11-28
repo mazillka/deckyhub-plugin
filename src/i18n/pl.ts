@@ -148,6 +148,16 @@ export const pl: Record<MessageKey, string> = {
   "appcard.newProject": "Nowy projekt",
   "appcard.newProjectHint":
     "Repozytorium tej wtyczki na GitHubie powstało mniej niż 30 dni temu. Nie mówi to nic o jej jakości ani bezpieczeństwie.",
+  "appcard.selfUpdate": "Oznaki samoaktualizacji",
+  "appcard.selfUpdate.ownHint":
+    "Test znalazł w kodzie źródłowym oznaki, że wtyczka może pobierać i podmieniać własny kod bez instalatora Decky Loadera. Nie dowodzi to, jak się zachowuje, a test może też taki kod przeoczyć. Skany i ostrzeżenia dotyczą tylko wydania, które sprawdziły.",
+  "appcard.selfUpdate.ownRootHint":
+    "Test znalazł w kodzie źródłowym oznaki, że wtyczka może pobierać i podmieniać własny kod bez instalatora Decky Loadera, a prosi o działanie jako root: tak pobrany kod mógłby zrobić na urządzeniu wszystko. Nie dowodzi to, jak się zachowuje, a test może też taki kod przeoczyć.",
+  "appcard.selfUpdate.deckyHint":
+    "Test znalazł w kodzie źródłowym oznaki, że wtyczka może przekazać swoje nowe wydanie instalatorowi Decky Loadera. Nie dowodzi to, jak się zachowuje, a test może też taki kod przeoczyć. Skany i ostrzeżenia dotyczą tylko wydania, które sprawdziły.",
+  "appcard.selfUpdate.legend":
+    "Test kodu źródłowego znalazł oznaki, że wtyczka może sama się aktualizować, więc później może działać inny kod niż sprawdzony. Które i gdzie pokazuje Zarządzaj. Brak plakietki nie znaczy, że tego nie potrafi.",
+  "appcard.selfUpdate.where": "Gdzie test samoaktualizacji znalazł dopasowanie (domyślna gałąź repozytorium): {where}",
   "appcard.rust": "Rust",
   "appcard.rustHint":
     "Jego repozytorium zawiera kod w Rust, więc część wtyczki jest napisana w Rust. To nic nie mówi o jakości ani bezpieczeństwie.",

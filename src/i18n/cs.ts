@@ -148,6 +148,16 @@ export const cs: Record<MessageKey, string> = {
   "appcard.newProject": "Nový projekt",
   "appcard.newProjectHint":
     "Repozitář tohoto pluginu na GitHubu vznikl před méně než 30 dny. Neříká to nic o jeho kvalitě ani bezpečnosti.",
+  "appcard.selfUpdate": "Známky self-update",
+  "appcard.selfUpdate.ownHint":
+    "Kontrola našla ve zdrojovém kódu známky toho, že plugin může stahovat a nahrazovat vlastní kód bez instalátoru Decky Loaderu. Nedokazuje to, jak se chová, a kontrola takový kód může i přehlédnout. Skeny a varování platí jen pro vydání, které zkontrolovaly.",
+  "appcard.selfUpdate.ownRootHint":
+    "Kontrola našla ve zdrojovém kódu známky toho, že plugin může stahovat a nahrazovat vlastní kód bez instalátoru Decky Loaderu, a žádá o spuštění jako root: takto stažený kód by na zařízení mohl dělat cokoli. Nedokazuje to, jak se chová, a kontrola takový kód může i přehlédnout.",
+  "appcard.selfUpdate.deckyHint":
+    "Kontrola našla ve zdrojovém kódu známky toho, že plugin může předat své nové vydání instalátoru Decky Loaderu. Nedokazuje to, jak se chová, a kontrola takový kód může i přehlédnout. Skeny a varování platí jen pro vydání, které zkontrolovaly.",
+  "appcard.selfUpdate.legend":
+    "Kontrola zdrojového kódu pluginu našla známky toho, že se umí sám aktualizovat, takže později může běžet jiný kód než ten zkontrolovaný. Které a kde ukazuje Spravovat. Chybějící štítek neznamená, že to neumí.",
+  "appcard.selfUpdate.where": "Kde se kontrola aktualizace shodovala (výchozí větev repozitáře): {where}",
   "appcard.rust": "Rust",
   "appcard.rustHint":
     "Jeho repozitář obsahuje kód v Rustu, část pluginu je tedy napsaná v Rustu. To nic neříká o kvalitě ani bezpečnosti.",

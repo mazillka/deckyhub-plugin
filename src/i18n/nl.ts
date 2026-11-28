@@ -150,6 +150,16 @@ export const nl: Record<MessageKey, string> = {
   "appcard.newProject": "Nieuw project",
   "appcard.newProjectHint":
     "De GitHub-repository van deze plugin is minder dan 30 dagen geleden aangemaakt. Dat zegt niets over de kwaliteit of veiligheid.",
+  "appcard.selfUpdate": "Tekenen van zelfupdate",
+  "appcard.selfUpdate.ownHint":
+    "Een controle vond in de broncode aanwijzingen dat de plugin zijn eigen code kan downloaden en vervangen zonder het installatieprogramma van Decky Loader. Dit bewijst niet hoe de plugin zich gedraagt, en de controle kan zulke code ook missen. Scans en waarschuwingen gelden alleen voor de release die ze bekeken.",
+  "appcard.selfUpdate.ownRootHint":
+    "Een controle vond in de broncode aanwijzingen dat de plugin zijn eigen code kan downloaden en vervangen zonder het installatieprogramma van Decky Loader, en hij vraagt om als root te draaien: zo gedownloade code zou alles op je apparaat kunnen doen. Dit bewijst niet hoe de plugin zich gedraagt, en de controle kan zulke code ook missen.",
+  "appcard.selfUpdate.deckyHint":
+    "Een controle vond in de broncode aanwijzingen dat de plugin een nieuwe release van zichzelf aan het installatieprogramma van Decky Loader kan geven. Dit bewijst niet hoe de plugin zich gedraagt, en de controle kan zulke code ook missen. Scans en waarschuwingen gelden alleen voor de release die ze bekeken.",
+  "appcard.selfUpdate.legend":
+    "Een controle van de broncode vond aanwijzingen dat de plugin zichzelf kan bijwerken, dus later kan andere code draaien dan is gecontroleerd. Beheren toont welke en waar. Geen badge betekent niet dat het niet kan.",
+  "appcard.selfUpdate.where": "Waar de zelfupdatecontrole een treffer had (standaardbranch van de repository): {where}",
   "appcard.rust": "Rust",
   "appcard.rustHint":
     "De repository bevat Rust-code, dus een deel van de plugin is in Rust geschreven. Dat zegt niets over de kwaliteit of veiligheid.",

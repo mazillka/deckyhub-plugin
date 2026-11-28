@@ -151,6 +151,17 @@ export const fr: Record<MessageKey, string> = {
   "appcard.newProject": "Nouveau projet",
   "appcard.newProjectHint":
     "Le dépôt GitHub de ce plugin a été créé il y a moins de 30 jours. Cela ne dit rien de sa qualité ni de sa sécurité.",
+  "appcard.selfUpdate": "Indices d'auto-mise à jour",
+  "appcard.selfUpdate.ownHint":
+    "Une vérification a trouvé dans le code source des indices que le plugin peut télécharger et remplacer son propre code sans l'installateur de Decky Loader. Cela ne prouve pas son comportement, et la vérification peut aussi manquer un tel code. Les analyses et avertissements ne portent que sur la version qu'ils ont examinée.",
+  "appcard.selfUpdate.ownRootHint":
+    "Une vérification a trouvé dans le code source des indices que le plugin peut télécharger et remplacer son propre code sans l'installateur de Decky Loader, et il demande à s'exécuter en root : un code téléchargé ainsi pourrait tout faire sur votre appareil. Cela ne prouve pas son comportement, et la vérification peut aussi manquer un tel code.",
+  "appcard.selfUpdate.deckyHint":
+    "Une vérification a trouvé dans le code source des indices que le plugin peut transmettre une nouvelle version de lui-même à l'installateur de Decky Loader. Cela ne prouve pas son comportement, et la vérification peut aussi manquer un tel code. Les analyses et avertissements ne portent que sur la version qu'ils ont examinée.",
+  "appcard.selfUpdate.legend":
+    "Une vérification du code source a trouvé des indices que le plugin peut se mettre à jour lui-même : le code exécuté plus tard peut donc différer de celui vérifié. Gérer indique lesquels et où. L'absence de badge ne signifie pas qu'il ne le peut pas.",
+  "appcard.selfUpdate.where":
+    "Où la vérification d'auto-mise à jour a trouvé une correspondance (branche par défaut du dépôt) : {where}",
   "appcard.rust": "Rust",
   "appcard.rustHint":
     "Son dépôt contient du code Rust : une partie du plugin est écrite en Rust. Cela n'indique rien sur sa qualité ni sa sécurité.",

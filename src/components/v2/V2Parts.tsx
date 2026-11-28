@@ -7,7 +7,7 @@ import { isNewProject, totalDownloads } from "../../sorting";
 import { colors } from "../../styles";
 import { compactNumber, ellipsis, surfaceStyle } from "../../utils";
 import { displayVersion } from "../../version";
-import { AiBadge, findingsOf, ForkBadge, NewProjectBadge, RustBadge, StoreBadge } from "../AppBadges";
+import { AiBadge, findingsOf, ForkBadge, NewProjectBadge, RustBadge, SelfUpdateBadge, StoreBadge } from "../AppBadges";
 import { AppMonogram } from "../AppIdentity";
 import { scanSummary } from "../ScanBadges";
 import { ownerOf, titleOf } from "../../author";
@@ -230,6 +230,7 @@ export function Detail({
       >
         <ScanFacts app={app} t={t} />
         <span style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: 6 }}>
+          <SelfUpdateBadge t={t} method={app.stats?.selfUpdate} root={app.stats?.root} />
           {isNewProject(app.stats?.created) && <NewProjectBadge t={t} created={app.stats?.created} />}
           {app.stats?.fork && <ForkBadge t={t} repo={app.stats.fork} />}
           {app.stats?.ai?.length ? <AiBadge t={t} files={app.stats.ai} /> : null}

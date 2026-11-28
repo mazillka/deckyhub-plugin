@@ -141,6 +141,16 @@ export const zhTW: Record<MessageKey, string> = {
   "appcard.aiFiles": "很可能在 AI 協助下開發（{files}）",
   "appcard.newProject": "新專案",
   "appcard.newProjectHint": "此外掛程式的 GitHub 儲存庫建立不到 30 天。這與其品質或安全性無關。",
+  "appcard.selfUpdate": "自我更新跡象",
+  "appcard.selfUpdate.ownHint":
+    "檢查在原始碼中發現跡象：此外掛程式可以不經 Decky Loader 的安裝程式下載並取代自身程式碼。這無法證明它實際如何運作，檢查也可能漏掉這類程式碼。掃描與警告僅針對它們檢查過的版本。",
+  "appcard.selfUpdate.ownRootHint":
+    "檢查在原始碼中發現跡象：此外掛程式可以不經 Decky Loader 的安裝程式下載並取代自身程式碼，並且要求以 root 身分執行：以這種方式下載的程式碼可能在你的裝置上做任何事。這無法證明它實際如何運作，檢查也可能漏掉這類程式碼。",
+  "appcard.selfUpdate.deckyHint":
+    "檢查在原始碼中發現跡象：此外掛程式可以將自己的新版本交給 Decky Loader 的安裝程式。這無法證明它實際如何運作，檢查也可能漏掉這類程式碼。掃描與警告僅針對它們檢查過的版本。",
+  "appcard.selfUpdate.legend":
+    "對外掛程式原始碼的檢查發現它可以自我更新的跡象，因此之後執行的程式碼可能與檢查過的不同。具體跡象與位置請見「管理」。沒有此標記不代表它做不到。",
+  "appcard.selfUpdate.where": "自我更新檢查的符合位置（儲存庫預設分支）：{where}",
   "appcard.rust": "Rust",
   "appcard.rustHint": "其儲存庫含有 Rust 程式碼，因此外掛的一部分以 Rust 撰寫。這不代表其品質或安全性。",
   "appcard.scan.clean": "無標記",
