@@ -1,4 +1,4 @@
-import { storeHomeNote } from "../AppCardParts";
+import { storeRuleNote } from "../AppCardParts";
 import { DialogButtonPrimary as Button, Focusable } from "@decky/ui";
 import { FaArrowUp, FaCog, FaExclamationTriangle, FaPlus } from "react-icons/fa";
 import type { TFunc } from "../../i18n/en";
@@ -99,12 +99,9 @@ export function Row({ app, selected, onSelect, t }: { app: App; selected: boolea
   );
 }
 
-const storeArrow = (app: App) =>
-  app.storeLatest && app.updateAvailable ? ` → ${displayVersion(app.storeLatest)}` : "";
-
 // The plugin's name, version and counts.
 function DetailHeader({ app }: { app: App }) {
-  const version = app.installedVersion ?? app.latestVersion;
+  const version = app.installedVersion ?? (app.storeRule?.blocked ? app.storeRule.latest : app.latestVersion);
   const downloads = totalDownloads(app.stats);
   return (
     <Focusable onActivate={() => {}} onFocus={keepInView} style={{ display: "flex", alignItems: "center", gap: 12 }}>
@@ -113,7 +110,7 @@ function DetailHeader({ app }: { app: App }) {
         <strong style={{ fontSize: "1.15em" }}>{app.name}</strong>
         <div style={{ color: colors.subtle, fontSize: "max(12px, 0.85em)" }}>
           {[
-            version && displayVersion(version) + storeArrow(app),
+            version && displayVersion(version),
             downloads !== undefined && `↓ ${compactNumber(downloads)}`,
             app.stats?.stars != null && `★ ${compactNumber(app.stats.stars)}`,
           ]
@@ -160,9 +157,7 @@ function ScanFacts({ app, t }: { app: App; t: TFunc }) {
         <Dot color={DOT[scan]} />
         <span>{scanLabel(scan, t)}</span>
       </span>
-      {app.storeLatest && storeHomeNote(t, app) && (
-        <span style={{ color: colors.caution }}>{storeHomeNote(t, app)}</span>
-      )}
+      {app.storeRule && <span>{storeRuleNote(t, app)}</span>}
       {findingsOf(app)
         .findings.filter(notTheScanState)
         .map((finding) => (

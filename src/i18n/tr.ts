@@ -477,11 +477,9 @@ export const tr: Record<MessageKey, string> = {
 
   "github.error": "GitHub API {status} döndürdü",
   "release.noMatch": "Uygun sürüm bulunamadı.",
-  "install.replacesStore":
-    "Bu GitHub sürümü, Decky Mağazası’ndaki bir sürümle eşleşen yüklü kopyanızın (v{version}) yerini alır.",
-  "storeHome.update": "Decky Mağazası’ndan güncelleyin: {version}",
-  "storeHome.githubNewer": "GitHub: {version}, Decky Mağazası’ndakinden yeni",
-  "storeHome.githubNewerPrerelease": "GitHub: {version} (ön sürüm), Decky Mağazası’ndakinden yeni",
+  "storeRule.managed": "Bu eklentiyi Decky Mağazası’ndan yükleyip güncelleyin.",
+  "storeRule.newer": "{version} Decky Mağazası’nda. Oradan yükleyin.",
+  "storeRule.github": "GitHub’dan güncellenir: sürümünüz Decky Mağazası’nda yok.",
   "release.inStore": "Bu eklentiyi Decky Loader Mağazası’ndan yükleyin.",
   "scan.notReviewed":
     "DeckyHub, Decky mağazası değildir ve bu eklentileri incelemez. Temiz bir tarama yalnızca bilinen bir zararlı yazılımın bulunmadığı anlamına gelir.",

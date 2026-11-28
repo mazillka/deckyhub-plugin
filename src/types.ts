@@ -1,3 +1,5 @@
+import type { StoreRule } from "./version";
+
 export type Asset = { name: string; url: string; size: number; sha256?: string };
 
 export type UpdateChannel = "stable" | "prerelease";
@@ -37,10 +39,8 @@ export type App = {
   releaseNotes?: string;
   assets: Asset[];
   updateAvailable?: boolean | null;
-  // Set when the installed copy's home is the Decky store (storeHome): its newest version there, and the newer
-  // GitHub release if there is one. updateAvailable then means a newer store version.
-  storeLatest?: string;
-  githubNewer?: { version: string; prerelease: boolean };
+  // Set for a plugin the stable Decky store lists (storeRule in version.ts).
+  storeRule?: StoreRule;
   // Pinned by the user (hydrate): its updates are hidden.
   pinned?: boolean;
   // From the registry's stats.json (fetchPluginStats); absent for repos it doesn't list.

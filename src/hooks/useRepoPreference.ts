@@ -21,7 +21,7 @@ export function useRepoPreference(
   const latest = app.channel === channel ? app.latestVersion : null;
   const skipped = Boolean(latest && preference.skipVersion === latest);
   const canSkip =
-    !app.storeLatest && Boolean(latest && (skipped || app.updateAvailable || initial.skipVersion === latest));
+    !app.storeRule?.blocked && Boolean(latest && (skipped || app.updateAvailable || initial.skipVersion === latest));
   const toggleSkip = () => {
     const { skipVersion: _, ...rest } = preference;
     change(skipped ? rest : { ...rest, skipVersion: latest! });

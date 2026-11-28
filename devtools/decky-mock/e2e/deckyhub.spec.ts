@@ -5261,6 +5261,67 @@ test("V2's pane counts Decky store downloads and gives a store-only plugin no sc
   }
 });
 
+test("A plugin the Decky store lists is left to the store, except a version the store doesn't list", async ({
+  page,
+}) => {
+  const plugin = (name: string, installedVersion: string | null) => ({
+    id: name,
+    name,
+    repo: `owner/${name}`,
+    category: "Utilities",
+    description: `${name} description`,
+    detect: { type: "decky-plugin", names: [name] },
+    asset: { include: [".zip"], exclude: ["source"] },
+    assets: [],
+    installedVersion,
+    pluginName: installedVersion ? name : undefined,
+  });
+  const apps = [plugin("fresh", null), plugin("storecopy", "1.0.0"), plugin("githubcopy", "1.1.0")];
+  await page.route(BRIDGE_URL, (route) => {
+    const request = route.request();
+    if (request.method() === "POST" && request.postDataJSON()?.route === "get_apps")
+      return route.fulfill({
+        json: { ok: true, result: { apps } },
+        headers: { "Access-Control-Allow-Origin": "*" },
+      });
+    return route.continue();
+  });
+  const stats = (route: Route) =>
+    route.fulfill({
+      json: {
+        generatedAt: new Date().toISOString(),
+        plugins: Object.fromEntries(
+          apps.map((app) => [app.repo, { downloads: 1, store: { downloads: 1, versions: ["1.0.0"] } }]),
+        ),
+      },
+    });
+  await page.route(PLUGIN_STATS_URL, stats);
+  await page.route(PRERELEASE_STATS_URL, stats);
+  await page.goto("/?preview=/deckyhub/discover&bridge=http://127.0.0.1:8643");
+  const app = mock(page);
+  await browseAll(page);
+  const card = (name: string) =>
+    app
+      .locator(".deckyhub-focus-ring")
+      .filter({ hasText: `${name} description` })
+      .first();
+  const managed = "Install and update this plugin from the Decky Store.";
+  for (const name of ["fresh", "storecopy"]) {
+    await expect(card(name).getByText(managed)).toBeVisible();
+    await expect(card(name).getByRole("button", { name: /^(Install|Update)/ })).toHaveCount(0);
+  }
+  await expect(
+    card("githubcopy").getByText("Updates from GitHub: your version isn't in the Decky Store."),
+  ).toBeVisible();
+  await expect(card("githubcopy").getByRole("button", { name: /^Update/ })).toBeVisible();
+  // The Manage window of a store copy offers no install of any kind, and no Skip version.
+  await card("storecopy").getByRole("button", { name: "Manage", exact: true }).click();
+  const modal = app.locator(".steam-modal");
+  await expect(modal.getByText(managed).first()).toBeVisible();
+  await expect(modal.getByRole("button", { name: "Pin at v1.0.0" })).toBeVisible();
+  await expect(modal.getByRole("button", { name: /^(Install|Update|Reinstall|Downgrade|Skip)/ })).toHaveCount(0);
+});
+
 test("Settings offers the Large interface, which makes controls and text bigger", async ({ page }) => {
   const app = mock(page);
   try {

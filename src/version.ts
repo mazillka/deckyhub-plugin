@@ -99,24 +99,36 @@ export function installedRelease<T extends { tag: string; pluginVersion?: string
 export const inChannel = (release: { prerelease: boolean }, channel: "stable" | "prerelease") =>
   channel === "prerelease" || !release.prerelease;
 
-// The Decky store is a plugin's home when the installed version is one the stable store lists (versions: stats.json's
-// store.versions): only a newer store version is then an update. githubNewer: a GitHub release above the store's
-// newest, to be told, never offered as an update.
-export function storeHome(
+// A plugin the stable Decky store lists (versions: stats.json's store.versions) is the store's to install and update:
+// blocked. The exception is an installed version the store doesn't list (a GitHub pre-release, say), which stays on
+// GitHub, forward only (storeAllows). latest: the store's newest; newer: it is above the installed one.
+export type StoreRule = { blocked: boolean; latest: string; newer: boolean };
+
+export function storeRule(
   versions: unknown,
   installed: string | null | undefined,
-  releases: { tag: string; pluginVersion?: string; prerelease: boolean }[],
-): { storeLatest: string; githubNewer?: { version: string; prerelease: boolean } } | undefined {
-  if (!installed || !Array.isArray(versions)) return undefined;
-  const listed = versions.filter((version): version is string => typeof version === "string");
-  if (!listed.some((version) => sameVersion(version, installed))) return undefined;
-  const newest = (a: string, b: string) => (compareVersions(b, a) === 1 ? b : a);
-  const storeLatest = listed.reduce(newest, installed);
-  const above = releases.filter((release) => compareVersions(releaseVersion(release), storeLatest) === 1);
-  if (!above.length) return { storeLatest };
-  const top = above.reduce((a, b) => (compareVersions(releaseVersion(b), releaseVersion(a)) === 1 ? b : a));
-  return { storeLatest, githubNewer: { version: releaseVersion(top), prerelease: top.prerelease } };
+  unverified?: boolean,
+): StoreRule | undefined {
+  const listed = Array.isArray(versions) ? versions.filter((v): v is string => typeof v === "string") : [];
+  if (!listed.length) return undefined;
+  const latest = listed.reduce((a, b) => (compareVersions(b, a) === 1 ? b : a));
+  if (!installed) return { blocked: true, latest, newer: false };
+  // An unverified copy isn't known to be from this repository, so it gets no exception.
+  if (unverified) return { blocked: true, latest, newer: false };
+  return {
+    blocked: listed.some((version) => sameVersion(version, installed)),
+    latest,
+    newer: compareVersions(latest, installed) === 1,
+  };
 }
+
+// Whether the store rule lets DeckyHub install this release.
+export const storeAllows = (
+  app: { storeRule?: StoreRule; installedVersion?: string | null },
+  release: { tag: string; pluginVersion?: string },
+) =>
+  !app.storeRule ||
+  (!app.storeRule.blocked && compareVersions(releaseVersion(release), app.installedVersion ?? "") === 1);
 
 // What restoring a plugin pack would do with each plugin in it (RestorePackModal.tsx).
 type ReleaseLike = { tag: string; pluginVersion?: string; prerelease: boolean };
