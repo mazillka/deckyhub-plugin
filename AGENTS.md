@@ -20,7 +20,7 @@ pnpm install
 pnpm run typecheck        # tsc --noEmit for src/
 pnpm run build             # rollup -c -> dist/index.js + one dist/<lang>-<hash>.js chunk per non-English language
 pnpm run test:backend      # python -m unittest discover -s tests
-pnpm run test:frontend     # node --test tests/version.test.ts tests/i18n.test.ts tests/rawCache.test.ts tests/notes.test.ts
+pnpm run test:frontend     # node --test "tests/*.test.ts"
 pnpm run lint              # prettier --check + ruff format --check + ruff check (CI runs it)
 pnpm run format            # rewrites files: prettier --write + ruff format + ruff check --fix
 npm run test:e2e --prefix devtools/decky-mock

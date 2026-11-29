@@ -6,6 +6,6 @@
   "publish": {
     "tags": ["github", "updates", "downloads"],
     "description": "Discover, track, and safely download GitHub releases for Decky plugins from Gaming Mode.",
-    "image": ""
+    "image": "https://raw.githubusercontent.com/mazillka/deckyhub-plugin/main/promo/social.png"
   }
 }
