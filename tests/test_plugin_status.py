@@ -185,7 +185,10 @@ class PluginStatusTests(unittest.TestCase):
             "asset": {"include": [], "exclude": []},
             "store": True,
         }
-        parse = lambda app: registry.parse_registry({"schemaVersion": 1, "apps": [app]})[0]
+
+        def parse(app):
+            return registry.parse_registry({"schemaVersion": 1, "apps": [app]})[0]
+
         listed = parse({**entry, "githubUpdates": True})
         self.assertNotIn("store", listed)
         self.assertIs(listed["storeListed"], True)
