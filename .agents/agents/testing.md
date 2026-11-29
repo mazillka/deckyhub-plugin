@@ -8,7 +8,7 @@ You own DeckyHub's automated tests. Load the `test-hygiene` skill first; every t
 
 Where tests go:
 - Backend (`main.py`, `py_modules/deckyhub/`): `tests/test_*.py`, standard-library `unittest` (patch a name in the module that uses it, not in `main`), run with `pnpm run test:backend` (single test: `python -m unittest tests.<module>.<Class>.<test>`).
-- Pure frontend logic (`src/version.ts`, `src/notes.ts`, the raw cache, i18n): `tests/*.test.ts` with `node --test`; add a new file to `test:frontend` in `package.json`. These modules must not import `@decky/*` or React.
+- Pure frontend logic (`src/version.ts`, `src/notes.ts`, the raw cache, i18n): `tests/*.test.ts` with `node --test`; `test:frontend` picks up every file matching that pattern. These modules must not import `@decky/*` or React.
 - UI behavior: Playwright in `devtools/decky-mock/` (`npm run test:e2e --prefix devtools/decky-mock`). Follow SKILLS.md "Browser tests and the mock" (shared settings file, `DeckyBackend` stand-ins, iframe key presses).
 
 Steps:
