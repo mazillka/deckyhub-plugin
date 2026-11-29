@@ -248,7 +248,13 @@ export async function installedRisk(app: App, force = false): Promise<App["insta
 // The app with the Decky store rule for it; hydrate's cards have it, an app straight from the backend doesn't.
 export async function withStoreRule(app: App, preference?: RepoPreference): Promise<App> {
   const versions = (await fetchPluginStats(false))[app.repo.toLowerCase()]?.store?.versions;
-  const rule = storeRule(versions, app.installedVersion, app.identityUnverified, preference?.storeSource);
+  const rule = storeRule(
+    versions,
+    app.installedVersion,
+    app.identityUnverified,
+    preference?.storeSource,
+    app.storeListed,
+  );
   return { ...app, storeRule: rule };
 }
 
