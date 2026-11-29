@@ -1,7 +1,7 @@
 import { Focusable } from "@decky/ui";
 import type { TFunc } from "../i18n/en";
 import { FaShieldAlt } from "react-icons/fa";
-import { collectFindings, selfUpdateHint } from "../findings";
+import { collectFindings, deprecatedHint, selfUpdateHint } from "../findings";
 import { keepInView } from "./KeepInView";
 import { AUDIT_WARNINGS, installWarnings, isAuditWarning, type App, type AuditWarning } from "../types";
 import { installedRiskReasons } from "../notify";
@@ -101,6 +101,29 @@ export const SelfUpdateBadge = ({ t, method, root }: { t: TFunc; method?: string
     </span>
   ) : null;
 };
+
+// Deprecated: why is in the hint, the legend and Manage (DeprecatedNote). Nothing for a reason this release doesn't know.
+export const DeprecatedBadge = ({ t, source }: { t: TFunc; source?: string }) => {
+  const hint = deprecatedHint(source);
+  return hint ? (
+    <span title={t(hint)} style={{ ...pillStyle, whiteSpace: "nowrap", ...tint(colors.caution) }}>
+      {t("appcard.deprecated")}
+    </span>
+  ) : null;
+};
+
+// Manage's lines about it, for store-only plugins too: which of the reasons, where to read it, and the replacement.
+export function DeprecatedNote({ app, t }: { app: App; t: TFunc }) {
+  const { deprecated, deprecatedUrl, replacedBy } = app.stats ?? {};
+  const hint = deprecatedHint(deprecated);
+  return hint ? (
+    <small className="deckyhub-deprecated-note" style={{ flexBasis: "100%", overflowWrap: "anywhere" }}>
+      <strong>{t("appcard.deprecated")}</strong> — {t(hint)}
+      {deprecatedUrl ? ` ${t("appcard.deprecated.where", { url: deprecatedUrl })}` : ""}
+      {replacedBy ? ` · ${t("appcard.deprecated.replacedBy", { repo: replacedBy })}` : ""}
+    </small>
+  ) : null;
+}
 
 // The Fork badge: a fork the registry lists because it carries a plugin on after its
 // original stopped. Also shown in Discover's legend that explains it.
@@ -212,6 +235,7 @@ export const findingsOf = (app: App) =>
     scan: app.scan && !app.scan.unverifiedMatch ? scanSummary(app.scan, app.virusTotal, app.metaDefender).kind : null,
     root: app.stats?.root === true,
     selfUpdate: app.stats?.selfUpdate,
+    deprecated: app.stats?.deprecated,
     prereleaseOnly: app.prereleaseOnly === true,
     stale: isStale(releasedAt(app)),
   });
@@ -262,7 +286,13 @@ export function FindingsSummary({ app, t }: { app: App; t: TFunc }) {
 export function AppBadges({ app, t }: { app: App; t: TFunc }) {
   const released = releasedAt(app);
   // Installed from the Decky store, not GitHub: the other badges describe a GitHub release it doesn't offer.
-  if (app.store) return <>{app.stats?.store && <StoreBadge t={t} downloads={app.stats.store.downloads} />}</>;
+  if (app.store)
+    return (
+      <>
+        <DeprecatedBadge t={t} source={app.stats?.deprecated} />
+        {app.stats?.store && <StoreBadge t={t} downloads={app.stats.store.downloads} />}
+      </>
+    );
   return (
     <>
       {/* Installed the card's own release: its badges already describe it. */}
@@ -271,6 +301,7 @@ export function AppBadges({ app, t }: { app: App; t: TFunc }) {
       )}
       {app.stats?.root && <RootBadge t={t} />}
       <SelfUpdateBadge t={t} method={app.stats?.selfUpdate} root={app.stats?.root} />
+      <DeprecatedBadge t={t} source={app.stats?.deprecated} />
       {isNewProject(app.stats?.created) && <NewProjectBadge t={t} created={app.stats?.created} />}
       {app.stats?.fork && <ForkBadge t={t} repo={app.stats.fork} />}
       {app.stats?.store && <StoreBadge t={t} downloads={app.stats.store.downloads} />}

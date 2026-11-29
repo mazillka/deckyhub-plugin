@@ -156,6 +156,15 @@ export const ko: Record<MessageKey, string> = {
   "appcard.selfUpdate.legend":
     "플러그인 소스를 확인한 결과 스스로 업데이트할 수 있다는 징후가 있어, 나중에는 확인한 것과 다른 코드가 실행될 수 있습니다. 어떤 징후가 어디에 있는지는 관리에서 볼 수 있습니다. 배지가 없다고 할 수 없다는 뜻은 아닙니다.",
   "appcard.selfUpdate.where": "자체 업데이트 확인이 일치한 위치(저장소 기본 브랜치): {where}",
+  "appcard.deprecated": "지원 중단",
+  "appcard.deprecated.archivedHint": "GitHub에서 저장소가 보관 처리되어 변경이 이루어지지 않습니다.",
+  "appcard.deprecated.authorHint": "작성자가 지원 중단되었거나 더 이상 관리하지 않는다고 밝혔습니다.",
+  "appcard.deprecated.registryHint":
+    "DeckyHub 레지스트리 관리자가 지원 중단으로 표시했습니다. 작성자의 발표는 아닙니다.",
+  "appcard.deprecated.legend":
+    "저장소가 보관 처리되었거나, 작성자가 지원 중단이라고 밝혔거나, DeckyHub 레지스트리 관리자가 표시한 것입니다. 어느 경우인지와 확인할 곳은 관리에 나옵니다. 안전성과는 무관하며, 배지가 없다고 해서 관리 중이라는 뜻은 아닙니다.",
+  "appcard.deprecated.where": "확인: {url}",
+  "appcard.deprecated.replacedBy": "안내된 대체 플러그인: {repo}",
   "appcard.rust": "Rust",
   "appcard.rustHint":
     "저장소에 Rust 코드가 있어 플러그인의 일부가 Rust로 작성되었습니다. 품질이나 안전성과는 무관합니다.",

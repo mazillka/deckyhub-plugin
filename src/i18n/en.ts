@@ -157,6 +157,15 @@ export const en = {
   "appcard.selfUpdate.legend":
     "A check of the plugin's source found signs that it can update itself, so what runs may later differ from what was checked. Manage says which signs and where. No badge doesn't mean it can't.",
   "appcard.selfUpdate.where": "Where the self-update check matched, on the repository's default branch: {where}",
+  "appcard.deprecated": "Deprecated",
+  "appcard.deprecated.archivedHint": "The repository is archived on GitHub, so it takes no changes.",
+  "appcard.deprecated.authorHint": "Its author says it is deprecated or no longer maintained.",
+  "appcard.deprecated.registryHint":
+    "DeckyHub's registry maintainers marked it as deprecated. That isn't a statement by its author.",
+  "appcard.deprecated.legend":
+    "The repository is archived, its author says it is deprecated, or DeckyHub's registry maintainers marked it. Manage says which and where to read it. It says nothing about safety, and no badge doesn't mean a plugin is maintained.",
+  "appcard.deprecated.where": "Read it at {url}",
+  "appcard.deprecated.replacedBy": "Named replacement: {repo}",
   "appcard.rust": "Rust",
   "appcard.rustHint":
     "Its repository has Rust code, so part of the plugin is written in Rust. That says nothing about its quality or safety.",

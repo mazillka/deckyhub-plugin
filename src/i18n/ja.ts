@@ -159,6 +159,14 @@ export const ja: Record<MessageKey, string> = {
   "appcard.selfUpdate.legend":
     "プラグインのソースのチェックで、自分を更新できる兆候が見つかりました。後で実行されるコードが確認したものと異なる可能性があります。内容と場所は「管理」で確認できます。バッジがなくても、できないとは限りません。",
   "appcard.selfUpdate.where": "自己更新チェックが一致した場所（リポジトリの既定ブランチ）: {where}",
+  "appcard.deprecated": "非推奨",
+  "appcard.deprecated.archivedHint": "GitHub でリポジトリがアーカイブされているため、変更は加えられません。",
+  "appcard.deprecated.authorHint": "作者が、非推奨またはメンテナンス終了だと述べています。",
+  "appcard.deprecated.registryHint": "DeckyHub レジストリの管理者が非推奨と指定しました。作者の発言ではありません。",
+  "appcard.deprecated.legend":
+    "リポジトリがアーカイブされているか、作者が非推奨と述べているか、DeckyHub レジストリの管理者が指定したものです。どれに当たるかと確認先は「管理」に表示されます。安全性を示すものではありません。バッジがなくてもメンテナンスされているとは限りません。",
+  "appcard.deprecated.where": "確認先: {url}",
+  "appcard.deprecated.replacedBy": "示されている後継: {repo}",
   "appcard.rust": "Rust",
   "appcard.rustHint":
     "リポジトリに Rust のコードがあり、プラグインの一部は Rust で書かれています。品質や安全性については何も示しません。",

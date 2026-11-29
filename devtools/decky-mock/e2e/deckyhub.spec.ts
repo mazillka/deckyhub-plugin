@@ -2173,6 +2173,42 @@ test("A plugin whose code updates itself gets the Self-update signs badge, expla
   await expect(app.locator(".steam-modal .deckyhub-findings")).toContainText("main.py:42");
 });
 
+test("A deprecated plugin gets the badge, with why, where to read it and the replacement in Manage", async ({
+  page,
+}) => {
+  await page.route(PLUGIN_STATS_URL, (route) =>
+    route.fulfill({
+      json: {
+        generatedAt: new Date().toISOString(),
+        plugins: {
+          "eugeniosegala/mako": {
+            downloads: 20,
+            deprecated: "registry",
+            deprecatedUrl: "https://example.test/why",
+            replacedBy: "someone/newer",
+          },
+          "mubaraknumann/unifideck": { downloads: 10 },
+        },
+      },
+    }),
+  );
+  const app = mock(page);
+  await app.getByRole("button", { name: "/deckyhub/discover" }).click();
+  await browseAll(page);
+  await app.getByRole("button", { name: "Grid", exact: true }).click();
+  await app.getByLabel("Sort").selectOption("downloads");
+  const card = (name: string) => app.getByRole("heading", { name }).locator("..");
+  await expect(card("MAKO Decky").getByText("Deprecated", { exact: true })).toBeVisible();
+  await expect(card("Unifideck").getByText("Deprecated", { exact: true })).toHaveCount(0);
+  await app.locator(".deckyhub-badge-notice").getByRole("button", { name: "More", exact: true }).click();
+  await expect(app.locator(".deckyhub-deprecated-legend")).toContainText("no badge doesn't mean");
+  await card("MAKO Decky").getByRole("button", { name: "Manage", exact: true }).click();
+  const note = app.locator(".steam-modal .deckyhub-deprecated-note");
+  await expect(note).toContainText("isn't a statement by its author");
+  await expect(note).toContainText("https://example.test/why");
+  await expect(note).toContainText("someone/newer");
+});
+
 test("Registry Channel: Pre-release reads the registry's develop data, says so on Discover, and switches back", async ({
   page,
 }) => {

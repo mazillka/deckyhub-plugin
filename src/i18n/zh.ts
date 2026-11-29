@@ -150,6 +150,14 @@ export const zh: Record<MessageKey, string> = {
   "appcard.selfUpdate.legend":
     "对插件源代码的检查发现了它可以自我更新的迹象，因此之后运行的代码可能与检查过的不同。具体迹象及位置见“管理”。没有此标记并不代表它做不到。",
   "appcard.selfUpdate.where": "自我更新检查的匹配位置（仓库默认分支）：{where}",
+  "appcard.deprecated": "已弃用",
+  "appcard.deprecated.archivedHint": "该仓库已在 GitHub 上归档，不再接受更改。",
+  "appcard.deprecated.authorHint": "作者表示它已弃用或不再维护。",
+  "appcard.deprecated.registryHint": "DeckyHub 注册表维护者将其标记为已弃用。这并非作者的声明。",
+  "appcard.deprecated.legend":
+    "仓库已归档、作者表示已弃用，或由 DeckyHub 注册表维护者标记。“管理”中说明属于哪种情况以及在哪里查看。这与安全性无关；没有此标记也不代表插件仍在维护。",
+  "appcard.deprecated.where": "查看：{url}",
+  "appcard.deprecated.replacedBy": "指明的替代项：{repo}",
   "appcard.rust": "Rust",
   "appcard.rustHint": "其仓库包含 Rust 代码，因此插件的一部分由 Rust 编写。这并不说明其质量或安全性。",
   "appcard.scan.clean": "无标记",

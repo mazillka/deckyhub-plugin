@@ -157,6 +157,15 @@ export const tr: Record<MessageKey, string> = {
   "appcard.selfUpdate.legend":
     "Kaynak kod denetimi, eklentinin kendini güncelleyebileceğine dair belirtiler buldu; yani ileride denetlenenden farklı bir kod çalışabilir. Hangileri ve nerede olduğu Yönet’te yazar. Rozetin olmaması bunu yapamayacağı anlamına gelmez.",
   "appcard.selfUpdate.where": "Kendini güncelleme denetiminin eşleştiği yerler (deponun varsayılan dalı): {where}",
+  "appcard.deprecated": "Kullanımdan kalktı",
+  "appcard.deprecated.archivedHint": "Depo GitHub'da arşivlendiği için değişiklik almıyor.",
+  "appcard.deprecated.authorHint": "Geliştiricisi, kullanımdan kalktığını veya artık bakımının yapılmadığını söylüyor.",
+  "appcard.deprecated.registryHint":
+    "DeckyHub kayıt sorumluları bunu kullanımdan kalkmış olarak işaretledi. Bu, geliştiricisinin açıklaması değildir.",
+  "appcard.deprecated.legend":
+    "Depo arşivlenmiş, geliştiricisi kullanımdan kalktığını söylüyor ya da DeckyHub kayıt sorumluları işaretlemiş. Hangisi olduğu ve nerede okunacağı Yönet'te yazar. Güvenlik hakkında bir şey söylemez; rozetin olmaması eklentinin bakımının yapıldığı anlamına gelmez.",
+  "appcard.deprecated.where": "Şuradan okuyun: {url}",
+  "appcard.deprecated.replacedBy": "Belirtilen alternatif: {repo}",
   "appcard.rust": "Rust",
   "appcard.rustHint":
     "Deposunda Rust kodu var, yani eklentinin bir kısmı Rust ile yazılmış. Bu, kalitesi veya güvenliği hakkında hiçbir şey söylemez.",

@@ -160,6 +160,15 @@ export const pt: Record<MessageKey, string> = {
     "Uma verificação do código-fonte encontrou indícios de que o plugin pode se atualizar sozinho, então depois pode rodar um código diferente do verificado. Gerenciar mostra quais e onde. Sem o selo não quer dizer que ele não possa.",
   "appcard.selfUpdate.where":
     "Onde a verificação de autoatualização encontrou correspondências (branch padrão do repositório): {where}",
+  "appcard.deprecated": "Descontinuado",
+  "appcard.deprecated.archivedHint": "O repositório está arquivado no GitHub, por isso não recebe alterações.",
+  "appcard.deprecated.authorHint": "O autor diz que está descontinuado ou que não é mais mantido.",
+  "appcard.deprecated.registryHint":
+    "Os responsáveis pelo registro do DeckyHub o marcaram como descontinuado. Não é uma declaração do autor.",
+  "appcard.deprecated.legend":
+    "O repositório está arquivado, o autor diz que está descontinuado ou os responsáveis pelo registro do DeckyHub o marcaram. Gerenciar diz qual é o caso e onde ler. Isso não diz nada sobre segurança, e a falta do selo não significa que um plugin seja mantido.",
+  "appcard.deprecated.where": "Leia em {url}",
+  "appcard.deprecated.replacedBy": "Substituto indicado: {repo}",
   "appcard.rust": "Rust",
   "appcard.rustHint":
     "O repositório tem código Rust, então parte do plugin é escrita em Rust. Isso não diz nada sobre sua qualidade ou segurança.",

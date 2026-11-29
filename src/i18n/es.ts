@@ -160,6 +160,15 @@ export const es: Record<MessageKey, string> = {
     "Una comprobación del código fuente encontró indicios de que el plugin puede actualizarse solo, así que más tarde puede ejecutarse un código distinto del revisado. Administrar indica cuáles y dónde. Sin insignia no significa que no pueda.",
   "appcard.selfUpdate.where":
     "Dónde coincidió la comprobación de autoactualización (rama predeterminada del repositorio): {where}",
+  "appcard.deprecated": "Obsoleto",
+  "appcard.deprecated.archivedHint": "El repositorio está archivado en GitHub, así que no admite cambios.",
+  "appcard.deprecated.authorHint": "Su autor dice que está obsoleto o que ya no se mantiene.",
+  "appcard.deprecated.registryHint":
+    "Los responsables del registro de DeckyHub lo marcaron como obsoleto. No es una declaración de su autor.",
+  "appcard.deprecated.legend":
+    "El repositorio está archivado, su autor dice que está obsoleto o los responsables del registro de DeckyHub lo marcaron. Gestionar dice cuál es el caso y dónde leerlo. No dice nada sobre la seguridad, y que no haya insignia no significa que el plugin se mantenga.",
+  "appcard.deprecated.where": "Puedes leerlo en {url}",
+  "appcard.deprecated.replacedBy": "Sustituto indicado: {repo}",
   "appcard.rust": "Rust",
   "appcard.rustHint":
     "Su repositorio tiene código Rust, así que parte del plugin está escrito en Rust. Eso no dice nada sobre su calidad ni su seguridad.",

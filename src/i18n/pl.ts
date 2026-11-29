@@ -158,6 +158,15 @@ export const pl: Record<MessageKey, string> = {
   "appcard.selfUpdate.legend":
     "Test kodu źródłowego znalazł oznaki, że wtyczka może sama się aktualizować, więc później może działać inny kod niż sprawdzony. Które i gdzie pokazuje Zarządzaj. Brak plakietki nie znaczy, że tego nie potrafi.",
   "appcard.selfUpdate.where": "Gdzie test samoaktualizacji znalazł dopasowanie (domyślna gałąź repozytorium): {where}",
+  "appcard.deprecated": "Przestarzały",
+  "appcard.deprecated.archivedHint": "Repozytorium jest zarchiwizowane na GitHubie, więc nie przyjmuje zmian.",
+  "appcard.deprecated.authorHint": "Autor pisze, że wtyczka jest przestarzała lub nie jest już rozwijana.",
+  "appcard.deprecated.registryHint":
+    "Opiekunowie rejestru DeckyHub oznaczyli ją jako przestarzałą. To nie jest oświadczenie autora.",
+  "appcard.deprecated.legend":
+    "Repozytorium jest zarchiwizowane, autor uznaje wtyczkę za przestarzałą albo oznaczyli ją opiekunowie rejestru DeckyHub. Zarządzaj mówi, który to przypadek i gdzie to przeczytać. Nie mówi to nic o bezpieczeństwie, a brak oznaczenia nie znaczy, że wtyczka jest rozwijana.",
+  "appcard.deprecated.where": "Przeczytasz o tym: {url}",
+  "appcard.deprecated.replacedBy": "Wskazany zamiennik: {repo}",
   "appcard.rust": "Rust",
   "appcard.rustHint":
     "Jego repozytorium zawiera kod w Rust, więc część wtyczki jest napisana w Rust. To nic nie mówi o jakości ani bezpieczeństwie.",

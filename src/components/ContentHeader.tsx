@@ -15,6 +15,7 @@ import {
   NoDescriptionBadge,
   NewProjectBadge,
   SelfUpdateBadge,
+  DeprecatedBadge,
   PrereleaseOnlyBadge,
   RootBadge,
   WarningBadge,
@@ -135,6 +136,14 @@ export const badgeLegend = (t: TFunc): ReactElement[] => [
   >
     <SelfUpdateBadge t={t} method="own" />
     <span>{t("appcard.selfUpdate.legend")}</span>
+  </div>,
+  <div
+    key="deckyhub-deprecated-legend"
+    className="deckyhub-deprecated-legend"
+    style={{ display: "flex", alignItems: "center", gap: 4 }}
+  >
+    <DeprecatedBadge t={t} source="archived" />
+    <span>{t("appcard.deprecated.legend")}</span>
   </div>,
   <div
     key="deckyhub-new-project-legend"
