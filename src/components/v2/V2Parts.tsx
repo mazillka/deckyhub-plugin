@@ -167,7 +167,10 @@ function ScanFacts({ app, t }: { app: App; t: TFunc }) {
         .findings.filter(notTheScanState)
         .map((finding) => (
           <span key={finding.label} style={factRow}>
-            <FaExclamationTriangle color={finding.tone === "danger" ? colors.dangerSoft : colors.caution} />
+            <FaExclamationTriangle
+              color={finding.tone === "danger" ? colors.dangerSoft : colors.caution}
+              style={{ flexShrink: 0 }}
+            />
             <span>
               <strong>{t(finding.label as Parameters<TFunc>[0])}</strong>
               {finding.hint && <> — {t(finding.hint as Parameters<TFunc>[0])}</>}
