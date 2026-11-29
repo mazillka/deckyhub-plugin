@@ -161,6 +161,15 @@ export const de: Record<MessageKey, string> = {
   "appcard.selfUpdate.legend":
     "Eine Prüfung des Quellcodes hat Hinweise gefunden, dass sich das Plugin selbst aktualisieren kann; später kann also anderer Code laufen als der geprüfte. Welche und wo, steht unter Verwalten. Kein Abzeichen heißt nicht, dass es das nicht kann.",
   "appcard.selfUpdate.where": "Wo die Selbstupdate-Prüfung angeschlagen hat (Standardzweig des Repositorys): {where}",
+  "appcard.deprecated": "Veraltet",
+  "appcard.deprecated.archivedHint": "Das Repository ist auf GitHub archiviert und nimmt keine Änderungen an.",
+  "appcard.deprecated.authorHint": "Der Autor schreibt, dass es veraltet ist oder nicht mehr gepflegt wird.",
+  "appcard.deprecated.registryHint":
+    "Die Betreuer der DeckyHub-Registry haben es als veraltet markiert. Das ist keine Aussage des Autors.",
+  "appcard.deprecated.legend":
+    "Das Repository ist archiviert, der Autor nennt es veraltet, oder die Betreuer der DeckyHub-Registry haben es markiert. Verwalten sagt, was davon zutrifft und wo man es nachlesen kann. Über die Sicherheit sagt das nichts, und ohne Badge ist nicht gesagt, dass ein Plugin gepflegt wird.",
+  "appcard.deprecated.where": "Nachzulesen unter {url}",
+  "appcard.deprecated.replacedBy": "Genannter Ersatz: {repo}",
   "appcard.rust": "Rust",
   "appcard.rustHint":
     "Das Repository enthält Rust-Code, ein Teil des Plugins ist also in Rust geschrieben. Das sagt nichts über Qualität oder Sicherheit aus.",

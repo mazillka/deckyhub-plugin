@@ -160,6 +160,15 @@ export const nl: Record<MessageKey, string> = {
   "appcard.selfUpdate.legend":
     "Een controle van de broncode vond aanwijzingen dat de plugin zichzelf kan bijwerken, dus later kan andere code draaien dan is gecontroleerd. Beheren toont welke en waar. Geen badge betekent niet dat het niet kan.",
   "appcard.selfUpdate.where": "Waar de zelfupdatecontrole een treffer had (standaardbranch van de repository): {where}",
+  "appcard.deprecated": "Verouderd",
+  "appcard.deprecated.archivedHint": "De repository is op GitHub gearchiveerd en neemt geen wijzigingen meer aan.",
+  "appcard.deprecated.authorHint": "De maker zegt dat het verouderd is of niet meer wordt onderhouden.",
+  "appcard.deprecated.registryHint":
+    "De beheerders van het DeckyHub-register hebben het als verouderd gemarkeerd. Dat is geen uitspraak van de maker.",
+  "appcard.deprecated.legend":
+    "De repository is gearchiveerd, de maker noemt het verouderd, of de beheerders van het DeckyHub-register hebben het gemarkeerd. Beheren zegt welke van de drie en waar je het kunt lezen. Het zegt niets over veiligheid, en geen badge betekent niet dat een plugin wordt onderhouden.",
+  "appcard.deprecated.where": "Te lezen op {url}",
+  "appcard.deprecated.replacedBy": "Genoemde vervanger: {repo}",
   "appcard.rust": "Rust",
   "appcard.rustHint":
     "De repository bevat Rust-code, dus een deel van de plugin is in Rust geschreven. Dat zegt niets over de kwaliteit of veiligheid.",

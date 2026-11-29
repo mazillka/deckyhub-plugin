@@ -17,7 +17,7 @@ import { colors } from "../styles";
 import type { App, AppReleaseOption } from "../types";
 import { modalButtonStyle, PLUGIN_INSTALL_TYPE, readableBytes, surfaceStyle } from "../utils";
 import { displayVersion } from "../version";
-import { AppBadges } from "./AppBadges";
+import { AppBadges, DeprecatedNote } from "./AppBadges";
 import { AppStats } from "./AppStats";
 import { showReleaseInfo } from "./ReleaseInfo";
 import { keepInView } from "./KeepInView";
@@ -54,6 +54,7 @@ export function AppMeta({ app, t }: { app: App; t: TFunc }) {
       {app.identityTrusted && <span style={{ color: colors.muted }}>{t("appcard.identityTrusted")}</span>}
       <AppBadges app={app} t={t} />
       {app.storeRule && <span style={{ flexBasis: "100%" }}>{storeRuleNote(t, app)}</span>}
+      <DeprecatedNote app={app} t={t} />
       {/* What Runs as root means, right where you decide to install. */}
       {!app.store && app.stats?.root && (
         <span style={{ flexBasis: "100%", color: colors.caution }}>{t("appcard.runsAsRootHint")}</span>

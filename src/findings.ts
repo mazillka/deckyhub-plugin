@@ -15,6 +15,8 @@ export type FindingsInput = {
   root: boolean;
   // stats.json's selfUpdate: "own" or "decky"; anything else is nothing.
   selfUpdate?: string;
+  // stats.json's deprecated: why the registry says so; anything else is nothing.
+  deprecated?: string;
   prereleaseOnly: boolean;
   // No release in a year.
   stale: boolean;
@@ -30,6 +32,16 @@ export const selfUpdateHint = (method: string | undefined, root?: boolean) =>
     : method === "decky"
       ? "appcard.selfUpdate.deckyHint"
       : undefined;
+
+// Why a plugin is marked Deprecated, or undefined when it isn't (or for a reason this release doesn't know).
+export const deprecatedHint = (source: string | undefined) =>
+  source === "archived"
+    ? "appcard.deprecated.archivedHint"
+    : source === "author"
+      ? "appcard.deprecated.authorHint"
+      : source === "registry"
+        ? "appcard.deprecated.registryHint"
+        : undefined;
 
 // label: the message key for the fact; hint: the key that explains it, if there is one.
 // tone only picks the colour the matching badge already uses.
@@ -50,6 +62,8 @@ export function collectFindings(input: FindingsInput): { findings: Finding[]; sc
   if (input.root) add("caution", "appcard.runsAsRoot", "appcard.runsAsRootHint");
   const updater = selfUpdateHint(input.selfUpdate, input.root);
   if (updater) add("caution", "appcard.selfUpdate", updater);
+  const deprecation = deprecatedHint(input.deprecated);
+  if (deprecation) add("caution", "appcard.deprecated", deprecation);
   if (input.prereleaseOnly) add("caution", "appcard.prereleaseOnly", "appcard.prereleaseOnlyHint");
   if (input.stale) add("caution", "appcard.noReleaseInYear");
   return { findings, scanned: input.scan !== null };

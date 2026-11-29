@@ -151,6 +151,14 @@ export const zhTW: Record<MessageKey, string> = {
   "appcard.selfUpdate.legend":
     "對外掛程式原始碼的檢查發現它可以自我更新的跡象，因此之後執行的程式碼可能與檢查過的不同。具體跡象與位置請見「管理」。沒有此標記不代表它做不到。",
   "appcard.selfUpdate.where": "自我更新檢查的符合位置（儲存庫預設分支）：{where}",
+  "appcard.deprecated": "已棄用",
+  "appcard.deprecated.archivedHint": "該儲存庫已在 GitHub 上封存，不再接受變更。",
+  "appcard.deprecated.authorHint": "作者表示它已棄用或不再維護。",
+  "appcard.deprecated.registryHint": "DeckyHub 登錄檔維護者將其標記為已棄用。這並非作者的聲明。",
+  "appcard.deprecated.legend":
+    "儲存庫已封存、作者表示已棄用，或由 DeckyHub 登錄檔維護者標記。「管理」中會說明屬於哪種情況以及在哪裡查看。這與安全性無關；沒有此標記也不代表外掛仍在維護。",
+  "appcard.deprecated.where": "查看：{url}",
+  "appcard.deprecated.replacedBy": "指明的替代項：{repo}",
   "appcard.rust": "Rust",
   "appcard.rustHint": "其儲存庫含有 Rust 程式碼，因此外掛的一部分以 Rust 撰寫。這不代表其品質或安全性。",
   "appcard.scan.clean": "無標記",

@@ -91,6 +91,12 @@ export type PluginStats = {
   selfUpdate?: string;
   // Where the self-update check matched (file and line) on the default branch.
   selfUpdateSigns?: string[];
+  // Why the registry says it is deprecated: the repository is archived ("archived"), its author says so ("author") or
+  // the registry's maintainers marked it ("registry"); where to read that; and the repository named as its
+  // replacement, if one is. Missing proves nothing.
+  deprecated?: string;
+  deprecatedUrl?: string;
+  replacedBy?: string;
   // The repository ships Rust code (a Cargo.toml or rust-toolchain file in it).
   rust?: boolean;
   warnings?: string[];

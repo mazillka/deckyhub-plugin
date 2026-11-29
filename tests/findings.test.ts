@@ -74,6 +74,15 @@ test("the scan box is green only once all four scanners reported and none flagge
   assert.equal(scanAccent({ verdicts: [], external: [], hasReport: false }), "none");
 });
 
+test("a deprecated plugin is listed with why, and a reason this release doesn't know says nothing", () => {
+  const hint = (deprecated: string) =>
+    collectFindings({ ...none, deprecated }).findings.find((f) => f.label === "appcard.deprecated")?.hint;
+  assert.equal(hint("archived"), "appcard.deprecated.archivedHint");
+  assert.equal(hint("author"), "appcard.deprecated.authorHint");
+  assert.equal(hint("registry"), "appcard.deprecated.registryHint");
+  assert.equal(hint("something-new"), undefined);
+});
+
 test("a self-updater is listed with how it updates, and says more when it also runs as root", () => {
   const hint = (selfUpdate: string, root = false) =>
     collectFindings({ ...none, selfUpdate, root }).findings.find((f) => f.label === "appcard.selfUpdate")?.hint;

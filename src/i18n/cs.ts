@@ -158,6 +158,14 @@ export const cs: Record<MessageKey, string> = {
   "appcard.selfUpdate.legend":
     "Kontrola zdrojového kódu pluginu našla známky toho, že se umí sám aktualizovat, takže později může běžet jiný kód než ten zkontrolovaný. Které a kde ukazuje Spravovat. Chybějící štítek neznamená, že to neumí.",
   "appcard.selfUpdate.where": "Kde se kontrola aktualizace shodovala (výchozí větev repozitáře): {where}",
+  "appcard.deprecated": "Zastaralé",
+  "appcard.deprecated.archivedHint": "Repozitář je na GitHubu archivovaný, takže nepřijímá změny.",
+  "appcard.deprecated.authorHint": "Autor uvádí, že plugin je zastaralý nebo už není udržovaný.",
+  "appcard.deprecated.registryHint": "Správci registru DeckyHub ho označili jako zastaralý. Není to vyjádření autora.",
+  "appcard.deprecated.legend":
+    "Repozitář je archivovaný, autor uvádí, že je plugin zastaralý, nebo ho označili správci registru DeckyHub. Spravovat říká, co z toho platí a kde si to přečíst. O bezpečnosti to nic neříká a chybějící štítek neznamená, že je plugin udržovaný.",
+  "appcard.deprecated.where": "Přečtěte si to na {url}",
+  "appcard.deprecated.replacedBy": "Uvedená náhrada: {repo}",
   "appcard.rust": "Rust",
   "appcard.rustHint":
     "Jeho repozitář obsahuje kód v Rustu, část pluginu je tedy napsaná v Rustu. To nic neříká o kvalitě ani bezpečnosti.",
