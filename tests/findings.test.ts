@@ -73,3 +73,14 @@ test("the scan box is green only once all four scanners reported and none flagge
   assert.equal(scanAccent({ verdicts: [], external: [], hasReport: true }), "partial");
   assert.equal(scanAccent({ verdicts: [], external: [], hasReport: false }), "none");
 });
+
+test("a self-updater is listed with how it updates, and says more when it also runs as root", () => {
+  const hint = (selfUpdate: string, root = false) =>
+    collectFindings({ ...none, selfUpdate, root }).findings.find((f) => f.label === "appcard.selfUpdate")?.hint;
+  assert.equal(hint("own"), "appcard.selfUpdate.ownHint");
+  assert.equal(hint("own", true), "appcard.selfUpdate.ownRootHint");
+  assert.equal(hint("decky", true), "appcard.selfUpdate.deckyHint");
+  // A method this release doesn't know, or none, says nothing.
+  assert.equal(hint("something-new"), undefined);
+  assert.deepEqual(labels({}), []);
+});

@@ -7,7 +7,7 @@ import { isNewProject, totalDownloads } from "../../sorting";
 import { colors } from "../../styles";
 import { compactNumber, ellipsis, surfaceStyle } from "../../utils";
 import { displayVersion } from "../../version";
-import { AiBadge, findingsOf, ForkBadge, NewProjectBadge, RustBadge, StoreBadge } from "../AppBadges";
+import { AiBadge, findingsOf, ForkBadge, NewProjectBadge, RustBadge, SelfUpdateBadge, StoreBadge } from "../AppBadges";
 import { AppMonogram } from "../AppIdentity";
 import { scanSummary } from "../ScanBadges";
 import { ownerOf, titleOf } from "../../author";
@@ -162,7 +162,10 @@ function ScanFacts({ app, t }: { app: App; t: TFunc }) {
         .findings.filter(notTheScanState)
         .map((finding) => (
           <span key={finding.label} style={factRow}>
-            <FaExclamationTriangle color={finding.tone === "danger" ? colors.dangerSoft : colors.caution} />
+            <FaExclamationTriangle
+              color={finding.tone === "danger" ? colors.dangerSoft : colors.caution}
+              style={{ flexShrink: 0 }}
+            />
             <span>
               <strong>{t(finding.label as Parameters<TFunc>[0])}</strong>
               {finding.hint && <> — {t(finding.hint as Parameters<TFunc>[0])}</>}
@@ -225,6 +228,7 @@ export function Detail({
       >
         <ScanFacts app={app} t={t} />
         <span style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: 6 }}>
+          <SelfUpdateBadge t={t} method={app.stats?.selfUpdate} root={app.stats?.root} />
           {isNewProject(app.stats?.created) && <NewProjectBadge t={t} created={app.stats?.created} />}
           {app.stats?.fork && <ForkBadge t={t} repo={app.stats.fork} />}
           {app.stats?.ai?.length ? <AiBadge t={t} files={app.stats.ai} /> : null}

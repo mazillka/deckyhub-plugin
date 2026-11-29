@@ -83,6 +83,11 @@ export type PluginStats = {
   ai?: string[];
   // When the GitHub repository was created (a fork: when it was forked).
   created?: string;
+  // The plugin's own code updates it (the registry reviewed where): around Decky Loader's installer ("own") or
+  // through it ("decky"). Missing when none was found, which proves nothing.
+  selfUpdate?: string;
+  // Where the self-update check matched (file and line) on the default branch.
+  selfUpdateSigns?: string[];
   // The repository ships Rust code (a Cargo.toml or rust-toolchain file in it).
   rust?: boolean;
   warnings?: string[];

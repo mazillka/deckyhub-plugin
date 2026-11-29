@@ -149,6 +149,17 @@ export const pt: Record<MessageKey, string> = {
   "appcard.newProject": "Projeto novo",
   "appcard.newProjectHint":
     "O repositório deste plugin no GitHub foi criado há menos de 30 dias. Isso não diz nada sobre sua qualidade ou segurança.",
+  "appcard.selfUpdate": "Indícios de autoatualização",
+  "appcard.selfUpdate.ownHint":
+    "Uma verificação encontrou no código-fonte indícios de que o plugin pode baixar e substituir o próprio código sem o instalador do Decky Loader. Isso não prova como ele se comporta, e a verificação pode deixar esse código passar. Verificações e avisos valem só para a versão que analisaram.",
+  "appcard.selfUpdate.ownRootHint":
+    "Uma verificação encontrou no código-fonte indícios de que o plugin pode baixar e substituir o próprio código sem o instalador do Decky Loader, e ele pede para rodar como root: o código baixado assim poderia fazer qualquer coisa no seu aparelho. Isso não prova como ele se comporta, e a verificação pode deixar esse código passar.",
+  "appcard.selfUpdate.deckyHint":
+    "Uma verificação encontrou no código-fonte indícios de que o plugin pode entregar uma nova versão de si mesmo ao instalador do Decky Loader. Isso não prova como ele se comporta, e a verificação pode deixar esse código passar. Verificações e avisos valem só para a versão que analisaram.",
+  "appcard.selfUpdate.legend":
+    "Uma verificação do código-fonte encontrou indícios de que o plugin pode se atualizar sozinho, então depois pode rodar um código diferente do verificado. Gerenciar mostra quais e onde. Sem o selo não quer dizer que ele não possa.",
+  "appcard.selfUpdate.where":
+    "Onde a verificação de autoatualização encontrou correspondências (branch padrão do repositório): {where}",
   "appcard.rust": "Rust",
   "appcard.rustHint":
     "O repositório tem código Rust, então parte do plugin é escrita em Rust. Isso não diz nada sobre sua qualidade ou segurança.",

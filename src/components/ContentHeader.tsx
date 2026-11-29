@@ -14,6 +14,7 @@ import {
   ForkBadge,
   NoDescriptionBadge,
   NewProjectBadge,
+  SelfUpdateBadge,
   PrereleaseOnlyBadge,
   RootBadge,
   WarningBadge,
@@ -126,6 +127,14 @@ export const badgeLegend = (t: TFunc): ReactElement[] => [
   >
     <AiBadge t={t} />
     <span>{t("appcard.aiHint")}</span>
+  </div>,
+  <div
+    key="deckyhub-self-update-legend"
+    className="deckyhub-self-update-legend"
+    style={{ display: "flex", alignItems: "center", gap: 4 }}
+  >
+    <SelfUpdateBadge t={t} method="own" />
+    <span>{t("appcard.selfUpdate.legend")}</span>
   </div>,
   <div
     key="deckyhub-new-project-legend"

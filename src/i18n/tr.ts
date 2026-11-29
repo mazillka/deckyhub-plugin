@@ -147,6 +147,16 @@ export const tr: Record<MessageKey, string> = {
   "appcard.newProject": "Yeni proje",
   "appcard.newProjectHint":
     "Bu eklentinin GitHub deposu 30 günden kısa süre önce oluşturuldu. Bu, kalitesi veya güvenliği hakkında bir şey söylemez.",
+  "appcard.selfUpdate": "Kendini güncelleme belirtileri",
+  "appcard.selfUpdate.ownHint":
+    "Bir denetim, eklentinin kendi kodunu Decky Loader’ın yükleyicisi olmadan indirip değiştirebileceğine dair belirtileri kaynak kodda buldu. Bu, nasıl davrandığını kanıtlamaz; denetim böyle bir kodu kaçırabilir de. Taramalar ve uyarılar yalnızca inceledikleri sürümü kapsar.",
+  "appcard.selfUpdate.ownRootHint":
+    "Bir denetim, eklentinin kendi kodunu Decky Loader’ın yükleyicisi olmadan indirip değiştirebileceğine dair belirtileri kaynak kodda buldu ve eklenti root olarak çalışmak istiyor: bu yolla indirilen kod cihazınızda her şeyi yapabilir. Bu, nasıl davrandığını kanıtlamaz; denetim böyle bir kodu kaçırabilir de.",
+  "appcard.selfUpdate.deckyHint":
+    "Bir denetim, eklentinin yeni bir sürümünü Decky Loader’ın yükleyicisine verebileceğine dair belirtileri kaynak kodda buldu. Bu, nasıl davrandığını kanıtlamaz; denetim böyle bir kodu kaçırabilir de. Taramalar ve uyarılar yalnızca inceledikleri sürümü kapsar.",
+  "appcard.selfUpdate.legend":
+    "Kaynak kod denetimi, eklentinin kendini güncelleyebileceğine dair belirtiler buldu; yani ileride denetlenenden farklı bir kod çalışabilir. Hangileri ve nerede olduğu Yönet’te yazar. Rozetin olmaması bunu yapamayacağı anlamına gelmez.",
+  "appcard.selfUpdate.where": "Kendini güncelleme denetiminin eşleştiği yerler (deponun varsayılan dalı): {where}",
   "appcard.rust": "Rust",
   "appcard.rustHint":
     "Deposunda Rust kodu var, yani eklentinin bir kısmı Rust ile yazılmış. Bu, kalitesi veya güvenliği hakkında hiçbir şey söylemez.",

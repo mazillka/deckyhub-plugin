@@ -147,6 +147,16 @@ export const en = {
   "appcard.newProject": "New project",
   "appcard.newProjectHint":
     "This plugin's GitHub repository was created less than 30 days ago. That says nothing about its quality or safety.",
+  "appcard.selfUpdate": "Self-update signs",
+  "appcard.selfUpdate.ownHint":
+    "A check found signs in the source code that the plugin can download and replace its own code without Decky Loader's installer. This doesn't prove how it behaves, and the check can miss such code. Scans and warnings cover only the release they looked at.",
+  "appcard.selfUpdate.ownRootHint":
+    "A check found signs in the source code that the plugin can download and replace its own code without Decky Loader's installer, and it asks to run as root: code it downloads that way could do anything on your device. This doesn't prove how it behaves, and the check can miss such code.",
+  "appcard.selfUpdate.deckyHint":
+    "A check found signs in the source code that the plugin can hand a new release of itself to Decky Loader's installer. This doesn't prove how it behaves, and the check can miss such code. Scans and warnings cover only the release they looked at.",
+  "appcard.selfUpdate.legend":
+    "A check of the plugin's source found signs that it can update itself, so what runs may later differ from what was checked. Manage says which signs and where. No badge doesn't mean it can't.",
+  "appcard.selfUpdate.where": "Where the self-update check matched, on the repository's default branch: {where}",
   "appcard.rust": "Rust",
   "appcard.rustHint":
     "Its repository has Rust code, so part of the plugin is written in Rust. That says nothing about its quality or safety.",

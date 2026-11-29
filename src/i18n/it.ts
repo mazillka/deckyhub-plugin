@@ -150,6 +150,17 @@ export const it: Record<MessageKey, string> = {
   "appcard.newProject": "Nuovo progetto",
   "appcard.newProjectHint":
     "Il repository GitHub di questo plugin è stato creato meno di 30 giorni fa. Non dice nulla sulla sua qualità o sicurezza.",
+  "appcard.selfUpdate": "Indizi di autoaggiornamento",
+  "appcard.selfUpdate.ownHint":
+    "Un controllo ha trovato nel codice sorgente indizi che il plugin può scaricare e sostituire il proprio codice senza il programma di installazione di Decky Loader. Questo non dimostra come si comporta, e il controllo può anche non rilevare tale codice. Scansioni e avvisi valgono solo per la versione che hanno esaminato.",
+  "appcard.selfUpdate.ownRootHint":
+    "Un controllo ha trovato nel codice sorgente indizi che il plugin può scaricare e sostituire il proprio codice senza il programma di installazione di Decky Loader, e chiede di essere eseguito come root: il codice scaricato in questo modo potrebbe fare qualsiasi cosa sul dispositivo. Questo non dimostra come si comporta, e il controllo può anche non rilevare tale codice.",
+  "appcard.selfUpdate.deckyHint":
+    "Un controllo ha trovato nel codice sorgente indizi che il plugin può passare una nuova versione di sé al programma di installazione di Decky Loader. Questo non dimostra come si comporta, e il controllo può anche non rilevare tale codice. Scansioni e avvisi valgono solo per la versione che hanno esaminato.",
+  "appcard.selfUpdate.legend":
+    "Un controllo del codice sorgente ha trovato indizi che il plugin può aggiornarsi da solo, quindi in seguito può essere eseguito un codice diverso da quello controllato. Gestisci indica quali e dove. L'assenza del badge non significa che non possa.",
+  "appcard.selfUpdate.where":
+    "Dove il controllo di autoaggiornamento ha trovato corrispondenze (ramo predefinito del repository): {where}",
   "appcard.rust": "Rust",
   "appcard.rustHint":
     "Il suo repository contiene codice Rust, quindi parte del plugin è scritto in Rust. Questo non dice nulla sulla sua qualità o sicurezza.",

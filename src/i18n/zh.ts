@@ -140,6 +140,16 @@ export const zh: Record<MessageKey, string> = {
   "appcard.aiFiles": "很可能在 AI 帮助下开发（{files}）",
   "appcard.newProject": "新项目",
   "appcard.newProjectHint": "此插件的 GitHub 仓库创建不到 30 天。这与其质量或安全性无关。",
+  "appcard.selfUpdate": "自我更新迹象",
+  "appcard.selfUpdate.ownHint":
+    "检查在源代码中发现迹象：该插件可以绕过 Decky Loader 的安装程序下载并替换自身代码。这不能证明它实际如何运行，检查也可能漏掉此类代码。扫描和警告仅针对它们检查过的版本。",
+  "appcard.selfUpdate.ownRootHint":
+    "检查在源代码中发现迹象：该插件可以绕过 Decky Loader 的安装程序下载并替换自身代码，并且要求以 root 身份运行：以这种方式下载的代码可能在你的设备上做任何事。这不能证明它实际如何运行，检查也可能漏掉此类代码。",
+  "appcard.selfUpdate.deckyHint":
+    "检查在源代码中发现迹象：该插件可以把自己的新版本交给 Decky Loader 的安装程序。这不能证明它实际如何运行，检查也可能漏掉此类代码。扫描和警告仅针对它们检查过的版本。",
+  "appcard.selfUpdate.legend":
+    "对插件源代码的检查发现了它可以自我更新的迹象，因此之后运行的代码可能与检查过的不同。具体迹象及位置见“管理”。没有此标记并不代表它做不到。",
+  "appcard.selfUpdate.where": "自我更新检查的匹配位置（仓库默认分支）：{where}",
   "appcard.rust": "Rust",
   "appcard.rustHint": "其仓库包含 Rust 代码，因此插件的一部分由 Rust 编写。这并不说明其质量或安全性。",
   "appcard.scan.clean": "无标记",

@@ -13,10 +13,23 @@ export type FindingsInput = {
   // The worse of the scanners' verdicts (scanSummary), null while the ZIP has no report.
   scan: "clean" | "infected" | "partial" | null;
   root: boolean;
+  // stats.json's selfUpdate: "own" or "decky"; anything else is nothing.
+  selfUpdate?: string;
   prereleaseOnly: boolean;
   // No release in a year.
   stale: boolean;
 };
+
+// What the Self-updater badge and the findings say about how a plugin updates itself, or undefined when it doesn't.
+// With root, what an updater of its own downloads can do anything on the device, and the sentence says so.
+export const selfUpdateHint = (method: string | undefined, root?: boolean) =>
+  method === "own"
+    ? root
+      ? "appcard.selfUpdate.ownRootHint"
+      : "appcard.selfUpdate.ownHint"
+    : method === "decky"
+      ? "appcard.selfUpdate.deckyHint"
+      : undefined;
 
 // label: the message key for the fact; hint: the key that explains it, if there is one.
 // tone only picks the colour the matching badge already uses.
@@ -35,6 +48,8 @@ export function collectFindings(input: FindingsInput): { findings: Finding[]; sc
   if (input.scan === "infected") add("danger", "appcard.scan.infected", "appcard.scan.infected.hint");
   if (input.scan === "partial") add("caution", "appcard.scan.partial", "appcard.scan.partial.hint");
   if (input.root) add("caution", "appcard.runsAsRoot", "appcard.runsAsRootHint");
+  const updater = selfUpdateHint(input.selfUpdate, input.root);
+  if (updater) add("caution", "appcard.selfUpdate", updater);
   if (input.prereleaseOnly) add("caution", "appcard.prereleaseOnly", "appcard.prereleaseOnlyHint");
   if (input.stale) add("caution", "appcard.noReleaseInYear");
   return { findings, scanned: input.scan !== null };

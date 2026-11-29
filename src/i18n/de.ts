@@ -151,6 +151,16 @@ export const de: Record<MessageKey, string> = {
   "appcard.newProject": "Neues Projekt",
   "appcard.newProjectHint":
     "Das GitHub-Repository dieses Plugins wurde vor weniger als 30 Tagen angelegt. Das sagt nichts über Qualität oder Sicherheit aus.",
+  "appcard.selfUpdate": "Hinweise auf Selbstupdate",
+  "appcard.selfUpdate.ownHint":
+    "Eine Prüfung hat im Quellcode Hinweise gefunden, dass das Plugin seinen eigenen Code ohne den Installer von Decky Loader herunterladen und ersetzen kann. Das beweist nicht, wie es sich verhält, und die Prüfung kann solchen Code auch übersehen. Scans und Warnungen gelten nur für die geprüfte Version.",
+  "appcard.selfUpdate.ownRootHint":
+    "Eine Prüfung hat im Quellcode Hinweise gefunden, dass das Plugin seinen eigenen Code ohne den Installer von Decky Loader herunterladen und ersetzen kann, und es verlangt, als root zu laufen: So geladener Code könnte auf dem Gerät alles tun. Das beweist nicht, wie es sich verhält, und die Prüfung kann solchen Code auch übersehen.",
+  "appcard.selfUpdate.deckyHint":
+    "Eine Prüfung hat im Quellcode Hinweise gefunden, dass das Plugin eine neue Version von sich an den Installer von Decky Loader übergeben kann. Das beweist nicht, wie es sich verhält, und die Prüfung kann solchen Code auch übersehen. Scans und Warnungen gelten nur für die geprüfte Version.",
+  "appcard.selfUpdate.legend":
+    "Eine Prüfung des Quellcodes hat Hinweise gefunden, dass sich das Plugin selbst aktualisieren kann; später kann also anderer Code laufen als der geprüfte. Welche und wo, steht unter Verwalten. Kein Abzeichen heißt nicht, dass es das nicht kann.",
+  "appcard.selfUpdate.where": "Wo die Selbstupdate-Prüfung angeschlagen hat (Standardzweig des Repositorys): {where}",
   "appcard.rust": "Rust",
   "appcard.rustHint":
     "Das Repository enthält Rust-Code, ein Teil des Plugins ist also in Rust geschrieben. Das sagt nichts über Qualität oder Sicherheit aus.",

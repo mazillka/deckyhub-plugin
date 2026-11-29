@@ -146,6 +146,16 @@ export const ko: Record<MessageKey, string> = {
   "appcard.newProject": "새 프로젝트",
   "appcard.newProjectHint":
     "이 플러그인의 GitHub 저장소는 만들어진 지 30일이 지나지 않았습니다. 품질이나 안전성에 관한 정보는 아닙니다.",
+  "appcard.selfUpdate": "자체 업데이트 징후",
+  "appcard.selfUpdate.ownHint":
+    "확인 과정에서 이 플러그인이 Decky Loader 설치 프로그램 없이 자신의 코드를 내려받아 교체할 수 있다는 징후를 소스 코드에서 찾았습니다. 실제 동작을 증명하지는 않으며, 그런 코드를 놓칠 수도 있습니다. 검사와 경고는 확인한 릴리스에만 해당합니다.",
+  "appcard.selfUpdate.ownRootHint":
+    "확인 과정에서 이 플러그인이 Decky Loader 설치 프로그램 없이 자신의 코드를 내려받아 교체할 수 있다는 징후를 소스 코드에서 찾았고, root 실행을 요청합니다. 이렇게 내려받은 코드는 기기에서 무엇이든 할 수 있습니다. 실제 동작을 증명하지는 않으며, 그런 코드를 놓칠 수도 있습니다.",
+  "appcard.selfUpdate.deckyHint":
+    "확인 과정에서 이 플러그인이 자신의 새 릴리스를 Decky Loader 설치 프로그램에 넘길 수 있다는 징후를 소스 코드에서 찾았습니다. 실제 동작을 증명하지는 않으며, 그런 코드를 놓칠 수도 있습니다. 검사와 경고는 확인한 릴리스에만 해당합니다.",
+  "appcard.selfUpdate.legend":
+    "플러그인 소스를 확인한 결과 스스로 업데이트할 수 있다는 징후가 있어, 나중에는 확인한 것과 다른 코드가 실행될 수 있습니다. 어떤 징후가 어디에 있는지는 관리에서 볼 수 있습니다. 배지가 없다고 할 수 없다는 뜻은 아닙니다.",
+  "appcard.selfUpdate.where": "자체 업데이트 확인이 일치한 위치(저장소 기본 브랜치): {where}",
   "appcard.rust": "Rust",
   "appcard.rustHint":
     "저장소에 Rust 코드가 있어 플러그인의 일부가 Rust로 작성되었습니다. 품질이나 안전성과는 무관합니다.",

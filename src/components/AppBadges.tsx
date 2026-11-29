@@ -1,7 +1,7 @@
 import { Focusable } from "@decky/ui";
 import type { TFunc } from "../i18n/en";
 import { FaShieldAlt } from "react-icons/fa";
-import { collectFindings } from "../findings";
+import { collectFindings, selfUpdateHint } from "../findings";
 import { keepInView } from "./KeepInView";
 import { AUDIT_WARNINGS, installWarnings, isAuditWarning, type App, type AuditWarning } from "../types";
 import { installedRiskReasons } from "../notify";
@@ -89,6 +89,18 @@ export const NewProjectBadge = ({ t, created }: { t: TFunc; created?: string }) 
     {t("appcard.newProject")}
   </span>
 );
+
+// Self-updater: the plugin's code updates itself, so the scans and warnings only speak for the release they looked at.
+// A fact in the Runs as root colour. The hint says which way, and the legend and the findings spell it out, since a
+// tooltip never shows on a Deck. Nothing for a method this release doesn't know.
+export const SelfUpdateBadge = ({ t, method, root }: { t: TFunc; method?: string; root?: boolean | null }) => {
+  const hint = selfUpdateHint(method, root === true);
+  return hint ? (
+    <span title={t(hint)} style={{ ...pillStyle, whiteSpace: "nowrap", ...tint(colors.caution) }}>
+      {t("appcard.selfUpdate")}
+    </span>
+  ) : null;
+};
 
 // The Fork badge: a fork the registry lists because it carries a plugin on after its
 // original stopped. Also shown in Discover's legend that explains it.
@@ -199,6 +211,7 @@ export const findingsOf = (app: App) =>
     sourceMismatch: Boolean(app.scan && (independentAuditOf(app.scan)?.source?.findings.length ?? 0) > 0),
     scan: app.scan && !app.scan.unverifiedMatch ? scanSummary(app.scan, app.virusTotal, app.metaDefender).kind : null,
     root: app.stats?.root === true,
+    selfUpdate: app.stats?.selfUpdate,
     prereleaseOnly: app.prereleaseOnly === true,
     stale: isStale(releasedAt(app)),
   });
@@ -231,6 +244,11 @@ export function FindingsSummary({ app, t }: { app: App; t: TFunc }) {
       ) : (
         scanned && <small>{t("risk.none")}</small>
       )}
+      {app.stats?.selfUpdate && app.stats.selfUpdateSigns?.length ? (
+        <small style={{ overflowWrap: "anywhere" }}>
+          {t("appcard.selfUpdate.where", { where: app.stats.selfUpdateSigns.join(", ") })}
+        </small>
+      ) : null}
       {!scanned && (
         <small style={{ color: colors.caution }}>
           {t(app.scan?.unverifiedMatch ? "scan.unverifiedMatch" : "scan.notScanned")}
@@ -252,6 +270,7 @@ export function AppBadges({ app, t }: { app: App; t: TFunc }) {
         <InstalledRiskBadge t={t} risk={app.installedRisk} />
       )}
       {app.stats?.root && <RootBadge t={t} />}
+      <SelfUpdateBadge t={t} method={app.stats?.selfUpdate} root={app.stats?.root} />
       {isNewProject(app.stats?.created) && <NewProjectBadge t={t} created={app.stats?.created} />}
       {app.stats?.fork && <ForkBadge t={t} repo={app.stats.fork} />}
       {app.stats?.store && <StoreBadge t={t} downloads={app.stats.store.downloads} />}
