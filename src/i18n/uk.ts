@@ -47,7 +47,7 @@ export const uk: Record<MessageKey, string> = {
   "nav.settings": "Налаштування",
 
   "view.updatesDescription": "",
-  "view.updatesEmpty": "Усе встановлене оновлено.",
+  "view.updatesEmpty": "У DeckyHub немає оновлень, які можна запропонувати.",
   "view.discoverDescription": "Плагіни Decky: встановлюйте їх просто з GitHub-релізів авторів.",
   "discover.allPlugins": "Усі плагіни",
   "discover.pluginCount": "Плагінів: {count}",
@@ -484,11 +484,31 @@ export const uk: Record<MessageKey, string> = {
 
   "github.error": "GitHub API повернув {status}",
   "release.noMatch": "Відповідний реліз не знайдено.",
-  "install.replacesStore":
-    "Цей реліз із GitHub замінить установлену копію (v{version}), що збігається з версією з магазину Decky.",
-  "storeHome.update": "Оновіть у магазині Decky: {version}",
-  "storeHome.githubNewer": "GitHub: {version}, новіша, ніж у магазині Decky",
-  "storeHome.githubNewerPrerelease": "GitHub: {version} (пререліз), новіша, ніж у магазині Decky",
+  "storeRule.managed": "Джерело оновлень: Decky Store. Установлюйте та оновлюйте цей плагін там.",
+  "storeRule.newer": "{version} є в Decky Store. Установіть її там.",
+  "storeRule.github": "Джерело оновлень: GitHub, ваш вибір. DeckyHub пропонує новіші релізи цього плагіна з GitHub.",
+  "install.source": "{name} {version}, з GitHub: {repo}",
+  "store.offer.title": "На GitHub новіше, ніж у Decky Store",
+  "store.offer.explain":
+    "Ці плагіни оновлюються з Decky Store. DeckyHub нічого для них не встановлює, доки ви не виберете GitHub для плагіна.",
+  "store.offer.line": "Установлено {installed} · Decky Store {store} · GitHub {github} з {repo}",
+  "store.offer.choose": "Вибрати оновлення з GitHub",
+  "store.offer.toast":
+    "{names}: виберіть на сторінці «Оновлення» в DeckyHub. Без вашого вибору нічого не встановиться.",
+  "store.offer.keep": "Лишитися на Decky Store",
+  "store.switch.title": "Оновлювати {name} з GitHub?",
+  "store.switch.now":
+    "Зараз: плагін оновлюється з Decky Store. Установлено {installed}; найновіша версія у списку Store — {store}.",
+  "store.switch.after": "Потім: DeckyHub пропонуватиме релізи з github.com/{repo}. Найновіший там: {github}.",
+  "store.switch.facts":
+    "Версії {github} немає у списку версій цього плагіна в Decky Store. DeckyHub зіставив запис Store з репозиторієм за назвою, тож це можуть бути різні збірки. Бейджі та скани показують ознаки, знайдені перевірками в релізі GitHub; вони можуть щось пропустити й не доводять, що реліз безпечний.",
+  "store.switch.nothing":
+    "Це нічого не встановлює: кожне оновлення спершу запитає. Повернутися до Decky Store можна в «Керувати».",
+  "store.switch.ok": "Використовувати GitHub для цього плагіна",
+  "store.source.back": "Знову використовувати Decky Store",
+  "settings.storeNotices": "Новіші GitHub-релізи плагінів із Decky Store",
+  "settings.storeNoticesHint":
+    "Показує їх в «Оновленнях», щоб ви могли вибрати. Вимкнено: DeckyHub не повідомляє. У жодному разі нічого не встановлюється.",
   "release.inStore": "Установіть цей плагін із магазину Decky Loader.",
   "scan.notReviewed":
     "DeckyHub не є магазином Decky, і не перевіряє ці плагіни. Чисте сканування лише означає, що відомого шкідливого ПЗ не знайдено.",

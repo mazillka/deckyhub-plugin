@@ -4,7 +4,7 @@ import { type TFunc } from "./i18n/en";
 import { log } from "./log";
 import { tr } from "./translate";
 import { type App, type Asset } from "./types";
-import { compareVersions, displayVersion, normalizeVersion, releaseVersion } from "./version";
+import { compareVersions, displayVersion, normalizeVersion, releaseVersion, storeAllows } from "./version";
 import { callDeckyLoader } from "./deckyLoader";
 import { confirmDeckyPrompt, traceDeckyInstall } from "./deckyInstallEvents";
 
@@ -187,7 +187,7 @@ export function installAction(
   app: App,
   release: { tag: string; pluginVersion?: string; assets: Asset[] },
 ): { type: 0 | 1 | 2 | 3; name: string } | null {
-  if (!release.assets[0] || app.identityUnverified) return null;
+  if (!release.assets[0] || app.identityUnverified || !storeAllows(app, release)) return null;
   if (app.pluginName)
     return {
       type: resolveDeckyHubInstallType(releaseVersion(release), app.installedVersion ?? ""),
@@ -204,6 +204,7 @@ export function unverifiedInstallAction(
   app: App,
   release: { tag: string; pluginVersion?: string; assets: Asset[] },
 ): { type: 0 | 1 | 2 | 3; name: string } | null {
+  if (app.storeRule?.blocked) return null;
   if (!app.identityUnverified || !app.uninstallName || !app.installedVersion || !release.assets[0]) return null;
   return {
     type: resolveDeckyHubInstallType(releaseVersion(release), app.installedVersion),

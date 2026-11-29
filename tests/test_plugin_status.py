@@ -758,6 +758,12 @@ class PluginStatusTests(unittest.TestCase):
     def test_repo_settings_keep_a_skipped_version_and_drop_a_bad_one(self):
         from deckyhub.settings import coerce_repo_settings
 
+        # The update source of a Decky store plugin: only the exact choice is kept, anything else leaves the store.
+        chosen = coerce_repo_settings({"storeSource": "github", "storeKeep": True})
+        self.assertEqual((chosen["storeSource"], chosen["storeKeep"]), ("github", True))
+        for values in ({"storeSource": "decky", "storeKeep": "yes"}, {"storeSource": True}, {}):
+            self.assertEqual(coerce_repo_settings(values), {"channel": "stable"})
+
         self.assertEqual(
             coerce_repo_settings({"channel": "stable", "skipVersion": " v0.45 "}),
             {"channel": "stable", "skipVersion": "v0.45"},

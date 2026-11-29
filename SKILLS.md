@@ -2,6 +2,10 @@
 
 Use these project skills when working in this repository.
 
+## User choice
+
+**The user decides** (the [user-choice skill](.agents/skills/user-choice/SKILL.md)): checks report signs, never verdicts, and every install or update says what, from where and at what risk. Follow it before changing badges, warnings, checks, confirmations or update sources.
+
 ## Code quality
 
 Code must be well organized, easy for people to read and review, and follow Decky Loader's plugin conventions. The [code-quality skill](.agents/skills/code-quality/SKILL.md) has the rules and a review checklist; use it when writing, reviewing or refactoring code.

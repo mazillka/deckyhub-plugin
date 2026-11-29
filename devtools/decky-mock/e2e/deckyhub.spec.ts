@@ -4490,7 +4490,7 @@ test("Updates counts its plugins and Discover lists them first", async ({ page }
 test("The Updates page offers Discover when everything is up to date", async ({ page }) => {
   await page.goto("/?preview=/deckyhub/updates&bridge=http://127.0.0.1:8643");
   const app = mock(page);
-  await expect(app.getByRole("heading", { name: "Everything installed is up to date." })).toBeVisible();
+  await expect(app.getByRole("heading", { name: "DeckyHub has no updates to offer." })).toBeVisible();
   await app.getByRole("button", { name: "Discover", exact: true }).click();
   await expect(app.getByRole("heading", { name: "Discover", exact: true })).toBeVisible();
 });
@@ -4517,7 +4517,7 @@ test("Experimental V2 lists plugins beside the focused one's facts, under one ta
     await expect(app.getByRole("button", { name: "Manage", exact: true })).toBeVisible();
     // Nothing installed has an update, so Updates says so and points back to Discover.
     await app.getByRole("button", { name: "Updates", exact: true }).click();
-    await expect(app.getByRole("heading", { name: "Everything installed is up to date." })).toBeVisible({
+    await expect(app.getByRole("heading", { name: "DeckyHub has no updates to offer." })).toBeVisible({
       timeout: 30_000,
     });
     await app.getByRole("button", { name: "Discover", exact: true }).last().click();
@@ -5283,6 +5283,122 @@ test("V2's pane counts Decky store downloads and gives a store-only plugin no sc
     await expect(line.locator("span")).toHaveCount(0);
   } finally {
     await bridgeCall(page, "save_settings", before);
+  }
+});
+
+test("A plugin the Decky store lists updates from the store until the user chooses GitHub for it", async ({ page }) => {
+  const plugin = (name: string, installedVersion: string | null) => ({
+    id: name,
+    name,
+    repo: `owner/${name}`,
+    category: "Utilities",
+    description: `${name} description`,
+    detect: { type: "decky-plugin", names: [name] },
+    asset: { include: [".zip"], exclude: ["source"] },
+    assets: [],
+    installedVersion,
+    pluginName: installedVersion ? name : undefined,
+  });
+  const apps = [plugin("fresh", null), plugin("storecopy", "1.0.0"), plugin("githubcopy", "1.1.0")];
+  await page.route(BRIDGE_URL, (route) => {
+    const request = route.request();
+    if (request.method() === "POST" && request.postDataJSON()?.route === "get_apps")
+      return route.fulfill({
+        json: { ok: true, result: { apps } },
+        headers: { "Access-Control-Allow-Origin": "*" },
+      });
+    return route.continue();
+  });
+  const stats = (route: Route) =>
+    route.fulfill({
+      json: {
+        generatedAt: new Date().toISOString(),
+        plugins: Object.fromEntries(
+          apps.map((app) => [app.repo, { downloads: 1, store: { downloads: 1, versions: ["1.0.0"] } }]),
+        ),
+      },
+    });
+  await page.route(PLUGIN_STATS_URL, stats);
+  await page.route(PRERELEASE_STATS_URL, stats);
+  await page.goto("/?preview=/deckyhub/discover&bridge=http://127.0.0.1:8643");
+  const app = mock(page);
+  await browseAll(page);
+  const card = (name: string) =>
+    app
+      .locator(".deckyhub-focus-ring")
+      .filter({ hasText: `${name} description` })
+      .first();
+  const managed = "Update source: Decky Store. Install and update this plugin there.";
+  for (const name of ["fresh", "storecopy"]) {
+    await expect(card(name).getByText(managed)).toBeVisible();
+    await expect(card(name).getByRole("button", { name: /^(Install|Update)/ })).toHaveCount(0);
+  }
+  // A version the store doesn't list gets no GitHub update either, until the user says so.
+  await expect(card("githubcopy").getByText(managed)).toBeVisible();
+  await expect(card("githubcopy").getByRole("button", { name: /^(Install|Update)/ })).toHaveCount(0);
+  // The Manage window of a store copy offers no install of any kind, and no Skip version.
+  await card("storecopy").getByRole("button", { name: "Manage", exact: true }).click();
+  const modal = app.locator(".steam-modal");
+  await expect(modal.getByText(managed).first()).toBeVisible();
+  await expect(modal.getByRole("button", { name: "Pin at v1.0.0" })).toBeVisible();
+  await expect(modal.getByRole("button", { name: /^(Install|Update|Reinstall|Downgrade|Skip)/ })).toHaveCount(0);
+});
+
+test("Updates offers a Decky store plugin's newer GitHub release as a choice, not as an update", async ({ page }) => {
+  const repo = "owner/githubcopy";
+  const apps = [
+    {
+      id: "githubcopy",
+      name: "githubcopy",
+      repo,
+      category: "Utilities",
+      description: "githubcopy description",
+      detect: { type: "decky-plugin", names: ["githubcopy"] },
+      asset: { include: [".zip"], exclude: ["source"] },
+      assets: [],
+      installedVersion: "1.0.0",
+      pluginName: "githubcopy",
+    },
+  ];
+  await page.route(BRIDGE_URL, (route) => {
+    const request = route.request();
+    if (request.method() === "POST" && request.postDataJSON()?.route === "get_apps")
+      return route.fulfill({
+        json: { ok: true, result: { apps } },
+        headers: { "Access-Control-Allow-Origin": "*" },
+      });
+    return route.continue();
+  });
+  const stats = (route: Route) =>
+    route.fulfill({
+      json: {
+        generatedAt: new Date().toISOString(),
+        plugins: { [repo]: { downloads: 1, store: { downloads: 1, versions: ["1.0.0"] } } },
+      },
+    });
+  await page.route(PLUGIN_STATS_URL, stats);
+  await page.route(PRERELEASE_STATS_URL, stats);
+  try {
+    await page.goto("/?preview=/deckyhub/updates&bridge=http://127.0.0.1:8643");
+    const app = mock(page);
+    const offers = app.locator(".deckyhub-store-offers");
+    await expect(offers).toContainText("Newer on GitHub than in the Decky Store");
+    await expect(offers).toContainText(repo);
+    await expect(app.getByRole("heading", { name: "DeckyHub has no updates to offer." })).toBeVisible();
+    await expect(app.getByRole("button", { name: /^Update to/ })).toHaveCount(0);
+    await offers.getByRole("button", { name: "Choose GitHub updates" }).click();
+    const modal = app.locator(".steam-modal");
+    await expect(modal).toContainText("is not in the Decky Store's list");
+    await expect(modal).toContainText("This installs nothing");
+    await modal.getByRole("button", { name: "Use GitHub for this plugin" }).click();
+    // Now it is an update like any other, and the choice is saved.
+    await expect(app.getByRole("button", { name: /^Update to/ })).toBeVisible();
+    await expect(offers).toHaveCount(0);
+    await expect
+      .poll(async () => (await bridgeCall(page, "get_settings")).result.repoSettings[repo]?.storeSource)
+      .toBe("github");
+  } finally {
+    await bridgeCall(page, "save_repo_settings", repo, { channel: "stable" });
   }
 });
 

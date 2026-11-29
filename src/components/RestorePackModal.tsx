@@ -173,7 +173,9 @@ function RestoreRow({ row, pick, onPick, t }: { row: Row; pick: Pick; onPick: (n
               />
             </PanelSectionRow>
           ) : (
-            <small style={{ color: colors.caution }}>{t("restore.manageOnly")}</small>
+            <small style={{ color: colors.caution }}>
+              {t(row.app?.storeRule?.blocked ? "release.inStore" : "restore.manageOnly")}
+            </small>
           )}
         </>
       )}

@@ -47,7 +47,7 @@ export const it: Record<MessageKey, string> = {
   "nav.settings": "Impostazioni",
 
   "view.updatesDescription": "",
-  "view.updatesEmpty": "Tutto ciò che è installato è aggiornato.",
+  "view.updatesEmpty": "DeckyHub non ha aggiornamenti da proporre.",
   "view.discoverDescription": "Sfoglia i plugin Decky e installali dalle release GitHub dei loro autori.",
   "discover.allPlugins": "Tutti i plugin",
   "discover.pluginCount": "{count} plugin",
@@ -489,11 +489,32 @@ export const it: Record<MessageKey, string> = {
 
   "github.error": "L'API di GitHub ha restituito {status}",
   "release.noMatch": "Nessuna release corrispondente trovata.",
-  "install.replacesStore":
-    "Questa release di GitHub sostituisce la copia installata (v{version}), che corrisponde a una versione nello Store di Decky.",
-  "storeHome.update": "Aggiorna dallo Store di Decky: {version}",
-  "storeHome.githubNewer": "GitHub: {version}, più recente di quella nello Store di Decky",
-  "storeHome.githubNewerPrerelease": "GitHub: {version} (pre-release), più recente di quella nello Store di Decky",
+  "storeRule.managed": "Origine degli aggiornamenti: Decky Store. Installa e aggiorna questo plugin lì.",
+  "storeRule.newer": "{version} è nel Decky Store. Installala lì.",
+  "storeRule.github":
+    "Origine degli aggiornamenti: GitHub, per tua scelta. DeckyHub propone le versioni GitHub più recenti di questo plugin.",
+  "install.source": "{name} {version}, da GitHub: {repo}",
+  "store.offer.title": "Su GitHub c'è una versione più recente che nel Decky Store",
+  "store.offer.explain":
+    "Questi plugin si aggiornano dal Decky Store. DeckyHub non installa nulla per loro finché non scegli GitHub per un plugin.",
+  "store.offer.line": "Installata {installed} · Decky Store {store} · GitHub {github} da {repo}",
+  "store.offer.choose": "Scegli gli aggiornamenti da GitHub",
+  "store.offer.toast":
+    "{names}: scegli nella pagina Aggiornamenti di DeckyHub. Non si installa nulla finché non lo fai.",
+  "store.offer.keep": "Resta sul Decky Store",
+  "store.switch.title": "Aggiornare {name} da GitHub?",
+  "store.switch.now":
+    "Ora: si aggiorna dal Decky Store. Installata {installed}; la versione più recente elencata dallo Store è {store}.",
+  "store.switch.after": "Dopo: DeckyHub proporrà le versioni di github.com/{repo}. La più recente lì: {github}.",
+  "store.switch.facts":
+    "{github} non è nell'elenco delle versioni di questo plugin nel Decky Store. DeckyHub ha associato la scheda dello Store a questo repository in base al nome, quindi potrebbero essere build diverse. Badge e scansioni mostrano indizi trovati dai controlli in una versione di GitHub; possono lasciarsi sfuggire qualcosa e non dimostrano che sia sicura.",
+  "store.switch.nothing":
+    "Questo non installa nulla: ogni aggiornamento chiede prima conferma. Puoi tornare al Decky Store in Gestisci.",
+  "store.switch.ok": "Usa GitHub per questo plugin",
+  "store.source.back": "Usa di nuovo il Decky Store",
+  "settings.storeNotices": "Versioni GitHub più recenti dei plugin del Decky Store",
+  "settings.storeNoticesHint":
+    "Le mostra in Aggiornamenti perché tu possa scegliere. Disattivato: DeckyHub non le segnala. In nessun caso si installa qualcosa.",
   "release.inStore": "Installa questo plugin dallo Store di Decky Loader.",
   "scan.notReviewed":
     "DeckyHub non è lo store Decky e non controlla questi plugin. Una scansione pulita significa solo che non è stato trovato malware noto.",

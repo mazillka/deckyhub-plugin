@@ -46,7 +46,7 @@ export const ja: Record<MessageKey, string> = {
   "nav.settings": "設定",
 
   "view.updatesDescription": "",
-  "view.updatesEmpty": "すべて最新の状態です。",
+  "view.updatesEmpty": "DeckyHub から提案できるアップデートはありません。",
   "view.discoverDescription": "Deckyプラグインを見つけて、作者のGitHubリリースからインストールします。",
   "discover.allPlugins": "すべてのプラグイン",
   "discover.pluginCount": "{count}個のプラグイン",
@@ -482,11 +482,31 @@ export const ja: Record<MessageKey, string> = {
 
   "github.error": "GitHub API がエラー {status} を返しました",
   "release.noMatch": "該当するリリースが見つかりません。",
-  "install.replacesStore":
-    "この GitHub リリースは、Decky ストアのバージョンと一致するインストール済みのコピー (v{version}) を置き換えます。",
-  "storeHome.update": "Decky ストアで更新: {version}",
-  "storeHome.githubNewer": "GitHub: {version}（Decky ストアより新しい）",
-  "storeHome.githubNewerPrerelease": "GitHub: {version}（プレリリース、Decky ストアより新しい）",
+  "storeRule.managed": "更新元: Decky Store。このプラグインのインストールと更新はそちらで行ってください。",
+  "storeRule.newer": "{version} は Decky Store にあります。そちらからインストールしてください。",
+  "storeRule.github": "更新元: GitHub（あなたの選択）。DeckyHub はこのプラグインの新しい GitHub リリースを案内します。",
+  "install.source": "{name} {version}、GitHub から: {repo}",
+  "store.offer.title": "Decky Store より新しいものが GitHub にあります",
+  "store.offer.explain":
+    "これらのプラグインは Decky Store から更新されます。プラグインごとに GitHub を選ばない限り、DeckyHub は何もインストールしません。",
+  "store.offer.line": "インストール済み {installed} · Decky Store {store} · GitHub {github}（{repo}）",
+  "store.offer.choose": "GitHub からの更新を選ぶ",
+  "store.offer.toast":
+    "{names}: DeckyHub の「アップデート」ページで選んでください。選ぶまで何もインストールされません。",
+  "store.offer.keep": "Decky Store のままにする",
+  "store.switch.title": "{name} を GitHub から更新しますか？",
+  "store.switch.now":
+    "現在: Decky Store から更新されます。インストール済みは {installed}、Store の一覧で最新のバージョンは {store} です。",
+  "store.switch.after": "変更後: DeckyHub は github.com/{repo} のリリースを案内します。そこでの最新は {github} です。",
+  "store.switch.facts":
+    "{github} は、Decky Store のこのプラグインのバージョン一覧にありません。DeckyHub は名前を基に Store の掲載とこのリポジトリを対応付けたため、別のビルドの可能性があります。バッジとスキャンは GitHub のリリースでチェックが見つけた兆候を示すもので、見落とすことがあり、安全であることを示すものではありません。",
+  "store.switch.nothing":
+    "これは何もインストールしません。更新のたびに先に確認します。管理 から Decky Store に戻せます。",
+  "store.switch.ok": "このプラグインは GitHub を使う",
+  "store.source.back": "再び Decky Store を使う",
+  "settings.storeNotices": "Decky Store プラグインの新しい GitHub リリース",
+  "settings.storeNoticesHint":
+    "選べるように「アップデート」に表示します。オフ: DeckyHub は知らせません。どちらの場合も何もインストールされません。",
   "release.inStore": "このプラグインは Decky Loader のストアからインストールしてください。",
   "scan.notReviewed":
     "DeckyHub は Decky ストアではなく、これらのプラグインを審査していません。スキャン結果が問題なしでも、既知のマルウェアが見つからなかったという意味にすぎません。",

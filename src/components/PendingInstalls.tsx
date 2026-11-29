@@ -37,7 +37,10 @@ async function installPending(t: TFunc, apps: App[]) {
     const action = tag ? installAction(hydrated, { tag, assets: hydrated.assets }) : null;
     if (tag && action && hydrated.assets[0])
       updates.push({ asset: hydrated.assets[0], repo: app.repo, name: action.name, version: tag });
-    else toaster.toast({ title: "DeckyHub", body: `${app.name}: ${hydrated.error ?? t("appcard.noMatchingAsset")}` });
+    else {
+      const reason = t(hydrated.storeRule?.blocked ? "release.inStore" : "appcard.noMatchingAsset");
+      toaster.toast({ title: "DeckyHub", body: `${app.name}: ${hydrated.error ?? reason}` });
+    }
   }
   if (updates.length) await updateDeckyPlugins(updates, PLUGIN_INSTALL_TYPE.INSTALL);
 }
