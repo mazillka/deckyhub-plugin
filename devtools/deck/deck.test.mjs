@@ -139,7 +139,8 @@ test("Quick Access: DeckyHub's tab has its icon, and a dot exactly while updates
       `(() => {
     const icon = document.querySelector(".deckyhub-tab-icon");
     const buttons = [...document.querySelectorAll("button, .DialogButton")].map((b) => b.textContent.trim());
-    return icon && buttons.some((b) => b.startsWith("Discover")) && JSON.stringify({ dot: !!document.querySelector(".deckyhub-tab-dot"), buttons });
+    const banner = document.querySelector(".dh-exp-big");
+    return icon && buttons.some((b) => b.startsWith("Discover")) && JSON.stringify({ dot: !!document.querySelector(".deckyhub-tab-dot"), banner: banner && Number(banner.textContent), buttons });
   })()`,
     ),
   );
@@ -149,7 +150,8 @@ test("Quick Access: DeckyHub's tab has its icon, and a dot exactly while updates
       state.buttons.some((b) => b.startsWith(label)),
       `no ${label} button`,
     );
-  const updates = state.buttons.some((b) => /^Updates\s*\d+/.test(b));
+  // Experimental shows the count in its banner; the other styles show it on the Updates button.
+  const updates = state.banner === null ? state.buttons.some((b) => /^Updates\s*\d+/.test(b)) : state.banner > 0;
   assert.equal(state.dot, updates, updates ? "updates wait but there's no dot" : "a dot with no updates");
 });
 
