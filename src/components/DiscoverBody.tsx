@@ -33,6 +33,7 @@ export function DiscoverBody({
   restoredCount,
   emptyTitle,
   onClear,
+  offers,
 }: {
   swapRef: RefObject<HTMLDivElement | null>;
   view: View;
@@ -53,6 +54,8 @@ export function DiscoverBody({
   restoredCount?: number;
   emptyTitle: string;
   onClear?: () => void;
+  // Updates only: Decky store plugins with a newer release on GitHub (StoreOffers).
+  offers?: ReactNode;
 }) {
   const t = useT();
   return (
@@ -99,6 +102,7 @@ export function DiscoverBody({
           </Focusable>
         )}
       </div>
+      {offers}
       {!home && !shown.length && <EmptyState title={emptyTitle} toDiscover={view === "updates"} onClear={onClear} />}
     </>
   );

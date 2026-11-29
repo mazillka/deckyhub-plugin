@@ -6,12 +6,13 @@ import {
   decideRemoteRequest,
   getApps,
   getRemoteInstalledVersion,
+  getSettings,
 } from "../api";
 import { settleInstall } from "../remoteOutcome";
 import { installWarnings, type App, type AppReleaseOption, type RemoteInstallRequest } from "../types";
 import type { TFunc } from "../i18n/en";
 import { fetchPluginStats } from "../registryData";
-import { listAppReleases } from "../releases";
+import { listAppReleases, withStoreRule } from "../releases";
 import { getDeckyBackend } from "../deckyLoader";
 import { runsUnattended } from "../remoteTrusted";
 import { installAction, installDeckyPlugin, needsFreshInstall, PLUGIN_INSTALL_TYPE } from "../install";
@@ -30,11 +31,12 @@ type Resolved = {
 // really newer (a request that would change nothing is declined and said so).
 async function resolveRequest(request: RemoteInstallRequest, t: TFunc, auto: boolean): Promise<Resolved> {
   const { apps } = await getApps();
-  const app = apps.find((item) => item.id === request.pluginId);
+  const listed = apps.find((item) => item.id === request.pluginId);
+  const app = listed && (await withStoreRule(listed, (await getSettings()).repoSettings?.[listed.repo]));
   if (!app) throw new Error(t("appcard.noMatchingAsset"));
   if (request.action === "update" && (!app.installedVersion || app.repo !== request.repo))
     throw new Error(t("appcard.noMatchingAsset"));
-  if (app.store) throw new Error(t("release.inStore"));
+  if (app.store || app.storeRule?.blocked) throw new Error(t("release.inStore"));
   const { items, error } = await listAppReleases(app, true);
   const release = request.releaseTag
     ? items.find((item) => item.tag === request.releaseTag)
@@ -77,6 +79,7 @@ async function confirmRequest(request: RemoteInstallRequest, t: TFunc, unattende
       note,
       asset: release.assets[0],
       warnings: installWarnings(warningApp),
+      sources: [{ name: app.name, version: release.tag, repo: app.repo }],
     },
   );
 }
@@ -85,7 +88,8 @@ async function confirmRequest(request: RemoteInstallRequest, t: TFunc, unattende
 // install action and the ZIP's URL and checksum must all be what was approved.
 async function reverify(request: RemoteInstallRequest, t: TFunc, found: Resolved) {
   const { app, release, action } = found;
-  const current = (await getApps()).apps.find((item) => item.id === request.pluginId);
+  const listed = (await getApps()).apps.find((item) => item.id === request.pluginId);
+  const current = listed && (await withStoreRule(listed, (await getSettings()).repoSettings?.[listed.repo]));
   if (!current || current.repo !== app.repo) throw new Error(t("appcard.noMatchingAsset"));
   const refreshed = (await listAppReleases(current, true)).items.find((item) => item.tag === release.tag);
   const freshAction = refreshed && installAction(current, refreshed);

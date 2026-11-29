@@ -17,6 +17,7 @@ import type { Layout } from "./LayoutToggle";
 import { RateLimitBanner } from "./RateLimitBanner";
 import { V2Library } from "./v2/V2Library";
 import { Welcome } from "./Welcome";
+import { StoreOffers } from "./StoreSource";
 import { refreshRegistry } from "../api";
 
 // A deliberate refresh retries the catalog as well as the release checks.
@@ -40,10 +41,26 @@ export type ContentContext = {
   swapRef: RefObject<HTMLDivElement | null>;
 };
 
+// Updates' own section for the store plugins whose source the user may change.
+function UpdateOffers({ view, data, actions }: ContentContext) {
+  const t = useT();
+  if (view !== "updates" || data.loading) return null;
+  return (
+    <StoreOffers
+      t={t}
+      apps={data.apps}
+      preferences={data.repoPreferences}
+      onPreferenceChange={actions.changeAppPreference}
+    />
+  );
+}
+
 // Experimental V2: the two-pane list and detail instead of cards.
-export function V2Page({ view, info, data, browse, discover, actions, cards }: ContentContext) {
+export function V2Page(ctx: ContentContext) {
+  const { view, info, data, browse, discover, actions, cards } = ctx;
   return (
     <V2Library
+      offers={<UpdateOffers {...ctx} />}
       view={view}
       apps={discover.shown}
       allApps={data.apps}
@@ -145,6 +162,7 @@ function PageBody(ctx: ContentContext) {
       shown={discover.shown}
       restoredCount={browse.restored?.count}
       emptyTitle={info.empty}
+      offers={<UpdateOffers {...ctx} />}
       onClear={view === "discover" && filtering ? clearFilters : undefined}
     />
   );

@@ -47,7 +47,7 @@ export const nl: Record<MessageKey, string> = {
   "nav.settings": "Instellingen",
 
   "view.updatesDescription": "",
-  "view.updatesEmpty": "Alles wat geïnstalleerd is, is up-to-date.",
+  "view.updatesEmpty": "DeckyHub heeft geen updates om aan te bieden.",
   "view.discoverDescription": "Blader door Decky-plugins en installeer ze vanuit de GitHub-releases van hun makers.",
   "discover.allPlugins": "Alle plugins",
   "discover.pluginCount": "{count} plugins",
@@ -499,11 +499,30 @@ export const nl: Record<MessageKey, string> = {
 
   "github.error": "GitHub API gaf {status} terug",
   "release.noMatch": "Geen passende release gevonden.",
-  "install.replacesStore":
-    "Deze GitHub-release vervangt je geïnstalleerde kopie (v{version}), die overeenkomt met een versie in de Decky Store.",
-  "storeHome.update": "Bijwerken in de Decky Store: {version}",
-  "storeHome.githubNewer": "GitHub: {version}, nieuwer dan in de Decky Store",
-  "storeHome.githubNewerPrerelease": "GitHub: {version} (prerelease), nieuwer dan in de Decky Store",
+  "storeRule.managed": "Updatebron: Decky Store. Installeer en update deze plugin daar.",
+  "storeRule.newer": "{version} staat in de Decky Store. Installeer die daar.",
+  "storeRule.github": "Updatebron: GitHub, jouw keuze. DeckyHub biedt nieuwere GitHub-releases van deze plugin aan.",
+  "install.source": "{name} {version}, van GitHub: {repo}",
+  "store.offer.title": "Nieuwer op GitHub dan in de Decky Store",
+  "store.offer.explain":
+    "Deze plugins worden via de Decky Store bijgewerkt. DeckyHub installeert er niets voor, tenzij je voor een plugin GitHub kiest.",
+  "store.offer.line": "Geïnstalleerd {installed} · Decky Store {store} · GitHub {github} van {repo}",
+  "store.offer.choose": "Updates van GitHub kiezen",
+  "store.offer.toast": "{names}: kies op de pagina Updates van DeckyHub. Tot je kiest wordt er niets geïnstalleerd.",
+  "store.offer.keep": "Bij de Decky Store blijven",
+  "store.switch.title": "{name} vanaf GitHub bijwerken?",
+  "store.switch.now":
+    "Nu: updates komen uit de Decky Store. Geïnstalleerd is {installed}; de nieuwste versie in de lijst van de Store is {store}.",
+  "store.switch.after": "Daarna: DeckyHub biedt releases van github.com/{repo} aan. De nieuwste daar: {github}.",
+  "store.switch.facts":
+    "{github} staat niet in de versielijst van deze plugin in de Decky Store. DeckyHub heeft de Store-vermelding op naam aan deze repository gekoppeld, dus het kunnen verschillende builds zijn. Badges en scans tonen aanwijzingen die controles in een GitHub-release vonden; ze kunnen iets missen en tonen niet aan dat die veilig is.",
+  "store.switch.nothing":
+    "Dit installeert niets: elke update vraagt het eerst. Via Beheren kun je terug naar de Decky Store.",
+  "store.switch.ok": "GitHub gebruiken voor deze plugin",
+  "store.source.back": "Weer de Decky Store gebruiken",
+  "settings.storeNotices": "Nieuwere GitHub-releases van Decky Store-plugins",
+  "settings.storeNoticesHint":
+    "Toont ze bij Updates zodat je kunt kiezen. Uit: DeckyHub meldt ze niet. In geen geval wordt er iets geïnstalleerd.",
   "release.inStore": "Installeer deze plugin vanuit de Store van Decky Loader.",
   "scan.notReviewed":
     "DeckyHub is niet de Decky-store en beoordeelt deze plugins niet. Een schone scan betekent alleen dat er geen bekende malware is gevonden.",

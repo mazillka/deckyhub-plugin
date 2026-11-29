@@ -46,7 +46,7 @@ export const cs: Record<MessageKey, string> = {
   "nav.settings": "Nastavení",
 
   "view.updatesDescription": "",
-  "view.updatesEmpty": "Vše nainstalované je aktuální.",
+  "view.updatesEmpty": "DeckyHub nemá žádné aktualizace k nabídnutí.",
   "view.discoverDescription": "Procházejte pluginy pro Decky a instalujte je z vydání jejich autorů na GitHubu.",
   "discover.allPlugins": "Všechny pluginy",
   "discover.pluginCount": "Pluginy: {count}",
@@ -492,11 +492,30 @@ export const cs: Record<MessageKey, string> = {
 
   "github.error": "GitHub API vrátilo {status}",
   "release.noMatch": "Nenalezeno žádné odpovídající vydání.",
-  "install.replacesStore":
-    "Toto vydání z GitHubu nahradí nainstalovanou kopii (v{version}), která odpovídá verzi v obchodě Decky.",
-  "storeHome.update": "Aktualizujte v obchodě Decky: {version}",
-  "storeHome.githubNewer": "GitHub: {version}, novější než v obchodě Decky",
-  "storeHome.githubNewerPrerelease": "GitHub: {version} (předběžné vydání), novější než v obchodě Decky",
+  "storeRule.managed": "Zdroj aktualizací: Decky Store. Tento plugin instalujte a aktualizujte tam.",
+  "storeRule.newer": "{version} je v Decky Store. Nainstalujte ji tam.",
+  "storeRule.github": "Zdroj aktualizací: GitHub, vaše volba. DeckyHub nabízí novější vydání tohoto pluginu z GitHubu.",
+  "install.source": "{name} {version}, z GitHubu: {repo}",
+  "store.offer.title": "Na GitHubu je novější než v Decky Store",
+  "store.offer.explain":
+    "Tyto pluginy se aktualizují z Decky Store. DeckyHub pro ně nic neinstaluje, dokud pro plugin nevyberete GitHub.",
+  "store.offer.line": "Nainstalováno {installed} · Decky Store {store} · GitHub {github} z {repo}",
+  "store.offer.choose": "Vybrat aktualizace z GitHubu",
+  "store.offer.toast": "{names}: vyberte na stránce Aktualizace v DeckyHub. Dokud nevyberete, nic se nenainstaluje.",
+  "store.offer.keep": "Zůstat u Decky Store",
+  "store.switch.title": "Aktualizovat {name} z GitHubu?",
+  "store.switch.now":
+    "Teď: plugin se aktualizuje z Decky Store. Nainstalováno {installed}; nejnovější verze v seznamu Store je {store}.",
+  "store.switch.after": "Potom: DeckyHub bude nabízet vydání z github.com/{repo}. Nejnovější tam: {github}.",
+  "store.switch.facts":
+    "{github} není v seznamu verzí tohoto pluginu v Decky Store. DeckyHub přiřadil záznam ve Store k tomuto repozitáři podle názvu, takže to mohou být různá sestavení. Štítky a skeny ukazují známky, které kontroly našly ve vydání na GitHubu; mohou něco přehlédnout a nedokazují, že je bezpečné.",
+  "store.switch.nothing":
+    "Tím se nic nenainstaluje: každá aktualizace se nejdřív zeptá. K Decky Store se můžete vrátit v Spravovat.",
+  "store.switch.ok": "Použít pro tento plugin GitHub",
+  "store.source.back": "Znovu používat Decky Store",
+  "settings.storeNotices": "Novější vydání pluginů z Decky Store na GitHubu",
+  "settings.storeNoticesHint":
+    "Zobrazuje je v Aktualizacích, abyste si mohli vybrat. Vypnuto: DeckyHub o nich neříká. V žádném případě se nic neinstaluje.",
   "release.inStore": "Nainstalujte tento plugin z obchodu Decky Loaderu.",
   "scan.notReviewed":
     "DeckyHub není obchod Decky a tyto pluginy nekontroluje. Čistý sken jen znamená, že nebyl nalezen žádný známý malware.",

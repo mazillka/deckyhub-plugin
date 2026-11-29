@@ -5,7 +5,7 @@ import { displayVersion } from "../../version";
 import { AppBadges } from "../AppBadges";
 import { AppMonogram, categoryHue } from "../AppIdentity";
 import { AppStats } from "../AppStats";
-import { latestVersionText, storeHomeNote, type CardActions } from "../AppCardParts";
+import { latestVersionText, storeRuleNote, type CardActions } from "../AppCardParts";
 import { ownerOf, titleOf } from "../../author";
 import { useCardActions, type AppCardProps } from "../../hooks/useCardActions";
 import type { App } from "../../types";
@@ -19,18 +19,15 @@ function Status({ app, a }: { app: App; a: CardActions }) {
 }
 
 // The version chip: installed → latest.
-// A store copy's update has no Update button, but still shows where it goes.
-const showsLatest = (app: App, a: CardActions) => a.isUpdate || Boolean(app.storeLatest && app.updateAvailable);
-
 function Version({ app, a }: { app: App; a: CardActions }) {
   return (
     <span className="dh-exp-version">
       {app.installedVersion && (
         <>
-          {displayVersion(app.installedVersion)} {showsLatest(app, a) && "→"}{" "}
+          {displayVersion(app.installedVersion)} {a.isUpdate && "→"}{" "}
         </>
       )}
-      {(!app.installedVersion || showsLatest(app, a)) && <b>{latestVersionText(a.t, app)}</b>}
+      {(!app.installedVersion || a.isUpdate) && <b>{latestVersionText(a.t, app)}</b>}
     </span>
   );
 }
@@ -66,7 +63,7 @@ function textOf(app: App, a: CardActions) {
   if (app.store) return t("release.inStore");
   return (
     app.error ||
-    storeHomeNote(t, app) ||
+    (app.storeRule && `${storeRuleNote(t, app)} · ${app.description ?? ""}`) ||
     `${t("appcard.byAuthor", { author: ownerOf(app) })} · ${app.description ?? ""}`
   );
 }

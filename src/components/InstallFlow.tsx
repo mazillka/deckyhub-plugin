@@ -9,6 +9,10 @@ import { getDeckyBackend, installDeckyPlugin, manifestName, needsFreshInstall } 
 import { VirusScanReport } from "./VirusScanReport";
 import { RootBadge, WarningBadge } from "./AppBadges";
 import { colors } from "../styles";
+import { displayVersion } from "../version";
+
+// What a confirmation is about to install, and the GitHub repository it comes from.
+export type InstallSource = { name: string; version: string; repo: string };
 
 // Every install, update or reinstall of a third-party plugin first says
 // DeckyHub doesn't vouch for it; resolves true once the user accepts.
@@ -22,7 +26,15 @@ export function confirmPluginInstall(
     warnings = [],
     root = false,
     prerelease = false,
-  }: { note?: string; asset?: Asset; warnings?: string[]; root?: boolean; prerelease?: boolean } = {},
+    sources = [],
+  }: {
+    note?: string;
+    asset?: Asset;
+    warnings?: string[];
+    root?: boolean;
+    prerelease?: boolean;
+    sources?: InstallSource[];
+  } = {},
 ): Promise<boolean> {
   // Each block is focusable so the D-pad scrolls through all of it, like VirusScanReport.
   const block = (content: ReactNode, key?: string) => (
@@ -33,6 +45,16 @@ export function confirmPluginInstall(
   const description = (
     <Focusable flow-children="down">
       {block(<span style={{ color: colors.danger }}>{t("install.disclaimer")}</span>)}
+      {sources.map((source) =>
+        block(
+          <p style={{ overflowWrap: "anywhere" }}>
+            <strong>
+              {t("install.source", { name: source.name, version: displayVersion(source.version), repo: source.repo })}
+            </strong>
+          </p>,
+          `${source.repo} ${source.version}`,
+        ),
+      )}
       {note && block(<p>{note}</p>)}
       {asset && !asset.sha256 && block(<p style={{ color: colors.warning }}>{t("install.noHash")}</p>)}
       {warnings.filter(isAuditWarning).map((warning) =>
@@ -112,7 +134,8 @@ export function startPluginInstall(
     ]
       .filter(Boolean)
       .join("\n\n") || undefined;
-  return confirmPluginInstall(t, `${label}?`, label, { ...facts, note, asset, warnings }).then((accepted) =>
+  const sources = [{ name: appName, version: tag, repo }];
+  return confirmPluginInstall(t, `${label}?`, label, { ...facts, note, asset, warnings, sources }).then((accepted) =>
     accepted ? start() : undefined,
   );
 }

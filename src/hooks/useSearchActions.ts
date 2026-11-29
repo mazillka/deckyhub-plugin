@@ -41,7 +41,10 @@ function planInstall(t: TFunc, app: Awaited<ReturnType<typeof latestRelease>>) {
   const release = { tag: app.latestVersion, assets: app.assets };
   const action = installAction(app, release);
   const anyway = action ? null : unverifiedInstallAction(app, release);
-  if (!action && !anyway) throw new Error(t(app.identityUnverified ? "appcard.identityUnverified" : "release.noMatch"));
+  if (!action && !anyway) {
+    if (app.storeRule?.blocked) throw new Error(t("release.inStore"));
+    throw new Error(t(app.identityUnverified ? "appcard.identityUnverified" : "release.noMatch"));
+  }
   const chosen = (action ?? anyway)!;
   const label = anyway ? t("appcard.installAnyway") : installTypeLabel(t, chosen.type, plainVersion(app.latestVersion));
   const note = anyway
@@ -51,9 +54,7 @@ function planInstall(t: TFunc, app: Awaited<ReturnType<typeof latestRelease>>) {
         repo: app.repo,
         tag: displayVersion(app.latestVersion),
       })
-    : app.storeLatest
-      ? t("install.replacesStore", { version: plainVersion(app.installedVersion) })
-      : undefined;
+    : undefined;
   return { chosen, label, note };
 }
 

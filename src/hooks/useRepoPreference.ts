@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { saveRepoSettings } from "../api";
 import type { App, RepoPreference } from "../types";
+import { chooseGithub, chooseStore } from "../version";
 
 // One plugin's saved preferences as its window changes them: update channel, skipped version,
 // pinned version and trusted identity. Each change is saved and reported to the card behind the window.
@@ -21,7 +22,7 @@ export function useRepoPreference(
   const latest = app.channel === channel ? app.latestVersion : null;
   const skipped = Boolean(latest && preference.skipVersion === latest);
   const canSkip =
-    !app.storeLatest && Boolean(latest && (skipped || app.updateAvailable || initial.skipVersion === latest));
+    !app.storeRule?.blocked && Boolean(latest && (skipped || app.updateAvailable || initial.skipVersion === latest));
   const toggleSkip = () => {
     const { skipVersion: _, ...rest } = preference;
     change(skipped ? rest : { ...rest, skipVersion: latest! });
@@ -37,5 +38,22 @@ export function useRepoPreference(
     const { trustedIdentity: _, ...rest } = preference;
     change(rest);
   };
-  return { preference, channel, change, latest, skipped, canSkip, toggleSkip, pinned, togglePin, trust, stopTrusting };
+  // Where a Decky store plugin updates from. Neither choice installs anything.
+  const useGithub = () => change(chooseGithub(preference));
+  const useStore = () => change(chooseStore(preference));
+  return {
+    useGithub,
+    useStore,
+    preference,
+    channel,
+    change,
+    latest,
+    skipped,
+    canSkip,
+    toggleSkip,
+    pinned,
+    togglePin,
+    trust,
+    stopTrusting,
+  };
 }

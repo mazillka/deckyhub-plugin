@@ -46,7 +46,7 @@ export const tr: Record<MessageKey, string> = {
   "nav.settings": "Ayarlar",
 
   "view.updatesDescription": "",
-  "view.updatesEmpty": "Yüklü her şey güncel.",
+  "view.updatesEmpty": "DeckyHub'ın sunabileceği güncelleme yok.",
   "view.discoverDescription": "Decky eklentilerine göz at ve onları yazarlarının GitHub sürümlerinden yükle.",
   "discover.allPlugins": "Tüm eklentiler",
   "discover.pluginCount": "{count} eklenti",
@@ -490,11 +490,31 @@ export const tr: Record<MessageKey, string> = {
 
   "github.error": "GitHub API {status} döndürdü",
   "release.noMatch": "Uygun sürüm bulunamadı.",
-  "install.replacesStore":
-    "Bu GitHub sürümü, Decky Mağazası’ndaki bir sürümle eşleşen yüklü kopyanızın (v{version}) yerini alır.",
-  "storeHome.update": "Decky Mağazası’ndan güncelleyin: {version}",
-  "storeHome.githubNewer": "GitHub: {version}, Decky Mağazası’ndakinden yeni",
-  "storeHome.githubNewerPrerelease": "GitHub: {version} (ön sürüm), Decky Mağazası’ndakinden yeni",
+  "storeRule.managed": "Güncelleme kaynağı: Decky Store. Bu eklentiyi oradan yükleyip güncelleyin.",
+  "storeRule.newer": "{version} Decky Store’da. Oradan yükleyin.",
+  "storeRule.github":
+    "Güncelleme kaynağı: GitHub, sizin seçiminiz. DeckyHub bu eklentinin daha yeni GitHub sürümlerini sunar.",
+  "install.source": "{name} {version}, GitHub’dan: {repo}",
+  "store.offer.title": "GitHub’da Decky Store’dakinden yenisi var",
+  "store.offer.explain":
+    "Bu eklentiler Decky Store’dan güncellenir. Bir eklenti için GitHub’ı seçmediğiniz sürece DeckyHub onlar için hiçbir şey yüklemez.",
+  "store.offer.line": "Yüklü {installed} · Decky Store {store} · GitHub {github} ({repo})",
+  "store.offer.choose": "GitHub güncellemelerini seç",
+  "store.offer.toast": "{names}: DeckyHub’ın Güncellemeler sayfasında seçin. Siz seçene kadar hiçbir şey yüklenmez.",
+  "store.offer.keep": "Decky Store’da kal",
+  "store.switch.title": "{name} GitHub’dan güncellensin mi?",
+  "store.switch.now":
+    "Şu an: Decky Store’dan güncelleniyor. Yüklü sürüm {installed}; Store listesindeki en yeni sürüm {store}.",
+  "store.switch.after": "Sonra: DeckyHub github.com/{repo} sürümlerini sunar. Oradaki en yenisi: {github}.",
+  "store.switch.facts":
+    "{github}, bu eklentinin Decky Store’daki sürüm listesinde yok. DeckyHub, Store kaydını bu depoyla ada göre eşleştirdi; bu yüzden farklı derlemeler olabilirler. Rozetler ve taramalar, denetimlerin bir GitHub sürümünde bulduğu belirtileri gösterir; bir şeyleri kaçırabilirler ve sürümün güvenli olduğunu göstermezler.",
+  "store.switch.nothing":
+    "Bu hiçbir şey yüklemez: her güncelleme önce sorar. Yönet bölümünden Decky Store’a dönebilirsiniz.",
+  "store.switch.ok": "Bu eklenti için GitHub’ı kullan",
+  "store.source.back": "Yeniden Decky Store’u kullan",
+  "settings.storeNotices": "Decky Store eklentilerinin daha yeni GitHub sürümleri",
+  "settings.storeNoticesHint":
+    "Seçebilmeniz için Güncellemeler’de gösterir. Kapalıyken DeckyHub bildirmez. İki durumda da hiçbir şey yüklenmez.",
   "release.inStore": "Bu eklentiyi Decky Loader Mağazası’ndan yükleyin.",
   "scan.notReviewed":
     "DeckyHub, Decky mağazası değildir ve bu eklentileri incelemez. Temiz bir tarama yalnızca bilinen bir zararlı yazılımın bulunmadığı anlamına gelir.",
