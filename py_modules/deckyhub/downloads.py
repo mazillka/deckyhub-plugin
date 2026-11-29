@@ -7,7 +7,7 @@ import shutil
 import subprocess
 import time
 from pathlib import Path
-from urllib.error import HTTPError, URLError
+from urllib.error import HTTPError
 from urllib.parse import unquote
 from urllib.request import Request
 
@@ -213,10 +213,13 @@ class DownloadsMixin:
             job["state"] = "downloading"
             try:
                 self._download_with_urllib(job_id, asset, temp)
-            except HTTPError:
-                # GitHub answered (404, 429...): curl would only ask again and fail the same way.
+            except (HTTPError, InterruptedError):
+                # HTTPError: GitHub answered (404, 429...), curl would only ask again and fail the same way.
+                # InterruptedError (also an OSError): a cancellation, not a download failure to retry.
                 raise
-            except URLError as error:
+            except OSError as error:
+                # Covers URLError (connection never opened) and a plain socket.timeout mid-read, which
+                # urlopen does not wrap in URLError.
                 decky.logger.warning("urllib failed for %s (%s), retrying with curl", asset["url"], error)
                 self._download_with_curl(job_id, asset, temp)
             if asset.get("sha256"):

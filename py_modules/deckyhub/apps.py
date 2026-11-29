@@ -2,6 +2,7 @@
 each with the version of the matching plugin installed in Decky Loader."""
 
 import asyncio
+import hashlib
 import json
 import re
 from collections import Counter
@@ -203,7 +204,8 @@ class AppsMixin:
         listed = {app["repo"].casefold() for app in self.apps}
         return [
             {
-                "id": f"custom-{repo.replace('/', '-')}",
+                # Hashed, not a character substitution: "ab-c/def" and "ab/c-def" must not collide.
+                "id": f"custom-{hashlib.sha256(repo.casefold().encode()).hexdigest()[:16]}",
                 "name": repo,
                 "repo": repo,
                 "category": "Custom",
