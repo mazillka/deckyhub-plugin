@@ -3,6 +3,7 @@ import hashlib
 import json
 import logging
 import os
+import socket
 import sys
 import tempfile
 import types
@@ -605,6 +606,20 @@ class PluginStatusTests(unittest.TestCase):
             curl.assert_not_called()
             self.assertEqual(plugin.downloads["job"]["state"], "error")
 
+    def test_download_socket_timeout_retries_with_curl(self):
+        # A mid-read socket.timeout is a plain OSError, not URLError: urlopen does not wrap it.
+        with tempfile.TemporaryDirectory() as home:
+            plugin = Plugin()
+            plugin.downloads = {"job": {"received": 0, "total": 0, "state": "queued"}}
+            plugin.cancelled = set()
+            with (
+                patch.object(plugin, "_download_with_urllib", side_effect=socket.timeout("timed out")),
+                patch.object(plugin, "_download_with_curl") as curl,
+            ):
+                plugin._download("job", {"url": "https://example.com/a.zip"}, Path(home) / "a.zip")
+
+            curl.assert_called_once()
+
     def test_downloads_refuse_redirects_off_https(self):
         handler = net.HttpsOnlyRedirects()
         request = Request("https://github.com/owner/repo/releases/download/v1/a.zip")
@@ -675,6 +690,15 @@ class PluginStatusTests(unittest.TestCase):
             self.assertTrue(result["added"])
             self.assertEqual(plugin._custom_apps()[0]["repo"], "owner/repository")
             self.assertEqual(plugin._load_settings()["customRepos"], ["owner/repository"])
+
+    def test_custom_repos_with_hyphen_shuffled_names_get_different_ids(self):
+        plugin = Plugin()
+        plugin.settings = {"customRepos": ["ab-c/def", "ab/c-def"]}
+        plugin.apps = []
+
+        ids = {app["id"] for app in plugin._custom_apps()}
+
+        self.assertEqual(len(ids), 2)
 
     def test_get_apps_includes_default_and_custom_repositories(self):
         with tempfile.TemporaryDirectory() as home:
