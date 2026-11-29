@@ -46,7 +46,7 @@ export const tr: Record<MessageKey, string> = {
   "nav.settings": "Ayarlar",
 
   "view.updatesDescription": "",
-  "view.updatesEmpty": "Yüklü her şey güncel.",
+  "view.updatesEmpty": "DeckyHub'ın sunabileceği güncelleme yok.",
   "view.discoverDescription": "Decky eklentilerine göz at ve onları yazarlarının GitHub sürümlerinden yükle.",
   "discover.allPlugins": "Tüm eklentiler",
   "discover.pluginCount": "{count} eklenti",

@@ -47,7 +47,7 @@ export const pl: Record<MessageKey, string> = {
   "nav.settings": "Ustawienia",
 
   "view.updatesDescription": "",
-  "view.updatesEmpty": "Wszystko, co zainstalowane, jest aktualne.",
+  "view.updatesEmpty": "DeckyHub nie ma aktualizacji do zaproponowania.",
   "view.discoverDescription": "Przeglądaj wtyczki Decky i instaluj je z wydań autorów na GitHubie.",
   "discover.allPlugins": "Wszystkie wtyczki",
   "discover.pluginCount": "Wtyczki: {count}",

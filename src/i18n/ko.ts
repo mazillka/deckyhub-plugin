@@ -46,7 +46,7 @@ export const ko: Record<MessageKey, string> = {
   "nav.settings": "설정",
 
   "view.updatesDescription": "",
-  "view.updatesEmpty": "설치된 항목이 모두 최신 상태입니다.",
+  "view.updatesEmpty": "DeckyHub에서 제안할 업데이트가 없습니다.",
   "view.discoverDescription": "Decky 플러그인을 둘러보고 제작자의 GitHub 릴리스에서 바로 설치하세요.",
   "discover.allPlugins": "모든 플러그인",
   "discover.pluginCount": "플러그인 {count}개",

@@ -46,7 +46,7 @@ export const en = {
   "nav.settings": "Settings",
 
   "view.updatesDescription": "",
-  "view.updatesEmpty": "Everything installed is up to date.",
+  "view.updatesEmpty": "DeckyHub has no updates to offer.",
   "view.discoverDescription": "Browse Decky plugins and install them from their authors' GitHub releases.",
   "discover.allPlugins": "All plugins",
   "discover.pluginCount": "{count} plugins",

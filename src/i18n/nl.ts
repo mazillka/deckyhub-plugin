@@ -47,7 +47,7 @@ export const nl: Record<MessageKey, string> = {
   "nav.settings": "Instellingen",
 
   "view.updatesDescription": "",
-  "view.updatesEmpty": "Alles wat geïnstalleerd is, is up-to-date.",
+  "view.updatesEmpty": "DeckyHub heeft geen updates om aan te bieden.",
   "view.discoverDescription": "Blader door Decky-plugins en installeer ze vanuit de GitHub-releases van hun makers.",
   "discover.allPlugins": "Alle plugins",
   "discover.pluginCount": "{count} plugins",

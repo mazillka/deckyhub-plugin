@@ -46,7 +46,7 @@ export const ja: Record<MessageKey, string> = {
   "nav.settings": "設定",
 
   "view.updatesDescription": "",
-  "view.updatesEmpty": "すべて最新の状態です。",
+  "view.updatesEmpty": "DeckyHub から提案できるアップデートはありません。",
   "view.discoverDescription": "Deckyプラグインを見つけて、作者のGitHubリリースからインストールします。",
   "discover.allPlugins": "すべてのプラグイン",
   "discover.pluginCount": "{count}個のプラグイン",

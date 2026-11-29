@@ -4490,7 +4490,7 @@ test("Updates counts its plugins and Discover lists them first", async ({ page }
 test("The Updates page offers Discover when everything is up to date", async ({ page }) => {
   await page.goto("/?preview=/deckyhub/updates&bridge=http://127.0.0.1:8643");
   const app = mock(page);
-  await expect(app.getByRole("heading", { name: "Everything installed is up to date." })).toBeVisible();
+  await expect(app.getByRole("heading", { name: "DeckyHub has no updates to offer." })).toBeVisible();
   await app.getByRole("button", { name: "Discover", exact: true }).click();
   await expect(app.getByRole("heading", { name: "Discover", exact: true })).toBeVisible();
 });
@@ -4517,7 +4517,7 @@ test("Experimental V2 lists plugins beside the focused one's facts, under one ta
     await expect(app.getByRole("button", { name: "Manage", exact: true })).toBeVisible();
     // Nothing installed has an update, so Updates says so and points back to Discover.
     await app.getByRole("button", { name: "Updates", exact: true }).click();
-    await expect(app.getByRole("heading", { name: "Everything installed is up to date." })).toBeVisible({
+    await expect(app.getByRole("heading", { name: "DeckyHub has no updates to offer." })).toBeVisible({
       timeout: 30_000,
     });
     await app.getByRole("button", { name: "Discover", exact: true }).last().click();
@@ -5384,6 +5384,7 @@ test("Updates offers a Decky store plugin's newer GitHub release as a choice, no
     const offers = app.locator(".deckyhub-store-offers");
     await expect(offers).toContainText("Newer on GitHub than in the Decky Store");
     await expect(offers).toContainText(repo);
+    await expect(app.getByRole("heading", { name: "DeckyHub has no updates to offer." })).toBeVisible();
     await expect(app.getByRole("button", { name: /^Update to/ })).toHaveCount(0);
     await offers.getByRole("button", { name: "Choose GitHub updates" }).click();
     const modal = app.locator(".steam-modal");

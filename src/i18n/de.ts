@@ -47,7 +47,7 @@ export const de: Record<MessageKey, string> = {
   "nav.settings": "Einstellungen",
 
   "view.updatesDescription": "",
-  "view.updatesEmpty": "Alles Installierte ist aktuell.",
+  "view.updatesEmpty": "DeckyHub hat keine Updates anzubieten.",
   "view.discoverDescription":
     "Decky-Plugins durchsuchen und direkt aus den GitHub-Releases ihrer Autoren installieren.",
   "discover.allPlugins": "Alle Plugins",

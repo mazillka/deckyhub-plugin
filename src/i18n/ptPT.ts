@@ -47,7 +47,7 @@ export const ptPT: Record<MessageKey, string> = {
   "nav.settings": "Definições",
 
   "view.updatesDescription": "",
-  "view.updatesEmpty": "Tudo o que está instalado está atualizado.",
+  "view.updatesEmpty": "O DeckyHub não tem atualizações para disponibilizar.",
   "view.discoverDescription":
     "Explore plugins do Decky e instale-os diretamente das versões no GitHub dos seus autores.",
   "discover.allPlugins": "Todos os plugins",

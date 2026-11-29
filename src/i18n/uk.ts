@@ -47,7 +47,7 @@ export const uk: Record<MessageKey, string> = {
   "nav.settings": "Налаштування",
 
   "view.updatesDescription": "",
-  "view.updatesEmpty": "Усе встановлене оновлено.",
+  "view.updatesEmpty": "У DeckyHub немає оновлень, які можна запропонувати.",
   "view.discoverDescription": "Плагіни Decky: встановлюйте їх просто з GitHub-релізів авторів.",
   "discover.allPlugins": "Усі плагіни",
   "discover.pluginCount": "Плагінів: {count}",

@@ -45,7 +45,7 @@ export const zh: Record<MessageKey, string> = {
   "nav.settings": "设置",
 
   "view.updatesDescription": "",
-  "view.updatesEmpty": "所有已安装项目均为最新版本。",
+  "view.updatesEmpty": "DeckyHub 没有可提供的更新。",
   "view.discoverDescription": "浏览 Decky 插件，并从作者的 GitHub 发行版安装。",
   "discover.allPlugins": "全部插件",
   "discover.pluginCount": "{count} 个插件",
