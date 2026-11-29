@@ -19,6 +19,9 @@ export type App = {
   knownIssues?: { title: string; url: string }[];
   // From the registry: its author distributes it through the Decky store, so no GitHub download is offered.
   store?: boolean;
+  // From the registry's `store` with `githubUpdates`: the Decky store is the default source, and the user may choose
+  // GitHub.
+  storeListed?: boolean;
   asset: { include: string[]; exclude: string[] };
   installedVersion?: string | null;
   detect?: { type: string; names?: string[] };

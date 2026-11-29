@@ -92,6 +92,17 @@ test("the Decky store is the source of its plugins until the user picks GitHub f
   assert.equal(storeAllows({ installedVersion: "1.0.0" }, { tag: "0.9.0" }), true);
 });
 
+test("a registry's store listing makes the store the source even with no version list", () => {
+  assert.deepEqual(storeRule(undefined, "1.0.0", false, undefined, true), { blocked: true, latest: "", newer: false });
+  // Nothing to compare a GitHub release with, so none is offered.
+  const releases = [{ tag: "2.0.0", prerelease: false }];
+  assert.equal(
+    githubOffer(storeRule(undefined, "1.0.0", false, undefined, true), "1.0.0", releases, "stable"),
+    undefined,
+  );
+  assert.equal(storeRule(undefined, "1.0.0", false, "github", true)?.blocked, false);
+});
+
 test("GitHub is offered only above the store and the installed copy, and pre-releases only on a chosen channel", () => {
   const rule = storeRule(["0.2.1"], "0.2.1");
   const rc = [{ tag: "0.2.2-rc.1", prerelease: true }];

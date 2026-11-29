@@ -176,6 +176,25 @@ class PluginStatusTests(unittest.TestCase):
                 "3.2.1",
             )
 
+    def test_github_updates_turns_a_store_only_entry_into_a_store_listed_one(self):
+        entry = {
+            "id": "listed",
+            "name": "Listed",
+            "repo": "publisher/listed",
+            "category": "Utilities",
+            "asset": {"include": [], "exclude": []},
+            "store": True,
+        }
+        parse = lambda app: registry.parse_registry({"schemaVersion": 1, "apps": [app]})[0]
+        listed = parse({**entry, "githubUpdates": True})
+        self.assertNotIn("store", listed)
+        self.assertIs(listed["storeListed"], True)
+        # Without it, or with anything but true, `store` keeps meaning store only, as older registries wrote it.
+        for value in ({}, {"githubUpdates": False}, {"githubUpdates": "yes"}):
+            only = parse({**entry, **value})
+            self.assertIs(only["store"], True)
+            self.assertNotIn("storeListed", only)
+
     def test_get_apps_preserves_store_only_metadata_for_an_unverified_install(self):
         payload = {
             "schemaVersion": 1,

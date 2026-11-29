@@ -99,8 +99,9 @@ export function installedRelease<T extends { tag: string; pluginVersion?: string
 export const inChannel = (release: { prerelease: boolean }, channel: "stable" | "prerelease") =>
   channel === "prerelease" || !release.prerelease;
 
-// A plugin the stable Decky store lists (versions: stats.json's store.versions) updates from the store: blocked, so
-// DeckyHub installs nothing for it. Only the user's own choice of GitHub for that plugin lifts it (source), for an
+// A plugin the stable Decky store lists (versions: stats.json's store.versions, or the registry entry says so:
+// listed) updates from the store: blocked, so DeckyHub installs nothing for it. Without versions latest is "" and no
+// GitHub release is offered, as none can be compared with the store's. Only the user's own choice of GitHub for that plugin lifts it (source), for an
 // installed copy DeckyHub can verify, forward only (storeAllows). latest: the store's newest; newer: it is above the
 // installed one.
 export type StoreRule = { blocked: boolean; latest: string; newer: boolean };
@@ -110,10 +111,11 @@ export function storeRule(
   installed: string | null | undefined,
   unverified?: boolean,
   source?: string,
+  listed?: boolean,
 ): StoreRule | undefined {
-  const listed = Array.isArray(versions) ? versions.filter((v): v is string => typeof v === "string") : [];
-  if (!listed.length) return undefined;
-  const latest = listed.reduce((a, b) => (compareVersions(b, a) === 1 ? b : a));
+  const known = Array.isArray(versions) ? versions.filter((v): v is string => typeof v === "string") : [];
+  if (!known.length && !listed) return undefined;
+  const latest = known.length ? known.reduce((a, b) => (compareVersions(b, a) === 1 ? b : a)) : "";
   return {
     blocked: !(source === "github" && installed && !unverified),
     latest,

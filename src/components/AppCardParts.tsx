@@ -24,7 +24,7 @@ export const cardTitleStyle = {
 
 // The newest release's version; no release and no error yet means its GitHub check is still running.
 export function latestVersionText(t: TFunc, app: App) {
-  if (app.storeRule?.blocked) return displayVersion(app.storeRule.latest);
+  if (app.storeRule?.blocked) return displayVersion(app.storeRule.latest) || "—";
   if (app.store || (!app.latestVersion && app.error)) return "—";
   return app.latestVersion ? displayVersion(app.latestVersion) : t("settings.checkingUpdate");
 }
