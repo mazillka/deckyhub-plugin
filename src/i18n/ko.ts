@@ -46,7 +46,7 @@ export const ko: Record<MessageKey, string> = {
   "nav.settings": "설정",
 
   "view.updatesDescription": "",
-  "view.updatesEmpty": "설치된 항목이 모두 최신 상태입니다.",
+  "view.updatesEmpty": "DeckyHub에서 제안할 업데이트가 없습니다.",
   "view.discoverDescription": "Decky 플러그인을 둘러보고 제작자의 GitHub 릴리스에서 바로 설치하세요.",
   "discover.allPlugins": "모든 플러그인",
   "discover.pluginCount": "플러그인 {count}개",
@@ -143,6 +143,28 @@ export const ko: Record<MessageKey, string> = {
   "appcard.aiHint":
     "저장소에 AI 코딩 도우미용 지침이 있거나 README에 AI로 만들었다고 적혀 있어 AI의 도움으로 개발되었을 가능성이 높습니다. 품질이나 안전성에 대해서는 아무것도 알려 주지 않으며, 배지가 없다고 AI를 쓰지 않았다는 뜻은 아닙니다.",
   "appcard.aiFiles": "AI의 도움으로 개발되었을 가능성이 높음 ({files})",
+  "appcard.newProject": "새 프로젝트",
+  "appcard.newProjectHint":
+    "이 플러그인의 GitHub 저장소는 만들어진 지 30일이 지나지 않았습니다. 품질이나 안전성에 관한 정보는 아닙니다.",
+  "appcard.selfUpdate": "자체 업데이트 징후",
+  "appcard.selfUpdate.ownHint":
+    "확인 과정에서 이 플러그인이 Decky Loader 설치 프로그램 없이 자신의 코드를 내려받아 교체할 수 있다는 징후를 소스 코드에서 찾았습니다. 실제 동작을 증명하지는 않으며, 그런 코드를 놓칠 수도 있습니다. 검사와 경고는 확인한 릴리스에만 해당합니다.",
+  "appcard.selfUpdate.ownRootHint":
+    "확인 과정에서 이 플러그인이 Decky Loader 설치 프로그램 없이 자신의 코드를 내려받아 교체할 수 있다는 징후를 소스 코드에서 찾았고, root 실행을 요청합니다. 이렇게 내려받은 코드는 기기에서 무엇이든 할 수 있습니다. 실제 동작을 증명하지는 않으며, 그런 코드를 놓칠 수도 있습니다.",
+  "appcard.selfUpdate.deckyHint":
+    "확인 과정에서 이 플러그인이 자신의 새 릴리스를 Decky Loader 설치 프로그램에 넘길 수 있다는 징후를 소스 코드에서 찾았습니다. 실제 동작을 증명하지는 않으며, 그런 코드를 놓칠 수도 있습니다. 검사와 경고는 확인한 릴리스에만 해당합니다.",
+  "appcard.selfUpdate.legend":
+    "플러그인 소스를 확인한 결과 스스로 업데이트할 수 있다는 징후가 있어, 나중에는 확인한 것과 다른 코드가 실행될 수 있습니다. 어떤 징후가 어디에 있는지는 관리에서 볼 수 있습니다. 배지가 없다고 할 수 없다는 뜻은 아닙니다.",
+  "appcard.selfUpdate.where": "자체 업데이트 확인이 일치한 위치(저장소 기본 브랜치): {where}",
+  "appcard.deprecated": "지원 중단",
+  "appcard.deprecated.archivedHint": "GitHub에서 저장소가 보관 처리되어 변경이 이루어지지 않습니다.",
+  "appcard.deprecated.authorHint": "작성자가 지원 중단되었거나 더 이상 관리하지 않는다고 밝혔습니다.",
+  "appcard.deprecated.registryHint":
+    "DeckyHub 레지스트리 관리자가 지원 중단으로 표시했습니다. 작성자의 발표는 아닙니다.",
+  "appcard.deprecated.legend":
+    "저장소가 보관 처리되었거나, 작성자가 지원 중단이라고 밝혔거나, DeckyHub 레지스트리 관리자가 표시한 것입니다. 어느 경우인지와 확인할 곳은 관리에 나옵니다. 안전성과는 무관하며, 배지가 없다고 해서 관리 중이라는 뜻은 아닙니다.",
+  "appcard.deprecated.where": "확인: {url}",
+  "appcard.deprecated.replacedBy": "안내된 대체 플러그인: {repo}",
   "appcard.rust": "Rust",
   "appcard.rustHint":
     "저장소에 Rust 코드가 있어 플러그인의 일부가 Rust로 작성되었습니다. 품질이나 안전성과는 무관합니다.",
@@ -156,7 +178,8 @@ export const ko: Record<MessageKey, string> = {
   "appcard.scan.partial.hint": "바이러스 검사가 설치할 릴리스 전체를 확인하지 못했습니다. 이유는 관리에 있습니다.",
   "risk.title": "검사에서 확인된 내용",
   "risk.intro": "감사와 바이러스 검사에서 나온 사실입니다. 설치 여부는 직접 결정하세요.",
-  "risk.none": "감사 경고나 검사 결과가 없습니다. 안전하다는 뜻은 아닙니다. 이 플러그인들은 아무도 검토하지 않습니다.",
+  "risk.none":
+    "감사 경고나 검사 결과가 없습니다. 안전하다는 뜻은 아닙니다. DeckyHub는 이 플러그인들을 검토하지 않습니다.",
   "appcard.badgesNotice": "플러그인 배지의 의미",
   "appcard.noReleaseInYear": "1년 넘게 릴리스 없음",
   "appcard.prereleaseOnly": "시험판만 있음",
@@ -171,17 +194,19 @@ export const ko: Record<MessageKey, string> = {
     "경고는 설치할 릴리스에 대한 Decky Extended Plugins의 자동 감사 결과입니다. sudo, mount, systemctl 같은 일반적인 항목은 표시하지 않습니다. 경고가 위험의 증거는 아니며, 경고가 없다고 안전한 것도 아닙니다.",
   "appcard.auditLink": "Decky Extended Plugins 감사 열기",
   "appcard.warning.blocked": "감사에서 차단됨",
-  "appcard.warning.blocked.hint": "감사에서 악성코드나 손상된 압축 파일이 발견되었습니다. 설치를 권장하지 않습니다.",
+  "appcard.warning.blocked.hint":
+    "감사에서 이 릴리스를 차단했습니다. 예를 들어 악성코드가 의심되거나 압축 파일이 손상된 경우입니다.",
   "appcard.warning.private-data": "개인 데이터 읽기",
-  "appcard.warning.private-data.hint": "Steam 로그인 데이터, SSH 키 또는 환경 변수의 비밀 정보를 읽습니다.",
+  "appcard.warning.private-data.hint":
+    "감사에서 Steam 로그인 데이터, SSH 키 또는 환경 변수의 비밀 정보에 접근할 수 있는 코드가 발견되었습니다.",
   "appcard.warning.persistence": "시스템 시작 변경",
   "appcard.warning.persistence.hint":
-    "셸 프로필 수정, 라이브러리 사전 로드, 커널 모듈 로드, 장치 규칙 추가를 하며 Decky 밖에서도 계속 작동합니다.",
+    "감사에서 셸 프로필, 사전 로드되는 라이브러리, 커널 모듈 또는 장치 규칙을 변경할 수 있는 코드가 발견되었습니다. 이러한 변경은 Decky 밖에서도 계속 적용될 수 있습니다.",
   "appcard.warning.not-in-source": "매우 높은 위험: 다운로드에 GitHub에 없는 코드가 포함되어 있습니다",
   "appcard.warning.not-in-source.hint":
     "다운로드한 릴리스에는 공개된 소스 코드와 대조할 수 없는 코드가 포함되어 있습니다. 악성 변경 사항이 숨겨져 있을 수 있습니다. 설치 전에 릴리스를 검토하세요. 불일치가 악성코드를 증명하지는 않습니다.",
   "appcard.warning.obfuscated": "숨겨진 코드",
-  "appcard.warning.obfuscated.hint": "읽기 어려운 인코딩되거나 압축된 코드가 있습니다.",
+  "appcard.warning.obfuscated.hint": "감사에서 읽기 어려운 인코딩 또는 패킹된 코드가 발견되었습니다.",
   "audit.scope": "제한된 패턴을 검사합니다. 발견 사항은 검토가 필요하며 안전을 증명하지 못합니다.",
   "audit.sourceScope": "차이는 생성된 파일일 수 있으며 검토가 필요합니다.",
   "audit.sourceTag": "소스 태그",
@@ -209,11 +234,12 @@ export const ko: Record<MessageKey, string> = {
   "audit.rootUnknown": "root 요청 여부를 알 수 없음",
   "audit.more": "추가 발견: {count}개",
   "appcard.warning.no-tls-check": "HTTPS 검사 건너뜀",
-  "appcard.warning.no-tls-check.hint": "인증서 검사를 끄므로 다운로드한 내용이 변조될 수 있습니다.",
+  "appcard.warning.no-tls-check.hint":
+    "감사에서 인증서 검사를 끄는 코드가 발견되었습니다. 그 코드가 다운로드하는 내용은 변조될 수 있습니다.",
   "appcard.warning.runs-downloads": "다운로드한 스크립트 실행",
-  "appcard.warning.runs-downloads.hint": "스크립트를 다운로드해 바로 실행합니다.",
+  "appcard.warning.runs-downloads.hint": "감사에서 스크립트를 다운로드해 바로 실행하는 코드가 발견되었습니다.",
   "appcard.warning.vulnerable": "알려진 취약점",
-  "appcard.warning.vulnerable.hint": "보안 결함이 공개된 라이브러리를 포함합니다.",
+  "appcard.warning.vulnerable.hint": "감사에서 보안 결함이 공개된 번들 라이브러리가 발견되었습니다.",
   "appcard.updated": "업데이트: {when}",
   "appcard.update": "업데이트",
   "appcard.uninstall": "제거",
@@ -403,6 +429,20 @@ export const ko: Record<MessageKey, string> = {
   "settings.restoreDescription":
     "현재 설정을 {date}의 백업으로 바꿉니다. 현재 설정은 먼저 백업됩니다. 이후 플러그인을 다시 불러오거나 재시작해야 적용됩니다.",
   "settings.restored": "{name}의 설정을 복원했습니다",
+  "health.title": "플러그인 저장 공간 및 로그",
+  "health.note":
+    "설치된 각 플러그인이 Decky가 마련한 폴더에서 차지하는 공간입니다. 플러그인이 다른 곳에 저장한 파일은 포함되지 않습니다.",
+  "health.measure": "측정",
+  "health.measuring": "측정 중…",
+  "health.unknown": "알 수 없음",
+  "health.atLeast": "최소 {size}",
+  "health.area.plugins": "프로그램",
+  "health.area.settings": "설정",
+  "health.area.data": "데이터",
+  "health.area.logs": "로그",
+  "health.logsUnknown": "로그 시간을 읽을 수 없습니다.",
+  "health.logsChanged": "로그 마지막 변경: {when}",
+  "health.noLogs": "로그 파일이 없습니다.",
   "settings.leftovers": "남은 플러그인 파일",
   "settings.leftoversNote":
     "더 이상 설치되지 않은 플러그인을 위해 Decky가 보관 중인 폴더입니다. 삭제할 항목을 고르세요. 플러그인 설정은 먼저 백업됩니다.",
@@ -456,9 +496,35 @@ export const ko: Record<MessageKey, string> = {
 
   "github.error": "GitHub API가 {status}을(를) 반환했습니다",
   "release.noMatch": "일치하는 릴리스가 없습니다.",
+  "storeRule.managed": "업데이트 출처: Decky Store. 이 플러그인은 그곳에서 설치하고 업데이트하세요.",
+  "storeRule.newer": "{version}이(가) Decky Store에 있습니다. 그곳에서 설치하세요.",
+  "storeRule.github":
+    "업데이트 출처: GitHub(직접 선택). DeckyHub가 이 플러그인의 더 새로운 GitHub 릴리스를 안내합니다.",
+  "install.source": "{name} {version}, GitHub에서: {repo}",
+  "store.offer.title": "Decky Store보다 GitHub에 더 새로운 버전이 있음",
+  "store.offer.explain":
+    "이 플러그인들은 Decky Store에서 업데이트됩니다. 플러그인에 GitHub를 선택하지 않는 한 DeckyHub는 아무것도 설치하지 않습니다.",
+  "store.offer.line": "설치됨 {installed} · Decky Store {store} · GitHub {github} ({repo})",
+  "store.offer.choose": "GitHub 업데이트 선택",
+  "store.offer.toast":
+    "{names}: DeckyHub의 업데이트 페이지에서 선택하세요. 선택하기 전에는 아무것도 설치되지 않습니다.",
+  "store.offer.keep": "Decky Store 유지",
+  "store.switch.title": "{name}을(를) GitHub에서 업데이트할까요?",
+  "store.switch.now":
+    "현재: Decky Store에서 업데이트됩니다. 설치된 버전은 {installed}, Store 목록의 최신 버전은 {store}입니다.",
+  "store.switch.after": "변경 후: DeckyHub가 github.com/{repo}의 릴리스를 안내합니다. 그곳의 최신 버전: {github}.",
+  "store.switch.facts":
+    "{github}은(는) Decky Store의 이 플러그인 버전 목록에 없습니다. DeckyHub는 이름으로 Store 항목과 이 저장소를 연결했으므로 서로 다른 빌드일 수 있습니다. 배지와 검사는 GitHub 릴리스에서 확인 과정이 찾은 징후를 보여 줍니다. 놓치는 것이 있을 수 있으며 안전하다는 뜻은 아닙니다.",
+  "store.switch.nothing":
+    "이 선택으로는 아무것도 설치되지 않습니다. 업데이트할 때마다 먼저 묻습니다. 관리에서 Decky Store로 되돌릴 수 있습니다.",
+  "store.switch.ok": "이 플러그인에 GitHub 사용",
+  "store.source.back": "Decky Store 다시 사용",
+  "settings.storeNotices": "Decky Store 플러그인의 더 새로운 GitHub 릴리스",
+  "settings.storeNoticesHint":
+    "선택할 수 있도록 업데이트에 표시합니다. 끄면 DeckyHub가 알리지 않습니다. 어느 쪽이든 아무것도 설치되지 않습니다.",
   "release.inStore": "이 플러그인은 Decky Loader 스토어에서 설치하세요.",
   "scan.notReviewed":
-    "DeckyHub는 Decky 스토어가 아니며 이 플러그인들을 검토하는 사람은 없습니다. 검사 결과가 깨끗하다는 것은 알려진 악성코드가 없다는 뜻일 뿐입니다.",
+    "DeckyHub는 Decky 스토어가 아니며 이 플러그인들을 검토하지 않습니다. 검사 결과가 깨끗하다는 것은 알려진 악성코드가 없다는 뜻일 뿐입니다.",
   "release.noChecksum": "SHA-256 체크섬이 있는 DeckyHub 릴리스 ZIP을 찾지 못했습니다.",
   "error.loaderUnavailable": "지금은 Decky Loader를 사용할 수 없습니다.",
   "toast.updatesAvailable": "업데이트 {count}개 있음",
@@ -476,12 +542,31 @@ export const ko: Record<MessageKey, string> = {
   "repos.nothingToImport": "가져올 새 저장소가 없습니다.",
   "repos.packs": "플러그인 팩",
   "repos.packsNote":
-    "팩은 플러그인 목록이 담긴 작은 파일입니다. 내 팩을 공유하거나 다른 기기를 설정하려고 가져올 수 있습니다. DeckyHub는 없는 것을 설치하도록 제안하며, 설치할 때마다 여전히 확인을 요청합니다.",
+    "팩은 플러그인과 그 버전을 담은 작은 파일입니다. 공유하거나, 가져와서 구성을 복원하세요. 설치할 항목은 직접 고르며, 모든 설치는 여전히 확인을 거칩니다.",
   "repos.packExport": "내 플러그인을 팩으로 내보내기",
   "repos.packImport": "팩 가져오기",
   "repos.packExported": "플러그인 {count}개를 {path}에 저장했습니다",
   "repos.packEmpty": "DeckyHub가 식별할 수 있는 설치된 플러그인이 아직 없습니다.",
+  "repos.packManual": "직접 다시 설치하도록 이름만 저장한 항목: {count}개.",
   "pending.nothing": "그 팩의 내용은 모두 이미 설치되어 있습니다.",
+  "restore.title": "플러그인 복원",
+  "restore.description": "설치할 항목을 선택하세요. 설치하기 전에 Decky Loader가 확인을 요청합니다.",
+  "restore.loading": "플러그인 목록을 읽는 중…",
+  "restore.unlisted": "DeckyHub에서 이 플러그인을 표시할 수 없습니다.",
+  "restore.saved": "팩의 버전: {version}",
+  "restore.installed": "설치됨: {version}",
+  "restore.missing": "설치되지 않음",
+  "restore.nothingToDo": "변경할 것이 없습니다.",
+  "restore.unverified": "설치되어 있지만 DeckyHub가 같은 플러그인인지 확인할 수 없어 여기에서는 변경하지 않습니다.",
+  "restore.savedUnavailable": "DeckyHub가 볼 수 있는 릴리스 중에서 {version} 버전을 찾을 수 없습니다.",
+  "restore.wasOff": "팩을 저장할 때 꺼져 있었습니다. 복원해도 끄지 않습니다.",
+  "restore.noAudit": "이 버전의 감사 데이터가 없습니다.",
+  "restore.version": "설치할 버전",
+  "restore.savedLabel": "팩의 버전",
+  "restore.include": "{name} {version} 설치",
+  "restore.manageOnly": "이 버전은 해당 플러그인의 관리 창에서만 변경할 수 있습니다.",
+  "restore.byHand": "직접 다시 설치",
+  "restore.byHandNote": "팩을 저장할 때 DeckyHub가 이 항목들을 저장소와 연결하지 못했습니다.",
   "notice.more": "자세히",
   "notice.less": "접기",
   "filter.filters": "필터",
@@ -500,7 +585,7 @@ export const ko: Record<MessageKey, string> = {
   "welcome.body":
     "Decky 플러그인을 제작자의 GitHub 릴리스에서 바로 설치하고 업데이트하세요. 둘러보기에서 살펴보고, 검색으로 더 찾고, 업데이트에서 최신 상태로 유지하세요.",
   "welcome.safety":
-    "이 플러그인들은 DeckyHub를 포함해 누구도 검토하지 않습니다. 바이러스 검사는 알려진 악성 코드만 잡아내므로, 검사 결과가 깨끗해도 플러그인이 안전하다는 뜻은 아닙니다. 신뢰하는 제작자의 플러그인만 설치하세요. DeckyHub는 설치 전에 항상 확인합니다.",
+    "DeckyHub는 이 플러그인들을 검토하지 않습니다. 바이러스 검사는 알려진 악성 코드만 잡아내므로, 검사 결과가 깨끗해도 플러그인이 안전하다는 뜻은 아닙니다. 신뢰하는 제작자의 플러그인만 설치하세요. DeckyHub는 설치 전에 항상 확인합니다.",
   "welcome.gotIt": "확인",
   "settings.tabGeneral": "일반",
   "settings.tabDownloads": "다운로드",

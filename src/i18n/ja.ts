@@ -46,7 +46,7 @@ export const ja: Record<MessageKey, string> = {
   "nav.settings": "設定",
 
   "view.updatesDescription": "",
-  "view.updatesEmpty": "すべて最新の状態です。",
+  "view.updatesEmpty": "DeckyHub から提案できるアップデートはありません。",
   "view.discoverDescription": "Deckyプラグインを見つけて、作者のGitHubリリースからインストールします。",
   "discover.allPlugins": "すべてのプラグイン",
   "discover.pluginCount": "{count}個のプラグイン",
@@ -146,6 +146,27 @@ export const ja: Record<MessageKey, string> = {
   "appcard.aiHint":
     "リポジトリに AI コーディングアシスタント向けの指示があるか、README に AI で作られたと書かれているため、AI の助けを借りて開発された可能性が高いです。品質や安全性については何も示しません。また、バッジがなくても AI が使われていないとは限りません。",
   "appcard.aiFiles": "AI の助けを借りて開発された可能性が高い ({files})",
+  "appcard.newProject": "新しいプロジェクト",
+  "appcard.newProjectHint":
+    "このプラグインの GitHub リポジトリは作成から 30 日未満です。品質や安全性を示すものではありません。",
+  "appcard.selfUpdate": "自己更新の兆候",
+  "appcard.selfUpdate.ownHint":
+    "チェックにより、プラグインが Decky Loader のインストーラーを使わずに自分のコードをダウンロードして置き換えられる兆候がソースコードで見つかりました。実際の動作を証明するものではなく、チェックがそのようなコードを見落とすこともあります。スキャンと警告は、確認したリリースだけが対象です。",
+  "appcard.selfUpdate.ownRootHint":
+    "チェックにより、プラグインが Decky Loader のインストーラーを使わずに自分のコードを置き換えられる兆候がソースコードで見つかりました。また root での実行を求めています。この方法でダウンロードされたコードは端末で何でもできる可能性があります。実際の動作を証明するものではなく、チェックが見落とすこともあります。",
+  "appcard.selfUpdate.deckyHint":
+    "チェックにより、プラグインが自分の新しいリリースを Decky Loader のインストーラーに渡せる兆候がソースコードで見つかりました。実際の動作を証明するものではなく、チェックがそのようなコードを見落とすこともあります。スキャンと警告は、確認したリリースだけが対象です。",
+  "appcard.selfUpdate.legend":
+    "プラグインのソースのチェックで、自分を更新できる兆候が見つかりました。後で実行されるコードが確認したものと異なる可能性があります。内容と場所は「管理」で確認できます。バッジがなくても、できないとは限りません。",
+  "appcard.selfUpdate.where": "自己更新チェックが一致した場所（リポジトリの既定ブランチ）: {where}",
+  "appcard.deprecated": "非推奨",
+  "appcard.deprecated.archivedHint": "GitHub でリポジトリがアーカイブされているため、変更は加えられません。",
+  "appcard.deprecated.authorHint": "作者が、非推奨またはメンテナンス終了だと述べています。",
+  "appcard.deprecated.registryHint": "DeckyHub レジストリの管理者が非推奨と指定しました。作者の発言ではありません。",
+  "appcard.deprecated.legend":
+    "リポジトリがアーカイブされているか、作者が非推奨と述べているか、DeckyHub レジストリの管理者が指定したものです。どれに当たるかと確認先は「管理」に表示されます。安全性を示すものではありません。バッジがなくてもメンテナンスされているとは限りません。",
+  "appcard.deprecated.where": "確認先: {url}",
+  "appcard.deprecated.replacedBy": "示されている後継: {repo}",
   "appcard.rust": "Rust",
   "appcard.rustHint":
     "リポジトリに Rust のコードがあり、プラグインの一部は Rust で書かれています。品質や安全性については何も示しません。",
@@ -161,7 +182,7 @@ export const ja: Record<MessageKey, string> = {
   "risk.title": "チェックで分かったこと",
   "risk.intro": "監査とウイルススキャンの事実です。インストールするかどうかはあなたが決めます。",
   "risk.none":
-    "監査の警告もスキャンの検出もありません。安全という意味ではありません。これらのプラグインは誰もレビューしていません。",
+    "監査の警告もスキャンの検出もありません。安全という意味ではありません。DeckyHub はこれらのプラグインをレビューしていません。",
   "appcard.badgesNotice": "プラグインのバッジの意味",
   "appcard.noReleaseInYear": "1 年以上リリースなし",
   "appcard.prereleaseOnly": "プレリリースのみ",
@@ -177,17 +198,18 @@ export const ja: Record<MessageKey, string> = {
   "appcard.auditLink": "Decky Extended Plugins の監査を開く",
   "appcard.warning.blocked": "監査でブロック",
   "appcard.warning.blocked.hint":
-    "監査でマルウェアや壊れたアーカイブが見つかりました。インストールはおすすめしません。",
+    "監査はこのリリースをブロックしました。たとえば、マルウェアの疑いや壊れたアーカイブが理由です。",
   "appcard.warning.private-data": "個人データを読み取る",
-  "appcard.warning.private-data.hint": "Steam のログイン情報、SSH 鍵、環境変数の秘密情報を読み取ります。",
+  "appcard.warning.private-data.hint":
+    "監査で、Steam のログイン情報、SSH 鍵、環境変数の秘密情報にアクセスする可能性があるコードが見つかりました。",
   "appcard.warning.persistence": "システム起動を変更",
   "appcard.warning.persistence.hint":
-    "シェルのプロファイル変更、ライブラリのプリロード、カーネルモジュールの読み込み、デバイスルールの追加を行い、Decky の外でも動作し続けます。",
+    "監査で、シェルのプロファイル、プリロードされるライブラリ、カーネルモジュール、デバイスルールを変更する可能性があるコードが見つかりました。こうした変更は Decky の外でも有効なままになることがあります。",
   "appcard.warning.not-in-source": "非常に高いリスク: ダウンロードには GitHub にないコードが含まれます",
   "appcard.warning.not-in-source.hint":
     "ダウンロードしたリリースには、公開されたソースと照合できなかったコードが含まれています。悪意ある変更が隠れている可能性があります。インストール前にリリースを確認してください。不一致だけでマルウェアとは断定できません。",
   "appcard.warning.obfuscated": "隠されたコード",
-  "appcard.warning.obfuscated.hint": "読みにくいエンコード済みまたは圧縮されたコードを含みます。",
+  "appcard.warning.obfuscated.hint": "監査で、読みにくいエンコード済みまたは圧縮されたコードが見つかりました。",
   "audit.scope": "限られたパターンを検査します。検出結果の確認が必要で、安全性を証明するものではありません。",
   "audit.sourceScope": "差異は生成ファイルの場合もあり、確認が必要です。",
   "audit.sourceTag": "ソースタグ",
@@ -215,11 +237,12 @@ export const ja: Record<MessageKey, string> = {
   "audit.rootUnknown": "root の要求は不明",
   "audit.more": "他の検出: {count} 件",
   "appcard.warning.no-tls-check": "HTTPS 検証を無効化",
-  "appcard.warning.no-tls-check.hint": "証明書の検証を無効にするため、ダウンロード内容が改ざんされる可能性があります。",
+  "appcard.warning.no-tls-check.hint":
+    "監査で、証明書の検証を無効にするコードが見つかりました。ダウンロードする内容が改ざんされるおそれがあります。",
   "appcard.warning.runs-downloads": "ダウンロードしたスクリプトを実行",
-  "appcard.warning.runs-downloads.hint": "スクリプトをダウンロードしてすぐに実行します。",
+  "appcard.warning.runs-downloads.hint": "監査で、スクリプトをダウンロードしてすぐに実行するコードが見つかりました。",
   "appcard.warning.vulnerable": "既知の脆弱性",
-  "appcard.warning.vulnerable.hint": "公開済みのセキュリティ上の欠陥があるライブラリを同梱しています。",
+  "appcard.warning.vulnerable.hint": "監査で、公開された脆弱性のある同梱ライブラリが見つかりました。",
   "appcard.updated": "更新: {when}",
   "appcard.update": "アップデート",
   "appcard.uninstall": "アンインストール",
@@ -410,6 +433,20 @@ export const ja: Record<MessageKey, string> = {
   "settings.restoreDescription":
     "現在の設定を {date} のバックアップで置き換えます。現在の設定は先にバックアップされます。その後、プラグインを再読み込みまたは再起動してください。",
   "settings.restored": "{name} の設定を復元しました",
+  "health.title": "プラグインの容量とログ",
+  "health.note":
+    "インストール済みの各プラグインが、Decky が用意するフォルダーで使っている容量です。ほかの場所に保存されたファイルは含まれません。",
+  "health.measure": "計測する",
+  "health.measuring": "計測中…",
+  "health.unknown": "不明",
+  "health.atLeast": "{size} 以上",
+  "health.area.plugins": "プログラム",
+  "health.area.settings": "設定",
+  "health.area.data": "データ",
+  "health.area.logs": "ログ",
+  "health.logsUnknown": "ログの日時を読み取れませんでした。",
+  "health.logsChanged": "ログの最終更新: {when}",
+  "health.noLogs": "ログファイルはありません。",
   "settings.leftovers": "残ったプラグインのファイル",
   "settings.leftoversNote":
     "インストールされていないプラグイン用に Decky が保持しているフォルダーです。削除するものを選んでください。プラグインの設定は先にバックアップされます。",
@@ -463,9 +500,34 @@ export const ja: Record<MessageKey, string> = {
 
   "github.error": "GitHub API がエラー {status} を返しました",
   "release.noMatch": "該当するリリースが見つかりません。",
+  "storeRule.managed": "更新元: Decky Store。このプラグインのインストールと更新はそちらで行ってください。",
+  "storeRule.newer": "{version} は Decky Store にあります。そちらからインストールしてください。",
+  "storeRule.github": "更新元: GitHub（あなたの選択）。DeckyHub はこのプラグインの新しい GitHub リリースを案内します。",
+  "install.source": "{name} {version}、GitHub から: {repo}",
+  "store.offer.title": "Decky Store より新しいものが GitHub にあります",
+  "store.offer.explain":
+    "これらのプラグインは Decky Store から更新されます。プラグインごとに GitHub を選ばない限り、DeckyHub は何もインストールしません。",
+  "store.offer.line": "インストール済み {installed} · Decky Store {store} · GitHub {github}（{repo}）",
+  "store.offer.choose": "GitHub からの更新を選ぶ",
+  "store.offer.toast":
+    "{names}: DeckyHub の「アップデート」ページで選んでください。選ぶまで何もインストールされません。",
+  "store.offer.keep": "Decky Store のままにする",
+  "store.switch.title": "{name} を GitHub から更新しますか？",
+  "store.switch.now":
+    "現在: Decky Store から更新されます。インストール済みは {installed}、Store の一覧で最新のバージョンは {store} です。",
+  "store.switch.after": "変更後: DeckyHub は github.com/{repo} のリリースを案内します。そこでの最新は {github} です。",
+  "store.switch.facts":
+    "{github} は、Decky Store のこのプラグインのバージョン一覧にありません。DeckyHub は名前を基に Store の掲載とこのリポジトリを対応付けたため、別のビルドの可能性があります。バッジとスキャンは GitHub のリリースでチェックが見つけた兆候を示すもので、見落とすことがあり、安全であることを示すものではありません。",
+  "store.switch.nothing":
+    "これは何もインストールしません。更新のたびに先に確認します。管理 から Decky Store に戻せます。",
+  "store.switch.ok": "このプラグインは GitHub を使う",
+  "store.source.back": "再び Decky Store を使う",
+  "settings.storeNotices": "Decky Store プラグインの新しい GitHub リリース",
+  "settings.storeNoticesHint":
+    "選べるように「アップデート」に表示します。オフ: DeckyHub は知らせません。どちらの場合も何もインストールされません。",
   "release.inStore": "このプラグインは Decky Loader のストアからインストールしてください。",
   "scan.notReviewed":
-    "DeckyHub は Decky ストアではなく、これらのプラグインは誰も審査していません。スキャン結果が問題なしでも、既知のマルウェアが見つからなかったという意味にすぎません。",
+    "DeckyHub は Decky ストアではなく、これらのプラグインを審査していません。スキャン結果が問題なしでも、既知のマルウェアが見つからなかったという意味にすぎません。",
   "release.noChecksum": "SHA-256 チェックサム付きの DeckyHub リリース ZIP が見つかりません。",
   "error.loaderUnavailable": "現在 Decky Loader を利用できません。",
   "toast.updatesAvailable": "利用可能なアップデート: {count}",
@@ -483,12 +545,31 @@ export const ja: Record<MessageKey, string> = {
   "repos.nothingToImport": "インポートする新しいリポジトリはありません。",
   "repos.packs": "プラグインパック",
   "repos.packsNote":
-    "パックはプラグインの一覧を記した小さなファイルです。自分のパックを共有したり、別のデバイスのセットアップ用にインポートしたりできます。DeckyHub は足りないものをインストールするよう提案し、インストールのたびに確認を求めます。",
+    "パックは、プラグインとそのバージョンを一覧にした小さなファイルです。共有したり、読み込んで構成を復元したりできます。インストールするものは自分で選び、インストールのたびに確認があります。",
   "repos.packExport": "自分のプラグインをパックとしてエクスポート",
   "repos.packImport": "パックをインポート",
   "repos.packExported": "{count} 個のプラグインを {path} に保存しました",
   "repos.packEmpty": "DeckyHub が識別できるインストール済みプラグインはまだありません。",
+  "repos.packManual": "名前のみ保存（手動で再インストール）: {count} 件。",
   "pending.nothing": "そのパックの内容はすべてインストール済みです。",
+  "restore.title": "プラグインを復元",
+  "restore.description": "インストールするものを選んでください。インストールの前に Decky Loader が確認を求めます。",
+  "restore.loading": "プラグイン一覧を読み込んでいます…",
+  "restore.unlisted": "DeckyHub はこのプラグインを表示できません。",
+  "restore.saved": "パック内: {version}",
+  "restore.installed": "インストール済み: {version}",
+  "restore.missing": "未インストール",
+  "restore.nothingToDo": "変更はありません。",
+  "restore.unverified": "インストール済みですが、DeckyHub は同じプラグインだと確認できないため、ここでは変更しません。",
+  "restore.savedUnavailable": "DeckyHub が参照できるリリースの中にバージョン {version} が見つかりません。",
+  "restore.wasOff": "パックの保存時は無効でした。復元しても無効にはなりません。",
+  "restore.noAudit": "このバージョンの監査データはありません。",
+  "restore.version": "インストールするバージョン",
+  "restore.savedLabel": "パックのもの",
+  "restore.include": "{name} {version} をインストール",
+  "restore.manageOnly": "このバージョンは、そのプラグインの管理ウィンドウからのみ変更できます。",
+  "restore.byHand": "手動で再インストール",
+  "restore.byHandNote": "パックの保存時に、DeckyHub はこれらをリポジトリに結び付けられませんでした。",
   "notice.more": "詳しく",
   "notice.less": "閉じる",
   "filter.filters": "フィルター",
@@ -507,7 +588,7 @@ export const ja: Record<MessageKey, string> = {
   "welcome.body":
     "Decky プラグインを作者の GitHub リリースから直接インストール・更新できます。「探す」で見つけ、「検索」でさらに探し、「更新」で最新に保ちましょう。",
   "welcome.safety":
-    "これらのプラグインは誰も審査していません（DeckyHub も含みます）。ウイルススキャンは既知のマルウェアしか検出できないため、問題なしでもプラグインが安全とは限りません。信頼できる作者のプラグインだけをインストールしてください。DeckyHub はインストールの前に必ず確認します。",
+    "DeckyHub はこれらのプラグインを審査していません。ウイルススキャンは既知のマルウェアしか検出できないため、問題なしでもプラグインが安全とは限りません。信頼できる作者のプラグインだけをインストールしてください。DeckyHub はインストールの前に必ず確認します。",
   "welcome.gotIt": "OK",
   "settings.tabGeneral": "一般",
   "settings.tabDownloads": "ダウンロード",

@@ -5,7 +5,7 @@ import { displayVersion } from "../../version";
 import { AppBadges } from "../AppBadges";
 import { AppMonogram, categoryHue } from "../AppIdentity";
 import { AppStats } from "../AppStats";
-import { latestVersionText, type CardActions } from "../AppCardParts";
+import { latestVersionText, storeRuleNote, type CardActions } from "../AppCardParts";
 import { ownerOf, titleOf } from "../../author";
 import { useCardActions, type AppCardProps } from "../../hooks/useCardActions";
 import type { App } from "../../types";
@@ -61,7 +61,11 @@ function textOf(app: App, a: CardActions) {
   const { t, latest, notes } = a;
   if (!app.error && notes) return `${t("details.whatsNew", { version: `v${latest}` })}: ${notes}`;
   if (app.store) return t("release.inStore");
-  return app.error || `${t("appcard.byAuthor", { author: ownerOf(app) })} · ${app.description ?? ""}`;
+  return (
+    app.error ||
+    (app.storeRule && `${storeRuleNote(t, app)} · ${app.description ?? ""}`) ||
+    `${t("appcard.byAuthor", { author: ownerOf(app) })} · ${app.description ?? ""}`
+  );
 }
 
 function Row({ app, a }: { app: App; a: CardActions }) {
@@ -86,6 +90,9 @@ function Row({ app, a }: { app: App; a: CardActions }) {
       </div>
       <div style={{ gridColumn: 4, gridRow: "1 / 3" }}>
         <Buttons a={a} />
+      </div>
+      <div style={{ gridColumn: "2 / -1", gridRow: 3 }}>
+        <AppBadges app={app} t={a.t} />
       </div>
     </div>
   );

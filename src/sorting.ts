@@ -49,3 +49,8 @@ export const compareBy = (order: SortOrder, a: App, b: App, apps: App[]) =>
           : order === "za"
             ? b.name.localeCompare(a.name)
             : a.name.localeCompare(b.name);
+
+// The New project badge: a GitHub repository under 30 days old. A missing or unreadable date isn't new.
+export const NEW_PROJECT_DAYS = 30;
+export const isNewProject = (created: string | undefined, now = Date.now()) =>
+  now - Date.parse(created ?? "") < NEW_PROJECT_DAYS * 24 * 60 * 60 * 1000;

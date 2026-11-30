@@ -47,7 +47,7 @@ export const pt: Record<MessageKey, string> = {
   "nav.settings": "Configurações",
 
   "view.updatesDescription": "",
-  "view.updatesEmpty": "Tudo o que está instalado está atualizado.",
+  "view.updatesEmpty": "O DeckyHub não tem atualizações para oferecer.",
   "view.discoverDescription": "Explore plugins do Decky e instale-os direto das releases no GitHub de seus autores.",
   "discover.allPlugins": "Todos os plugins",
   "discover.pluginCount": "{count} plugins",
@@ -146,6 +146,29 @@ export const pt: Record<MessageKey, string> = {
   "appcard.aiHint":
     "O repositório tem instruções para assistentes de programação com IA, ou o README diz que ele foi feito com IA, então provavelmente foi desenvolvido com ajuda de IA. Isso não diz nada sobre qualidade ou segurança, e não ter o selo não significa que não se usou IA.",
   "appcard.aiFiles": "Provavelmente desenvolvido com ajuda de IA ({files})",
+  "appcard.newProject": "Projeto novo",
+  "appcard.newProjectHint":
+    "O repositório deste plugin no GitHub foi criado há menos de 30 dias. Isso não diz nada sobre sua qualidade ou segurança.",
+  "appcard.selfUpdate": "Indícios de autoatualização",
+  "appcard.selfUpdate.ownHint":
+    "Uma verificação encontrou no código-fonte indícios de que o plugin pode baixar e substituir o próprio código sem o instalador do Decky Loader. Isso não prova como ele se comporta, e a verificação pode deixar esse código passar. Verificações e avisos valem só para a versão que analisaram.",
+  "appcard.selfUpdate.ownRootHint":
+    "Uma verificação encontrou no código-fonte indícios de que o plugin pode baixar e substituir o próprio código sem o instalador do Decky Loader, e ele pede para rodar como root: o código baixado assim poderia fazer qualquer coisa no seu aparelho. Isso não prova como ele se comporta, e a verificação pode deixar esse código passar.",
+  "appcard.selfUpdate.deckyHint":
+    "Uma verificação encontrou no código-fonte indícios de que o plugin pode entregar uma nova versão de si mesmo ao instalador do Decky Loader. Isso não prova como ele se comporta, e a verificação pode deixar esse código passar. Verificações e avisos valem só para a versão que analisaram.",
+  "appcard.selfUpdate.legend":
+    "Uma verificação do código-fonte encontrou indícios de que o plugin pode se atualizar sozinho, então depois pode rodar um código diferente do verificado. Gerenciar mostra quais e onde. Sem o selo não quer dizer que ele não possa.",
+  "appcard.selfUpdate.where":
+    "Onde a verificação de autoatualização encontrou correspondências (branch padrão do repositório): {where}",
+  "appcard.deprecated": "Descontinuado",
+  "appcard.deprecated.archivedHint": "O repositório está arquivado no GitHub, por isso não recebe alterações.",
+  "appcard.deprecated.authorHint": "O autor diz que está descontinuado ou que não é mais mantido.",
+  "appcard.deprecated.registryHint":
+    "Os responsáveis pelo registro do DeckyHub o marcaram como descontinuado. Não é uma declaração do autor.",
+  "appcard.deprecated.legend":
+    "O repositório está arquivado, o autor diz que está descontinuado ou os responsáveis pelo registro do DeckyHub o marcaram. Gerenciar diz qual é o caso e onde ler. Isso não diz nada sobre segurança, e a falta do selo não significa que um plugin seja mantido.",
+  "appcard.deprecated.where": "Leia em {url}",
+  "appcard.deprecated.replacedBy": "Substituto indicado: {repo}",
   "appcard.rust": "Rust",
   "appcard.rustHint":
     "O repositório tem código Rust, então parte do plugin é escrita em Rust. Isso não diz nada sobre sua qualidade ou segurança.",
@@ -161,7 +184,7 @@ export const pt: Record<MessageKey, string> = {
   "risk.title": "O que as verificações encontraram",
   "risk.intro": "Fatos da auditoria e das verificações antivírus. A decisão de instalar é sua.",
   "risk.none":
-    "Sem avisos de auditoria nem achados de verificação. Isso não significa que seja seguro: ninguém revisa estes plugins.",
+    "Sem avisos de auditoria nem achados de verificação. Isso não significa que seja seguro: o DeckyHub não revisa estes plugins.",
   "appcard.badgesNotice": "O que significam os selos dos plugins",
   "appcard.noReleaseInYear": "Sem release há um ano",
   "appcard.prereleaseOnly": "Só pré-lançamentos",
@@ -176,17 +199,19 @@ export const pt: Record<MessageKey, string> = {
     "Os avisos vêm da auditoria automática do Decky Extended Plugins na versão que você instalaria. Achados rotineiros como sudo, mount ou systemctl não são mostrados. Um aviso não prova dano, e a falta de aviso não prova segurança.",
   "appcard.auditLink": "Abrir a auditoria do Decky Extended Plugins",
   "appcard.warning.blocked": "Bloqueado pela auditoria",
-  "appcard.warning.blocked.hint": "A auditoria encontrou malware ou um arquivo corrompido. Instalação não recomendada.",
+  "appcard.warning.blocked.hint":
+    "A auditoria bloqueou esta versão, por exemplo por suspeita de malware ou por um arquivo corrompido.",
   "appcard.warning.private-data": "Lê dados privados",
-  "appcard.warning.private-data.hint": "Lê dados de login da Steam, chaves SSH ou segredos do ambiente.",
+  "appcard.warning.private-data.hint":
+    "A auditoria encontrou código que pode acessar dados de login da Steam, chaves SSH ou segredos do ambiente.",
   "appcard.warning.persistence": "Altera a inicialização",
   "appcard.warning.persistence.hint":
-    "Edita perfis do shell, pré-carrega bibliotecas, carrega módulos do kernel ou adiciona regras de dispositivo que continuam ativas fora do Decky.",
+    "A auditoria encontrou código que pode alterar perfis do shell, bibliotecas pré-carregadas, módulos do kernel ou regras de dispositivo. Essas alterações podem continuar ativas fora do Decky.",
   "appcard.warning.not-in-source": "Risco muito elevado: a transferência inclui código que não está no GitHub",
   "appcard.warning.not-in-source.hint":
     "A versão transferida contém código que a auditoria não conseguiu associar ao código-fonte publicado. Isto pode ocultar alterações maliciosas. Reveja a versão antes de instalar; uma diferença não prova a existência de malware.",
   "appcard.warning.obfuscated": "Código oculto",
-  "appcard.warning.obfuscated.hint": "Contém código codificado ou compactado difícil de ler.",
+  "appcard.warning.obfuscated.hint": "A auditoria encontrou código codificado ou empacotado difícil de ler.",
   "audit.scope":
     "Verifica um conjunto limitado de padrões. Os resultados precisam de análise; isso não comprova a segurança.",
   "audit.sourceScope": "As diferenças podem ser ficheiros gerados e exigem análise.",
@@ -216,11 +241,12 @@ export const pt: Record<MessageKey, string> = {
   "audit.rootUnknown": "Solicitação de root desconhecida",
   "audit.more": "Mais descobertas: {count}",
   "appcard.warning.no-tls-check": "Ignora verificação HTTPS",
-  "appcard.warning.no-tls-check.hint": "Desativa a verificação de certificados, então o que baixa pode ser adulterado.",
+  "appcard.warning.no-tls-check.hint":
+    "A auditoria encontrou código que desativa a verificação de certificados, então o que ele baixa pode ser adulterado.",
   "appcard.warning.runs-downloads": "Executa scripts baixados",
-  "appcard.warning.runs-downloads.hint": "Baixa um script e o executa na hora.",
+  "appcard.warning.runs-downloads.hint": "A auditoria encontrou código que baixa um script e o executa imediatamente.",
   "appcard.warning.vulnerable": "Vulnerabilidades conhecidas",
-  "appcard.warning.vulnerable.hint": "Inclui bibliotecas com falhas de segurança publicadas.",
+  "appcard.warning.vulnerable.hint": "A auditoria encontrou bibliotecas incluídas com falhas de segurança publicadas.",
   "appcard.updated": "Atualizado {when}",
   "appcard.update": "Atualizar",
   "appcard.uninstall": "Desinstalar",
@@ -414,6 +440,20 @@ export const pt: Record<MessageKey, string> = {
   "settings.restoreDescription":
     "Isto substitui as configurações atuais pelo backup de {date}. As atuais são salvas antes. Recarregue ou reinicie o plugin depois para que ele as use.",
   "settings.restored": "Configurações de {name} restauradas",
+  "health.title": "Armazenamento e logs dos plugins",
+  "health.note":
+    "O espaço que cada plugin instalado ocupa nas pastas que o Decky mantém para ele. Arquivos que um plugin guarda em outros lugares não entram na conta.",
+  "health.measure": "Medir",
+  "health.measuring": "Medindo…",
+  "health.unknown": "desconhecido",
+  "health.atLeast": "pelo menos {size}",
+  "health.area.plugins": "Programa",
+  "health.area.settings": "Configurações",
+  "health.area.data": "Dados",
+  "health.area.logs": "Logs",
+  "health.logsUnknown": "Não foi possível ler a data dos logs.",
+  "health.logsChanged": "Última alteração dos logs: {when}",
+  "health.noLogs": "Nenhum arquivo de log.",
   "settings.leftovers": "Arquivos restantes de plugins",
   "settings.leftoversNote":
     "Pastas que o Decky guarda de plugins que não estão mais instalados. Escolha o que remover; as configurações do plugin são salvas antes.",
@@ -467,9 +507,34 @@ export const pt: Record<MessageKey, string> = {
 
   "github.error": "A API do GitHub retornou {status}",
   "release.noMatch": "Nenhuma release compatível encontrada.",
+  "storeRule.managed": "Origem das atualizações: Decky Store. Instale e atualize este plugin por lá.",
+  "storeRule.newer": "{version} está na Decky Store. Instale por lá.",
+  "storeRule.github":
+    "Origem das atualizações: GitHub, por sua escolha. O DeckyHub oferece as versões mais novas deste plugin no GitHub.",
+  "install.source": "{name} {version}, do GitHub: {repo}",
+  "store.offer.title": "Há versão mais nova no GitHub do que na Decky Store",
+  "store.offer.explain":
+    "Estes plugins são atualizados pela Decky Store. O DeckyHub não instala nada para eles, a menos que você escolha o GitHub para um plugin.",
+  "store.offer.line": "Instalada {installed} · Decky Store {store} · GitHub {github} de {repo}",
+  "store.offer.choose": "Escolher atualizações do GitHub",
+  "store.offer.toast": "{names}: escolha na página Atualizações do DeckyHub. Nada é instalado até você escolher.",
+  "store.offer.keep": "Continuar na Decky Store",
+  "store.switch.title": "Atualizar {name} pelo GitHub?",
+  "store.switch.now":
+    "Agora: ele é atualizado pela Decky Store. Instalada {installed}; a versão mais nova listada na Store é {store}.",
+  "store.switch.after": "Depois: o DeckyHub oferecerá as versões de github.com/{repo}. A mais nova lá: {github}.",
+  "store.switch.facts":
+    "{github} não está na lista de versões deste plugin na Decky Store. O DeckyHub ligou o item da Store a este repositório pelo nome, então podem ser builds diferentes. Selos e verificações mostram indícios encontrados em uma versão do GitHub; eles podem deixar passar coisas e não mostram que ela é segura.",
+  "store.switch.nothing":
+    "Isso não instala nada: cada atualização pergunta antes. Você pode voltar à Decky Store em Gerenciar.",
+  "store.switch.ok": "Usar o GitHub para este plugin",
+  "store.source.back": "Voltar a usar a Decky Store",
+  "settings.storeNotices": "Versões mais novas no GitHub de plugins da Decky Store",
+  "settings.storeNoticesHint":
+    "Mostra em Atualizações para você escolher. Desativado: o DeckyHub não avisa. Em nenhum caso algo é instalado.",
   "release.inStore": "Instale este plugin pela loja do Decky Loader.",
   "scan.notReviewed":
-    "O DeckyHub não é a loja do Decky e ninguém revisa estes plugins. Uma verificação limpa só significa que nenhum malware conhecido foi encontrado.",
+    "O DeckyHub não é a loja do Decky e não revisa estes plugins. Uma verificação limpa só significa que nenhum malware conhecido foi encontrado.",
   "release.noChecksum": "Nenhum ZIP de release do DeckyHub com checksum SHA-256 foi encontrado.",
   "error.loaderUnavailable": "O Decky Loader não está disponível agora.",
   "toast.updatesAvailable": "Atualizações disponíveis: {count}",
@@ -487,12 +552,32 @@ export const pt: Record<MessageKey, string> = {
   "repos.nothingToImport": "Nenhum repositório novo para importar.",
   "repos.packs": "Pacotes de plugins",
   "repos.packsNote":
-    "Um pacote é um arquivo pequeno que lista plugins. Compartilhe o seu ou importe um para configurar outro dispositivo: o DeckyHub oferece instalar o que falta, e cada instalação continua pedindo confirmação.",
+    "Um pacote é um pequeno arquivo que lista seus plugins e as versões deles. Compartilhe-o ou importe um para restaurar uma configuração: você escolhe o que instalar, e cada instalação continua pedindo confirmação.",
   "repos.packExport": "Exportar meus plugins como pacote",
   "repos.packImport": "Importar um pacote",
   "repos.packExported": "{count} plugins salvos em {path}",
   "repos.packEmpty": "Ainda não há plugins instalados que o DeckyHub consiga identificar.",
+  "repos.packManual": "Salvos apenas pelo nome, para reinstalar manualmente: {count}.",
   "pending.nothing": "Tudo nesse pacote já está instalado.",
+  "restore.title": "Restaurar plugins",
+  "restore.description": "Escolha o que instalar. O Decky Loader pede confirmação antes de instalar qualquer coisa.",
+  "restore.loading": "Lendo a lista de plugins…",
+  "restore.unlisted": "O DeckyHub não consegue mostrar este plugin.",
+  "restore.saved": "No pacote: {version}",
+  "restore.installed": "Instalado: {version}",
+  "restore.missing": "Não instalado",
+  "restore.nothingToDo": "Nada a alterar.",
+  "restore.unverified":
+    "Instalado, mas o DeckyHub não consegue confirmar que é o mesmo plugin, por isso ele não é alterado aqui.",
+  "restore.savedUnavailable": "O DeckyHub não encontra a versão {version} entre os lançamentos que consegue ver.",
+  "restore.wasOff": "Ele estava desativado quando o pacote foi salvo. Restaurar não o desativa.",
+  "restore.noAudit": "Não há dados de auditoria para esta versão.",
+  "restore.version": "Versão a instalar",
+  "restore.savedLabel": "do pacote",
+  "restore.include": "Instalar {name} {version}",
+  "restore.manageOnly": "Esta versão só pode ser alterada na janela Gerenciar do plugin.",
+  "restore.byHand": "Reinstalar manualmente",
+  "restore.byHandNote": "O DeckyHub não conseguiu ligar estes a um repositório quando o pacote foi salvo.",
   "notice.more": "Mais",
   "notice.less": "Menos",
   "filter.filters": "Filtros",
@@ -511,7 +596,7 @@ export const pt: Record<MessageKey, string> = {
   "welcome.body":
     "Instale e atualize plugins do Decky direto das releases no GitHub de seus autores. Explore-os aqui em Descobrir, encontre mais na Busca e mantenha-os em dia em Atualizações.",
   "welcome.safety":
-    "Ninguém revisa esses plugins, nem o DeckyHub. As verificações antivírus dele só detectam malware conhecido, então uma verificação limpa não significa que um plugin é seguro. Instale só plugins de autores em quem você confia; o DeckyHub sempre pergunta antes de instalar qualquer coisa.",
+    "O DeckyHub não revisa esses plugins. As verificações antivírus dele só detectam malware conhecido, então uma verificação limpa não significa que um plugin é seguro. Instale só plugins de autores em quem você confia; o DeckyHub sempre pergunta antes de instalar qualquer coisa.",
   "welcome.gotIt": "Entendi",
   "settings.tabGeneral": "Geral",
   "settings.tabDownloads": "Downloads",

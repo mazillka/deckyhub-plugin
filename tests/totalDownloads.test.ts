@@ -1,3 +1,4 @@
+import { isNewProject } from "../src/sorting.ts";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { compareBy, totalDownloads } from "../src/sorting.ts";
@@ -36,4 +37,13 @@ test("Most downloaded counts both, and plugins with no numbers go last", () => {
   ];
   const sorted = [...apps].sort((a, b) => compareBy("downloads", a, b, apps)).map((item) => item.name);
   assert.deepEqual(sorted, ["both", "store-only", "github-only", "unknown"]);
+});
+
+test("a project is new while its repository is under 30 days old", () => {
+  const now = Date.parse("2026-11-28T00:00:00Z");
+  assert.equal(isNewProject("2026-11-28T00:00:00Z", now), true);
+  assert.equal(isNewProject("2026-10-30T00:00:00Z", now), true);
+  assert.equal(isNewProject("2026-10-29T00:00:00Z", now), false);
+  assert.equal(isNewProject(undefined, now), false);
+  assert.equal(isNewProject("not a date", now), false);
 });

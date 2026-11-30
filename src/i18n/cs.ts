@@ -46,7 +46,7 @@ export const cs: Record<MessageKey, string> = {
   "nav.settings": "Nastavení",
 
   "view.updatesDescription": "",
-  "view.updatesEmpty": "Vše nainstalované je aktuální.",
+  "view.updatesEmpty": "DeckyHub nemá žádné aktualizace k nabídnutí.",
   "view.discoverDescription": "Procházejte pluginy pro Decky a instalujte je z vydání jejich autorů na GitHubu.",
   "discover.allPlugins": "Všechny pluginy",
   "discover.pluginCount": "Pluginy: {count}",
@@ -145,6 +145,27 @@ export const cs: Record<MessageKey, string> = {
   "appcard.aiHint":
     "Jeho repozitář obsahuje pokyny pro AI asistenty programování, nebo jeho README říká, že je vytvořen s AI, takže byl pravděpodobně vyvinut s pomocí AI. Neříká to nic o kvalitě ani bezpečnosti a chybějící odznak neznamená, že se AI nepoužila.",
   "appcard.aiFiles": "Pravděpodobně vyvinuto s pomocí AI ({files})",
+  "appcard.newProject": "Nový projekt",
+  "appcard.newProjectHint":
+    "Repozitář tohoto pluginu na GitHubu vznikl před méně než 30 dny. Neříká to nic o jeho kvalitě ani bezpečnosti.",
+  "appcard.selfUpdate": "Známky self-update",
+  "appcard.selfUpdate.ownHint":
+    "Kontrola našla ve zdrojovém kódu známky toho, že plugin může stahovat a nahrazovat vlastní kód bez instalátoru Decky Loaderu. Nedokazuje to, jak se chová, a kontrola takový kód může i přehlédnout. Skeny a varování platí jen pro vydání, které zkontrolovaly.",
+  "appcard.selfUpdate.ownRootHint":
+    "Kontrola našla ve zdrojovém kódu známky toho, že plugin může stahovat a nahrazovat vlastní kód bez instalátoru Decky Loaderu, a žádá o spuštění jako root: takto stažený kód by na zařízení mohl dělat cokoli. Nedokazuje to, jak se chová, a kontrola takový kód může i přehlédnout.",
+  "appcard.selfUpdate.deckyHint":
+    "Kontrola našla ve zdrojovém kódu známky toho, že plugin může předat své nové vydání instalátoru Decky Loaderu. Nedokazuje to, jak se chová, a kontrola takový kód může i přehlédnout. Skeny a varování platí jen pro vydání, které zkontrolovaly.",
+  "appcard.selfUpdate.legend":
+    "Kontrola zdrojového kódu pluginu našla známky toho, že se umí sám aktualizovat, takže později může běžet jiný kód než ten zkontrolovaný. Které a kde ukazuje Spravovat. Chybějící štítek neznamená, že to neumí.",
+  "appcard.selfUpdate.where": "Kde se kontrola aktualizace shodovala (výchozí větev repozitáře): {where}",
+  "appcard.deprecated": "Zastaralé",
+  "appcard.deprecated.archivedHint": "Repozitář je na GitHubu archivovaný, takže nepřijímá změny.",
+  "appcard.deprecated.authorHint": "Autor uvádí, že plugin je zastaralý nebo už není udržovaný.",
+  "appcard.deprecated.registryHint": "Správci registru DeckyHub ho označili jako zastaralý. Není to vyjádření autora.",
+  "appcard.deprecated.legend":
+    "Repozitář je archivovaný, autor uvádí, že je plugin zastaralý, nebo ho označili správci registru DeckyHub. Spravovat říká, co z toho platí a kde si to přečíst. O bezpečnosti to nic neříká a chybějící štítek neznamená, že je plugin udržovaný.",
+  "appcard.deprecated.where": "Přečtěte si to na {url}",
+  "appcard.deprecated.replacedBy": "Uvedená náhrada: {repo}",
   "appcard.rust": "Rust",
   "appcard.rustHint":
     "Jeho repozitář obsahuje kód v Rustu, část pluginu je tedy napsaná v Rustu. To nic neříká o kvalitě ani bezpečnosti.",
@@ -160,7 +181,7 @@ export const cs: Record<MessageKey, string> = {
   "risk.title": "Co kontroly zjistily",
   "risk.intro": "Fakta z auditu a antivirových skenů. Rozhodnutí o instalaci je na vás.",
   "risk.none":
-    "Žádná varování auditu ani nálezy skenů. Neznamená to, že je plugin bezpečný: nikdo tyto pluginy nekontroluje.",
+    "Žádná varování auditu ani nálezy skenů. Neznamená to, že je plugin bezpečný: DeckyHub tyto pluginy nekontroluje.",
   "appcard.badgesNotice": "Co znamenají štítky u pluginů",
   "appcard.noReleaseInYear": "Rok bez vydání",
   "appcard.prereleaseOnly": "Jen předběžná vydání",
@@ -175,17 +196,19 @@ export const cs: Record<MessageKey, string> = {
     "Varování pocházejí z automatického auditu Decky Extended Plugins pro vydání, které byste instalovali. Běžné nálezy jako sudo, mount nebo systemctl se nezobrazují. Varování není důkazem škody a absence varování není důkazem bezpečnosti.",
   "appcard.auditLink": "Otevřít audit Decky Extended Plugins",
   "appcard.warning.blocked": "Zablokováno auditem",
-  "appcard.warning.blocked.hint": "Audit našel malware nebo poškozený archiv. Instalace se nedoporučuje.",
+  "appcard.warning.blocked.hint":
+    "Audit toto vydání zablokoval, například kvůli podezření na malware nebo poškozenému archivu.",
   "appcard.warning.private-data": "Čte soukromá data",
-  "appcard.warning.private-data.hint": "Čte přihlašovací údaje Steamu, klíče SSH nebo tajné údaje z prostředí.",
+  "appcard.warning.private-data.hint":
+    "Audit našel kód, který může přistupovat k přihlašovacím údajům Steamu, klíčům SSH nebo tajným údajům z prostředí.",
   "appcard.warning.persistence": "Mění spouštění systému",
   "appcard.warning.persistence.hint":
-    "Upravuje profily shellu, přednačítá knihovny, načítá moduly jádra nebo přidává pravidla zařízení, která fungují i mimo Decky.",
+    "Audit našel kód, který může měnit profily shellu, přednačítané knihovny, moduly jádra nebo pravidla zařízení. Takové změny mohou fungovat i mimo Decky.",
   "appcard.warning.not-in-source": "Velmi vysoké riziko: Stažený soubor obsahuje kód, který na GitHubu není",
   "appcard.warning.not-in-source.hint":
     "Stažené vydání obsahuje kód, který audit nemohl přiřadit k publikovanému zdrojovému kódu. Může skrývat škodlivé změny. Před instalací vydání zkontrolujte; nesoulad nedokazuje malware.",
   "appcard.warning.obfuscated": "Skrytý kód",
-  "appcard.warning.obfuscated.hint": "Obsahuje zakódovaný nebo zabalený kód, který je těžké číst.",
+  "appcard.warning.obfuscated.hint": "Audit našel zakódovaný nebo zabalený kód, který se těžko čte.",
   "audit.scope": "Kontroluje omezenou sadu vzorů. Nálezy vyžadují posouzení; bezpečnost nelze zaručit.",
   "audit.sourceScope": "Rozdíly mohou být generované soubory a vyžadují kontrolu.",
   "audit.sourceTag": "Značka zdroje",
@@ -213,11 +236,12 @@ export const cs: Record<MessageKey, string> = {
   "audit.rootUnknown": "Požadavek na root není znám",
   "audit.more": "Další nálezy: {count}",
   "appcard.warning.no-tls-check": "Přeskakuje kontroly HTTPS",
-  "appcard.warning.no-tls-check.hint": "Vypíná kontrolu certifikátů, takže to, co stahuje, mohlo být podvrženo.",
+  "appcard.warning.no-tls-check.hint":
+    "Audit našel kód, který vypíná kontrolu certifikátů, takže to, co stahuje, může být podvrženo.",
   "appcard.warning.runs-downloads": "Spouští stažené skripty",
-  "appcard.warning.runs-downloads.hint": "Stáhne skript a hned ho spustí.",
+  "appcard.warning.runs-downloads.hint": "Audit našel kód, který stáhne skript a hned ho spustí.",
   "appcard.warning.vulnerable": "Známé zranitelnosti",
-  "appcard.warning.vulnerable.hint": "Obsahuje knihovny se zveřejněnými bezpečnostními chybami.",
+  "appcard.warning.vulnerable.hint": "Audit našel přibalené knihovny se zveřejněnými bezpečnostními chybami.",
   "appcard.updated": "Aktualizováno {when}",
   "appcard.update": "Aktualizovat",
   "appcard.uninstall": "Odinstalovat",
@@ -409,6 +433,20 @@ export const cs: Record<MessageKey, string> = {
   "settings.restoreDescription":
     "Tím se jeho aktuální nastavení nahradí zálohou z {date}. Aktuální nastavení se nejdřív zazálohuje. Poté plugin znovu načtěte nebo restartujte, aby je použil.",
   "settings.restored": "Nastavení pluginu {name} obnoveno",
+  "health.title": "Úložiště a logy pluginů",
+  "health.note":
+    "Místo, které každý nainstalovaný plugin zabírá ve složkách, jež pro něj Decky vede. Soubory, které plugin ukládá jinam, se nepočítají.",
+  "health.measure": "Změřit",
+  "health.measuring": "Měření…",
+  "health.unknown": "neznámé",
+  "health.atLeast": "alespoň {size}",
+  "health.area.plugins": "Program",
+  "health.area.settings": "Nastavení",
+  "health.area.data": "Data",
+  "health.area.logs": "Logy",
+  "health.logsUnknown": "Časy logů se nepodařilo přečíst.",
+  "health.logsChanged": "Poslední změna logů: {when}",
+  "health.noLogs": "Žádné soubory logů.",
   "settings.leftovers": "Zbytky po pluginech",
   "settings.leftoversNote":
     "Složky, které Decky drží pro už nenainstalované pluginy. Vyberte, co odstranit; nastavení pluginu se předtím zazálohuje.",
@@ -462,9 +500,33 @@ export const cs: Record<MessageKey, string> = {
 
   "github.error": "GitHub API vrátilo {status}",
   "release.noMatch": "Nenalezeno žádné odpovídající vydání.",
+  "storeRule.managed": "Zdroj aktualizací: Decky Store. Tento plugin instalujte a aktualizujte tam.",
+  "storeRule.newer": "{version} je v Decky Store. Nainstalujte ji tam.",
+  "storeRule.github": "Zdroj aktualizací: GitHub, vaše volba. DeckyHub nabízí novější vydání tohoto pluginu z GitHubu.",
+  "install.source": "{name} {version}, z GitHubu: {repo}",
+  "store.offer.title": "Na GitHubu je novější než v Decky Store",
+  "store.offer.explain":
+    "Tyto pluginy se aktualizují z Decky Store. DeckyHub pro ně nic neinstaluje, dokud pro plugin nevyberete GitHub.",
+  "store.offer.line": "Nainstalováno {installed} · Decky Store {store} · GitHub {github} z {repo}",
+  "store.offer.choose": "Vybrat aktualizace z GitHubu",
+  "store.offer.toast": "{names}: vyberte na stránce Aktualizace v DeckyHub. Dokud nevyberete, nic se nenainstaluje.",
+  "store.offer.keep": "Zůstat u Decky Store",
+  "store.switch.title": "Aktualizovat {name} z GitHubu?",
+  "store.switch.now":
+    "Teď: plugin se aktualizuje z Decky Store. Nainstalováno {installed}; nejnovější verze v seznamu Store je {store}.",
+  "store.switch.after": "Potom: DeckyHub bude nabízet vydání z github.com/{repo}. Nejnovější tam: {github}.",
+  "store.switch.facts":
+    "{github} není v seznamu verzí tohoto pluginu v Decky Store. DeckyHub přiřadil záznam ve Store k tomuto repozitáři podle názvu, takže to mohou být různá sestavení. Štítky a skeny ukazují známky, které kontroly našly ve vydání na GitHubu; mohou něco přehlédnout a nedokazují, že je bezpečné.",
+  "store.switch.nothing":
+    "Tím se nic nenainstaluje: každá aktualizace se nejdřív zeptá. K Decky Store se můžete vrátit v Spravovat.",
+  "store.switch.ok": "Použít pro tento plugin GitHub",
+  "store.source.back": "Znovu používat Decky Store",
+  "settings.storeNotices": "Novější vydání pluginů z Decky Store na GitHubu",
+  "settings.storeNoticesHint":
+    "Zobrazuje je v Aktualizacích, abyste si mohli vybrat. Vypnuto: DeckyHub o nich neříká. V žádném případě se nic neinstaluje.",
   "release.inStore": "Nainstalujte tento plugin z obchodu Decky Loaderu.",
   "scan.notReviewed":
-    "DeckyHub není obchod Decky a tyto pluginy nikdo nekontroluje. Čistý sken jen znamená, že nebyl nalezen žádný známý malware.",
+    "DeckyHub není obchod Decky a tyto pluginy nekontroluje. Čistý sken jen znamená, že nebyl nalezen žádný známý malware.",
   "release.noChecksum": "Nenalezen žádný ZIP vydání DeckyHub s kontrolním součtem SHA-256.",
   "error.loaderUnavailable": "Decky Loader teď není dostupný.",
   "toast.updatesAvailable": "Dostupné aktualizace: {count}",
@@ -482,12 +544,31 @@ export const cs: Record<MessageKey, string> = {
   "repos.nothingToImport": "Žádné nové repozitáře k importu.",
   "repos.packs": "Balíčky pluginů",
   "repos.packsNote":
-    "Balíček je malý soubor se seznamem pluginů. Sdílejte svůj, nebo jeden importujte a nastavte jiné zařízení: DeckyHub nabídne instalaci toho, co chybí, a každou instalaci stále potvrzujete.",
+    "Balíček je malý soubor se seznamem vašich pluginů a jejich verzí. Sdílejte ho, nebo ho importujte a obnovte svou sestavu: sami vybíráte, co nainstalovat, a každá instalace stále vyžaduje potvrzení.",
   "repos.packExport": "Exportovat moje pluginy jako balíček",
   "repos.packImport": "Importovat balíček",
   "repos.packExported": "Uloženo {count} pluginů do {path}",
   "repos.packEmpty": "Zatím žádné nainstalované pluginy, které DeckyHub umí určit.",
+  "repos.packManual": "Uloženo jen podle názvu, k ruční instalaci: {count}.",
   "pending.nothing": "Vše z toho balíčku je už nainstalováno.",
+  "restore.title": "Obnovení pluginů",
+  "restore.description": "Vyberte, co nainstalovat. Decky Loader si před každou instalací vyžádá potvrzení.",
+  "restore.loading": "Načítání seznamu pluginů…",
+  "restore.unlisted": "DeckyHub tento plugin nemůže zobrazit.",
+  "restore.saved": "V balíčku: {version}",
+  "restore.installed": "Nainstalováno: {version}",
+  "restore.missing": "Nenainstalováno",
+  "restore.nothingToDo": "Není co měnit.",
+  "restore.unverified": "Nainstalován, ale DeckyHub nemůže potvrdit, že jde o stejný plugin, proto se tady nemění.",
+  "restore.savedUnavailable": "DeckyHub nenachází verzi {version} mezi vydáními, která vidí.",
+  "restore.wasOff": "Při uložení balíčku byl vypnutý. Obnovení ho nevypne.",
+  "restore.noAudit": "Pro tuto verzi nejsou data auditu.",
+  "restore.version": "Verze k instalaci",
+  "restore.savedLabel": "z balíčku",
+  "restore.include": "Nainstalovat {name} {version}",
+  "restore.manageOnly": "Tuto verzi lze změnit jen v okně správy daného pluginu.",
+  "restore.byHand": "Nainstalovat ručně",
+  "restore.byHandNote": "Při uložení balíčku je DeckyHub nedokázal přiřadit k repozitáři.",
   "notice.more": "Více",
   "notice.less": "Méně",
   "filter.filters": "Filtry",
@@ -506,7 +587,7 @@ export const cs: Record<MessageKey, string> = {
   "welcome.body":
     "Instalujte a aktualizujte pluginy pro Decky přímo z vydání jejich autorů na GitHubu. Procházejte je v Objevovat, další najdete v Hledat a v Aktualizacích je udržíte aktuální.",
   "welcome.safety":
-    "Tyto pluginy nikdo nekontroluje, včetně DeckyHub. Jeho antivirové kontroly odhalí jen známý malware, takže čistý výsledek neznamená, že je plugin bezpečný. Instalujte jen pluginy od autorů, kterým důvěřujete; DeckyHub se vždy před instalací zeptá.",
+    "DeckyHub tyto pluginy nekontroluje. Jeho antivirové kontroly odhalí jen známý malware, takže čistý výsledek neznamená, že je plugin bezpečný. Instalujte jen pluginy od autorů, kterým důvěřujete; DeckyHub se vždy před instalací zeptá.",
   "welcome.gotIt": "Rozumím",
   "settings.tabGeneral": "Obecné",
   "settings.tabDownloads": "Stahování",

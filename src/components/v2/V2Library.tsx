@@ -62,6 +62,7 @@ export function V2Library({
   updateCount,
   installedCount,
   emptyTitle,
+  offers,
 }: {
   view: View;
   apps: App[];
@@ -84,6 +85,7 @@ export function V2Library({
   updateCount: number;
   installedCount: number;
   emptyTitle: string;
+  offers?: ReactNode;
 }) {
   const t = useT();
   useEffect(() => setV2Counts({ updates: updateCount, installed: installedCount }), [updateCount, installedCount]);
@@ -135,6 +137,7 @@ export function V2Library({
         <HeaderNotices />
       </Focusable>
       <Legend t={t} />
+      {offers}
       {notice ?? (
         <V2List
           t={t}

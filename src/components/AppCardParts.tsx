@@ -24,8 +24,17 @@ export const cardTitleStyle = {
 
 // The newest release's version; no release and no error yet means its GitHub check is still running.
 export function latestVersionText(t: TFunc, app: App) {
+  if (app.storeRule?.blocked) return displayVersion(app.storeRule.latest) || "—";
   if (app.store || (!app.latestVersion && app.error)) return "—";
   return app.latestVersion ? displayVersion(app.latestVersion) : t("settings.checkingUpdate");
+}
+
+// What the card of a plugin the Decky store lists says about who installs it. "" for any other plugin.
+export function storeRuleNote(t: TFunc, app: App) {
+  const rule = app.storeRule;
+  if (!rule) return "";
+  if (rule.newer && !app.updateAvailable) return t("storeRule.newer", { version: displayVersion(rule.latest) });
+  return t(rule.blocked ? "storeRule.managed" : "storeRule.github");
 }
 
 // The status pill, and the channel pill when a pre-release override is set (stable is the default).

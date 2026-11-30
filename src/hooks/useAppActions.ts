@@ -60,7 +60,8 @@ export function useAppActions(
     const repos = new Set(batchUpdates.map((update) => update.repo));
     const batchApps = shown.filter((app) => repos.has(app.repo));
     const warnings = [...new Set(batchApps.flatMap((app) => installWarnings(app)))];
-    if (!(await confirmPluginInstall(t, `${label}?`, label, { warnings }))) return;
+    const sources = batchUpdates.map(({ name, version, repo }) => ({ name, version, repo }));
+    if (!(await confirmPluginInstall(t, `${label}?`, label, { warnings, sources }))) return;
     setUpdatingAll(true);
     void updateDeckyPlugins(batchUpdates)
       .catch((error: unknown) => toaster.toast({ title: "DeckyHub", body: String(error) }))

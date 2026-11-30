@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { getApps, getSettings, REGISTRY_UPDATED } from "../api";
 import type { RegistryStatus } from "../api";
 import { markSharedNames } from "../author";
+import { inInstalledList } from "../discover";
 import { useColumns } from "./useColumns";
 import type { App, HideableButton, PluginStats, RepoPreference, UpdateChannel, View, VirusScan } from "../types";
 import {
@@ -13,6 +14,7 @@ import {
   log,
   notifyUpdates,
   scanFor,
+  notifyStoreOffers,
 } from "../utils";
 import { metaDefenderReportOf, virusTotalReportOf } from "../registryData";
 import { installedRisk } from "../releases";
@@ -26,7 +28,7 @@ type Stats = Record<string, PluginStats>;
 
 // The apps this page lists (installed ones only, outside Discover), with their stats.
 function trackedApps(local: App[], view: View, showBadges: boolean, stats: Stats): App[] {
-  return (view !== "discover" ? local.filter((app) => app.installedVersion) : local).map((app) => {
+  return (view !== "discover" ? local.filter(inInstalledList) : local).map((app) => {
     const stat = stats[app.repo.toLowerCase()];
     // Updates keeps only the audit warnings: no downloads, root, fork or AI badges there.
     return stat
@@ -84,11 +86,16 @@ async function hydrateAll(
   showBadges: boolean,
   scans: Record<string, VirusScan>,
   onChecked: (app: App) => boolean,
+  storeNotices = true,
 ) {
   const hydrated = [...tracked];
   await runPool(tracked.length, async (index) => {
     const repo = tracked[index].repo;
-    hydrated[index] = await hydrateOne(tracked[index], force, preferences[repo], showBadges, scans);
+    const checked = await hydrateOne(tracked[index], force, preferences[repo], showBadges, scans);
+    hydrated[index] =
+      storeNotices || !checked.githubOffer
+        ? checked
+        : { ...checked, githubOffer: { ...checked.githubOffer, dismissed: true } };
     return onChecked(hydrated[index]);
   });
   return hydrated;
@@ -107,7 +114,7 @@ function useLoadedSettings() {
   // Returns the per-repo preferences, which the release checks use.
   const apply = (settings: Awaited<ReturnType<typeof getSettings>>, listed: App[]) => {
     setListedCount(listed.length);
-    setInstalledCount(listed.filter((app) => app.installedVersion).length);
+    setInstalledCount(listed.filter(inInstalledList).length);
     const preferences = settings.repoSettings || {};
     setRepoPreferences(preferences);
     setColumnsPerRow(settings.columnsPerRow);
@@ -213,17 +220,26 @@ export function useApps(view: View) {
         setLoading(false);
       }
       setChecked(0);
-      const hydrated = await hydrateAll(tracked, force, preferences, showBadges, scans, (fresh) => {
-        // A newer load took over: stop, rather than check the rest for nothing.
-        if (run !== loadRun.current) return false;
-        setApps((current) => current.map((app) => (app.id === fresh.id ? fresh : app)));
-        setChecked((count) => count + 1);
-        return true;
-      });
+      const hydrated = await hydrateAll(
+        tracked,
+        force,
+        preferences,
+        showBadges,
+        scans,
+        (fresh) => {
+          // A newer load took over: stop, rather than check the rest for nothing.
+          if (run !== loadRun.current) return false;
+          setApps((current) => current.map((app) => (app.id === fresh.id ? fresh : app)));
+          setChecked((count) => count + 1);
+          return true;
+        },
+        loadedSettings.storeGithubNotices !== false,
+      );
       if (run !== loadRun.current) return;
       loaded.current = true;
       setLoading(false);
       notifyUpdates(hydrated);
+      notifyStoreOffers(hydrated);
       notifyInstalledRisks(hydrated);
     } catch (error) {
       log(`Loading apps failed: ${error}`);

@@ -37,7 +37,10 @@ async function installPending(t: TFunc, apps: App[]) {
     const action = tag ? installAction(hydrated, { tag, assets: hydrated.assets }) : null;
     if (tag && action && hydrated.assets[0])
       updates.push({ asset: hydrated.assets[0], repo: app.repo, name: action.name, version: tag });
-    else toaster.toast({ title: "DeckyHub", body: `${app.name}: ${hydrated.error ?? t("appcard.noMatchingAsset")}` });
+    else {
+      const reason = t(hydrated.storeRule?.blocked ? "release.inStore" : "appcard.noMatchingAsset");
+      toaster.toast({ title: "DeckyHub", body: `${app.name}: ${hydrated.error ?? reason}` });
+    }
   }
   if (updates.length) await updateDeckyPlugins(updates, PLUGIN_INSTALL_TYPE.INSTALL);
 }
@@ -48,14 +51,13 @@ export async function announcePendingInstalls(t: TFunc) {
   if (count) toaster.toast({ title: "DeckyHub", body: t("pending.toast") });
 }
 
-// The offer itself, once per session (when the Quick Access tab opens); `force` for an imported plugin pack.
-export async function offerPendingInstalls(t: TFunc, force = false) {
-  if (offered && !force) return;
+// The offer itself, once per session (when the Quick Access tab opens).
+export async function offerPendingInstalls(t: TFunc) {
+  if (offered) return;
   offered = true;
   const apps = await pendingApps();
   if (!apps.length) {
     await clearPendingInstalls().catch(() => undefined);
-    if (force) toaster.toast({ title: "DeckyHub", body: t("pending.nothing") });
     return;
   }
   showModal(

@@ -17,6 +17,7 @@ const DEFAULTS: Settings = {
   haptics: true,
   navSound: true,
   quickAccessTab: true,
+  storeGithubNotices: true,
   hideSupport: false,
   hideRemoteWhenOff: false,
   uiStyle: "default",

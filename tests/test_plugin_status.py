@@ -3,6 +3,7 @@ import hashlib
 import json
 import logging
 import os
+import socket
 import sys
 import tempfile
 import types
@@ -52,6 +53,29 @@ class PluginStatusTests(unittest.TestCase):
         # Two plugins share the name: removing by name could remove the wrong one.
         self.assertTrue(app["identityUnverified"])
         self.assertIsNone(app["uninstallName"])
+
+    def test_one_installed_copy_is_listed_once_when_a_fork_shares_its_name(self):
+        plugin = Plugin()
+        plugin.settings = {"customRepos": []}
+        detect = {"type": "decky-plugin", "names": ["SteamGridDB"]}
+        plugin.apps = [
+            {"repo": "fork/project", "detect": detect},
+            {"repo": "owner/project", "detect": {"type": "decky-plugin", "names": ["SteamGridDB (Decky store)"]}},
+        ]
+        installed = [({"name": "SteamGridDB", "version": "1.8.1"}, {}, "owner/project")]
+        fork, original = plugin._apps_with_installed_plugins(installed)["apps"]
+        self.assertFalse(original["installedElsewhere"])
+        self.assertFalse(original["identityUnverified"])
+        # The fork's card still knows the name is taken, so installing it keeps its replace warning.
+        self.assertTrue(fork["installedElsewhere"])
+        self.assertTrue(fork["identityUnverified"])
+        self.assertEqual(fork["uninstallName"], "SteamGridDB")
+        # A copy that names no listed repository stays in the list, and so does one the user chose to trust.
+        for repo in (None, "someone/else"):
+            copy = [({"name": "SteamGridDB", "version": "1.8.1"}, {}, repo)]
+            self.assertFalse(plugin._apps_with_installed_plugins(copy)["apps"][0]["installedElsewhere"])
+        plugin.settings["repoSettings"] = {"fork/project": {"trustedIdentity": "SteamGridDB"}}
+        self.assertFalse(plugin._apps_with_installed_plugins(installed)["apps"][0]["installedElsewhere"])
 
     def test_repository_match_rejects_name_only_wrong_owner_and_duplicates(self):
         plugin = Plugin()
@@ -152,6 +176,28 @@ class PluginStatusTests(unittest.TestCase):
                 ),
                 "3.2.1",
             )
+
+    def test_github_updates_turns_a_store_only_entry_into_a_store_listed_one(self):
+        entry = {
+            "id": "listed",
+            "name": "Listed",
+            "repo": "publisher/listed",
+            "category": "Utilities",
+            "asset": {"include": [], "exclude": []},
+            "store": True,
+        }
+
+        def parse(app):
+            return registry.parse_registry({"schemaVersion": 1, "apps": [app]})[0]
+
+        listed = parse({**entry, "githubUpdates": True})
+        self.assertNotIn("store", listed)
+        self.assertIs(listed["storeListed"], True)
+        # Without it, or with anything but true, `store` keeps meaning store only, as older registries wrote it.
+        for value in ({}, {"githubUpdates": False}, {"githubUpdates": "yes"}):
+            only = parse({**entry, **value})
+            self.assertIs(only["store"], True)
+            self.assertNotIn("storeListed", only)
 
     def test_get_apps_preserves_store_only_metadata_for_an_unverified_install(self):
         payload = {
@@ -560,6 +606,20 @@ class PluginStatusTests(unittest.TestCase):
             curl.assert_not_called()
             self.assertEqual(plugin.downloads["job"]["state"], "error")
 
+    def test_download_socket_timeout_retries_with_curl(self):
+        # A mid-read socket.timeout is a plain OSError, not URLError: urlopen does not wrap it.
+        with tempfile.TemporaryDirectory() as home:
+            plugin = Plugin()
+            plugin.downloads = {"job": {"received": 0, "total": 0, "state": "queued"}}
+            plugin.cancelled = set()
+            with (
+                patch.object(plugin, "_download_with_urllib", side_effect=socket.timeout("timed out")),
+                patch.object(plugin, "_download_with_curl") as curl,
+            ):
+                plugin._download("job", {"url": "https://example.com/a.zip"}, Path(home) / "a.zip")
+
+            curl.assert_called_once()
+
     def test_downloads_refuse_redirects_off_https(self):
         handler = net.HttpsOnlyRedirects()
         request = Request("https://github.com/owner/repo/releases/download/v1/a.zip")
@@ -630,6 +690,15 @@ class PluginStatusTests(unittest.TestCase):
             self.assertTrue(result["added"])
             self.assertEqual(plugin._custom_apps()[0]["repo"], "owner/repository")
             self.assertEqual(plugin._load_settings()["customRepos"], ["owner/repository"])
+
+    def test_custom_repos_with_hyphen_shuffled_names_get_different_ids(self):
+        plugin = Plugin()
+        plugin.settings = {"customRepos": ["ab-c/def", "ab/c-def"]}
+        plugin.apps = []
+
+        ids = {app["id"] for app in plugin._custom_apps()}
+
+        self.assertEqual(len(ids), 2)
 
     def test_get_apps_includes_default_and_custom_repositories(self):
         with tempfile.TemporaryDirectory() as home:
@@ -734,6 +803,12 @@ class PluginStatusTests(unittest.TestCase):
 
     def test_repo_settings_keep_a_skipped_version_and_drop_a_bad_one(self):
         from deckyhub.settings import coerce_repo_settings
+
+        # The update source of a Decky store plugin: only the exact choice is kept, anything else leaves the store.
+        chosen = coerce_repo_settings({"storeSource": "github", "storeKeep": True})
+        self.assertEqual((chosen["storeSource"], chosen["storeKeep"]), ("github", True))
+        for values in ({"storeSource": "decky", "storeKeep": "yes"}, {"storeSource": True}, {}):
+            self.assertEqual(coerce_repo_settings(values), {"channel": "stable"})
 
         self.assertEqual(
             coerce_repo_settings({"channel": "stable", "skipVersion": " v0.45 "}),

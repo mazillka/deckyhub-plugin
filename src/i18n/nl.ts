@@ -47,7 +47,7 @@ export const nl: Record<MessageKey, string> = {
   "nav.settings": "Instellingen",
 
   "view.updatesDescription": "",
-  "view.updatesEmpty": "Alles wat geïnstalleerd is, is up-to-date.",
+  "view.updatesEmpty": "DeckyHub heeft geen updates om aan te bieden.",
   "view.discoverDescription": "Blader door Decky-plugins en installeer ze vanuit de GitHub-releases van hun makers.",
   "discover.allPlugins": "Alle plugins",
   "discover.pluginCount": "{count} plugins",
@@ -147,6 +147,28 @@ export const nl: Record<MessageKey, string> = {
   "appcard.aiHint":
     "De repository bevat instructies voor AI-programmeerassistenten, of de README zegt dat de plugin met AI is gemaakt, dus de plugin is waarschijnlijk met hulp van AI ontwikkeld. Dat zegt niets over kwaliteit of veiligheid, en geen badge betekent niet dat er geen AI is gebruikt.",
   "appcard.aiFiles": "Waarschijnlijk met hulp van AI ontwikkeld ({files})",
+  "appcard.newProject": "Nieuw project",
+  "appcard.newProjectHint":
+    "De GitHub-repository van deze plugin is minder dan 30 dagen geleden aangemaakt. Dat zegt niets over de kwaliteit of veiligheid.",
+  "appcard.selfUpdate": "Tekenen van zelfupdate",
+  "appcard.selfUpdate.ownHint":
+    "Een controle vond in de broncode aanwijzingen dat de plugin zijn eigen code kan downloaden en vervangen zonder het installatieprogramma van Decky Loader. Dit bewijst niet hoe de plugin zich gedraagt, en de controle kan zulke code ook missen. Scans en waarschuwingen gelden alleen voor de release die ze bekeken.",
+  "appcard.selfUpdate.ownRootHint":
+    "Een controle vond in de broncode aanwijzingen dat de plugin zijn eigen code kan downloaden en vervangen zonder het installatieprogramma van Decky Loader, en hij vraagt om als root te draaien: zo gedownloade code zou alles op je apparaat kunnen doen. Dit bewijst niet hoe de plugin zich gedraagt, en de controle kan zulke code ook missen.",
+  "appcard.selfUpdate.deckyHint":
+    "Een controle vond in de broncode aanwijzingen dat de plugin een nieuwe release van zichzelf aan het installatieprogramma van Decky Loader kan geven. Dit bewijst niet hoe de plugin zich gedraagt, en de controle kan zulke code ook missen. Scans en waarschuwingen gelden alleen voor de release die ze bekeken.",
+  "appcard.selfUpdate.legend":
+    "Een controle van de broncode vond aanwijzingen dat de plugin zichzelf kan bijwerken, dus later kan andere code draaien dan is gecontroleerd. Beheren toont welke en waar. Geen badge betekent niet dat het niet kan.",
+  "appcard.selfUpdate.where": "Waar de zelfupdatecontrole een treffer had (standaardbranch van de repository): {where}",
+  "appcard.deprecated": "Verouderd",
+  "appcard.deprecated.archivedHint": "De repository is op GitHub gearchiveerd en neemt geen wijzigingen meer aan.",
+  "appcard.deprecated.authorHint": "De maker zegt dat het verouderd is of niet meer wordt onderhouden.",
+  "appcard.deprecated.registryHint":
+    "De beheerders van het DeckyHub-register hebben het als verouderd gemarkeerd. Dat is geen uitspraak van de maker.",
+  "appcard.deprecated.legend":
+    "De repository is gearchiveerd, de maker noemt het verouderd, of de beheerders van het DeckyHub-register hebben het gemarkeerd. Beheren zegt welke van de drie en waar je het kunt lezen. Het zegt niets over veiligheid, en geen badge betekent niet dat een plugin wordt onderhouden.",
+  "appcard.deprecated.where": "Te lezen op {url}",
+  "appcard.deprecated.replacedBy": "Genoemde vervanger: {repo}",
   "appcard.rust": "Rust",
   "appcard.rustHint":
     "De repository bevat Rust-code, dus een deel van de plugin is in Rust geschreven. Dat zegt niets over de kwaliteit of veiligheid.",
@@ -162,7 +184,7 @@ export const nl: Record<MessageKey, string> = {
   "risk.title": "Wat de controles vonden",
   "risk.intro": "Feiten uit de audit en de virusscans. De beslissing om te installeren is aan jou.",
   "risk.none":
-    "Geen auditwaarschuwingen of scanbevindingen. Dat betekent niet dat het veilig is: niemand controleert deze plugins.",
+    "Geen auditwaarschuwingen of scanbevindingen. Dat betekent niet dat het veilig is: DeckyHub controleert deze plugins niet.",
   "appcard.badgesNotice": "Wat de labels bij plugins betekenen",
   "appcard.noReleaseInYear": "Al een jaar geen release",
   "appcard.prereleaseOnly": "Alleen pre-releases",
@@ -178,17 +200,19 @@ export const nl: Record<MessageKey, string> = {
     "Waarschuwingen komen uit de automatische audit van Decky Extended Plugins op de release die je zou installeren. Routinebevindingen zoals sudo, mount of systemctl worden niet getoond. Een waarschuwing is geen bewijs van schade, en geen waarschuwing is geen bewijs van veiligheid.",
   "appcard.auditLink": "Audit van Decky Extended Plugins openen",
   "appcard.warning.blocked": "Geblokkeerd door audit",
-  "appcard.warning.blocked.hint": "De audit vond malware of een beschadigd archief. Installatie wordt afgeraden.",
+  "appcard.warning.blocked.hint":
+    "De audit heeft deze release geblokkeerd, bijvoorbeeld vanwege vermoedelijke malware of een beschadigd archief.",
   "appcard.warning.private-data": "Leest privégegevens",
-  "appcard.warning.private-data.hint": "Leest Steam-inloggegevens, SSH-sleutels of geheimen uit de omgeving.",
+  "appcard.warning.private-data.hint":
+    "De audit vond code die mogelijk toegang heeft tot Steam-inloggegevens, SSH-sleutels of geheimen uit de omgeving.",
   "appcard.warning.persistence": "Wijzigt het opstarten van het systeem",
   "appcard.warning.persistence.hint":
-    "Bewerkt shellprofielen, laadt bibliotheken vooraf, laadt kernelmodules of voegt apparaatregels toe, die ook buiten Decky blijven werken.",
+    "De audit vond code die mogelijk shellprofielen, vooraf geladen bibliotheken, kernelmodules of apparaatregels wijzigt. Zulke wijzigingen kunnen ook buiten Decky blijven werken.",
   "appcard.warning.not-in-source": "Zeer hoog risico: de download bevat code die niet op GitHub staat",
   "appcard.warning.not-in-source.hint":
     "De gedownloade release bevat code die de audit niet kon koppelen aan de gepubliceerde broncode. Dit kan schadelijke wijzigingen verbergen. Bekijk de release voordat je installeert; een verschil bewijst geen malware.",
   "appcard.warning.obfuscated": "Verborgen code",
-  "appcard.warning.obfuscated.hint": "Bevat gecodeerde of ingepakte code die moeilijk te lezen is.",
+  "appcard.warning.obfuscated.hint": "De audit vond gecodeerde of ingepakte code die moeilijk te lezen is.",
   "audit.scope":
     "Controleert een beperkt aantal patronen. Bevindingen moeten worden beoordeeld; dit bewijst geen veiligheid.",
   "audit.sourceScope": "Verschillen kunnen gegenereerde bestanden zijn en moeten worden beoordeeld.",
@@ -219,11 +243,11 @@ export const nl: Record<MessageKey, string> = {
   "audit.more": "Meer bevindingen: {count}",
   "appcard.warning.no-tls-check": "Slaat HTTPS-controles over",
   "appcard.warning.no-tls-check.hint":
-    "Schakelt certificaatcontroles uit, dus wat het downloadt kan gemanipuleerd zijn.",
+    "De audit vond code die certificaatcontroles uitschakelt, dus wat die downloadt kan worden gemanipuleerd.",
   "appcard.warning.runs-downloads": "Voert gedownloade scripts uit",
-  "appcard.warning.runs-downloads.hint": "Downloadt een script en voert het meteen uit.",
+  "appcard.warning.runs-downloads.hint": "De audit vond code die een script downloadt en meteen uitvoert.",
   "appcard.warning.vulnerable": "Bekende kwetsbaarheden",
-  "appcard.warning.vulnerable.hint": "Bevat bibliotheken met gepubliceerde beveiligingslekken.",
+  "appcard.warning.vulnerable.hint": "De audit vond meegeleverde bibliotheken met gepubliceerde beveiligingslekken.",
   "appcard.updated": "Bijgewerkt {when}",
   "appcard.update": "Bijwerken",
   "appcard.uninstall": "Verwijderen",
@@ -417,6 +441,20 @@ export const nl: Record<MessageKey, string> = {
   "settings.restoreDescription":
     "Dit vervangt de huidige instellingen door de back-up van {date}. De huidige worden eerst geback-upt. Laad de plugin daarna opnieuw of start hem opnieuw zodat hij ze gebruikt.",
   "settings.restored": "Instellingen van {name} hersteld",
+  "health.title": "Opslag en logboeken van plug-ins",
+  "health.note":
+    "De ruimte die elke geïnstalleerde plug-in inneemt in de mappen die Decky ervoor bijhoudt. Bestanden die een plug-in elders opslaat, tellen niet mee.",
+  "health.measure": "Meten",
+  "health.measuring": "Bezig met meten…",
+  "health.unknown": "onbekend",
+  "health.atLeast": "minstens {size}",
+  "health.area.plugins": "Programma",
+  "health.area.settings": "Instellingen",
+  "health.area.data": "Gegevens",
+  "health.area.logs": "Logboeken",
+  "health.logsUnknown": "De tijden van de logboeken konden niet worden gelezen.",
+  "health.logsChanged": "Logboeken laatst gewijzigd: {when}",
+  "health.noLogs": "Geen logbestanden.",
   "settings.leftovers": "Overgebleven pluginbestanden",
   "settings.leftoversNote":
     "Mappen die Decky bewaart voor plugins die niet meer geïnstalleerd zijn. Kies wat je wilt verwijderen; de instellingen van een plugin worden eerst geback-upt.",
@@ -470,9 +508,33 @@ export const nl: Record<MessageKey, string> = {
 
   "github.error": "GitHub API gaf {status} terug",
   "release.noMatch": "Geen passende release gevonden.",
+  "storeRule.managed": "Updatebron: Decky Store. Installeer en update deze plugin daar.",
+  "storeRule.newer": "{version} staat in de Decky Store. Installeer die daar.",
+  "storeRule.github": "Updatebron: GitHub, jouw keuze. DeckyHub biedt nieuwere GitHub-releases van deze plugin aan.",
+  "install.source": "{name} {version}, van GitHub: {repo}",
+  "store.offer.title": "Nieuwer op GitHub dan in de Decky Store",
+  "store.offer.explain":
+    "Deze plugins worden via de Decky Store bijgewerkt. DeckyHub installeert er niets voor, tenzij je voor een plugin GitHub kiest.",
+  "store.offer.line": "Geïnstalleerd {installed} · Decky Store {store} · GitHub {github} van {repo}",
+  "store.offer.choose": "Updates van GitHub kiezen",
+  "store.offer.toast": "{names}: kies op de pagina Updates van DeckyHub. Tot je kiest wordt er niets geïnstalleerd.",
+  "store.offer.keep": "Bij de Decky Store blijven",
+  "store.switch.title": "{name} vanaf GitHub bijwerken?",
+  "store.switch.now":
+    "Nu: updates komen uit de Decky Store. Geïnstalleerd is {installed}; de nieuwste versie in de lijst van de Store is {store}.",
+  "store.switch.after": "Daarna: DeckyHub biedt releases van github.com/{repo} aan. De nieuwste daar: {github}.",
+  "store.switch.facts":
+    "{github} staat niet in de versielijst van deze plugin in de Decky Store. DeckyHub heeft de Store-vermelding op naam aan deze repository gekoppeld, dus het kunnen verschillende builds zijn. Badges en scans tonen aanwijzingen die controles in een GitHub-release vonden; ze kunnen iets missen en tonen niet aan dat die veilig is.",
+  "store.switch.nothing":
+    "Dit installeert niets: elke update vraagt het eerst. Via Beheren kun je terug naar de Decky Store.",
+  "store.switch.ok": "GitHub gebruiken voor deze plugin",
+  "store.source.back": "Weer de Decky Store gebruiken",
+  "settings.storeNotices": "Nieuwere GitHub-releases van Decky Store-plugins",
+  "settings.storeNoticesHint":
+    "Toont ze bij Updates zodat je kunt kiezen. Uit: DeckyHub meldt ze niet. In geen geval wordt er iets geïnstalleerd.",
   "release.inStore": "Installeer deze plugin vanuit de Store van Decky Loader.",
   "scan.notReviewed":
-    "DeckyHub is niet de Decky-store en niemand beoordeelt deze plugins. Een schone scan betekent alleen dat er geen bekende malware is gevonden.",
+    "DeckyHub is niet de Decky-store en beoordeelt deze plugins niet. Een schone scan betekent alleen dat er geen bekende malware is gevonden.",
   "release.noChecksum": "Geen DeckyHub-release-ZIP met een SHA-256-checksum gevonden.",
   "error.loaderUnavailable": "Decky Loader is nu niet beschikbaar.",
   "toast.updatesAvailable": "Updates beschikbaar: {count}",
@@ -490,12 +552,33 @@ export const nl: Record<MessageKey, string> = {
   "repos.nothingToImport": "Geen nieuwe repository's om te importeren.",
   "repos.packs": "Pluginpakketten",
   "repos.packsNote":
-    "Een pakket is een klein bestand met een lijst plugins. Deel het jouwe of importeer er een om een ander apparaat in te stellen: DeckyHub biedt aan te installeren wat ontbreekt, en elke installatie vraagt nog steeds om bevestiging.",
+    "Een pakket is een klein bestand met je plug-ins en hun versies. Deel het of importeer er een om een opstelling te herstellen: jij kiest wat wordt geïnstalleerd, en elke installatie vraagt nog steeds om bevestiging.",
   "repos.packExport": "Mijn plugins exporteren als pakket",
   "repos.packImport": "Een pakket importeren",
   "repos.packExported": "{count} plugins opgeslagen in {path}",
   "repos.packEmpty": "Nog geen geïnstalleerde plugins die DeckyHub kan identificeren.",
+  "repos.packManual": "Alleen op naam opgeslagen, om handmatig opnieuw te installeren: {count}.",
   "pending.nothing": "Alles in dat pakket is al geïnstalleerd.",
+  "restore.title": "Plug-ins herstellen",
+  "restore.description":
+    "Kies wat je wilt installeren. Decky Loader vraagt om bevestiging voordat er iets wordt geïnstalleerd.",
+  "restore.loading": "De plug-inlijst wordt gelezen…",
+  "restore.unlisted": "DeckyHub kan deze plug-in niet tonen.",
+  "restore.saved": "In het pakket: {version}",
+  "restore.installed": "Geïnstalleerd: {version}",
+  "restore.missing": "Niet geïnstalleerd",
+  "restore.nothingToDo": "Niets te wijzigen.",
+  "restore.unverified":
+    "Geïnstalleerd, maar DeckyHub kan niet bevestigen dat het dezelfde plug-in is, dus hij wordt hier niet gewijzigd.",
+  "restore.savedUnavailable": "DeckyHub kan versie {version} niet vinden tussen de releases die het kan zien.",
+  "restore.wasOff": "Hij stond uit toen het pakket werd opgeslagen. Herstellen zet hem niet uit.",
+  "restore.noAudit": "Geen auditgegevens voor deze versie.",
+  "restore.version": "Te installeren versie",
+  "restore.savedLabel": "uit het pakket",
+  "restore.include": "{name} {version} installeren",
+  "restore.manageOnly": "Deze versie kan alleen in het venster Beheren van de plug-in worden gewijzigd.",
+  "restore.byHand": "Handmatig opnieuw installeren",
+  "restore.byHandNote": "DeckyHub kon deze niet aan een repository koppelen toen het pakket werd opgeslagen.",
   "notice.more": "Meer",
   "notice.less": "Minder",
   "filter.filters": "Filters",
@@ -514,7 +597,7 @@ export const nl: Record<MessageKey, string> = {
   "welcome.body":
     "Installeer en werk Decky-plugins bij, rechtstreeks vanuit de GitHub-releases van hun makers. Blader ze hier door in Ontdekken, vind er meer met Zoeken en houd ze actueel in Updates.",
   "welcome.safety":
-    "Niemand controleert deze plugins, ook DeckyHub niet. De virusscans vinden alleen bekende malware, dus een schone scan betekent niet dat een plugin veilig is. Installeer alleen plugins van makers die je vertrouwt; DeckyHub vraagt altijd toestemming voordat het iets installeert.",
+    "DeckyHub controleert deze plugins niet. De virusscans vinden alleen bekende malware, dus een schone scan betekent niet dat een plugin veilig is. Installeer alleen plugins van makers die je vertrouwt; DeckyHub vraagt altijd toestemming voordat het iets installeert.",
   "welcome.gotIt": "Begrepen",
   "settings.tabGeneral": "Algemeen",
   "settings.tabDownloads": "Downloads",

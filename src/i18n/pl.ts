@@ -47,7 +47,7 @@ export const pl: Record<MessageKey, string> = {
   "nav.settings": "Ustawienia",
 
   "view.updatesDescription": "",
-  "view.updatesEmpty": "Wszystko, co zainstalowane, jest aktualne.",
+  "view.updatesEmpty": "DeckyHub nie ma aktualizacji do zaproponowania.",
   "view.discoverDescription": "Przeglądaj wtyczki Decky i instaluj je z wydań autorów na GitHubie.",
   "discover.allPlugins": "Wszystkie wtyczki",
   "discover.pluginCount": "Wtyczki: {count}",
@@ -145,6 +145,28 @@ export const pl: Record<MessageKey, string> = {
   "appcard.aiHint":
     "Jego repozytorium zawiera instrukcje dla asystentów programowania AI albo jego README mówi, że powstał z AI, więc prawdopodobnie tworzono go z pomocą AI. Nie mówi to nic o jakości ani bezpieczeństwie, a brak odznaki nie oznacza, że AI nie użyto.",
   "appcard.aiFiles": "Prawdopodobnie tworzony z pomocą AI ({files})",
+  "appcard.newProject": "Nowy projekt",
+  "appcard.newProjectHint":
+    "Repozytorium tej wtyczki na GitHubie powstało mniej niż 30 dni temu. Nie mówi to nic o jej jakości ani bezpieczeństwie.",
+  "appcard.selfUpdate": "Oznaki samoaktualizacji",
+  "appcard.selfUpdate.ownHint":
+    "Test znalazł w kodzie źródłowym oznaki, że wtyczka może pobierać i podmieniać własny kod bez instalatora Decky Loadera. Nie dowodzi to, jak się zachowuje, a test może też taki kod przeoczyć. Skany i ostrzeżenia dotyczą tylko wydania, które sprawdziły.",
+  "appcard.selfUpdate.ownRootHint":
+    "Test znalazł w kodzie źródłowym oznaki, że wtyczka może pobierać i podmieniać własny kod bez instalatora Decky Loadera, a prosi o działanie jako root: tak pobrany kod mógłby zrobić na urządzeniu wszystko. Nie dowodzi to, jak się zachowuje, a test może też taki kod przeoczyć.",
+  "appcard.selfUpdate.deckyHint":
+    "Test znalazł w kodzie źródłowym oznaki, że wtyczka może przekazać swoje nowe wydanie instalatorowi Decky Loadera. Nie dowodzi to, jak się zachowuje, a test może też taki kod przeoczyć. Skany i ostrzeżenia dotyczą tylko wydania, które sprawdziły.",
+  "appcard.selfUpdate.legend":
+    "Test kodu źródłowego znalazł oznaki, że wtyczka może sama się aktualizować, więc później może działać inny kod niż sprawdzony. Które i gdzie pokazuje Zarządzaj. Brak plakietki nie znaczy, że tego nie potrafi.",
+  "appcard.selfUpdate.where": "Gdzie test samoaktualizacji znalazł dopasowanie (domyślna gałąź repozytorium): {where}",
+  "appcard.deprecated": "Przestarzały",
+  "appcard.deprecated.archivedHint": "Repozytorium jest zarchiwizowane na GitHubie, więc nie przyjmuje zmian.",
+  "appcard.deprecated.authorHint": "Autor pisze, że wtyczka jest przestarzała lub nie jest już rozwijana.",
+  "appcard.deprecated.registryHint":
+    "Opiekunowie rejestru DeckyHub oznaczyli ją jako przestarzałą. To nie jest oświadczenie autora.",
+  "appcard.deprecated.legend":
+    "Repozytorium jest zarchiwizowane, autor uznaje wtyczkę za przestarzałą albo oznaczyli ją opiekunowie rejestru DeckyHub. Zarządzaj mówi, który to przypadek i gdzie to przeczytać. Nie mówi to nic o bezpieczeństwie, a brak oznaczenia nie znaczy, że wtyczka jest rozwijana.",
+  "appcard.deprecated.where": "Przeczytasz o tym: {url}",
+  "appcard.deprecated.replacedBy": "Wskazany zamiennik: {repo}",
   "appcard.rust": "Rust",
   "appcard.rustHint":
     "Jego repozytorium zawiera kod w Rust, więc część wtyczki jest napisana w Rust. To nic nie mówi o jakości ani bezpieczeństwie.",
@@ -160,7 +182,7 @@ export const pl: Record<MessageKey, string> = {
   "risk.title": "Co znalazły kontrole",
   "risk.intro": "Fakty z audytu i skanów antywirusowych. Decyzja o instalacji należy do ciebie.",
   "risk.none":
-    "Brak ostrzeżeń audytu i wyników skanów. To nie znaczy, że jest bezpieczne: nikt nie sprawdza tych wtyczek.",
+    "Brak ostrzeżeń audytu i wyników skanów. To nie znaczy, że jest bezpieczne: DeckyHub nie sprawdza tych wtyczek.",
   "appcard.badgesNotice": "Co oznaczają plakietki przy wtyczkach",
   "appcard.noReleaseInYear": "Brak wydań od roku",
   "appcard.prereleaseOnly": "Tylko przedpremierowe",
@@ -176,17 +198,18 @@ export const pl: Record<MessageKey, string> = {
   "appcard.auditLink": "Otwórz audyt Decky Extended Plugins",
   "appcard.warning.blocked": "Zablokowana przez audyt",
   "appcard.warning.blocked.hint":
-    "Audyt wykrył złośliwe oprogramowanie lub uszkodzone archiwum. Instalacja niezalecana.",
+    "Audyt zablokował to wydanie, na przykład z powodu podejrzenia złośliwego oprogramowania lub uszkodzonego archiwum.",
   "appcard.warning.private-data": "Odczytuje prywatne dane",
-  "appcard.warning.private-data.hint": "Odczytuje dane logowania Steam, klucze SSH lub sekrety ze środowiska.",
+  "appcard.warning.private-data.hint":
+    "Audyt wykrył kod, który może uzyskiwać dostęp do danych logowania Steam, kluczy SSH lub sekretów ze środowiska.",
   "appcard.warning.persistence": "Zmienia uruchamianie systemu",
   "appcard.warning.persistence.hint":
-    "Edytuje profile powłoki, wstępnie ładuje biblioteki, ładuje moduły jądra lub dodaje reguły urządzeń, które działają także poza Decky.",
+    "Audyt wykrył kod, który może zmieniać profile powłoki, wstępnie ładowane biblioteki, moduły jądra lub reguły urządzeń. Takie zmiany mogą działać także poza Decky.",
   "appcard.warning.not-in-source": "Bardzo wysokie ryzyko: pobrany plik zawiera kod, którego nie ma na GitHubie",
   "appcard.warning.not-in-source.hint":
     "Pobrane wydanie zawiera kod, którego audyt nie mógł dopasować do opublikowanego kodu źródłowego. Może to ukrywać złośliwe zmiany. Przejrzyj wydanie przed instalacją; różnica nie dowodzi obecności złośliwego oprogramowania.",
   "appcard.warning.obfuscated": "Ukryty kod",
-  "appcard.warning.obfuscated.hint": "Zawiera zakodowany lub spakowany kod, który trudno odczytać.",
+  "appcard.warning.obfuscated.hint": "Audyt wykrył zakodowany lub spakowany kod, który trudno odczytać.",
   "audit.scope": "Sprawdza ograniczony zestaw wzorców. Wyniki wymagają oceny; kontrola nie dowodzi bezpieczeństwa.",
   "audit.sourceScope": "Różnice mogą wynikać z wygenerowanych plików i wymagają sprawdzenia.",
   "audit.sourceTag": "Tag źródła",
@@ -214,11 +237,12 @@ export const pl: Record<MessageKey, string> = {
   "audit.rootUnknown": "Żądanie root nieznane",
   "audit.more": "Więcej wyników: {count}",
   "appcard.warning.no-tls-check": "Pomija kontrolę HTTPS",
-  "appcard.warning.no-tls-check.hint": "Wyłącza sprawdzanie certyfikatów, więc to, co pobiera, mogło zostać zmienione.",
+  "appcard.warning.no-tls-check.hint":
+    "Audyt wykrył kod, który wyłącza sprawdzanie certyfikatów, więc to, co pobiera, może zostać zmienione.",
   "appcard.warning.runs-downloads": "Uruchamia pobrane skrypty",
-  "appcard.warning.runs-downloads.hint": "Pobiera skrypt i od razu go uruchamia.",
+  "appcard.warning.runs-downloads.hint": "Audyt wykrył kod, który pobiera skrypt i od razu go uruchamia.",
   "appcard.warning.vulnerable": "Znane podatności",
-  "appcard.warning.vulnerable.hint": "Zawiera biblioteki z opublikowanymi lukami bezpieczeństwa.",
+  "appcard.warning.vulnerable.hint": "Audyt wykrył dołączone biblioteki z opublikowanymi lukami bezpieczeństwa.",
   "appcard.updated": "Zaktualizowano {when}",
   "appcard.update": "Zaktualizuj",
   "appcard.uninstall": "Odinstaluj",
@@ -411,6 +435,20 @@ export const pl: Record<MessageKey, string> = {
   "settings.restoreDescription":
     "To zastąpi jej bieżące ustawienia kopią z {date}. Bieżące zostaną najpierw zapisane. Potem przeładuj lub uruchom ponownie wtyczkę, aby ich użyła.",
   "settings.restored": "Przywrócono ustawienia {name}",
+  "health.title": "Pamięć i dzienniki wtyczek",
+  "health.note":
+    "Miejsce, jakie każda zainstalowana wtyczka zajmuje w folderach, które Decky dla niej prowadzi. Pliki zapisane przez wtyczkę gdzie indziej nie są liczone.",
+  "health.measure": "Zmierz",
+  "health.measuring": "Mierzenie…",
+  "health.unknown": "nieznane",
+  "health.atLeast": "co najmniej {size}",
+  "health.area.plugins": "Program",
+  "health.area.settings": "Ustawienia",
+  "health.area.data": "Dane",
+  "health.area.logs": "Dzienniki",
+  "health.logsUnknown": "Nie udało się odczytać czasu dzienników.",
+  "health.logsChanged": "Ostatnia zmiana dzienników: {when}",
+  "health.noLogs": "Brak plików dziennika.",
   "settings.leftovers": "Pozostałości po wtyczkach",
   "settings.leftoversNote":
     "Foldery, które Decky trzyma dla wtyczek, które nie są już zainstalowane. Wybierz, co usunąć; ustawienia wtyczki są najpierw kopiowane.",
@@ -464,9 +502,35 @@ export const pl: Record<MessageKey, string> = {
 
   "github.error": "API GitHuba zwróciło {status}",
   "release.noMatch": "Nie znaleziono pasującego wydania.",
+  "storeRule.managed": "Źródło aktualizacji: Decky Store. Instaluj i aktualizuj tę wtyczkę tam.",
+  "storeRule.newer": "{version} jest w Decky Store. Zainstaluj ją stamtąd.",
+  "storeRule.github":
+    "Źródło aktualizacji: GitHub, twój wybór. DeckyHub proponuje nowsze wydania tej wtyczki z GitHuba.",
+  "install.source": "{name} {version}, z GitHuba: {repo}",
+  "store.offer.title": "Na GitHubie jest nowsza wersja niż w Decky Store",
+  "store.offer.explain":
+    "Te wtyczki aktualizują się z Decky Store. DeckyHub niczego dla nich nie instaluje, dopóki nie wybierzesz GitHuba dla wtyczki.",
+  "store.offer.line": "Zainstalowana {installed} · Decky Store {store} · GitHub {github} z {repo}",
+  "store.offer.choose": "Wybierz aktualizacje z GitHuba",
+  "store.offer.toast":
+    "{names}: wybierz na stronie Aktualizacje w DeckyHub. Dopóki nie wybierzesz, nic się nie zainstaluje.",
+  "store.offer.keep": "Zostań przy Decky Store",
+  "store.switch.title": "Aktualizować {name} z GitHuba?",
+  "store.switch.now":
+    "Teraz: wtyczka aktualizuje się z Decky Store. Zainstalowana {installed}; najnowsza wersja na liście Store to {store}.",
+  "store.switch.after": "Potem: DeckyHub będzie proponować wydania z github.com/{repo}. Najnowsze tam: {github}.",
+  "store.switch.facts":
+    "{github} nie ma na liście wersji tej wtyczki w Decky Store. DeckyHub dopasował wpis ze Store do tego repozytorium po nazwie, więc mogą to być różne kompilacje. Plakietki i skany pokazują oznaki znalezione przez testy w wydaniu z GitHuba; mogą coś przeoczyć i nie dowodzą, że jest bezpieczne.",
+  "store.switch.nothing":
+    "To niczego nie instaluje: każda aktualizacja najpierw zapyta. Do Decky Store możesz wrócić w Zarządzaj.",
+  "store.switch.ok": "Używaj GitHuba dla tej wtyczki",
+  "store.source.back": "Znów używaj Decky Store",
+  "settings.storeNotices": "Nowsze wydania wtyczek z Decky Store na GitHubie",
+  "settings.storeNoticesHint":
+    "Pokazuje je w Aktualizacjach, aby można było wybrać. Wyłączone: DeckyHub o nich nie informuje. W obu przypadkach nic się nie instaluje.",
   "release.inStore": "Zainstaluj tę wtyczkę ze sklepu Decky Loader.",
   "scan.notReviewed":
-    "DeckyHub nie jest sklepem Decky i nikt nie sprawdza tych wtyczek. Czysty skan oznacza tylko, że nie znaleziono znanego złośliwego oprogramowania.",
+    "DeckyHub nie jest sklepem Decky i nie sprawdza tych wtyczek. Czysty skan oznacza tylko, że nie znaleziono znanego złośliwego oprogramowania.",
   "release.noChecksum": "Nie znaleziono pliku ZIP wydania DeckyHub z sumą kontrolną SHA-256.",
   "error.loaderUnavailable": "Decky Loader jest teraz niedostępny.",
   "toast.updatesAvailable": "Dostępne aktualizacje: {count}",
@@ -484,12 +548,32 @@ export const pl: Record<MessageKey, string> = {
   "repos.nothingToImport": "Brak nowych repozytoriów do zaimportowania.",
   "repos.packs": "Pakiety wtyczek",
   "repos.packsNote":
-    "Pakiet to mały plik z listą wtyczek. Udostępnij swój albo zaimportuj jeden, aby skonfigurować inne urządzenie: DeckyHub zaproponuje instalację brakujących, a każda instalacja nadal wymaga potwierdzenia.",
+    "Paczka to mały plik z listą Twoich wtyczek i ich wersji. Udostępnij ją lub zaimportuj, aby przywrócić zestaw: wybierasz, co zainstalować, a każda instalacja nadal wymaga potwierdzenia.",
   "repos.packExport": "Eksportuj moje wtyczki jako pakiet",
   "repos.packImport": "Importuj pakiet",
   "repos.packExported": "Zapisano wtyczek: {count} w {path}",
   "repos.packEmpty": "Brak zainstalowanych wtyczek, które DeckyHub potrafi zidentyfikować.",
+  "repos.packManual": "Zapisane tylko z nazwy, do ręcznej instalacji: {count}.",
   "pending.nothing": "Wszystko z tego pakietu jest już zainstalowane.",
+  "restore.title": "Przywracanie wtyczek",
+  "restore.description": "Wybierz, co zainstalować. Decky Loader prosi o potwierdzenie przed każdą instalacją.",
+  "restore.loading": "Odczytywanie listy wtyczek…",
+  "restore.unlisted": "DeckyHub nie może wyświetlić tej wtyczki.",
+  "restore.saved": "W paczce: {version}",
+  "restore.installed": "Zainstalowana: {version}",
+  "restore.missing": "Niezainstalowana",
+  "restore.nothingToDo": "Nie ma czego zmieniać.",
+  "restore.unverified":
+    "Zainstalowana, ale DeckyHub nie może potwierdzić, że to ta sama wtyczka, więc tutaj nie jest zmieniana.",
+  "restore.savedUnavailable": "DeckyHub nie znajduje wersji {version} wśród wydań, które widzi.",
+  "restore.wasOff": "Przy zapisywaniu paczki była wyłączona. Przywracanie jej nie wyłącza.",
+  "restore.noAudit": "Brak danych audytu dla tej wersji.",
+  "restore.version": "Wersja do instalacji",
+  "restore.savedLabel": "z paczki",
+  "restore.include": "Zainstaluj {name} {version}",
+  "restore.manageOnly": "Tę wersję można zmienić tylko w oknie zarządzania wtyczką.",
+  "restore.byHand": "Zainstaluj ręcznie",
+  "restore.byHandNote": "Przy zapisywaniu paczki DeckyHub nie mógł powiązać ich z repozytorium.",
   "notice.more": "Więcej",
   "notice.less": "Mniej",
   "filter.filters": "Filtry",
@@ -508,7 +592,7 @@ export const pl: Record<MessageKey, string> = {
   "welcome.body":
     "Instaluj i aktualizuj wtyczki Decky prosto z wydań ich autorów na GitHubie. Przeglądaj je w Odkrywaj, znajdź więcej w Szukaj i trzymaj je aktualne w Aktualizacjach.",
   "welcome.safety":
-    "Nikt nie sprawdza tych wtyczek, łącznie z DeckyHub. Jego skany antywirusowe wykrywają tylko znane złośliwe oprogramowanie, więc czysty skan nie oznacza, że wtyczka jest bezpieczna. Instaluj tylko wtyczki od autorów, którym ufasz; DeckyHub zawsze pyta przed instalacją.",
+    "DeckyHub nie sprawdza tych wtyczek. Jego skany antywirusowe wykrywają tylko znane złośliwe oprogramowanie, więc czysty skan nie oznacza, że wtyczka jest bezpieczna. Instaluj tylko wtyczki od autorów, którym ufasz; DeckyHub zawsze pyta przed instalacją.",
   "welcome.gotIt": "Rozumiem",
   "settings.tabGeneral": "Ogólne",
   "settings.tabDownloads": "Pobieranie",

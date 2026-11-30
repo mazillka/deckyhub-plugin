@@ -14,6 +14,8 @@ export function clearStoreReleaseData(app: App): App {
     releaseUrl: undefined,
     publishedAt: undefined,
     updateAvailable: null,
+    storeRule: undefined,
+    githubOffer: undefined,
     installedAssets: undefined,
     installedAudit: undefined,
     installedRisk: undefined,

@@ -13,6 +13,9 @@ import {
   AUDIT_WARNINGS,
   ForkBadge,
   NoDescriptionBadge,
+  NewProjectBadge,
+  SelfUpdateBadge,
+  DeprecatedBadge,
   PrereleaseOnlyBadge,
   RootBadge,
   WarningBadge,
@@ -125,6 +128,30 @@ export const badgeLegend = (t: TFunc): ReactElement[] => [
   >
     <AiBadge t={t} />
     <span>{t("appcard.aiHint")}</span>
+  </div>,
+  <div
+    key="deckyhub-self-update-legend"
+    className="deckyhub-self-update-legend"
+    style={{ display: "flex", alignItems: "center", gap: 4 }}
+  >
+    <SelfUpdateBadge t={t} method="own" />
+    <span>{t("appcard.selfUpdate.legend")}</span>
+  </div>,
+  <div
+    key="deckyhub-deprecated-legend"
+    className="deckyhub-deprecated-legend"
+    style={{ display: "flex", alignItems: "center", gap: 4 }}
+  >
+    <DeprecatedBadge t={t} source="archived" />
+    <span>{t("appcard.deprecated.legend")}</span>
+  </div>,
+  <div
+    key="deckyhub-new-project-legend"
+    className="deckyhub-new-project-legend"
+    style={{ display: "flex", alignItems: "center", gap: 4 }}
+  >
+    <NewProjectBadge t={t} />
+    <span>{t("appcard.newProjectHint")}</span>
   </div>,
   <div
     key="deckyhub-rust-legend"

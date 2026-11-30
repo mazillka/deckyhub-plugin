@@ -521,9 +521,8 @@ test("Plugin packs: importing one adds unknown repositories and installs nothing
   const before = (await bridgeCall(page, "get_settings")).result.customRepos;
   try {
     const result = (await bridgeCall(page, "import_plugin_pack", fileURLToPath(file))).result;
-    expect(result).toEqual({ name: "E2E pack", count: 2, added: ["e2e-owner/e2e-pack-plugin"] });
+    expect(result).toMatchObject({ name: "E2E pack", count: 2, added: ["e2e-owner/e2e-pack-plugin"], manual: [] });
     expect((await bridgeCall(page, "get_settings")).result.customRepos).toContain("e2e-owner/e2e-pack-plugin");
-    // (The queue it fills is the Desktop Mode installer's; test_packs.py reads it. The running UI consumes it here.)
     // Nothing is installed by an import.
     expect(
       (await bridgeCall(page, "get_apps")).result.apps.find(
@@ -533,10 +532,85 @@ test("Plugin packs: importing one adds unknown repositories and installs nothing
     // A file outside the home folder is refused.
     expect((await bridgeCall(page, "import_plugin_pack", "/etc/hostname")).error).toBeTruthy();
   } finally {
-    await bridgeCall(page, "clear_pending_installs");
     await bridgeCall(page, "remove_custom_repo", "e2e-owner/e2e-pack-plugin");
     expect((await bridgeCall(page, "get_settings")).result.customRepos).toEqual(before);
     rmSync(file, { force: true });
+  }
+});
+
+test("Plugin packs: restoring installs the saved version only after the user's tap", async ({ page }) => {
+  const downloads = new URL("../.dev-data/home/Downloads/", import.meta.url);
+  mkdirSync(downloads, { recursive: true });
+  const file = new URL("e2e-restore.json", downloads);
+  writeFileSync(
+    file,
+    JSON.stringify({
+      schemaVersion: 1,
+      name: "E2E setup",
+      plugins: [{ repo: "eugeniosegala/MAKO", version: "1.2.0", disabled: true }],
+      manual: [{ name: "Sideloaded Thing", version: "0.3" }],
+    }),
+  );
+  const sha = "c".repeat(64);
+  await page.route(RELEASE_INDEX_URL, (route) => route.fulfill({ status: 404 }));
+  await mockMakoReleases(page, [makoRelease("plugin-v1.2.3", sha, "02"), makoRelease("plugin-v1.2.0", sha)]);
+  await recordInstalls(page);
+  page.on("dialog", (dialog) => void dialog.accept(fileURLToPath(file)));
+
+  try {
+    await page.goto("/?preview=/deckyhub/repositories&bridge=http://127.0.0.1:8643");
+    const app = mock(page);
+    await app.getByRole("button", { name: "Import a pack", exact: true }).click();
+    const modal = app.locator(".steam-modal");
+    const row = modal.locator('[data-restore-row="eugeniosegala/MAKO"]');
+    await expect(row).toContainText("In the pack: v1.2.0");
+    await expect(row).toContainText("Not installed");
+    await expect(row).toContainText("It was switched off");
+    await expect(modal).toContainText("Sideloaded Thing v0.3");
+    // What is missing starts selected, in the pack's version.
+    const include = row.getByRole("checkbox");
+    await expect(include).toBeChecked();
+    const install = modal.getByRole("button", { name: "Install selected", exact: true });
+    await include.uncheck();
+    await expect(install).toBeDisabled();
+    await include.check();
+
+    const calls = () =>
+      pluginFrame(page).evaluate(() => (window as unknown as { __installCalls: unknown[][] }).__installCalls);
+    expect(await calls()).toHaveLength(0);
+    await install.click();
+    await expect.poll(calls).toHaveLength(1);
+    const [[route, requests]] = (await calls()) as [string, { version: string; install_type: number }[]][];
+    expect(route).toBe("utilities/install_plugins");
+    expect(requests.map(({ version, install_type }) => [version, install_type])).toEqual([["1.2.0", 0]]);
+  } finally {
+    rmSync(file, { force: true });
+  }
+});
+
+test("Plugin storage: measuring lists each plugin's folder sizes and log time", async ({ page }) => {
+  const data = new URL("../.dev-data/", import.meta.url);
+  const folders = ["plugins", "data", "logs"].map((area) => new URL(`${area}/e2e-health/`, data));
+  const [plugin, files, logs] = folders;
+  for (const folder of folders) mkdirSync(folder, { recursive: true });
+  writeFileSync(new URL("plugin.json", plugin), JSON.stringify({ name: "E2E Health" }));
+  writeFileSync(new URL("blob", files), "x".repeat(3 * 1024 * 1024));
+  writeFileSync(new URL("a.log", logs), "line");
+
+  try {
+    await page.goto("/?preview=/deckyhub/settings&bridge=http://127.0.0.1:8643");
+    const app = mock(page);
+    await settingsTab(page, "Logs");
+    const row = app.locator('[data-health-row="e2e-health"]');
+    // Nothing is measured until asked.
+    await expect(row).toHaveCount(0);
+    await app.getByRole("button", { name: "Measure", exact: true }).click();
+    await expect(row).toContainText("E2E Health");
+    await expect(row).toContainText("Data: 3");
+    await expect(row).toContainText("Settings: 0 B");
+    await expect(row).toContainText("Logs last changed");
+  } finally {
+    for (const folder of folders) rmSync(folder, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
   }
 });
 
@@ -1997,7 +2071,7 @@ test("Discover shows the registry's audit warnings next to Runs as root and expl
   await expect(app.locator(".deckyhub-fork-legend")).toContainText("carries a plugin on after its original stopped");
   await expect(app.locator(".deckyhub-ai-legend")).toContainText("no badge doesn't mean no AI was used");
   for (const [badge, meaning] of [
-    ["Blocked by audit", "Not recommended for installation."],
+    ["Blocked by audit", "suspected malware"],
     ["Reads private data", "Steam login data"],
     ["Changes system startup", "keep working outside Decky"],
     ["Very high risk: Download includes code that is not in GitHub", "could not match to the published source"],
@@ -2013,6 +2087,126 @@ test("Discover shows the registry's audit warnings next to Runs as root and expl
   const meta = app.locator(".steam-modal .deckyhub-details-meta");
   for (const text of ["Reads private data", "Very high risk: Download includes code that is not in GitHub"])
     await expect(meta.getByText(text, { exact: true })).toBeVisible();
+});
+
+test("Experimental's list rows show the plugin's badges", async ({ page }) => {
+  const stats = (route: Route) =>
+    route.fulfill({
+      json: {
+        generatedAt: new Date().toISOString(),
+        plugins: { "eugeniosegala/mako": { downloads: 10, root: true, warnings: ["obfuscated"] } },
+      },
+    });
+  await page.route(PLUGIN_STATS_URL, stats);
+  await page.route(PRERELEASE_STATS_URL, stats);
+  await page.addInitScript(() => {
+    localStorage.setItem("deckyhub-layout-list-default", "1");
+    localStorage.setItem("deckyhub-layout", "list");
+  });
+  const { result: before } = await bridgeCall(page, "get_settings");
+  try {
+    await bridgeCall(page, "save_settings", { ...before, uiStyle: "experimental" });
+    await page.goto("/?preview=/deckyhub/discover&bridge=http://127.0.0.1:8643");
+    const app = mock(page);
+    // Experimental's filters are always open, so browseAll's Filters button isn't there.
+    await app.getByRole("button", { name: /^All plugins/ }).click();
+    await app.getByLabel("Sort").selectOption("downloads");
+    const row = app.locator(".dh-exp-row").filter({ has: app.getByRole("heading", { name: "MAKO Decky" }) });
+    for (const badge of ["Runs as root", "Hidden code"])
+      await expect(row.getByText(badge, { exact: true })).toBeVisible();
+  } finally {
+    await bridgeCall(page, "save_settings", before);
+  }
+});
+
+test("A repository under 30 days old gets the New project badge, explained in the legend", async ({ page }) => {
+  const day = 24 * 60 * 60 * 1000;
+  await page.route(PLUGIN_STATS_URL, (route) =>
+    route.fulfill({
+      json: {
+        generatedAt: new Date().toISOString(),
+        plugins: {
+          "eugeniosegala/mako": { downloads: 20, created: new Date(Date.now() - 5 * day).toISOString() },
+          "mubaraknumann/unifideck": { downloads: 10, created: new Date(Date.now() - 40 * day).toISOString() },
+        },
+      },
+    }),
+  );
+  const app = mock(page);
+  await app.getByRole("button", { name: "/deckyhub/discover" }).click();
+  await browseAll(page);
+  await app.getByRole("button", { name: "Grid", exact: true }).click();
+  await app.getByLabel("Sort").selectOption("downloads");
+  const card = (name: string) => app.getByRole("heading", { name }).locator("..");
+  await expect(card("MAKO Decky").getByText("New project", { exact: true })).toBeVisible();
+  await expect(card("Unifideck").getByText("New project", { exact: true })).toHaveCount(0);
+  await app.locator(".deckyhub-badge-notice").getByRole("button", { name: "More", exact: true }).click();
+  await expect(app.locator(".deckyhub-new-project-legend")).toContainText("created less than 30 days ago");
+});
+
+test("A plugin whose code updates itself gets the Self-update signs badge, explained in the legend and Manage", async ({
+  page,
+}) => {
+  await page.route(PLUGIN_STATS_URL, (route) =>
+    route.fulfill({
+      json: {
+        generatedAt: new Date().toISOString(),
+        plugins: {
+          "eugeniosegala/mako": { downloads: 20, root: true, selfUpdate: "own", selfUpdateSigns: ["main.py:42"] },
+          "mubaraknumann/unifideck": { downloads: 10 },
+        },
+      },
+    }),
+  );
+  const app = mock(page);
+  await app.getByRole("button", { name: "/deckyhub/discover" }).click();
+  await browseAll(page);
+  await app.getByRole("button", { name: "Grid", exact: true }).click();
+  await app.getByLabel("Sort").selectOption("downloads");
+  const card = (name: string) => app.getByRole("heading", { name }).locator("..");
+  await expect(card("MAKO Decky").getByText("Self-update signs", { exact: true })).toBeVisible();
+  await expect(card("Unifideck").getByText("Self-update signs", { exact: true })).toHaveCount(0);
+  await app.locator(".deckyhub-badge-notice").getByRole("button", { name: "More", exact: true }).click();
+  await expect(app.locator(".deckyhub-self-update-legend")).toContainText("No badge doesn't mean it can't");
+  await card("MAKO Decky").getByRole("button", { name: "Manage", exact: true }).click();
+  await expect(app.locator(".steam-modal .deckyhub-findings")).toContainText("asks to run as root");
+  await expect(app.locator(".steam-modal .deckyhub-findings")).toContainText("main.py:42");
+});
+
+test("A deprecated plugin gets the badge, with why, where to read it and the replacement in Manage", async ({
+  page,
+}) => {
+  await page.route(PLUGIN_STATS_URL, (route) =>
+    route.fulfill({
+      json: {
+        generatedAt: new Date().toISOString(),
+        plugins: {
+          "eugeniosegala/mako": {
+            downloads: 20,
+            deprecated: "registry",
+            deprecatedUrl: "https://example.test/why",
+            replacedBy: "someone/newer",
+          },
+          "mubaraknumann/unifideck": { downloads: 10 },
+        },
+      },
+    }),
+  );
+  const app = mock(page);
+  await app.getByRole("button", { name: "/deckyhub/discover" }).click();
+  await browseAll(page);
+  await app.getByRole("button", { name: "Grid", exact: true }).click();
+  await app.getByLabel("Sort").selectOption("downloads");
+  const card = (name: string) => app.getByRole("heading", { name }).locator("..");
+  await expect(card("MAKO Decky").getByText("Deprecated", { exact: true })).toBeVisible();
+  await expect(card("Unifideck").getByText("Deprecated", { exact: true })).toHaveCount(0);
+  await app.locator(".deckyhub-badge-notice").getByRole("button", { name: "More", exact: true }).click();
+  await expect(app.locator(".deckyhub-deprecated-legend")).toContainText("no badge doesn't mean");
+  await card("MAKO Decky").getByRole("button", { name: "Manage", exact: true }).click();
+  const note = app.locator(".steam-modal .deckyhub-deprecated-note");
+  await expect(note).toContainText("isn't a statement by its author");
+  await expect(note).toContainText("https://example.test/why");
+  await expect(note).toContainText("someone/newer");
 });
 
 test("Registry Channel: Pre-release reads the registry's develop data, says so on Discover, and switches back", async ({
@@ -4361,7 +4555,7 @@ test("Updates counts its plugins and Discover lists them first", async ({ page }
 test("The Updates page offers Discover when everything is up to date", async ({ page }) => {
   await page.goto("/?preview=/deckyhub/updates&bridge=http://127.0.0.1:8643");
   const app = mock(page);
-  await expect(app.getByRole("heading", { name: "Everything installed is up to date." })).toBeVisible();
+  await expect(app.getByRole("heading", { name: "DeckyHub has no updates to offer." })).toBeVisible();
   await app.getByRole("button", { name: "Discover", exact: true }).click();
   await expect(app.getByRole("heading", { name: "Discover", exact: true })).toBeVisible();
 });
@@ -4388,7 +4582,7 @@ test("Experimental V2 lists plugins beside the focused one's facts, under one ta
     await expect(app.getByRole("button", { name: "Manage", exact: true })).toBeVisible();
     // Nothing installed has an update, so Updates says so and points back to Discover.
     await app.getByRole("button", { name: "Updates", exact: true }).click();
-    await expect(app.getByRole("heading", { name: "Everything installed is up to date." })).toBeVisible({
+    await expect(app.getByRole("heading", { name: "DeckyHub has no updates to offer." })).toBeVisible({
       timeout: 30_000,
     });
     await app.getByRole("button", { name: "Discover", exact: true }).last().click();
@@ -4969,7 +5163,7 @@ test("Discover welcomes a first-time user once", async ({ page }) => {
   await page.goto("/?preview=/deckyhub/discover&bridge=http://127.0.0.1:8643");
   const welcome = mock(page).locator(".deckyhub-welcome");
   await expect(welcome.getByText("Welcome to DeckyHub")).toBeVisible();
-  await expect(welcome.getByText(/Nobody reviews these plugins/)).toBeVisible();
+  await expect(welcome.getByText(/DeckyHub doesn't review these plugins/)).toBeVisible();
   await welcome.getByRole("button", { name: "Got it", exact: true }).click();
   await expect(welcome).toHaveCount(0);
   expect(await pluginFrame(page).evaluate(() => localStorage.getItem("deckyhub-welcome"))).toBe("seen");
@@ -5112,6 +5306,166 @@ for (const style of ["experimental", "v2"] as const) {
     }
   });
 }
+
+test("V2's pane counts Decky store downloads and gives a store-only plugin no scan dot", async ({ page }) => {
+  const storeApp = {
+    id: "junkstore",
+    name: "Junk-Store",
+    repo: "ebenbruyns/junkstore",
+    category: "Game Libraries",
+    detect: { type: "decky-plugin", names: ["Junk-Store"] },
+    asset: { include: [".zip"], exclude: ["source"] },
+    assets: [],
+    installedVersion: null,
+    store: true,
+  };
+  await page.route(BRIDGE_URL, (route) => {
+    const request = route.request();
+    if (request.method() === "POST" && request.postDataJSON()?.route === "get_apps")
+      return route.fulfill({
+        json: { ok: true, result: { apps: [storeApp] } },
+        headers: { "Access-Control-Allow-Origin": "*" },
+      });
+    return route.continue();
+  });
+  const stats = (route: Route) =>
+    route.fulfill({
+      json: {
+        generatedAt: new Date().toISOString(),
+        plugins: { "ebenbruyns/junkstore": { downloads: 10, store: { downloads: 90 } } },
+      },
+    });
+  await page.route(PLUGIN_STATS_URL, stats);
+  await page.route(PRERELEASE_STATS_URL, stats);
+  const { result: before } = await bridgeCall(page, "get_settings");
+  try {
+    await bridgeCall(page, "save_settings", { ...before, uiStyle: "v2" });
+    await page.goto("/?preview=/deckyhub/discover&bridge=http://127.0.0.1:8643");
+    const app = mock(page);
+    await expect(app.getByText("↓ 100", { exact: false })).toBeVisible();
+    const line = app.getByText("Install this plugin from Decky Loader's Store.", { exact: true });
+    await expect(line).toBeVisible();
+    await expect(line.locator("span")).toHaveCount(0);
+  } finally {
+    await bridgeCall(page, "save_settings", before);
+  }
+});
+
+test("A plugin the Decky store lists updates from the store until the user chooses GitHub for it", async ({ page }) => {
+  const plugin = (name: string, installedVersion: string | null) => ({
+    id: name,
+    name,
+    repo: `owner/${name}`,
+    category: "Utilities",
+    description: `${name} description`,
+    detect: { type: "decky-plugin", names: [name] },
+    asset: { include: [".zip"], exclude: ["source"] },
+    assets: [],
+    installedVersion,
+    pluginName: installedVersion ? name : undefined,
+  });
+  const apps = [plugin("fresh", null), plugin("storecopy", "1.0.0"), plugin("githubcopy", "1.1.0")];
+  await page.route(BRIDGE_URL, (route) => {
+    const request = route.request();
+    if (request.method() === "POST" && request.postDataJSON()?.route === "get_apps")
+      return route.fulfill({
+        json: { ok: true, result: { apps } },
+        headers: { "Access-Control-Allow-Origin": "*" },
+      });
+    return route.continue();
+  });
+  const stats = (route: Route) =>
+    route.fulfill({
+      json: {
+        generatedAt: new Date().toISOString(),
+        plugins: Object.fromEntries(
+          apps.map((app) => [app.repo, { downloads: 1, store: { downloads: 1, versions: ["1.0.0"] } }]),
+        ),
+      },
+    });
+  await page.route(PLUGIN_STATS_URL, stats);
+  await page.route(PRERELEASE_STATS_URL, stats);
+  await page.goto("/?preview=/deckyhub/discover&bridge=http://127.0.0.1:8643");
+  const app = mock(page);
+  await browseAll(page);
+  const card = (name: string) =>
+    app
+      .locator(".deckyhub-focus-ring")
+      .filter({ hasText: `${name} description` })
+      .first();
+  const managed = "Update source: Decky Store. Install and update this plugin there.";
+  for (const name of ["fresh", "storecopy"]) {
+    await expect(card(name).getByText(managed)).toBeVisible();
+    await expect(card(name).getByRole("button", { name: /^(Install|Update)/ })).toHaveCount(0);
+  }
+  // A version the store doesn't list gets no GitHub update either, until the user says so.
+  await expect(card("githubcopy").getByText(managed)).toBeVisible();
+  await expect(card("githubcopy").getByRole("button", { name: /^(Install|Update)/ })).toHaveCount(0);
+  // The Manage window of a store copy offers no install of any kind, and no Skip version.
+  await card("storecopy").getByRole("button", { name: "Manage", exact: true }).click();
+  const modal = app.locator(".steam-modal");
+  await expect(modal.getByText(managed).first()).toBeVisible();
+  await expect(modal.getByRole("button", { name: "Pin at v1.0.0" })).toBeVisible();
+  await expect(modal.getByRole("button", { name: /^(Install|Update|Reinstall|Downgrade|Skip)/ })).toHaveCount(0);
+});
+
+test("Updates offers a Decky store plugin's newer GitHub release as a choice, not as an update", async ({ page }) => {
+  const repo = "owner/githubcopy";
+  const apps = [
+    {
+      id: "githubcopy",
+      name: "githubcopy",
+      repo,
+      category: "Utilities",
+      description: "githubcopy description",
+      detect: { type: "decky-plugin", names: ["githubcopy"] },
+      asset: { include: [".zip"], exclude: ["source"] },
+      assets: [],
+      installedVersion: "1.0.0",
+      pluginName: "githubcopy",
+    },
+  ];
+  await page.route(BRIDGE_URL, (route) => {
+    const request = route.request();
+    if (request.method() === "POST" && request.postDataJSON()?.route === "get_apps")
+      return route.fulfill({
+        json: { ok: true, result: { apps } },
+        headers: { "Access-Control-Allow-Origin": "*" },
+      });
+    return route.continue();
+  });
+  const stats = (route: Route) =>
+    route.fulfill({
+      json: {
+        generatedAt: new Date().toISOString(),
+        plugins: { [repo]: { downloads: 1, store: { downloads: 1, versions: ["1.0.0"] } } },
+      },
+    });
+  await page.route(PLUGIN_STATS_URL, stats);
+  await page.route(PRERELEASE_STATS_URL, stats);
+  try {
+    await page.goto("/?preview=/deckyhub/updates&bridge=http://127.0.0.1:8643");
+    const app = mock(page);
+    const offers = app.locator(".deckyhub-store-offers");
+    await expect(offers).toContainText("Newer on GitHub than in the Decky Store");
+    await expect(offers).toContainText(repo);
+    await expect(app.getByRole("heading", { name: "DeckyHub has no updates to offer." })).toBeVisible();
+    await expect(app.getByRole("button", { name: /^Update to/ })).toHaveCount(0);
+    await offers.getByRole("button", { name: "Choose GitHub updates" }).click();
+    const modal = app.locator(".steam-modal");
+    await expect(modal).toContainText("is not in the Decky Store's list");
+    await expect(modal).toContainText("This installs nothing");
+    await modal.getByRole("button", { name: "Use GitHub for this plugin" }).click();
+    // Now it is an update like any other, and the choice is saved.
+    await expect(app.getByRole("button", { name: /^Update to/ })).toBeVisible();
+    await expect(offers).toHaveCount(0);
+    await expect
+      .poll(async () => (await bridgeCall(page, "get_settings")).result.repoSettings[repo]?.storeSource)
+      .toBe("github");
+  } finally {
+    await bridgeCall(page, "save_repo_settings", repo, { channel: "stable" });
+  }
+});
 
 test("Settings offers the Large interface, which makes controls and text bigger", async ({ page }) => {
   const app = mock(page);

@@ -1,3 +1,5 @@
+import type { StoreRule } from "./version";
+
 export type Asset = { name: string; url: string; size: number; sha256?: string };
 
 export type UpdateChannel = "stable" | "prerelease";
@@ -17,6 +19,9 @@ export type App = {
   knownIssues?: { title: string; url: string }[];
   // From the registry: its author distributes it through the Decky store, so no GitHub download is offered.
   store?: boolean;
+  // From the registry's `store` with `githubUpdates`: the Decky store is the default source, and the user may choose
+  // GitHub.
+  storeListed?: boolean;
   asset: { include: string[]; exclude: string[] };
   installedVersion?: string | null;
   detect?: { type: string; names?: string[] };
@@ -27,6 +32,8 @@ export type App = {
   // The user chose to trust an unverified plugin (RepoPreference.trustedIdentity): hydrate treats it as verified.
   identityTrusted?: boolean;
   identityUnverified?: boolean;
+  // The copy this card matches by name names another listed plugin's repository (see apps.py).
+  installedElsewhere?: boolean;
   latestVersion?: string | null;
   // Whether the hydrated card asset comes from a prerelease, independent of the user's filter preference.
   latestPrerelease?: boolean;
@@ -35,6 +42,11 @@ export type App = {
   releaseNotes?: string;
   assets: Asset[];
   updateAvailable?: boolean | null;
+  // Set for a plugin the stable Decky store lists (storeRule in version.ts).
+  storeRule?: StoreRule;
+  // A GitHub release newer than the store's, while the store is the update source (githubOffer in version.ts): told,
+  // never counted as an update. dismissed: the user chose to stay on the store (or pinned it, or turned notices off).
+  githubOffer?: { tag: string; version: string; prerelease: boolean; dismissed: boolean };
   // Pinned by the user (hydrate): its updates are hidden.
   pinned?: boolean;
   // From the registry's stats.json (fetchPluginStats); absent for repos it doesn't list.
@@ -60,7 +72,7 @@ export type App = {
 // what Decky Extended Plugins' audit warns about in it (and in a newer pre-release, if any),
 // for a fork, the owner/name of the repo it was forked from, and the AI coding assistant
 // files (CLAUDE.md, AGENTS.md, .cursorrules...) in its repository, if any.
-type StoreStats = { downloads: number; activity?: { downloads: number; updates: number } };
+type StoreStats = { downloads: number; versions?: string[]; activity?: { downloads: number; updates: number } };
 
 export type PluginStats = {
   downloads?: number;
@@ -72,6 +84,19 @@ export type PluginStats = {
   // plus optional activity counters from listings with both valid endpoint lists.
   store?: StoreStats;
   ai?: string[];
+  // When the GitHub repository was created (a fork: when it was forked).
+  created?: string;
+  // The plugin's own code updates it (the registry reviewed where): around Decky Loader's installer ("own") or
+  // through it ("decky"). Missing when none was found, which proves nothing.
+  selfUpdate?: string;
+  // Where the self-update check matched (file and line) on the default branch.
+  selfUpdateSigns?: string[];
+  // Why the registry says it is deprecated: the repository is archived ("archived"), its author says so ("author") or
+  // the registry's maintainers marked it ("registry"); where to read that; and the repository named as its
+  // replacement, if one is. Missing proves nothing.
+  deprecated?: string;
+  deprecatedUrl?: string;
+  replacedBy?: string;
   // The repository ships Rust code (a Cargo.toml or rust-toolchain file in it).
   rust?: boolean;
   warnings?: string[];
@@ -181,6 +206,8 @@ export type Settings = {
   quickAccessTab: boolean;
   hideSupport: boolean;
   hideRemoteWhenOff: boolean;
+  // Tell about GitHub releases newer than the Decky store's (off: say nothing). Installs nothing either way.
+  storeGithubNotices?: boolean;
   uiStyle: UiStyle;
   hiddenButtons: HideableButton[];
   remoteInstall?: boolean;
@@ -241,6 +268,10 @@ export type RepoPreference = {
   pinVersion?: string;
   // The Decky name of an unverified plugin the user chose to trust: it then updates like a verified one.
   trustedIdentity?: string;
+  // A Decky store plugin the user chose to update from GitHub through DeckyHub. Missing: the store is the source.
+  storeSource?: "github";
+  // The user chose to stay on the store: don't tell them about its newer GitHub releases.
+  storeKeep?: boolean;
 };
 
 export type RemoteInstallRequest = {

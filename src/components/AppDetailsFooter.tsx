@@ -1,6 +1,17 @@
 import { toaster } from "@decky/api";
 import { DialogButtonPrimary as Button, Focusable, showModal } from "@decky/ui";
-import { FaExclamationTriangle, FaEye, FaEyeSlash, FaLock, FaSync, FaTimes, FaTrash, FaUnlock } from "react-icons/fa";
+import {
+  FaExclamationTriangle,
+  FaEye,
+  FaEyeSlash,
+  FaLock,
+  FaSync,
+  FaTimes,
+  FaTrash,
+  FaUnlock,
+  FaExchangeAlt,
+} from "react-icons/fa";
+import { askGithubSource } from "./StoreSource";
 import { getDeckyHubInfo } from "../api";
 import { ownerOf } from "../author";
 import { openExternalWeb } from "../external";
@@ -101,6 +112,22 @@ export function MoreActions({
             {t(pinned ? "appcard.unpinVersion" : "appcard.pinVersion", {
               version: displayVersion(pinned ? preference.pinVersion! : app.installedVersion),
             })}
+          </Button>
+        )}
+        {app.githubOffer && (
+          <Button style={modalButtonStyle} onClick={() => askGithubSource(t, app, () => pref.useGithub(), closeModal)}>
+            <FaExchangeAlt /> {t("store.offer.choose")}
+          </Button>
+        )}
+        {app.storeRule && preference.storeSource === "github" && (
+          <Button
+            style={modalButtonStyle}
+            onClick={() => {
+              pref.useStore();
+              closeModal?.();
+            }}
+          >
+            <FaExchangeAlt /> {t("store.source.back")}
           </Button>
         )}
         <Button style={modalButtonStyle} onClick={() => void reportProblem(app, closeModal)}>

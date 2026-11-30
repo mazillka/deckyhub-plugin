@@ -46,7 +46,7 @@ export const tr: Record<MessageKey, string> = {
   "nav.settings": "Ayarlar",
 
   "view.updatesDescription": "",
-  "view.updatesEmpty": "Yüklü her şey güncel.",
+  "view.updatesEmpty": "DeckyHub'ın sunabileceği güncelleme yok.",
   "view.discoverDescription": "Decky eklentilerine göz at ve onları yazarlarının GitHub sürümlerinden yükle.",
   "discover.allPlugins": "Tüm eklentiler",
   "discover.pluginCount": "{count} eklenti",
@@ -144,6 +144,28 @@ export const tr: Record<MessageKey, string> = {
   "appcard.aiHint":
     "Deposunda yapay zekâ kodlama asistanları için talimatlar var ya da README'si yapay zekâyla yapıldığını söylüyor, bu yüzden muhtemelen yapay zekâ yardımıyla geliştirildi. Bu, kalitesi veya güvenliği hakkında bir şey söylemez; rozetin olmaması da yapay zekâ kullanılmadığı anlamına gelmez.",
   "appcard.aiFiles": "Muhtemelen yapay zekâ yardımıyla geliştirildi ({files})",
+  "appcard.newProject": "Yeni proje",
+  "appcard.newProjectHint":
+    "Bu eklentinin GitHub deposu 30 günden kısa süre önce oluşturuldu. Bu, kalitesi veya güvenliği hakkında bir şey söylemez.",
+  "appcard.selfUpdate": "Kendini güncelleme belirtileri",
+  "appcard.selfUpdate.ownHint":
+    "Bir denetim, eklentinin kendi kodunu Decky Loader’ın yükleyicisi olmadan indirip değiştirebileceğine dair belirtileri kaynak kodda buldu. Bu, nasıl davrandığını kanıtlamaz; denetim böyle bir kodu kaçırabilir de. Taramalar ve uyarılar yalnızca inceledikleri sürümü kapsar.",
+  "appcard.selfUpdate.ownRootHint":
+    "Bir denetim, eklentinin kendi kodunu Decky Loader’ın yükleyicisi olmadan indirip değiştirebileceğine dair belirtileri kaynak kodda buldu ve eklenti root olarak çalışmak istiyor: bu yolla indirilen kod cihazınızda her şeyi yapabilir. Bu, nasıl davrandığını kanıtlamaz; denetim böyle bir kodu kaçırabilir de.",
+  "appcard.selfUpdate.deckyHint":
+    "Bir denetim, eklentinin yeni bir sürümünü Decky Loader’ın yükleyicisine verebileceğine dair belirtileri kaynak kodda buldu. Bu, nasıl davrandığını kanıtlamaz; denetim böyle bir kodu kaçırabilir de. Taramalar ve uyarılar yalnızca inceledikleri sürümü kapsar.",
+  "appcard.selfUpdate.legend":
+    "Kaynak kod denetimi, eklentinin kendini güncelleyebileceğine dair belirtiler buldu; yani ileride denetlenenden farklı bir kod çalışabilir. Hangileri ve nerede olduğu Yönet’te yazar. Rozetin olmaması bunu yapamayacağı anlamına gelmez.",
+  "appcard.selfUpdate.where": "Kendini güncelleme denetiminin eşleştiği yerler (deponun varsayılan dalı): {where}",
+  "appcard.deprecated": "Kullanımdan kalktı",
+  "appcard.deprecated.archivedHint": "Depo GitHub'da arşivlendiği için değişiklik almıyor.",
+  "appcard.deprecated.authorHint": "Geliştiricisi, kullanımdan kalktığını veya artık bakımının yapılmadığını söylüyor.",
+  "appcard.deprecated.registryHint":
+    "DeckyHub kayıt sorumluları bunu kullanımdan kalkmış olarak işaretledi. Bu, geliştiricisinin açıklaması değildir.",
+  "appcard.deprecated.legend":
+    "Depo arşivlenmiş, geliştiricisi kullanımdan kalktığını söylüyor ya da DeckyHub kayıt sorumluları işaretlemiş. Hangisi olduğu ve nerede okunacağı Yönet'te yazar. Güvenlik hakkında bir şey söylemez; rozetin olmaması eklentinin bakımının yapıldığı anlamına gelmez.",
+  "appcard.deprecated.where": "Şuradan okuyun: {url}",
+  "appcard.deprecated.replacedBy": "Belirtilen alternatif: {repo}",
   "appcard.rust": "Rust",
   "appcard.rustHint":
     "Deposunda Rust kodu var, yani eklentinin bir kısmı Rust ile yazılmış. Bu, kalitesi veya güvenliği hakkında hiçbir şey söylemez.",
@@ -158,7 +180,7 @@ export const tr: Record<MessageKey, string> = {
   "risk.title": "Kontrollerin bulduğu",
   "risk.intro": "Denetimden ve virüs taramalarından gerçekler. Yükleme kararı senin.",
   "risk.none":
-    "Denetim uyarısı veya tarama bulgusu yok. Bu güvenli olduğu anlamına gelmez: bu eklentileri kimse incelemiyor.",
+    "Denetim uyarısı veya tarama bulgusu yok. Bu güvenli olduğu anlamına gelmez: DeckyHub bu eklentileri incelemiyor.",
   "appcard.badgesNotice": "Eklentilerdeki rozetlerin anlamı",
   "appcard.noReleaseInYear": "Bir yıldır sürüm yok",
   "appcard.prereleaseOnly": "Yalnızca ön sürüm",
@@ -173,18 +195,19 @@ export const tr: Record<MessageKey, string> = {
     "Uyarılar, Decky Extended Plugins'in yükleyeceğin sürüm için yaptığı otomatik denetimden gelir. sudo, mount veya systemctl gibi olağan bulgular gösterilmez. Bir uyarı zararın kanıtı değildir, uyarı olmaması da güvenliğin kanıtı değildir.",
   "appcard.auditLink": "Decky Extended Plugins denetimini aç",
   "appcard.warning.blocked": "Denetim tarafından engellendi",
-  "appcard.warning.blocked.hint": "Denetim kötü amaçlı yazılım veya bozuk bir arşiv buldu. Yüklenmesi önerilmez.",
+  "appcard.warning.blocked.hint":
+    "Denetim bu sürümü engelledi; örneğin kötü amaçlı yazılım şüphesi veya bozuk bir arşiv nedeniyle.",
   "appcard.warning.private-data": "Özel verileri okur",
   "appcard.warning.private-data.hint":
-    "Steam oturum verilerini, SSH anahtarlarını veya ortamdaki gizli bilgileri okur.",
+    "Denetim, Steam oturum verilerine, SSH anahtarlarına veya ortamdaki gizli bilgilere erişebilecek kod buldu.",
   "appcard.warning.persistence": "Sistem başlangıcını değiştirir",
   "appcard.warning.persistence.hint":
-    "Kabuk profillerini düzenler, kütüphaneleri önceden yükler, çekirdek modülleri yükler veya aygıt kuralları ekler; bunlar Decky dışında da çalışmaya devam eder.",
+    "Denetim, kabuk profillerini, önceden yüklenen kütüphaneleri, çekirdek modüllerini veya aygıt kurallarını değiştirebilecek kod buldu. Bu tür değişiklikler Decky dışında da etkili olmaya devam edebilir.",
   "appcard.warning.not-in-source": "Çok yüksek risk: İndirilen dosya GitHub’da olmayan kod içeriyor",
   "appcard.warning.not-in-source.hint":
     "İndirilen sürüm, denetimin yayımlanmış kaynak koduyla eşleştiremediği kodlar içeriyor. Bu durum kötü amaçlı değişiklikleri gizleyebilir. Yüklemeden önce sürümü inceleyin; uyuşmazlık kötü amaçlı yazılımı kanıtlamaz.",
   "appcard.warning.obfuscated": "Gizlenmiş kod",
-  "appcard.warning.obfuscated.hint": "Okunması zor, kodlanmış veya paketlenmiş kod içerir.",
+  "appcard.warning.obfuscated.hint": "Denetim, okunması zor, kodlanmış veya paketlenmiş kod buldu.",
   "audit.scope": "Sınırlı sayıda örüntüyü denetler. Bulgular incelenmelidir; bu güvenliği kanıtlamaz.",
   "audit.sourceScope": "Farklar oluşturulmuş dosyalar olabilir ve incelenmelidir.",
   "audit.sourceTag": "Kaynak etiketi",
@@ -212,11 +235,13 @@ export const tr: Record<MessageKey, string> = {
   "audit.rootUnknown": "Root isteği bilinmiyor",
   "audit.more": "Diğer bulgular: {count}",
   "appcard.warning.no-tls-check": "HTTPS denetimini atlar",
-  "appcard.warning.no-tls-check.hint": "Sertifika denetimlerini kapatır, bu yüzden indirdikleri kurcalanmış olabilir.",
+  "appcard.warning.no-tls-check.hint":
+    "Denetim, sertifika denetimlerini kapatan kod buldu; bu yüzden indirdikleri kurcalanabilir.",
   "appcard.warning.runs-downloads": "İndirilen betikleri çalıştırır",
-  "appcard.warning.runs-downloads.hint": "Bir betik indirir ve hemen çalıştırır.",
+  "appcard.warning.runs-downloads.hint": "Denetim, bir betik indirip hemen çalıştıran kod buldu.",
   "appcard.warning.vulnerable": "Bilinen güvenlik açıkları",
-  "appcard.warning.vulnerable.hint": "Yayımlanmış güvenlik açıkları olan kütüphaneler içerir.",
+  "appcard.warning.vulnerable.hint":
+    "Denetim, yayımlanmış güvenlik açıkları olan, pakete dahil edilmiş kütüphaneler buldu.",
   "appcard.updated": "Güncellendi: {when}",
   "appcard.update": "Güncelle",
   "appcard.uninstall": "Kaldır",
@@ -407,6 +432,20 @@ export const tr: Record<MessageKey, string> = {
   "settings.restoreDescription":
     "Bu, geçerli ayarlarını {date} tarihli yedekle değiştirir. Geçerli ayarlar önce yedeklenir. Sonrasında eklentiyi yeniden yükleyin veya başlatın ki kullansın.",
   "settings.restored": "{name} ayarları geri yüklendi",
+  "health.title": "Eklenti depolaması ve günlükleri",
+  "health.note":
+    "Her yüklü eklentinin, Decky'nin onun için tuttuğu klasörlerde kapladığı alan. Eklentinin başka yerde sakladığı dosyalar sayılmaz.",
+  "health.measure": "Ölç",
+  "health.measuring": "Ölçülüyor…",
+  "health.unknown": "bilinmiyor",
+  "health.atLeast": "en az {size}",
+  "health.area.plugins": "Program",
+  "health.area.settings": "Ayarlar",
+  "health.area.data": "Veriler",
+  "health.area.logs": "Günlükler",
+  "health.logsUnknown": "Günlük zamanları okunamadı.",
+  "health.logsChanged": "Günlüklerin son değişikliği: {when}",
+  "health.noLogs": "Günlük dosyası yok.",
   "settings.leftovers": "Eklentilerden kalan dosyalar",
   "settings.leftoversNote":
     "Artık yüklü olmayan eklentiler için Decky'nin tuttuğu klasörler. Neyi kaldıracağınızı seçin; eklentinin ayarları önce yedeklenir.",
@@ -460,9 +499,34 @@ export const tr: Record<MessageKey, string> = {
 
   "github.error": "GitHub API {status} döndürdü",
   "release.noMatch": "Uygun sürüm bulunamadı.",
+  "storeRule.managed": "Güncelleme kaynağı: Decky Store. Bu eklentiyi oradan yükleyip güncelleyin.",
+  "storeRule.newer": "{version} Decky Store’da. Oradan yükleyin.",
+  "storeRule.github":
+    "Güncelleme kaynağı: GitHub, sizin seçiminiz. DeckyHub bu eklentinin daha yeni GitHub sürümlerini sunar.",
+  "install.source": "{name} {version}, GitHub’dan: {repo}",
+  "store.offer.title": "GitHub’da Decky Store’dakinden yenisi var",
+  "store.offer.explain":
+    "Bu eklentiler Decky Store’dan güncellenir. Bir eklenti için GitHub’ı seçmediğiniz sürece DeckyHub onlar için hiçbir şey yüklemez.",
+  "store.offer.line": "Yüklü {installed} · Decky Store {store} · GitHub {github} ({repo})",
+  "store.offer.choose": "GitHub güncellemelerini seç",
+  "store.offer.toast": "{names}: DeckyHub’ın Güncellemeler sayfasında seçin. Siz seçene kadar hiçbir şey yüklenmez.",
+  "store.offer.keep": "Decky Store’da kal",
+  "store.switch.title": "{name} GitHub’dan güncellensin mi?",
+  "store.switch.now":
+    "Şu an: Decky Store’dan güncelleniyor. Yüklü sürüm {installed}; Store listesindeki en yeni sürüm {store}.",
+  "store.switch.after": "Sonra: DeckyHub github.com/{repo} sürümlerini sunar. Oradaki en yenisi: {github}.",
+  "store.switch.facts":
+    "{github}, bu eklentinin Decky Store’daki sürüm listesinde yok. DeckyHub, Store kaydını bu depoyla ada göre eşleştirdi; bu yüzden farklı derlemeler olabilirler. Rozetler ve taramalar, denetimlerin bir GitHub sürümünde bulduğu belirtileri gösterir; bir şeyleri kaçırabilirler ve sürümün güvenli olduğunu göstermezler.",
+  "store.switch.nothing":
+    "Bu hiçbir şey yüklemez: her güncelleme önce sorar. Yönet bölümünden Decky Store’a dönebilirsiniz.",
+  "store.switch.ok": "Bu eklenti için GitHub’ı kullan",
+  "store.source.back": "Yeniden Decky Store’u kullan",
+  "settings.storeNotices": "Decky Store eklentilerinin daha yeni GitHub sürümleri",
+  "settings.storeNoticesHint":
+    "Seçebilmeniz için Güncellemeler’de gösterir. Kapalıyken DeckyHub bildirmez. İki durumda da hiçbir şey yüklenmez.",
   "release.inStore": "Bu eklentiyi Decky Loader Mağazası’ndan yükleyin.",
   "scan.notReviewed":
-    "DeckyHub, Decky mağazası değildir ve bu eklentileri kimse incelemez. Temiz bir tarama yalnızca bilinen bir zararlı yazılımın bulunmadığı anlamına gelir.",
+    "DeckyHub, Decky mağazası değildir ve bu eklentileri incelemez. Temiz bir tarama yalnızca bilinen bir zararlı yazılımın bulunmadığı anlamına gelir.",
   "release.noChecksum": "SHA-256 sağlama toplamı olan bir DeckyHub sürüm ZIP'i bulunamadı.",
   "error.loaderUnavailable": "Decky Loader şu anda kullanılamıyor.",
   "toast.updatesAvailable": "Mevcut güncellemeler: {count}",
@@ -480,12 +544,31 @@ export const tr: Record<MessageKey, string> = {
   "repos.nothingToImport": "İçe aktarılacak yeni depo yok.",
   "repos.packs": "Eklenti paketleri",
   "repos.packsNote":
-    "Paket, eklentileri listeleyen küçük bir dosyadır. Kendinizinkini paylaşın ya da başka bir cihazı kurmak için bir paket içe aktarın: DeckyHub eksik olanları yüklemeyi önerir ve her yükleme yine onayınızı ister.",
+    "Paket, eklentilerini ve sürümlerini listeleyen küçük bir dosyadır. Paylaş ya da bir kurulumu geri yüklemek için içe aktar: neyin yükleneceğini sen seçersin ve her yükleme yine onay ister.",
   "repos.packExport": "Eklentilerimi paket olarak dışa aktar",
   "repos.packImport": "Paket içe aktar",
   "repos.packExported": "{count} eklenti {path} konumuna kaydedildi",
   "repos.packEmpty": "DeckyHub'ın tanıyabildiği yüklü eklenti henüz yok.",
+  "repos.packManual": "Elle yeniden yüklemek için yalnızca adıyla kaydedilenler: {count}.",
   "pending.nothing": "O paketteki her şey zaten yüklü.",
+  "restore.title": "Eklentileri geri yükle",
+  "restore.description": "Neyin yükleneceğini seç. Decky Loader herhangi bir şey yüklenmeden önce onay ister.",
+  "restore.loading": "Eklenti listesi okunuyor…",
+  "restore.unlisted": "DeckyHub bu eklentiyi gösteremiyor.",
+  "restore.saved": "Pakette: {version}",
+  "restore.installed": "Yüklü: {version}",
+  "restore.missing": "Yüklü değil",
+  "restore.nothingToDo": "Değiştirilecek bir şey yok.",
+  "restore.unverified": "Yüklü, ancak DeckyHub aynı eklenti olduğunu doğrulayamadığı için burada değiştirilmiyor.",
+  "restore.savedUnavailable": "DeckyHub, görebildiği sürümler arasında {version} sürümünü bulamıyor.",
+  "restore.wasOff": "Paket kaydedilirken kapalıydı. Geri yükleme onu kapatmaz.",
+  "restore.noAudit": "Bu sürüm için denetim verisi yok.",
+  "restore.version": "Yüklenecek sürüm",
+  "restore.savedLabel": "paketten",
+  "restore.include": "{name} {version} yükle",
+  "restore.manageOnly": "Bu sürüm yalnızca eklentinin Yönet penceresinden değiştirilebilir.",
+  "restore.byHand": "Elle yeniden yükle",
+  "restore.byHandNote": "Paket kaydedilirken DeckyHub bunları bir depoyla eşleştiremedi.",
   "notice.more": "Daha fazla",
   "notice.less": "Daha az",
   "filter.filters": "Filtreler",
@@ -504,7 +587,7 @@ export const tr: Record<MessageKey, string> = {
   "welcome.body":
     "Decky eklentilerini doğrudan yazarlarının GitHub sürümlerinden yükle ve güncelle. Keşfet'te göz at, Ara ile daha fazlasını bul ve Güncellemeler'de güncel tut.",
   "welcome.safety":
-    "Bu eklentileri DeckyHub dahil kimse incelemez. Virüs taramaları yalnızca bilinen kötü amaçlı yazılımları yakalar, bu yüzden temiz bir tarama eklentinin güvenli olduğu anlamına gelmez. Yalnızca güvendiğin yazarların eklentilerini yükle; DeckyHub bir şey yüklemeden önce her zaman sorar.",
+    "DeckyHub bu eklentileri incelemez. Virüs taramaları yalnızca bilinen kötü amaçlı yazılımları yakalar, bu yüzden temiz bir tarama eklentinin güvenli olduğu anlamına gelmez. Yalnızca güvendiğin yazarların eklentilerini yükle; DeckyHub bir şey yüklemeden önce her zaman sorar.",
   "welcome.gotIt": "Anladım",
   "settings.tabGeneral": "Genel",
   "settings.tabDownloads": "İndirmeler",

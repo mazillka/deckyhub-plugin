@@ -96,10 +96,19 @@ def parse_registry(payload: object) -> list[dict]:
     if not isinstance(payload, dict) or payload.get("schemaVersion") != 1 or not isinstance(payload.get("apps"), list):
         raise ValueError("Unsupported registry format")
     return [
-        {**app, "knownIssues": known_issues(app["knownIssues"])} if "knownIssues" in app else app
+        store_source({**app, "knownIssues": known_issues(app["knownIssues"])} if "knownIssues" in app else app)
         for app in payload["apps"]
         if _valid_app(app)
     ]
+
+
+def store_source(app: dict) -> dict:
+    """`store: true` says the Decky store lists the plugin. Alone it also means nothing is offered from GitHub;
+    with `githubUpdates: true` the store is only the default source, which the frontend gets as `storeListed`
+    (its `store` stays "store only")."""
+    if app.get("store") is True and app.get("githubUpdates") is True:
+        return {**{key: value for key, value in app.items() if key != "store"}, "storeListed": True}
+    return app
 
 
 def fetch_remote_registry(url: str) -> tuple[list[dict], str]:
