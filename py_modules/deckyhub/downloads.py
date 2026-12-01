@@ -2,10 +2,12 @@
 
 import asyncio
 import hashlib
+import json
 import os
 import shutil
 import subprocess
 import time
+import zipfile
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import unquote
@@ -24,6 +26,24 @@ MAX_UNKNOWN_SIZE = 2 * 1024**3
 # --speed-limit/--speed-time do. urllib's timeout only covers each wait for data, so a trickle never trips it.
 MIN_BYTES_PER_SECOND = 1024
 SLOW_SECONDS = 60
+
+
+def _needs_download_url(archive: Path) -> bool:
+    """beallio's Rust fork of Decky Loader (versions like v3.3.1-rust.1) refuses to install a root plugin
+    from file://, only from https://."""
+    if "-rust." not in str(getattr(decky, "DECKY_VERSION", "")):
+        return False
+    try:
+        with zipfile.ZipFile(archive) as bundle:
+            return any(
+                "root" in json.loads(bundle.read(name)).get("flags", [])
+                for name in bundle.namelist()
+                if name.count("/") == 1 and name.endswith("/plugin.json")
+            )
+    except (OSError, ValueError, AttributeError, TypeError, zipfile.BadZipFile) as error:
+        # Decky reads the same ZIP next and reports what's wrong with it.
+        decky.logger.warning("Could not read %s: %s", archive, error)
+        return False
 
 
 class DownloadsMixin:
@@ -155,6 +175,9 @@ class DownloadsMixin:
             self.downloads.pop(job_id, None)
             if job["state"] != "complete":
                 return {"error": job["error"] or f"Download {job['state']}"}
+            if await asyncio.to_thread(_needs_download_url, target):
+                target.unlink(missing_ok=True)
+                return {"url": asset["url"]}
             return {"path": str(target)}
         except (OSError, ValueError) as error:
             if registered:

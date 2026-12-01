@@ -384,6 +384,18 @@ echo "PICKS=$PICKS"
         self.assertIn("Decky Loader couldn't restart by itself. Restart your device", result.stdout)
         self.assertNotIn("✓ Decky Loader restarted", result.stdout)
 
+    def test_a_decky_loader_run_as_a_user_service_is_restarted_there(self):
+        # beallio's Rust fork: no system service, only the user's own.
+        (self.bin / "systemctl").write_text('#!/bin/bash\necho "$*" >> "$FIXTURES/systemctl.log"\n[ "$1" = --user ]\n')
+        # Stands in for `sudo -u <user> NAME=value command`.
+        (self.bin / "sudo").write_text('#!/bin/bash\necho "$*" >> "$FIXTURES/sudo.log"\nshift 2\nexec env "$@"\n')
+        (self.bin / "sudo").chmod(0o755)
+        result = self.run_installer(locale={"SUDO_USER": "root"})
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("✓ Decky Loader restarted", result.stdout)
+        self.assertIn("--user restart plugin_loader", (self.fixtures / "systemctl.log").read_text())
+        self.assertIn("-u root XDG_RUNTIME_DIR=/run/user/0", (self.fixtures / "sudo.log").read_text())
+
     def test_errors_show_real_line_breaks_in_a_terminal(self):
         result = self.run_installer(sha256="0" * 64)
         self.assertNotIn("\\n", result.stderr)
