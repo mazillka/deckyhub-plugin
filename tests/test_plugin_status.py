@@ -1,5 +1,6 @@
 import asyncio
 import hashlib
+import io
 import json
 import logging
 import os
@@ -1108,6 +1109,37 @@ class PluginStatusTests(unittest.TestCase):
             self.assertEqual(path.read_bytes(), b"data")
             self.assertFalse(stale.exists())
             self.assertEqual(plugin.downloads, {})
+
+    def test_stage_install_gives_the_rust_fork_a_url_for_a_root_plugin(self):
+        url = "https://github.com/owner/repo/releases/download/v1/a.zip"
+        for version, flags, by_url in (
+            ("v3.3.1-rust.1", ["root"], True),
+            ("v3.3.1-rust.1", [], False),
+            ("v3.3.1", ["root"], False),
+        ):
+            buffer = io.BytesIO()
+            with zipfile.ZipFile(buffer, "w") as bundle:
+                bundle.writestr("A/plugin.json", json.dumps({"name": "A", "flags": flags}))
+            data = buffer.getvalue()
+            asset = {"name": "a.zip", "url": url, "sha256": hashlib.sha256(data).hexdigest()}
+            with (
+                self.subTest(version=version, flags=flags),
+                tempfile.TemporaryDirectory() as home,
+                patch.object(sys.modules["decky"], "DECKY_PLUGIN_RUNTIME_DIR", home, create=True),
+                patch.object(sys.modules["decky"], "DECKY_VERSION", version, create=True),
+            ):
+                plugin = Plugin()
+                plugin.downloads = {}
+                plugin.cancelled = set()
+                with patch.object(
+                    plugin, "_download_with_urllib", side_effect=lambda job, item, temp: temp.write_bytes(data)
+                ):
+                    result = asyncio.run(plugin.stage_install(asset, "owner/repo"))
+                if by_url:
+                    self.assertEqual(result, {"url": url})
+                    self.assertEqual(list((Path(home) / "installs").iterdir()), [])
+                else:
+                    self.assertTrue(Path(result["path"]).is_file())
 
     def test_stage_install_survives_finished_jobs_being_pruned_mid_download(self):
         with (

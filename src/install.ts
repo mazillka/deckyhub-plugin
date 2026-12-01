@@ -78,7 +78,9 @@ export async function localZip(asset: Asset, repo: string, handedOver?: Promise<
   const jobId = `install-${Date.now()}-${Math.random().toString(36).slice(2)}`;
   const staged = stageInstall(asset, repo, jobId);
   showInstallDownloadModal(tr, jobId, asset.name, asset.size, handedOver ?? staged);
-  const { path, error } = await staged;
+  const { path, url, error } = await staged;
+  // A root plugin on a Decky Loader that only takes those over https:// (stage_install).
+  if (url) return url;
   if (!path) throw new Error(error);
   return `file://${path}`;
 }
