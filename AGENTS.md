@@ -68,7 +68,7 @@ The `branches` skill has the shared branch strategy; this repo adds:
 
 Release steps (version bump, `v*` tag, and the back-merge of `main` into `develop` with a merge commit after each stable release) are in [CONTRIBUTING.md](CONTRIBUTING.md#releases). The tag triggers `.github/workflows/release.yml`. Its `build` job (read-only token) checks the tag matches `package.json`'s version, installs, typechecks, builds, runs the frontend and backend tests (the browser E2E tests run beside it in `e2e.yml`'s four shards, and `publish` waits for them), and zips `plugin.json` + `main.py` + `py_modules/` (no bytecode) + `dist/index.js` (no source map) + `package.json` + `LICENSE.md`, and hands `DeckyHub-vX.Y.Z.zip` to the `publish` job, the only one with `contents: write`, which attaches it to a GitHub release.
 
-**Every release (pre-releases too) gets human-friendly release notes.** The workflow's `--generate-notes` only lists raw commit/PR titles, so once the release exists, replace its body with `gh release edit vX.Y.Z --notes-file <file>`:
+**Every release (pre-releases too) gets human-friendly release notes** (the `release-notes` skill has the full rules). The workflow's `--generate-notes` only lists raw commit/PR titles, so once the release exists, replace its body with `gh release edit vX.Y.Z --notes-file <file>`:
 
 - Cover everything since the previous release tag (`git log --no-merges <previous-tag>..vX.Y.Z`), described as it ends up, not step by step — a feature renamed or moved twice is one line in its final form.
 - Group under **New**, **Changed** and **Fixed** (omit empty groups); plain language a user understands — what they'll see or can now do, not function names, commit hashes or version-bump commits.
