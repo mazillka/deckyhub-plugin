@@ -1,7 +1,15 @@
 import { DialogButtonPrimary as Button, Focusable } from "@decky/ui";
 import { openExternalWeb } from "../external";
 import { useEffect, useRef, useState } from "react";
-import { FaExclamationTriangle, FaExternalLinkAlt, FaGithub, FaGlobe, FaHeart, FaSync, FaYoutube } from "react-icons/fa";
+import {
+  FaExclamationTriangle,
+  FaExternalLinkAlt,
+  FaGithub,
+  FaGlobe,
+  FaHeart,
+  FaSync,
+  FaYoutube,
+} from "react-icons/fa";
 import type { TFunc } from "../i18n/en";
 import type { UpdateChannel } from "../types";
 import { modalButtonStyle } from "../utils";

@@ -227,7 +227,9 @@ export function AppFooter({
       {/* The links, in one row. */}
       <ReleaseActions
         t={t}
-        onSupport={supportLinks.length ? () => showModal(<FundingModal t={t} name={app.name} links={supportLinks} />) : undefined}
+        onSupport={
+          supportLinks.length ? () => showModal(<FundingModal t={t} name={app.name} links={supportLinks} />) : undefined
+        }
         url={release?.url}
         repoUrl={`https://github.com/${app.repo}`}
         pageUrl={app.official ? `https://deckyhub.com/plugins/${encodeURIComponent(app.id)}.html` : undefined}

@@ -12,7 +12,11 @@ import { WideModalRoot } from "./WideModal";
 type Link = FundingLink;
 
 // GitHub's names for the platforms (KO_FI, BUY_ME_A_COFFEE...), as words.
-const platformName = (platform: string) => platform.replace(/_/g, " ").toLowerCase().replace(/(^| )\w/g, (c) => c.toUpperCase());
+const platformName = (platform: string) =>
+  platform
+    .replace(/_/g, " ")
+    .toLowerCase()
+    .replace(/(^| )\w/g, (c) => c.toUpperCase());
 
 function FundingRow({ t, link, closeModal }: { t: TFunc; link: Link; closeModal?: () => void }) {
   const qr = useMemo(() => {
@@ -42,11 +46,23 @@ function FundingRow({ t, link, closeModal }: { t: TFunc; link: Link; closeModal?
 }
 
 // The author's funding links (their repository's FUNDING.yml) as QR codes to scan with a phone, each with an Open button for this device's browser.
-export function FundingModal({ t, name, links, closeModal }: { t: TFunc; name: string; links: Link[]; closeModal?: () => void }) {
+export function FundingModal({
+  t,
+  name,
+  links,
+  closeModal,
+}: {
+  t: TFunc;
+  name: string;
+  links: Link[];
+  closeModal?: () => void;
+}) {
   return (
     <WideModalRoot closeModal={closeModal}>
       <div style={{ display: "grid", gap: 14 }}>
-        <strong style={{ fontSize: "1.25em" }}>{t("appcard.support")}: {name}</strong>
+        <strong style={{ fontSize: "1.25em" }}>
+          {t("appcard.support")}: {name}
+        </strong>
         <span style={{ color: colors.muted }}>{t("appcard.supportScan")}</span>
         <Focusable style={{ display: "grid", gap: 14 }}>
           {links.slice(0, 3).map((link) => (
