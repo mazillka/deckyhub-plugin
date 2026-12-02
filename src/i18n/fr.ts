@@ -105,6 +105,7 @@ export const fr: Record<MessageKey, string> = {
   "appcard.byAuthor": "par {author}",
   "details.moreFromAuthor": "Plus de {author} ({count})",
   "appcard.repository": "Dépôt",
+  "appcard.support": "Soutenir l'auteur",
   "appcard.reportProblem": "Signaler un problème",
   "appcard.deckyhubPage": "Page DeckyHub",
   "appcard.youtubeSearch": "Chercher sur YouTube",

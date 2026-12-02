@@ -102,6 +102,7 @@ export const zh: Record<MessageKey, string> = {
   "appcard.byAuthor": "作者：{author}",
   "details.moreFromAuthor": "更多来自 {author} ({count})",
   "appcard.repository": "仓库",
+  "appcard.support": "支持作者",
   "appcard.reportProblem": "报告问题",
   "appcard.deckyhubPage": "DeckyHub 页面",
   "appcard.youtubeSearch": "在 YouTube 上搜索",

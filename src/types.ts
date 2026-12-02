@@ -99,6 +99,8 @@ export type PluginStats = {
   replacedBy?: string;
   // The repository ships Rust code (a Cargo.toml or rust-toolchain file in it).
   rust?: boolean;
+  // The links in the repository's .github/FUNDING.yml, where its author takes support. Missing when it has none.
+  funding?: { platform: string; url: string }[];
   warnings?: string[];
   prereleaseWarnings?: string[];
 };

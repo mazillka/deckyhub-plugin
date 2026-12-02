@@ -104,6 +104,7 @@ export const ja: Record<MessageKey, string> = {
   "appcard.byAuthor": "作者: {author}",
   "details.moreFromAuthor": "{author} の他のプラグイン ({count})",
   "appcard.repository": "リポジトリ",
+  "appcard.support": "作者を支援",
   "appcard.reportProblem": "問題を報告",
   "appcard.deckyhubPage": "DeckyHub ページ",
   "appcard.youtubeSearch": "YouTube で検索",
