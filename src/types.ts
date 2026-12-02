@@ -74,6 +74,9 @@ export type App = {
 // files (CLAUDE.md, AGENTS.md, .cursorrules...) in its repository, if any.
 type StoreStats = { downloads: number; versions?: string[]; activity?: { downloads: number; updates: number } };
 
+// One of the links in a repository's FUNDING.yml, as GitHub resolves it.
+export type FundingLink = { platform: string; url: string };
+
 export type PluginStats = {
   downloads?: number;
   stars?: number | null;
@@ -100,7 +103,7 @@ export type PluginStats = {
   // The repository ships Rust code (a Cargo.toml or rust-toolchain file in it).
   rust?: boolean;
   // The links in the repository's .github/FUNDING.yml, where its author takes support. Missing when it has none.
-  funding?: { platform: string; url: string }[];
+  funding?: FundingLink[];
   warnings?: string[];
   prereleaseWarnings?: string[];
 };

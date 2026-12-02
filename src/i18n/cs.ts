@@ -105,6 +105,7 @@ export const cs: Record<MessageKey, string> = {
   "details.moreFromAuthor": "Více od {author} ({count})",
   "appcard.repository": "Repozitář",
   "appcard.support": "Podpořit autora",
+  "appcard.supportScan": "Naskenujte telefonem a podpořte autora.",
   "appcard.reportProblem": "Nahlásit problém",
   "appcard.deckyhubPage": "Stránka na DeckyHub",
   "appcard.youtubeSearch": "Hledat na YouTube",

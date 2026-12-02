@@ -104,6 +104,7 @@ export const zhTW: Record<MessageKey, string> = {
   "details.moreFromAuthor": "更多來自 {author} ({count})",
   "appcard.repository": "儲存庫",
   "appcard.support": "支持作者",
+  "appcard.supportScan": "用手機掃描即可支持作者。",
   "appcard.reportProblem": "回報問題",
   "appcard.deckyhubPage": "DeckyHub 頁面",
   "appcard.youtubeSearch": "在 YouTube 上搜尋",

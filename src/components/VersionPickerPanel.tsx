@@ -60,7 +60,7 @@ export function ReleaseActions({
   url,
   repoUrl,
   pageUrl,
-  supportUrl,
+  onSupport,
   youtubeUrl,
   onReport,
   hideReleasePage,
@@ -74,8 +74,8 @@ export function ReleaseActions({
   url?: string;
   repoUrl?: string;
   pageUrl?: string;
-  // Where the plugin's author takes support (its FUNDING.yml).
-  supportUrl?: string;
+  // Shows how to support the plugin's author (its FUNDING.yml).
+  onSupport?: () => void;
   // A YouTube search for the plugin: what it finds may be unrelated, or nothing.
   youtubeUrl?: string;
   // Opens a new issue about the plugin on GitHub (src/report.ts); left out where there is no plugin repository.
@@ -110,8 +110,8 @@ export function ReleaseActions({
           <FaGlobe /> {t("appcard.deckyhubPage")}
         </Button>
       )}
-      {supportUrl && (
-        <Button style={actionButtonStyle} onClick={() => open(supportUrl)}>
+      {onSupport && (
+        <Button style={actionButtonStyle} onClick={onSupport}>
           <FaHeart /> {t("appcard.support")}
         </Button>
       )}
