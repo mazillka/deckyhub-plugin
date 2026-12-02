@@ -40,6 +40,35 @@ class RemoteInstallTransportTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(first_url, "https://192.168.1.20:8765/remote-install")
         self.assertEqual(second_url, "https://192.168.1.21:8765/remote-install")
 
+    def test_the_listener_advertises_the_settings_of_webtransport_drafts_02_and_07(self):
+        from aioquic.h3.connection import H3_ALPN, H3Connection
+        from aioquic.quic.configuration import QuicConfiguration
+        from aioquic.quic.connection import QuicConnection
+
+        def sent_settings(h3_class):
+            configuration = QuicConfiguration(is_client=True, alpn_protocols=H3_ALPN, max_datagram_frame_size=65536)
+            return h3_class(QuicConnection(configuration=configuration), enable_webtransport=True)._sent_settings
+
+        draft_02 = 0x2B603742  # Chrome
+        draft_07 = remote_install_transport.SETTINGS_WT_MAX_SESSIONS  # WebKit: every iPhone browser
+        # aioquic alone sends only draft 02's; if a newer aioquic sends more, this class may no longer be needed.
+        self.assertNotIn(draft_07, sent_settings(H3Connection))
+        settings = sent_settings(remote_install_transport.webtransport_connection_class(H3Connection))
+        self.assertEqual(settings[draft_02], 1)
+        self.assertEqual(settings[draft_07], 1)
+        self.assertEqual(settings[0x33], 1)  # HTTP/3 datagrams, still on
+
+
+class ConnectResponseTests(unittest.TestCase):
+    def test_only_a_draft_02_browser_gets_its_draft_header_back(self):
+        respond = remote_install_transport.connect_response
+        chrome = {b":method": b"CONNECT", b"sec-webtransport-http3-draft02": b"1"}
+        webkit = {b":method": b"CONNECT"}
+        self.assertEqual(respond(True, chrome), [(b":status", b"200"), (b"sec-webtransport-http3-draft", b"draft02")])
+        self.assertEqual(respond(True, webkit), [(b":status", b"200")])
+        self.assertEqual(respond(False, webkit), [(b":status", b"403")])
+        self.assertEqual(respond(False, chrome), [(b":status", b"403"), (b"sec-webtransport-http3-draft", b"draft02")])
+
 
 class ConnectionLogTests(unittest.TestCase):
     def test_a_log_line_goes_to_deckyhubs_logger_and_never_raises(self):
