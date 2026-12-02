@@ -105,6 +105,8 @@ export const uk: Record<MessageKey, string> = {
   "appcard.byAuthor": "від {author}",
   "details.moreFromAuthor": "Ще від {author} ({count})",
   "appcard.repository": "Репозиторій",
+  "appcard.support": "Підтримати автора",
+  "appcard.supportScan": "Скануйте телефоном, щоб підтримати автора.",
   "appcard.reportProblem": "Повідомити про проблему",
   "appcard.deckyhubPage": "Сторінка в DeckyHub",
   "appcard.youtubeSearch": "Шукати на YouTube",

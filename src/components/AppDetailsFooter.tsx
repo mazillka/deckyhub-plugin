@@ -23,6 +23,7 @@ import type { App, AppReleaseOption, HideableButton } from "../types";
 import { modalButtonStyle, uninstallDeckyPlugin } from "../utils";
 import { displayVersion } from "../version";
 import { DetailsRow } from "./DetailsParts";
+import { FundingModal } from "./FundingModal";
 import { ReleaseActions } from "./VersionPickerPanel";
 import { WideConfirmModal } from "./WideModal";
 
@@ -219,11 +220,16 @@ export function AppFooter({
   loading: boolean;
   onCheck: () => void;
 }) {
+  // Registry data is untrusted: only https addresses are offered.
+  const supportLinks = (app.stats?.funding ?? []).filter((link) => /^https:\/\//.test(link.url));
   return (
     <>
       {/* The links, in one row. */}
       <ReleaseActions
         t={t}
+        onSupport={
+          supportLinks.length ? () => showModal(<FundingModal t={t} name={app.name} links={supportLinks} />) : undefined
+        }
         url={release?.url}
         repoUrl={`https://github.com/${app.repo}`}
         pageUrl={app.official ? `https://deckyhub.com/plugins/${encodeURIComponent(app.id)}.html` : undefined}

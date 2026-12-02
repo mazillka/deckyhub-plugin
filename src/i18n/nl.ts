@@ -105,6 +105,8 @@ export const nl: Record<MessageKey, string> = {
   "appcard.byAuthor": "door {author}",
   "details.moreFromAuthor": "Meer van {author} ({count})",
   "appcard.repository": "Repository",
+  "appcard.support": "Steun de auteur",
+  "appcard.supportScan": "Scan met je telefoon om de auteur te steunen.",
   "appcard.reportProblem": "Probleem melden",
   "appcard.deckyhubPage": "DeckyHub-pagina",
   "appcard.youtubeSearch": "Zoeken op YouTube",

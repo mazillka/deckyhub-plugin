@@ -104,6 +104,8 @@ export const en = {
   "appcard.byAuthor": "by {author}",
   "details.moreFromAuthor": "More from {author} ({count})",
   "appcard.repository": "Repository",
+  "appcard.support": "Support the author",
+  "appcard.supportScan": "Scan with your phone to support the author.",
   "appcard.reportProblem": "Report a problem",
   "appcard.deckyhubPage": "DeckyHub page",
   "appcard.youtubeSearch": "Search YouTube",
