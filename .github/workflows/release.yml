@@ -12,6 +12,7 @@ jobs:
   # the publish job below can write the release.
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
@@ -123,6 +124,7 @@ jobs:
     # The scan never holds a release back, even if its job broke: the notes say so.
     if: ${{ !cancelled() && needs.build.result == 'success' && needs.e2e.result == 'success' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     permissions:
       contents: write
     steps:
@@ -230,6 +232,7 @@ jobs:
     needs: [publish, scan-desktop]
     if: ${{ !cancelled() && needs.publish.result == 'success' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     permissions:
       contents: write
     steps:

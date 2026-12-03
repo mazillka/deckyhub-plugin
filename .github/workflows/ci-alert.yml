@@ -1,0 +1,41 @@
+name: CI alert
+
+# One rolling issue per branch ("CI is failing on develop"), opened when CI fails on main or
+# develop and closed when it passes there again, so a red branch isn't left unnoticed for days.
+# GitHub runs workflow_run workflows only from the default branch.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main, develop]
+
+permissions:
+  issues: write
+
+jobs:
+  alert:
+    if: github.event.workflow_run.event != 'pull_request' && (github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: ${{ github.event.workflow_run.head_branch }}
+      RESULT: ${{ github.event.workflow_run.conclusion }}
+      RUN_URL: ${{ github.event.workflow_run.html_url }}
+      SHA: ${{ github.event.workflow_run.head_sha }}
+      EVENT: ${{ github.event.workflow_run.event }}
+    steps:
+      - run: |
+          title="CI is failing on $BRANCH"
+          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 50 --json number,title --jq "map(select(.title == \"$title\")) | first | .number // empty")
+          if [ "$RESULT" = failure ]; then
+            if [ -n "$number" ]; then
+              gh issue comment "$number" --repo "$GITHUB_REPOSITORY" --body "Still failing: $RUN_URL"
+            else
+              gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --label ci --body "CI failed on \`$BRANCH\` (${EVENT}, ${SHA:0:7}): $RUN_URL
+
+          The log says which step failed. This issue closes by itself when CI passes again."
+            fi
+          elif [ -n "$number" ]; then
+            gh issue close "$number" --repo "$GITHUB_REPOSITORY" --reason completed --comment "CI passes on \`$BRANCH\` again: $RUN_URL"
+          fi
