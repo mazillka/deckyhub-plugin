@@ -58,6 +58,11 @@ function SourceAudit({ t, source }: { t: TFunc; source: Audit["source"] }) {
           <small style={{ color: MUTED }}>{t("audit.sourceCoverage")}</small>
         </Stop>
       )}
+      {source && source.result !== "complete" && source.reason && (
+        <Stop>
+          <small style={{ color: MUTED }}>{source.reason}</small>
+        </Stop>
+      )}
       {source?.findings.slice(0, LISTED).map((finding, index) => (
         <Stop key={`source-${index}`}>
           {t(finding.rule === "source_path_missing" ? "audit.sourceMissing" : "audit.sourceDiffers")}: {finding.path}
