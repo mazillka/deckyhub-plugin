@@ -278,7 +278,7 @@ async def start_transport(service):
                     raise ValueError("request rate limit")
                 self.request_times.append(now)
                 message = json.loads(data.decode("utf-8"))
-                result = {"ok": True, **await service.remote_async(message)}
+                result = {"ok": True, **await service.remote_async(message, self._peer())}
                 payload = json.dumps(result).encode()
                 if len(payload) > MAX_MESSAGE:
                     raise ValueError("response is too large")
