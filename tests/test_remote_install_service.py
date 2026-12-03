@@ -117,6 +117,10 @@ class RemoteInstallServiceTests(unittest.TestCase):
         with self.assertRaises(ValueError) as ctx:
             self.service.pair("000000", "Browser", secret)
         self.assertIn("too many pairing attempts", str(ctx.exception))
+        # One address burning its guesses does not lock out another.
+        with self.assertRaises(ValueError) as other:
+            self.service.pair("000000", "Browser", secret, peer="10.0.0.9")
+        self.assertNotIn("too many pairing attempts", str(other.exception))
 
     def test_pairing_code_expiry(self):
         p = self.service.begin_pairing()

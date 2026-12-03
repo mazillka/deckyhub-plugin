@@ -18,6 +18,10 @@ from .remote_install_queue import MAX_TOGGLE_PLUGINS, RemoteInstallQueue
 DEVICE_IDLE_SECONDS = 30 * 24 * 3600
 MAX_SUMMARY = 30
 MAX_CONNECTIONS_SHOWN = 5
+# Wrong six-digit guesses a minute: from one address, and from all addresses together (so many addresses cannot add up
+# to a brute force, while one guest cannot lock the owner out).
+MAX_GUESSES_PER_PEER = 5
+MAX_GUESSES_ALL = 20
 # How long a pairing link made by a paired browser works.
 PAIR_LINK_SECONDS = 300
 _SECRET = re.compile(r"[A-Za-z0-9_-]{43}\Z")
@@ -137,12 +141,14 @@ class RemoteInstallService:
         for key in list(self.pairings):
             if now >= self.pairings[key]["expires"]:
                 del self.pairings[key]
-        self.attempts = [t for t in self.attempts if now - t < 60]
+        self.attempts = [(t, peer) for t, peer in self.attempts if now - t < 60]
 
-    def pair(self, code, name, secret, pairing_token=None, browser_id=None):
+    def pair(self, code, name, secret, pairing_token=None, browser_id=None, peer=None):
         self._sweep()
         # Only guesses of the six-digit code are limited; the one-time token cannot be guessed.
-        if pairing_token is None and len(self.attempts) >= 5:
+        if pairing_token is None and (
+            len(self.attempts) >= MAX_GUESSES_ALL or sum(1 for _, who in self.attempts if who == peer) >= MAX_GUESSES_PER_PEER
+        ):
             raise ValueError("too many pairing attempts")
         digest = (
             hashlib.sha256(pairing_token.encode()).digest()
@@ -166,7 +172,7 @@ class RemoteInstallService:
             )
         if not valid:
             if pairing_token is None:
-                self.attempts.append(self.clock())
+                self.attempts.append((self.clock(), peer))
             raise ValueError("invalid or expired pairing code")
         if not isinstance(name, str) or not name.strip() or len(name) > 80:
             raise ValueError("invalid browser name")
@@ -284,12 +290,12 @@ class RemoteInstallService:
                 return device_id
         raise ValueError("unauthorized")
 
-    async def remote_async(self, message: dict) -> dict:
+    async def remote_async(self, message: dict, peer=None) -> dict:
         installed = None
         if isinstance(message, dict) and message.get("op") in ("plugins", "request"):
             self.owner(message.get("token"))
             installed = await asyncio.to_thread(self.installed)
-        return self.remote(message, installed=installed)
+        return self.remote(message, installed=installed, peer=peer)
 
     def _snapshot(self, plugin_id: str, action: str, installed: list) -> tuple:
         app = next((a for a in self.apps() if a.get("id") == plugin_id), None)
@@ -383,14 +389,14 @@ class RemoteInstallService:
         ]
         return {"plugins": page, "nextOffset": offset + 20 if offset + 20 < len(visible) else None}
 
-    def remote(self, message, *, installed=None):
-        result = self._remote(message, installed=installed)
+    def remote(self, message, *, installed=None, peer=None):
+        result = self._remote(message, installed=installed, peer=peer)
         op = message["op"]
         if op != "pair" and not (op == "pair_status" and result["status"] != "approved"):
             result = {**result, **self.pins}
         return result
 
-    def _remote(self, message, *, installed=None):
+    def _remote(self, message, *, installed=None, peer=None):
         if not isinstance(message, dict):
             raise ValueError("invalid request")
         op = message.get("op")
@@ -401,6 +407,7 @@ class RemoteInstallService:
                 message.get("pairingSecret"),
                 message.get("pairingToken"),
                 message.get("browserId"),
+                peer,
             )
         if op == "pair_status":
             return self.pair_status(message.get("pairingId"), message.get("pairingSecret"))
