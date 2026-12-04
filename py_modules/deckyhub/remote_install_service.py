@@ -147,7 +147,8 @@ class RemoteInstallService:
         self._sweep()
         # Only guesses of the six-digit code are limited; the one-time token cannot be guessed.
         if pairing_token is None and (
-            len(self.attempts) >= MAX_GUESSES_ALL or sum(1 for _, who in self.attempts if who == peer) >= MAX_GUESSES_PER_PEER
+            len(self.attempts) >= MAX_GUESSES_ALL
+            or sum(1 for _, who in self.attempts if who == peer) >= MAX_GUESSES_PER_PEER
         ):
             raise ValueError("too many pairing attempts")
         digest = (
