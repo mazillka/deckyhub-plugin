@@ -1,7 +1,15 @@
 import { DialogButtonPrimary as Button, Focusable } from "@decky/ui";
 import { openExternalWeb } from "../external";
 import { useEffect, useRef, useState } from "react";
-import { FaExclamationTriangle, FaExternalLinkAlt, FaGithub, FaGlobe, FaSync, FaYoutube } from "react-icons/fa";
+import {
+  FaExclamationTriangle,
+  FaExternalLinkAlt,
+  FaGithub,
+  FaGlobe,
+  FaHeart,
+  FaSync,
+  FaYoutube,
+} from "react-icons/fa";
 import type { TFunc } from "../i18n/en";
 import type { UpdateChannel } from "../types";
 import { modalButtonStyle } from "../utils";
@@ -60,6 +68,7 @@ export function ReleaseActions({
   url,
   repoUrl,
   pageUrl,
+  onSupport,
   youtubeUrl,
   onReport,
   hideReleasePage,
@@ -73,6 +82,8 @@ export function ReleaseActions({
   url?: string;
   repoUrl?: string;
   pageUrl?: string;
+  // Shows how to support the plugin's author (its FUNDING.yml).
+  onSupport?: () => void;
   // A YouTube search for the plugin: what it finds may be unrelated, or nothing.
   youtubeUrl?: string;
   // Opens a new issue about the plugin on GitHub (src/report.ts); left out where there is no plugin repository.
@@ -105,6 +116,11 @@ export function ReleaseActions({
       {pageUrl && (
         <Button style={actionButtonStyle} onClick={() => open(pageUrl)}>
           <FaGlobe /> {t("appcard.deckyhubPage")}
+        </Button>
+      )}
+      {onSupport && (
+        <Button style={actionButtonStyle} onClick={onSupport}>
+          <FaHeart /> {t("appcard.support")}
         </Button>
       )}
       {youtubeUrl && (

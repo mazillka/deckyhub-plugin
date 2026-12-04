@@ -18,6 +18,9 @@ MAX_MESSAGE = 16384
 MAX_STREAMS = 16
 MAX_CONNECTIONS = 32
 MAX_REQUESTS_PER_MINUTE = 120
+# aioquic advertises only WebTransport draft 02's setting (Chrome's). WebKit, which every iPhone browser uses, speaks
+# drafts 07 and later and cancels its CONNECT unless the server also sends this one.
+SETTINGS_WT_MAX_SESSIONS = 0xC671706A
 
 
 # Chromium only accepts a pinned certificate that is valid for at most 14 days.
@@ -146,6 +149,28 @@ def _log(message, *args):
         pass
 
 
+def webtransport_connection_class(h3_connection):
+    """aioquic's H3Connection that also advertises the setting later WebTransport drafts look for."""
+
+    class WebTransportH3(h3_connection):
+        # _get_local_settings is a private aioquic method; aioquic is pinned (requirements-remote.txt) and a test
+        # checks the setting is still sent. One session per connection is the value that needs no flow-control capsules.
+        def _get_local_settings(self):
+            settings = super()._get_local_settings()
+            settings[SETTINGS_WT_MAX_SESSIONS] = 1
+            return settings
+
+    return WebTransportH3
+
+
+def connect_response(allowed, request_headers):
+    """The answer to a CONNECT: draft 02 (Chrome) wants its own header back, later drafts have none."""
+    response = [(b":status", b"200" if allowed else b"403")]
+    if b"sec-webtransport-http3-draft02" in request_headers:
+        response.append((b"sec-webtransport-http3-draft", b"draft02"))
+    return response
+
+
 async def start_transport(service):
     major, minor = sys.version_info[:2]
     vendor = Path(__file__).resolve().parent.parent / "deckyhub_vendor" / f"cp{major}{minor}"
@@ -162,6 +187,7 @@ async def start_transport(service):
     cert, key, fingerprint = prepare_identity(service)
 
     active_connections = set()
+    h3_class = webtransport_connection_class(H3Connection)
 
     class Protocol(QuicConnectionProtocol):
         def __init__(self, *args, **kwargs):
@@ -204,7 +230,7 @@ async def start_transport(service):
                 self.close(error_code=0x10, reason_phrase="connection limit reached")
                 return
             if isinstance(event, ProtocolNegotiated) and event.alpn_protocol in H3_ALPN:
-                self.http = H3Connection(self._quic, enable_webtransport=True)
+                self.http = h3_class(self._quic, enable_webtransport=True)
             if self.http is None:
                 return
             for e in self.http.handle_event(event):
@@ -224,11 +250,7 @@ async def start_transport(service):
                         "accepted" if allowed else "refused",
                     )
                     service.note_connection(self._peer(), "session" if allowed else "refused")
-                    self.http.send_headers(
-                        e.stream_id,
-                        [(b":status", b"200" if allowed else b"403"), (b"sec-webtransport-http3-draft", b"draft02")],
-                        end_stream=not allowed,
-                    )
+                    self.http.send_headers(e.stream_id, connect_response(allowed, headers), end_stream=not allowed)
                     if allowed:
                         self.sessions.add(e.stream_id)
                     self.transmit()

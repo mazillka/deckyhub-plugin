@@ -4,11 +4,15 @@ on:
   push:
     branches: [main, develop]
   workflow_dispatch:
+concurrency:
+  group: registry-compat-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   registry:
     permissions:
       contents: read
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:

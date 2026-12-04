@@ -19,6 +19,7 @@ jobs:
   # A PR that only touches promo/ or Markdown skips the browser tests.
   changes:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     outputs:
       e2e: ${{ steps.diff.outputs.e2e }}
     steps:
@@ -37,6 +38,7 @@ jobs:
 
   unit:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
@@ -46,20 +48,28 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-      - run: |
+      - name: Install
+        run: |
           pnpm install --frozen-lockfile
-          # Formatting and lint (prettier, ruff). Ruff is a dev tool only; the plugin itself
-          # stays standard-library Python.
           python3 -m venv "$RUNNER_TEMP/venv"
           # Two installs: requirements-remote.txt carries hashes, which pip would then demand of ruff too.
           "$RUNNER_TEMP/venv/bin/pip" install --quiet -r requirements-dev.txt
           "$RUNNER_TEMP/venv/bin/pip" install --quiet -r requirements-remote.txt
-          PATH="$RUNNER_TEMP/venv/bin:$PATH" pnpm run lint
-          pnpm run typecheck
-          pnpm run build
+      # Formatting and lint (prettier, ruff). Ruff is a dev tool only; the plugin itself
+      # stays standard-library Python.
+      - name: Lint
+        run: PATH="$RUNNER_TEMP/venv/bin:$PATH" pnpm run lint
+      - name: Typecheck
+        run: pnpm run typecheck
+      - name: Build
+        run: pnpm run build
+      - name: Frontend size budget
+        run: |
           python3 -c 'from pathlib import Path; files=list(Path("dist").glob("*.js")); size=sum(p.stat().st_size for p in files); print(f"Frontend JS: {size} bytes"); assert files and size < 8 * 1024 * 1024, "Frontend JS exceeds 8 MiB budget"'
-          pnpm run test:frontend
-          "$RUNNER_TEMP/venv/bin/python" -m unittest discover -s tests
+      - name: Frontend tests
+        run: pnpm run test:frontend
+      - name: Backend tests
+        run: '"$RUNNER_TEMP/venv/bin/python" -m unittest discover -s tests'
 
   e2e:
     needs: changes
@@ -72,6 +82,7 @@ jobs:
     needs: [changes, unit, e2e]
     if: ${{ always() }}
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - run: |
           echo "changes=$CHANGES unit=$UNIT e2e=$E2E"

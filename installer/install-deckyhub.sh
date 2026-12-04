@@ -327,6 +327,13 @@ NEED_DECKY=0
 STEP=1; STEPS_TOTAL=5
 step() { STEP=$((STEP + 1)); echo "$1"; echo "# $(t progress.step n "$STEP" total "$STEPS_TOTAL" text "$2")"; }
 
+# Decky Loader is a system service. beallio's Rust fork runs it as the user's own service instead.
+restart_decky() {
+    systemctl restart plugin_loader && return
+    [ -n "$SUDO_USER" ] &&
+        sudo -u "$SUDO_USER" XDG_RUNTIME_DIR="/run/user/$(id -u "$SUDO_USER")" systemctl --user restart plugin_loader
+}
+
 install_all() {
     if (( NEED_DECKY )); then
         step 10 "$(t progress.installingDecky)"
@@ -411,7 +418,7 @@ install_all() {
 
     step 90 "$(t progress.restarting)"
     # Installed either way; if Decky can't restart, the finish message says to restart the device.
-    systemctl restart plugin_loader >> "$LOG" 2>&1 || echo "no-restart" > "${WORK}/no-restart"
+    restart_decky >> "$LOG" 2>&1 || echo "no-restart" > "${WORK}/no-restart"
     echo "ok" > "$STATUS_FILE"
     echo "100"; echo "# $(t progress.done)"
 }

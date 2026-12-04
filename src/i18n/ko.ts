@@ -104,6 +104,8 @@ export const ko: Record<MessageKey, string> = {
   "appcard.byAuthor": "제작: {author}",
   "details.moreFromAuthor": "{author}의 다른 플러그인 ({count})",
   "appcard.repository": "저장소",
+  "appcard.support": "제작자 후원",
+  "appcard.supportScan": "휴대폰으로 스캔해 제작자를 후원하세요.",
   "appcard.reportProblem": "문제 신고",
   "appcard.deckyhubPage": "DeckyHub 페이지",
   "appcard.youtubeSearch": "YouTube에서 검색",

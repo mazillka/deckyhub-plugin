@@ -104,6 +104,8 @@ export const tr: Record<MessageKey, string> = {
   "appcard.byAuthor": "{author} tarafından",
   "details.moreFromAuthor": "{author} tarafından diğerleri ({count})",
   "appcard.repository": "Depo",
+  "appcard.support": "Yazarı destekle",
+  "appcard.supportScan": "Yazarı desteklemek için telefonunla tara.",
   "appcard.reportProblem": "Sorun bildir",
   "appcard.deckyhubPage": "DeckyHub sayfası",
   "appcard.youtubeSearch": "YouTube’da ara",
