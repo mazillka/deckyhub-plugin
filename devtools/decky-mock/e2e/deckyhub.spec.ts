@@ -3276,7 +3276,7 @@ test("Update All sends every outdated Decky plugin to Decky's installer in one r
 }) => {
   const plugins = {
     "e2e-mako": ["MAKO - Frame Generation", "1.0.0", "eugeniosegala/MAKO"],
-    "e2e-lsfg": ["Decky LSFG-VK", "0.1.0", "xXJSONDeruloXx/decky-lsfg-vk"],
+    "e2e-lsfg": ["Decky Trophy Toasts", "0.1.0", "K1tsune12/decky-trophy-toasts"],
     "e2e-unifideck": ["Unifideck", "0.7.0", "mubaraknumann/unifideck"],
   };
   const dirs = Object.entries(plugins).map(([dir, [name, version, repository]]) => {
@@ -3302,8 +3302,8 @@ test("Update All sends every outdated Decky plugin to Decky's installer in one r
     ],
   });
   await mockMakoReleases(page, [makoRelease("plugin-v1.2.3", sha)]);
-  await page.route("https://api.github.com/repos/xXJSONDeruloXx/decky-lsfg-vk/releases**", (route) =>
-    route.fulfill({ json: [releaseOf("xXJSONDeruloXx/decky-lsfg-vk", "v0.2.0", "decky-lsfg-vk.zip")] }),
+  await page.route("https://api.github.com/repos/K1tsune12/decky-trophy-toasts/releases**", (route) =>
+    route.fulfill({ json: [releaseOf("K1tsune12/decky-trophy-toasts", "v0.2.0", "decky-trophy-toasts.zip")] }),
   );
   await page.route("https://api.github.com/repos/mubaraknumann/unifideck/releases**", (route) =>
     route.fulfill({ json: [releaseOf("mubaraknumann/unifideck", "Release-0.7.6", "unifideck.zip")] }),
@@ -3330,7 +3330,7 @@ test("Update All sends every outdated Decky plugin to Decky's installer in one r
     expect(
       requests.map(({ artifact, name, version, install_type }) => [name, version, install_type, artifact]).sort(),
     ).toEqual([
-      ["Decky LSFG-VK", "0.2.0", 2, localZip("decky-lsfg-vk.zip")],
+      ["Decky Trophy Toasts", "0.2.0", 2, localZip("decky-trophy-toasts.zip")],
       ["MAKO - Frame Generation", "1.2.3", 2, localZip("mako-decky.zip")],
     ]);
   } finally {
