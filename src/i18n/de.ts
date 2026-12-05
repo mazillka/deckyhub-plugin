@@ -462,6 +462,18 @@ export const de: Record<MessageKey, string> = {
   "health.logsUnknown": "Die Zeiten der Protokolle konnten nicht gelesen werden.",
   "health.logsChanged": "Protokolle zuletzt geändert: {when}",
   "health.noLogs": "Keine Protokolldateien.",
+  "history.title": "Installationsverlauf",
+  "history.note":
+    "Änderungen über DeckyHub, neueste zuerst. Installationen aus dem Decky Store oder von Hand sind nicht aufgeführt.",
+  "history.empty": "Noch nichts.",
+  "history.clear": "Verlauf löschen",
+  "history.install": "Installation",
+  "history.update": "Update",
+  "history.reinstall": "Neuinstallation",
+  "history.downgrade": "Downgrade",
+  "history.remove": "Entfernung",
+  "history.unconfirmed":
+    "Decky Loader hat keinen Abschluss gemeldet. Sie haben es vielleicht abgelehnt, oder es ist fehlgeschlagen.",
   "settings.leftovers": "Übrig gebliebene Plugin-Dateien",
   "settings.leftoversNote":
     "Ordner, die Decky für nicht mehr installierte Plugins behält. Wähle, was entfernt werden soll; die Einstellungen eines Plugins werden vorher gesichert.",

@@ -1,4 +1,4 @@
-import { backupPluginSettings, getSettings, stageInstall } from "./api";
+import { backupPluginSettings, getSettings, recordChange, stageInstall, type HistoryAction } from "./api";
 import { showInstallDownloadModal } from "./components/DownloadProgress";
 import { type TFunc } from "./i18n/en";
 import { log } from "./log";
@@ -55,6 +55,19 @@ async function backUpFirst(...names: string[]) {
   }
 }
 
+// Decky Loader's install types as the history names them, indexed by PLUGIN_INSTALL_TYPE.
+const HISTORY_ACTIONS: HistoryAction[] = ["install", "reinstall", "update", "downgrade"];
+
+// Notes the change in the install history (history.py) before it starts, so the installed version it
+// replaces is still readable. Whatever goes wrong here never stops the change itself.
+async function noteChange(action: HistoryAction, name: string, repo: string, to: string | null) {
+  try {
+    await recordChange(action, name, repo, to);
+  } catch (error) {
+    log(`Noting the change in the history failed: ${error}`);
+  }
+}
+
 // Hands a release ZIP to Decky Loader's own installer — the route the Decky
 // Store uses. The loader shows its native confirm/progress dialog and does the
 // SHA-256 check and install itself. DeckyHub's backend downloads the ZIP first
@@ -108,6 +121,7 @@ export async function installDeckyPlugin(
     // Before any uninstall, so a failed download leaves the plugin as it was.
     const artifact = await localZip(asset, repo, handedOver);
     if (installType !== PLUGIN_INSTALL_TYPE.INSTALL) await backUpFirst(pluginName);
+    await noteChange(HISTORY_ACTIONS[installType], pluginName, repo, version);
     if (needsFreshInstall(pluginName, installType)) {
       await uninstallDeckyPlugin(pluginName, false);
       log(`Decky Loader uninstalled ${pluginName} before a fresh install`);
@@ -151,6 +165,8 @@ export async function updateDeckyPlugins(
       artifacts.push(await localZip(asset, repo, index === updates.length - 1 ? handedOver : undefined));
     const changed = updates.filter((update) => (update.installType ?? installType) !== PLUGIN_INSTALL_TYPE.INSTALL);
     await backUpFirst(...changed.map(({ name }) => name));
+    for (const { name, repo, version, installType: own } of updates)
+      await noteChange(HISTORY_ACTIONS[own ?? installType], name, repo, version);
     for (const { name, version } of updates) traceDeckyInstall(name, version);
     return await callDeckyLoader(
       "utilities/install_plugins",
@@ -171,7 +187,10 @@ export async function updateDeckyPlugins(
 // away, with no dialog of its own — callers must confirm first.
 export async function uninstallDeckyPlugin(pluginName: string, backUp = true) {
   if (backUp) await backUpFirst(pluginName);
-  return callDeckyLoader("utilities/uninstall_plugin", pluginName);
+  const result = await callDeckyLoader("utilities/uninstall_plugin", pluginName);
+  // Not for the removal before a fresh install (backUp is false there): that one is part of the install.
+  if (backUp) await noteChange("remove", pluginName, "", null);
+  return result;
 }
 
 // Decky Loader's own switch for a plugin: it stops or starts the plugin and remembers the choice (nothing is deleted).

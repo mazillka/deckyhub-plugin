@@ -85,6 +85,23 @@ export const removeLeftovers = callable<
 export const deleteSettingsBackup = callable<[folder: string, file: string], { deleted?: boolean; error?: string }>(
   "delete_settings_backup",
 );
+// What DeckyHub handed to Decky Loader (history.py); `at` is in milliseconds, `finished` is false until Decky reports it done.
+export type HistoryAction = "install" | "update" | "reinstall" | "downgrade" | "remove";
+export type HistoryEntry = {
+  at: number;
+  action: HistoryAction;
+  name: string;
+  repo: string;
+  from: string | null;
+  to: string | null;
+  finished: boolean;
+};
+export const recordChange = callable<[action: HistoryAction, name: string, repo: string, to: string | null], void>(
+  "record_change",
+);
+export const finishChange = callable<[name: string], void>("finish_change");
+export const getInstallHistory = callable<[], { entries: HistoryEntry[] }>("get_install_history");
+export const clearInstallHistory = callable<[], { cleared?: boolean; error?: string }>("clear_install_history");
 export const logFrontend = callable<[message: string], void>("log_frontend");
 export const clearDownloads = callable<[], { removed: number }>("clear_downloads");
 export const listDownloads = callable<[], { items: { name: string; directory: boolean }[] }>("list_downloads");

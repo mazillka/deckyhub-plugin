@@ -451,6 +451,17 @@ export const pl: Record<MessageKey, string> = {
   "health.logsUnknown": "Nie udało się odczytać czasu dzienników.",
   "health.logsChanged": "Ostatnia zmiana dzienników: {when}",
   "health.noLogs": "Brak plików dziennika.",
+  "history.title": "Historia instalacji",
+  "history.note":
+    "Zmiany wykonane przez DeckyHub, od najnowszych. Instalacje ze sklepu Decky lub ręczne nie są wymienione.",
+  "history.empty": "Na razie nic.",
+  "history.clear": "Wyczyść historię",
+  "history.install": "Instalacja",
+  "history.update": "Aktualizacja",
+  "history.reinstall": "Ponowna instalacja",
+  "history.downgrade": "Powrót do starszej wersji",
+  "history.remove": "Usunięcie",
+  "history.unconfirmed": "Decky Loader nie zgłosił zakończenia. Mogłeś(-aś) to odrzucić albo się nie powiodło.",
   "settings.leftovers": "Pozostałości po wtyczkach",
   "settings.leftoversNote":
     "Foldery, które Decky trzyma dla wtyczek, które nie są już zainstalowane. Wybierz, co usunąć; ustawienia wtyczki są najpierw kopiowane.",
