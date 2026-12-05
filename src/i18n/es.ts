@@ -457,6 +457,17 @@ export const es: Record<MessageKey, string> = {
   "health.logsUnknown": "No se pudo leer la fecha de los registros.",
   "health.logsChanged": "Último cambio en los registros: {when}",
   "health.noLogs": "No hay archivos de registro.",
+  "history.title": "Historial de instalaciones",
+  "history.note":
+    "Cambios hechos con DeckyHub, los más recientes primero. No se incluyen las instalaciones desde Decky Store ni las manuales.",
+  "history.empty": "Todavía nada.",
+  "history.clear": "Borrar historial",
+  "history.install": "Instalación",
+  "history.update": "Actualización",
+  "history.reinstall": "Reinstalación",
+  "history.downgrade": "Versión anterior",
+  "history.remove": "Eliminación",
+  "history.unconfirmed": "Decky Loader no indicó que terminara. Puede que lo rechazaras o que fallara.",
   "settings.leftovers": "Archivos sobrantes de plugins",
   "settings.leftoversNote":
     "Carpetas que Decky conserva de plugins que ya no están instalados. Elige qué quitar; los ajustes del plugin se copian antes.",

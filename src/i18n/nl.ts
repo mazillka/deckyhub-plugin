@@ -457,6 +457,18 @@ export const nl: Record<MessageKey, string> = {
   "health.logsUnknown": "De tijden van de logboeken konden niet worden gelezen.",
   "health.logsChanged": "Logboeken laatst gewijzigd: {when}",
   "health.noLogs": "Geen logbestanden.",
+  "history.title": "Installatiegeschiedenis",
+  "history.note":
+    "Wijzigingen via DeckyHub, nieuwste eerst. Installaties vanuit de Decky Store of met de hand staan er niet bij.",
+  "history.empty": "Nog niets.",
+  "history.clear": "Geschiedenis wissen",
+  "history.install": "Installatie",
+  "history.update": "Update",
+  "history.reinstall": "Opnieuw installeren",
+  "history.downgrade": "Terug naar oudere versie",
+  "history.remove": "Verwijdering",
+  "history.unconfirmed":
+    "Decky Loader meldde niet dat het klaar was. U hebt het misschien geweigerd, of het is mislukt.",
   "settings.leftovers": "Overgebleven pluginbestanden",
   "settings.leftoversNote":
     "Mappen die Decky bewaart voor plugins die niet meer geïnstalleerd zijn. Kies wat je wilt verwijderen; de instellingen van een plugin worden eerst geback-upt.",

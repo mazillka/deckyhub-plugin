@@ -459,6 +459,17 @@ export const ptPT: Record<MessageKey, string> = {
   "health.logsUnknown": "Não foi possível ler a data dos registos.",
   "health.logsChanged": "Última alteração dos registos: {when}",
   "health.noLogs": "Sem ficheiros de registo.",
+  "history.title": "Histórico de instalações",
+  "history.note":
+    "Alterações feitas pelo DeckyHub, da mais recente para a mais antiga. As instalações da Decky Store ou manuais não aparecem.",
+  "history.empty": "Ainda nada.",
+  "history.clear": "Limpar histórico",
+  "history.install": "Instalação",
+  "history.update": "Atualização",
+  "history.reinstall": "Reinstalação",
+  "history.downgrade": "Versão anterior",
+  "history.remove": "Remoção",
+  "history.unconfirmed": "O Decky Loader não indicou a conclusão. Pode tê-lo recusado, ou pode ter falhado.",
   "settings.leftovers": "Ficheiros restantes de plugins",
   "settings.leftoversNote":
     "Pastas que o Decky guarda de plugins que já não estão instalados. Escolha o que remover; as definições do plugin são guardadas antes.",

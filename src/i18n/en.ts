@@ -447,6 +447,17 @@ export const en = {
   "health.logsUnknown": "Log times couldn't be read.",
   "health.logsChanged": "Logs last changed: {when}",
   "health.noLogs": "No log files.",
+  "history.title": "Install history",
+  "history.note":
+    "Changes made through DeckyHub, newest first. Installs from the Decky Store or by hand aren't listed.",
+  "history.empty": "Nothing yet.",
+  "history.clear": "Clear history",
+  "history.install": "Install",
+  "history.update": "Update",
+  "history.reinstall": "Reinstall",
+  "history.downgrade": "Downgrade",
+  "history.remove": "Removal",
+  "history.unconfirmed": "Decky Loader didn't report it finished. You may have declined it, or it may have failed.",
   "settings.leftovers": "Leftover plugin files",
   "settings.leftoversNote":
     "Folders Decky keeps for plugins that are no longer installed. Choose what to remove; a plugin's settings are backed up first.",

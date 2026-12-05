@@ -461,6 +461,17 @@ export const fr: Record<MessageKey, string> = {
   "health.logsUnknown": "Impossible de lire la date des journaux.",
   "health.logsChanged": "Dernière modification des journaux : {when}",
   "health.noLogs": "Aucun fichier journal.",
+  "history.title": "Historique des installations",
+  "history.note":
+    "Changements faits via DeckyHub, du plus récent au plus ancien. Les installations depuis Decky Store ou à la main ne figurent pas ici.",
+  "history.empty": "Rien pour l'instant.",
+  "history.clear": "Effacer l'historique",
+  "history.install": "Installation",
+  "history.update": "Mise à jour",
+  "history.reinstall": "Réinstallation",
+  "history.downgrade": "Retour à une version antérieure",
+  "history.remove": "Suppression",
+  "history.unconfirmed": "Decky Loader n'a pas signalé la fin. Vous l'avez peut-être refusée, ou elle a échoué.",
   "settings.leftovers": "Fichiers de plugins restants",
   "settings.leftoversNote":
     "Dossiers que Decky garde pour des plugins qui ne sont plus installés. Choisissez ce qu’il faut supprimer ; les réglages d’un plugin sont d’abord sauvegardés.",

@@ -1,4 +1,5 @@
 import { toaster } from "@decky/api";
+import { finishChange } from "./api";
 import { callDeckyLoader, getDeckyBackend, reloadIfStillOld } from "./deckyLoader";
 import { log } from "./log";
 import { tr } from "./translate";
@@ -68,6 +69,7 @@ export function traceDeckyInstall(pluginName: string, version?: string) {
     log(`Decky install finish ${name} at ${elapsed()}`);
     if (name !== pluginName) return;
     stop();
+    void finishChange(name).catch(() => undefined);
     if (name === "DeckyHub") reloadIfStillOld();
     else
       toaster.toast({

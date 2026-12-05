@@ -448,6 +448,17 @@ export const tr: Record<MessageKey, string> = {
   "health.logsUnknown": "Günlük zamanları okunamadı.",
   "health.logsChanged": "Günlüklerin son değişikliği: {when}",
   "health.noLogs": "Günlük dosyası yok.",
+  "history.title": "Kurulum geçmişi",
+  "history.note":
+    "DeckyHub üzerinden yapılan değişiklikler, en yeniden başlayarak. Decky Store'dan veya elle yapılan kurulumlar listelenmez.",
+  "history.empty": "Henüz yok.",
+  "history.clear": "Geçmişi temizle",
+  "history.install": "Kurulum",
+  "history.update": "Güncelleme",
+  "history.reinstall": "Yeniden kurulum",
+  "history.downgrade": "Eski sürüme dönme",
+  "history.remove": "Kaldırma",
+  "history.unconfirmed": "Decky Loader bitirdiğini bildirmedi. Reddetmiş olabilirsiniz ya da başarısız olmuş olabilir.",
   "settings.leftovers": "Eklentilerden kalan dosyalar",
   "settings.leftoversNote":
     "Artık yüklü olmayan eklentiler için Decky'nin tuttuğu klasörler. Neyi kaldıracağınızı seçin; eklentinin ayarları önce yedeklenir.",

@@ -21,6 +21,7 @@ from deckyhub.backups import BackupsMixin
 from deckyhub.downloads import DownloadsMixin
 from deckyhub.github_auth import GithubAuthMixin
 from deckyhub.health import HealthMixin
+from deckyhub.history import HistoryMixin
 from deckyhub.leftovers import LeftoversMixin
 from deckyhub.packs import PENDING_INSTALLS_FILE, PacksMixin
 from deckyhub.registry import RegistryMixin
@@ -40,6 +41,7 @@ class Plugin(
     PacksMixin,
     GithubAuthMixin,
     HealthMixin,
+    HistoryMixin,
 ):
     async def _main(self):
         self.settings_path = Path(decky.DECKY_PLUGIN_SETTINGS_DIR) / "settings.json"
