@@ -72,3 +72,26 @@ export function installTabsFix(hook: TabsHook | undefined, ownId: number): () =>
     else delete target.render;
   };
 }
+
+// Decky 4 renders the strip in a component bound once at startup, so render() can't be wrapped any more. Instead
+// DeckyHub patches Steam's Quick Access menu as Decky does and calls this on the strip before Decky's component sees
+// it. Unless the strip holds exactly Decky's tabs, once each and with today's content, it removes all of them, and
+// Decky then counts none and adds each tab once, fresh: what its render() would do if it took its old copies out
+// first. A strip that already matches is left alone, so the menu doesn't rebuild tabs it doesn't need to.
+type V4Tab = { id: number; content?: unknown };
+type PanelOf = { props?: { children?: { props?: { children?: unknown } } } };
+export function tidyStrip(strip: StripTab[], tabs: V4Tab[]): boolean {
+  const deckyTabs = strip.filter((tab) => tab?.decky);
+  // Decky 4 wraps each tab's content as <ErrorBoundary><QuickAccessVisibleStateProvider>{content}</…></…>.
+  const contentOf = (tab: StripTab) => (tab.panel as PanelOf | undefined)?.props?.children?.props?.children;
+  const matches =
+    deckyTabs.length === tabs.length &&
+    tabs.every((wanted, i) => {
+      const tab = deckyTabs[i];
+      const content = contentOf(tab);
+      return tab.key === wanted.id && (content === undefined || content === wanted.content);
+    });
+  if (matches) return false;
+  for (let i = strip.length - 1; i >= 0; i--) if (strip[i]?.decky) strip.splice(i, 1);
+  return true;
+}
