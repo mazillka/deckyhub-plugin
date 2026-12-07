@@ -231,7 +231,7 @@ DeckyHub безкоштовний і залишається таким: усі �
 
 Copyright © 2026 Andrii Shevchuk-Yuhanets ([mazillka](https://github.com/mazillka)).
 
-GPL-3.0-or-later — див. [LICENSE.md](LICENSE.md).
+GPL-3.0-or-later — див. [LICENSE.md](LICENSE.md). Сторонні компоненти, які постачаються разом із DeckyHub, і їхні ліцензії перелічено в [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Публікації про DeckyHub
 
