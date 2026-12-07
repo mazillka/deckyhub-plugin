@@ -16,6 +16,7 @@ with ZipFile(sys.argv[1]) as archive:
             "plugin.json",
             "package.json",
             "LICENSE.md",
+            "THIRD_PARTY_NOTICES.md",
             "dist/index.js",
             "py_modules/deckyhub/registry.py",
         )

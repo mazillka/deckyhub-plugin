@@ -32,7 +32,8 @@ if (!published) {
   rmSync(stage, { recursive: true, force: true });
   mkdirSync(join(stage, "DeckyHub", "dist"), { recursive: true });
   cpSync(join(root, "dist", "index.js"), join(stage, "DeckyHub", "dist", "index.js"));
-  for (const file of ["LICENSE.md", "main.py", "plugin.json"]) cpSync(join(root, file), join(stage, "DeckyHub", file));
+  for (const file of ["LICENSE.md", "THIRD_PARTY_NOTICES.md", "main.py", "plugin.json"])
+    cpSync(join(root, file), join(stage, "DeckyHub", file));
   cpSync(join(root, "py_modules"), join(stage, "DeckyHub", "py_modules"), {
     recursive: true,
     filter: (path) => !path.includes("__pycache__"),
