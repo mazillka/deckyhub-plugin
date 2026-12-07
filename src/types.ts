@@ -263,7 +263,14 @@ export type AppReleaseOption = {
 
 export type View = "updates" | "discover" | "installed";
 
-export type SearchRepo = { full_name: string; description?: string; stargazers_count?: number };
+// parent: the repository a fork was made from, when GitHub said.
+export type SearchRepo = {
+  full_name: string;
+  description?: string;
+  stargazers_count?: number;
+  fork?: boolean;
+  parent?: string;
+};
 
 // skipVersion: a release tag the user chose to skip; that release stops counting as an update.
 // pinVersion: the version the plugin is pinned at; while it is set no update is offered for it.

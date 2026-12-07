@@ -4821,7 +4821,15 @@ test("A stalled Decky install warns once its progress goes quiet, a finished one
   const stalled = app.getByText(
     "Decky couldn't finish installing MAKO - Frame Generation: Reload Decky and try again.",
   );
+  const installCalls = () =>
+    pluginFrame(page).evaluate(
+      () =>
+        (window as unknown as { __installCalls: unknown[][] }).__installCalls.filter(
+          ([route]) => route === "utilities/install_plugin",
+        ).length,
+    );
   const install = async () => {
+    const before = await installCalls();
     await app.getByRole("button", { name: "/deckyhub/discover" }).click();
     await app
       .getByRole("heading", { name: "MAKO Decky" })
@@ -4830,6 +4838,8 @@ test("A stalled Decky install warns once its progress goes quiet, a finished one
       .click();
     await acceptDisclaimer(page, "Install v1.2.3");
     await expect(app.locator(".qam-content")).toBeVisible();
+    // Decky's events only count once DeckyHub listens, which it starts just before asking Decky to install.
+    await expect.poll(installCalls).toBe(before + 1);
   };
 
   await install();

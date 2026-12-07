@@ -234,7 +234,7 @@ Not affiliated with Valve or the Decky Loader project. DeckyHub is a discovery a
 
 Copyright © 2026 Andrii Shevchuk-Yuhanets ([mazillka](https://github.com/mazillka)).
 
-GPL-3.0-or-later — see [LICENSE.md](LICENSE.md).
+GPL-3.0-or-later — see [LICENSE.md](LICENSE.md). The third-party components it ships, and their licenses, are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Media Coverage
 

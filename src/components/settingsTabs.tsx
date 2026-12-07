@@ -5,6 +5,7 @@ import type { TFunc } from "../i18n/en";
 import { ManageRepositoriesPage } from "../pages/ManageRepositoriesPage";
 import { AboutSection } from "./AboutSection";
 import { BackupsSection } from "./BackupsSection";
+import { HistorySection } from "./HistorySection";
 import { GitHubAccessSection } from "./GitHubAccessSection";
 import { HealthSection } from "./HealthSection";
 import { LeftoversSection } from "./LeftoversSection";
@@ -81,6 +82,7 @@ export function settingsTabs(
         title: t("settings.tabTroubleshoot"),
         content: stack(
           <BackupsSection key="backups" settings={settings} update={update} />,
+          <HistorySection key="history" />,
           <HealthSection key="health" />,
           <LeftoversSection key="leftovers" />,
           <TroubleshootingSection key="troubleshooting" />,

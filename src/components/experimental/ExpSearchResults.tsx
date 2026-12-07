@@ -67,6 +67,7 @@ export function ExpSearchResults({
           <span>
             <FaStar size="0.8em" /> {repo.stargazers_count ?? 0}
           </span>
+          {repo.fork && <span>{repo.parent ? t("appcard.forkOf", { repo: repo.parent }) : t("appcard.fork")}</span>}
           {isInstalled(repo.full_name) && <span style={{ color: "#6bb6ff" }}>{t("filter.installed")}</span>}
           {added && (
             <span style={{ color: "#6bcb6b" }}>
