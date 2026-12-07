@@ -106,6 +106,11 @@ export function SearchResults({
         </h3>
         <small style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0, color: colors.subtle }}>
           <span style={ellipsis}>{t("search.byOwner", { owner })}</span>
+          {repo.fork && (
+            <span style={{ ...pillStyle, ...ellipsis, minWidth: 0, ...tint(colors.muted) }}>
+              {repo.parent ? t("appcard.forkOf", { repo: repo.parent }) : t("appcard.fork")}
+            </span>
+          )}
           {isInstalled(repo.full_name) && (
             <span style={{ ...pillStyle, flexShrink: 0, ...tint(colors.blue) }}>{t("filter.installed")}</span>
           )}
