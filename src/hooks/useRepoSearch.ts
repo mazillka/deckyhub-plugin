@@ -36,17 +36,38 @@ export function useRepoSearch() {
       setExistingRepos(existing);
       setInstalledRepos(lower(listedApps.filter(inInstalledList).map((app) => app.repo)));
       setRegistryRepos(lower(listedApps.filter((app) => app.official).map((app) => app.repo)));
-      // "decky" in the name, description, topics or README narrows GitHub's results;
-      // the plugin.json check below drops the lists and guides that still match.
-      const response = await githubFetch(
-        `https://api.github.com/search/repositories?q=${encodeURIComponent(`${query} decky in:name,description,topics,readme`)}&sort=stars&order=desc&per_page=25`,
-      );
-      if (!response.ok) throw await githubResponseError(response);
-      const items: SearchRepo[] = (await response.json()).items || [];
+      // Two searches, name matches first: "deck" in the repo name (it also matches "decky-…", forks
+      // included), then "decky" anywhere, which misses plugins whose README never says "decky".
+      // The plugin.json check below drops the lists and guides that still match.
+      const searches = [
+        [`${query} deck in:name fork:true`, ""],
+        [`${query} decky in:name,description,topics,readme`, "&sort=stars&order=desc"],
+      ].map(async ([terms, sort]) => {
+        const response = await githubFetch(
+          `https://api.github.com/search/repositories?q=${encodeURIComponent(terms)}${sort}&per_page=25`,
+        );
+        if (!response.ok) throw await githubResponseError(response);
+        return ((await response.json()).items || []) as SearchRepo[];
+      });
+      const seen = new Set<string>();
+      const items = (await Promise.all(searches))
+        .flat()
+        .filter((repo) => !seen.has(repo.full_name.toLowerCase()) && seen.add(repo.full_name.toLowerCase()));
       const plugins = await Promise.all(
         items.map((repo) => existing.has(repo.full_name.toLowerCase()) || manifestName(repo.full_name).then(Boolean)),
       );
-      setResults(items.filter((_, index) => plugins[index]));
+      // Search results say a repo is a fork but not of what: ask GitHub, for the forks only.
+      const found = await Promise.all(
+        items
+          .filter((_, index) => plugins[index])
+          .map(async (repo) => {
+            if (!repo.fork) return repo;
+            const response = await githubFetch(`https://api.github.com/repos/${repo.full_name}`).catch(() => null);
+            const parent = response?.ok ? (await response.json()).parent?.full_name : undefined;
+            return { ...repo, parent };
+          }),
+      );
+      setResults(found);
     } catch (error) {
       log(`Repository search failed: ${error}`);
       setSearchError(String(error));
