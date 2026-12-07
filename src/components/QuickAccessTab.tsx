@@ -1,5 +1,13 @@
 import { useQuickAccessVisible } from "@decky/api";
-import { Focusable, NavEntryPositionPreferences, staticClasses } from "@decky/ui";
+import {
+  afterPatch,
+  findInReactTree,
+  findModuleScopeByVar,
+  Focusable,
+  getReactRoot,
+  NavEntryPositionPreferences,
+  staticClasses,
+} from "@decky/ui";
 import { useSyncExternalStore, type ReactNode } from "react";
 import { getApps, getSettings } from "../api";
 import { inInstalledList } from "../discover";
@@ -11,7 +19,7 @@ import {
   subscribeUpdateCount,
 } from "../notify";
 import { hydrate, installedRisk } from "../releases";
-import { installTabsFix } from "../tabsFix";
+import { installTabsFix, tidyStrip } from "../tabsFix";
 import { DeckyHubIcon } from "./DeckyHubIcon";
 
 // DeckyHub's own icon in Steam's Quick Access tab strip (beside notifications,
@@ -95,6 +103,30 @@ async function checkUpdates() {
 }
 
 let tabContent: ReactNode = null;
+
+// Decky 4 (its hook keeps the tabs in qamState): tidy the strip from a patch on Steam's Quick Access menu, found the
+// way Decky finds it, so it runs before Decky's own component adds tabs. See tidyStrip.
+type QamRenderer = { type: (...args: unknown[]) => unknown };
+function installTabsFixV4(hook: { qamState?: { _tabs?: { id: number; content?: unknown }[] } }): () => void {
+  const isQam = (e: unknown) => /QuickAccessMenu(BrowserView|Embedded)/.test(String((e as QamRenderer)?.type));
+  const renderers = Object.values(findModuleScopeByVar(isQam) ?? {}).filter(isQam) as QamRenderer[];
+  const patches = renderers.map((renderer) =>
+    afterPatch(renderer, "type", (_args: unknown[], ret: unknown) => {
+      const strip = findInReactTree(ret, (node) => Array.isArray(node?.props?.tabs))?.props.tabs;
+      const tabs = hook.qamState?._tabs;
+      if (strip && Array.isArray(tabs)) tidyStrip(strip, tabs);
+      return ret;
+    }),
+  );
+  // The menu that's already on screen keeps the function it was first drawn with; point it at the patched one, as Decky does.
+  const root = getReactRoot(document.getElementById("root") as HTMLElement);
+  const node = root && findInReactTree(root, (n) => renderers.includes(n?.elementType));
+  if (node) {
+    node.type = node.elementType.type;
+    if (node.alternate) node.alternate.type = node.type;
+  }
+  return () => patches.forEach((patch) => patch.unpatch());
+}
 // Decky's tabs hook repeats tab icons when a tab is added late; see tabsFix.ts. Undone when DeckyHub unloads.
 let restoreTabsFix = () => {};
 
@@ -105,7 +137,14 @@ export function addQuickAccessTab(content: ReactNode) {
   if (typeof hook?.add !== "function" || typeof hook.removeById !== "function") return;
   tabContent = content;
   restoreTabsFix();
-  restoreTabsFix = installTabsFix(hook as Parameters<typeof installTabsFix>[0], TAB_ID);
+  try {
+    restoreTabsFix =
+      "qamState" in hook
+        ? installTabsFixV4(hook as Parameters<typeof installTabsFixV4>[0])
+        : installTabsFix(hook as Parameters<typeof installTabsFix>[0], TAB_ID);
+  } catch (error) {
+    console.warn("DeckyHub: Quick Access tab fix not installed", error); // the tab itself still works
+  }
   // Settings' "DeckyHub tab in Quick Access": on unless turned off, and on if they can't be read.
   void getSettings().then(
     (settings) => setQuickAccessTab(settings.quickAccessTab !== false),
