@@ -1,3 +1,4 @@
+import re
 import subprocess
 import sys
 import tempfile
@@ -32,6 +33,17 @@ class ReleasePackageTests(unittest.TestCase):
         for name in ("cacert.pem", "py_modules/deckyhub_vendor/cp311/certifi/key.pem", "certifi/cacert.pem"):
             with self.subTest(name=name):
                 self.assertNotEqual(self.verify(name), 0)
+
+    def test_third_party_notices_list_the_shipped_python_versions(self):
+        notices = (ROOT / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8")
+        requirements = (ROOT / "requirements-remote.txt").read_text(encoding="utf-8")
+        pins = re.findall(r"^([A-Za-z][\w-]*)==([\w.]+)", requirements, re.MULTILINE)
+        self.assertTrue(pins)
+        for name, version in pins:
+            row = re.escape(f"[{name}]") + r"\([^)]*\) " + re.escape(version) + r"\b"
+            self.assertRegex(
+                notices, re.compile(row, re.IGNORECASE), f"update {name} to {version} in THIRD_PARTY_NOTICES.md"
+            )
 
 
 if __name__ == "__main__":
