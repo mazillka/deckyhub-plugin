@@ -21,8 +21,8 @@ Remote Install's Python libraries, pinned with hashes in [`requirements-remote.t
 | --- | --- |
 | [aioquic](https://github.com/aiortc/aioquic) 1.9.2 | BSD-3-Clause |
 | [pylsqpack](https://github.com/aiortc/pylsqpack) 1.1.3 | BSD-3-Clause |
-| [cryptography](https://github.com/pyca/cryptography) 50.0.2 (its wheel includes OpenSSL) | Apache-2.0 or BSD-3-Clause; OpenSSL Apache-2.0 |
-| [pyOpenSSL](https://github.com/pyca/pyopenssl) 26.4.0 | Apache-2.0 |
+| [cryptography](https://github.com/pyca/cryptography) 51.0.1 (its wheel includes OpenSSL) | Apache-2.0 or BSD-3-Clause; OpenSSL Apache-2.0 |
+| [pyOpenSSL](https://github.com/pyca/pyopenssl) 26.5.1 | Apache-2.0 |
 | [cffi](https://github.com/python-cffi/cffi) 2.1.1 | MIT |
 | [pycparser](https://github.com/eliben/pycparser) 3.12 | BSD-3-Clause |
 | [attrs](https://github.com/python-attrs/attrs) 26.1.0 | MIT |

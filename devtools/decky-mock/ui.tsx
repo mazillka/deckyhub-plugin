@@ -456,6 +456,13 @@ export const Navigation = {
 import { expectReturn } from "../../src/browseState";
 
 export const staticClasses = { Title: "decky-mock-title" };
+// Steam internals DeckyHub's Quick Access tabs fix patches on Decky 4 (src/components/QuickAccessTab.tsx). The mock's
+// tabs hook is shaped like Decky 3's, so these are never called here; they only have to exist for the import.
+export const afterPatch = () => ({ unpatch: () => undefined });
+export const createReactTreePatcher = () => () => undefined;
+export const findInReactTree = () => undefined;
+export const findModuleScopeByVar = () => undefined;
+export const getReactRoot = () => undefined;
 
 // No Steam windows here: openExternalWeb() just opens the link (a new tab, above).
 export const Router = { WindowStore: undefined };

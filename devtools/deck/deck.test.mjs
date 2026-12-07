@@ -275,6 +275,11 @@ test("Discover: the D-pad opens a plugin's details and reads its release notes t
     hasNotes = await openFirstManageWithNotes(focused);
   }
   async function openFirstManageWithNotes(focused) {
+    // Updates with nothing to update has no Manage button at all: walking it with the D-pad 12 times took minutes.
+    const hasManage = await main.eval(
+      `[...document.querySelectorAll(".deckyhub-motion button, .deckyhub-motion [role=button]")].some((b) => /^Manage$/.test((b.getAttribute("aria-label") || b.textContent || "").trim()))`,
+    );
+    if (page !== "discover" && !hasManage) return false;
     let found = false;
     for (let tries = 0; tries < 12 && !found; tries++) {
       found = await tryNextManage(focused);

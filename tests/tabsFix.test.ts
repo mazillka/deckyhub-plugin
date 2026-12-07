@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { installTabsFix } from "../src/tabsFix.ts";
+import { installTabsFix, tidyStrip } from "../src/tabsFix.ts";
 
 // Decky Loader's TabsHook.render (frontend/src/tabs-hook.tsx) as it ships.
 class DeckyHook {
@@ -110,4 +110,53 @@ test("it leaves a hook of an unexpected shape alone and can be taken off again",
   assert.ok(Object.prototype.hasOwnProperty.call(prototype, "render"));
   restore();
   assert.ok(!Object.prototype.hasOwnProperty.call(prototype, "render"));
+});
+
+// Decky 4's TabsHook render (frontend/src/hooks/tabs.tsx, v4.0.0-pre2): it fills the strip, which Steam keeps
+// between renders, and wraps each tab's content in <ErrorBoundary><QuickAccessVisibleStateProvider>.
+function decky4Render(strip: any[], tabs: { id: number; content: unknown }[]) {
+  const decky = strip.reduce((n: number, tab: any) => (tab.decky ? n + 1 : n), 0);
+  if (decky == tabs.length) return;
+  for (const { id, content } of tabs)
+    strip.push({ key: id, decky: true, panel: { props: { children: { props: { children: content } } } } });
+}
+const keys = (strip: any[]) => strip.filter((tab) => tab.decky).map((tab) => tab.key);
+
+test("Decky 4: a tab removed and added again grows the strip on every render, without the fix", () => {
+  const strip: any[] = [{ key: 1 }];
+  let tabs = [DECKY, HUB];
+  decky4Render(strip, tabs);
+  tabs = [DECKY]; // DeckyHub reloads: out...
+  decky4Render(strip, tabs);
+  tabs = [DECKY, HUB]; // ...and back in
+  for (let i = 0; i < 3; i++) decky4Render(strip, tabs);
+  assert.equal(keys(strip).length, 9);
+});
+
+test("Decky 4: tidying before each render keeps one current copy of each tab", () => {
+  const strip: any[] = [{ key: 1 }];
+  const render = (tabs: { id: number; content: unknown }[]) => (tidyStrip(strip, tabs), decky4Render(strip, tabs));
+  render([DECKY, HUB]);
+  render([DECKY]);
+  const reloaded = { ...HUB, content: "new hub panel" };
+  for (let i = 0; i < 3; i++) render([DECKY, reloaded]);
+  assert.deepEqual(keys(strip), [DECKY.id, HUB.id]);
+  assert.equal(strip[0].key, 1, "Steam's own tabs stay first and untouched");
+  assert.equal(strip.at(-1).panel.props.children.props.children, "new hub panel");
+});
+
+test("Decky 4: a strip that already matches is left as it is", () => {
+  const strip: any[] = [{ key: 1 }];
+  decky4Render(strip, [DECKY, HUB]);
+  const before = [...strip];
+  assert.equal(tidyStrip(strip, [DECKY, HUB]), false);
+  assert.deepEqual(strip, before);
+  assert.ok(strip.every((tab, i) => tab === before[i]));
+});
+
+test("Decky 4: content swapped without a render in between is rebuilt", () => {
+  const strip: any[] = [{ key: 1 }];
+  decky4Render(strip, [DECKY, HUB]);
+  assert.equal(tidyStrip(strip, [DECKY, { ...HUB, content: "other" }]), true);
+  assert.deepEqual(keys(strip), []);
 });

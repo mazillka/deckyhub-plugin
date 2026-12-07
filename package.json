@@ -1,6 +1,6 @@
 {
   "name": "deckyhub",
-  "version": "3.5.0",
+  "version": "3.5.1",
   "description": "Discover, track, and safely download GitHub releases for Decky plugins from Gaming Mode.",
   "author": "Andrii Shevchuk-Yuhanets",
   "license": "GPL-3.0-or-later",
@@ -37,7 +37,7 @@
   },
   "devDependencies": {
     "@decky/rollup": "^1.0.2",
-    "@decky/ui": "^5.0.2",
+    "@decky/ui": "^5.0.4",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "prettier": "^3.10.2",
