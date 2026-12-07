@@ -6,7 +6,14 @@ from pathlib import Path
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parent.parent
-REQUIRED = ("main.py", "plugin.json", "LICENSE.md", "THIRD_PARTY_NOTICES.md", "dist/index.js", "py_modules/deckyhub/registry.py")
+REQUIRED = (
+    "main.py",
+    "plugin.json",
+    "LICENSE.md",
+    "THIRD_PARTY_NOTICES.md",
+    "dist/index.js",
+    "py_modules/deckyhub/registry.py",
+)
 
 
 class ReleasePackageTests(unittest.TestCase):
