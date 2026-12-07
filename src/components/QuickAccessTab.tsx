@@ -1,6 +1,7 @@
 import { useQuickAccessVisible } from "@decky/api";
 import {
   afterPatch,
+  createReactTreePatcher,
   findInReactTree,
   findModuleScopeByVar,
   Focusable,
@@ -104,20 +105,41 @@ async function checkUpdates() {
 
 let tabContent: ReactNode = null;
 
-// Decky 4 (its hook keeps the tabs in qamState): tidy the strip from a patch on Steam's Quick Access menu, found the
-// way Decky finds it, so it runs before Decky's own component adds tabs. See tidyStrip.
+// Decky 4 (its hook keeps the tabs in qamState): its DeckyQAMWrapper fills the strip on every render, including ones
+// where only the menu's visibility changed and nothing above it rendered. So DeckyHub reaches that wrapper the way
+// Decky does (the menu, then the part with onFocusNavDeactivated) and puts in front of it a component that tidies the
+// strip first, then renders Decky's wrapper as it is. See tidyStrip.
 type QamRenderer = { type: (...args: unknown[]) => unknown };
+type Wrapper = (props: { children?: unknown }) => unknown;
 function installTabsFixV4(hook: { qamState?: { _tabs?: { id: number; content?: unknown }[] } }): () => void {
   const isQam = (e: unknown) => /QuickAccessMenu(BrowserView|Embedded)/.test(String((e as QamRenderer)?.type));
   const renderers = Object.values(findModuleScopeByVar(isQam) ?? {}).filter(isQam) as QamRenderer[];
-  const patches = renderers.map((renderer) =>
-    afterPatch(renderer, "type", (_args: unknown[], ret: unknown) => {
-      const strip = findInReactTree(ret, (node) => Array.isArray(node?.props?.tabs))?.props.tabs;
-      const tabs = hook.qamState?._tabs;
-      if (strip && Array.isArray(tabs)) tidyStrip(strip, tabs);
+  // One tidying component per Decky wrapper, so React sees the same type every render and keeps the menu mounted.
+  const tidying = new WeakMap<Wrapper, Wrapper>();
+  const tidyFirst = (inner: Wrapper): Wrapper => {
+    let outer = tidying.get(inner);
+    if (!outer) {
+      outer = (props) => {
+        const strip = findInReactTree(props.children, (node) => Array.isArray(node?.props?.tabs))?.props.tabs;
+        const tabs = hook.qamState?._tabs;
+        if (strip && Array.isArray(tabs)) tidyStrip(strip, tabs);
+        return inner(props); // hooks inside run as this component's own
+      };
+      tidying.set(inner, outer);
+    }
+    return outer;
+  };
+  const patcher = createReactTreePatcher(
+    [(tree) => findInReactTree(tree, (node) => node?.props?.onFocusNavDeactivated)],
+    (_args: unknown[], ret: { _decky?: boolean; props?: { children?: { type?: unknown } } }) => {
+      // Decky's result: <DeckyQAMStateContextProvider><DeckyQAMWrapper>{menu}</DeckyQAMWrapper></…>, marked _decky.
+      const wrapper = ret?._decky ? ret.props?.children : undefined;
+      if (wrapper && typeof wrapper.type === "function") wrapper.type = tidyFirst(wrapper.type as Wrapper);
       return ret;
-    }),
+    },
+    "DeckyHub tabs fix",
   );
+  const patches = renderers.map((renderer) => afterPatch(renderer, "type", patcher));
   // The menu that's already on screen keeps the function it was first drawn with; point it at the patched one, as Decky does.
   const root = getReactRoot(document.getElementById("root") as HTMLElement);
   const node = root && findInReactTree(root, (n) => renderers.includes(n?.elementType));
