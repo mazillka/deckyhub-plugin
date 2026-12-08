@@ -12,6 +12,7 @@ import { AppMeta, DownloadButtons, InstallButton, StoreInstallSteps, UnverifiedA
 import { AppFooter } from "./AppDetailsFooter";
 import { DetailsWindow } from "./DetailsWindow";
 import { KnownIssues } from "./KnownIssues";
+import { Screenshots } from "./Screenshots";
 import { useReleasePicker } from "./VersionPickerPanel";
 import { VirusScanReport } from "./VirusScanReport";
 
@@ -117,6 +118,7 @@ export function AppDetailsModal(props: Props) {
 function ScanSummary({ t, app, closeModal }: { t: TFunc; app: App; closeModal?: () => void }) {
   return (
     <>
+      <Screenshots t={t} urls={app.stats?.screenshots} />
       <FindingsSummary app={app} t={t} />
       {app.knownIssues?.length ? <KnownIssues t={t} issues={app.knownIssues} closeModal={closeModal} /> : null}
     </>

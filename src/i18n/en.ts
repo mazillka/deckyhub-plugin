@@ -100,6 +100,8 @@ export const en = {
   "appcard.latest": "Latest ({name})",
   "appcard.releasePage": "Release Page",
   "details.about": "About",
+  "details.screenshots": "Screenshots",
+  "details.screenshotsNote": "From the plugin's README, as its author posted them.",
   "details.whatsNew": "What's new in {version}",
   "appcard.byAuthor": "by {author}",
   "details.moreFromAuthor": "More from {author} ({count})",
@@ -235,6 +237,18 @@ export const en = {
   "audit.rootNo": "Manifest does not request root; privileges may still be used",
   "audit.rootUnknown": "Root request unknown",
   "audit.more": "{count} more findings",
+  "audit.provenance": "Build attestation",
+  "audit.provenanceVerified": "Signed by GitHub: built by {workflow} from {ref}",
+  "audit.provenanceNone": "None published (most authors don't; this doesn't mean the ZIP was changed)",
+  "audit.provenanceError": "Couldn't be checked",
+  "audit.provenanceScope": "Says which workflow built this ZIP, not what its code does.",
+  "audit.hosts": "Internet addresses in the code",
+  "audit.hostsScope": "Named in the plugin's own code: it may never contact them, and may contact others.",
+  "audit.outside": "Paths outside Decky's folders",
+  "audit.outsideScope":
+    "Named in the code; it may not write there. Decky Loader doesn't remove files there with the plugin.",
+  "audit.noneFound": "None found",
+  "audit.notChecked": "Not checked yet",
   "appcard.warning.no-tls-check": "Skips HTTPS checks",
   "appcard.warning.no-tls-check.hint":
     "The audit found code that turns off certificate checks, so what it downloads could be tampered with.",
@@ -246,6 +260,8 @@ export const en = {
   "appcard.update": "Update",
   "appcard.uninstall": "Uninstall",
   "appcard.uninstallTitle": "Uninstall {name}?",
+  "appcard.uninstallLeaves":
+    "A check found paths outside Decky's folders in its code. Decky Loader doesn't remove files there: {paths}",
   "appcard.uninstallDescription":
     "This removes the plugin and its settings from this device. You can install it again later.",
   "appcard.uninstallByName":

@@ -100,6 +100,8 @@ export const ja: Record<MessageKey, string> = {
   "appcard.latest": "最新版（{name}）",
   "appcard.releasePage": "リリースページ",
   "details.about": "概要",
+  "details.screenshots": "スクリーンショット",
+  "details.screenshotsNote": "プラグインの README から、作者が載せたとおりに表示しています。",
   "details.whatsNew": "{version} の新機能",
   "appcard.byAuthor": "作者: {author}",
   "details.moreFromAuthor": "{author} の他のプラグイン ({count})",
@@ -238,6 +240,21 @@ export const ja: Record<MessageKey, string> = {
   "audit.rootNo": "マニフェストは root を要求していませんが、権限が使われる可能性があります",
   "audit.rootUnknown": "root の要求は不明",
   "audit.more": "他の検出: {count} 件",
+  "audit.provenance": "ビルド証明",
+  "audit.provenanceVerified": "GitHub による署名: {ref} から {workflow} でビルド",
+  "audit.provenanceNone":
+    "公開されていません（多くの作者は公開していません。ZIP が改変されたという意味ではありません）",
+  "audit.provenanceError": "確認できませんでした",
+  "audit.provenanceScope":
+    "この ZIP をどのワークフローがビルドしたかを示すもので、コードの動作を示すものではありません。",
+  "audit.hosts": "コード内のインターネットアドレス",
+  "audit.hostsScope":
+    "プラグイン自身のコードに記載されています。実際には接続しないことも、他に接続することもあります。",
+  "audit.outside": "Decky のフォルダー外のパス",
+  "audit.outsideScope":
+    "コードに記載されています。実際には書き込まないこともあります。Decky Loader はプラグインと一緒にそこにあるファイルを削除しません。",
+  "audit.noneFound": "見つかりません",
+  "audit.notChecked": "まだ確認していません",
   "appcard.warning.no-tls-check": "HTTPS 検証を無効化",
   "appcard.warning.no-tls-check.hint":
     "監査で、証明書の検証を無効にするコードが見つかりました。ダウンロードする内容が改ざんされるおそれがあります。",
@@ -249,6 +266,8 @@ export const ja: Record<MessageKey, string> = {
   "appcard.update": "アップデート",
   "appcard.uninstall": "アンインストール",
   "appcard.uninstallTitle": "{name}をアンインストールしますか？",
+  "appcard.uninstallLeaves":
+    "チェックにより、コード内に Decky のフォルダー外のパスが見つかりました。Decky Loader はそこにあるファイルを削除しません: {paths}",
   "appcard.uninstallDescription": "このプラグインと設定がこのデバイスから削除されます。後で再インストールできます。",
   "appcard.uninstallByName":
     "DeckyHub はインストール済みのプラグインをこの項目に対応付けられませんでした。そのため Decky Loader が「{name}」として認識しているプラグインを削除します。",

@@ -100,6 +100,8 @@ export const cs: Record<MessageKey, string> = {
   "appcard.latest": "Nejnovější ({name})",
   "appcard.releasePage": "Stránka vydání",
   "details.about": "O pluginu",
+  "details.screenshots": "Snímky obrazovky",
+  "details.screenshotsNote": "Z README pluginu, jak je autor zveřejnil.",
   "details.whatsNew": "Novinky ve verzi {version}",
   "appcard.byAuthor": "od {author}",
   "details.moreFromAuthor": "Více od {author} ({count})",
@@ -237,6 +239,17 @@ export const cs: Record<MessageKey, string> = {
   "audit.rootNo": "Manifest nevyžaduje root; oprávnění přesto mohou být použita",
   "audit.rootUnknown": "Požadavek na root není znám",
   "audit.more": "Další nálezy: {count}",
+  "audit.provenance": "Atestace sestavení",
+  "audit.provenanceVerified": "Podepsáno GitHubem: sestaveno pomocí {workflow} z {ref}",
+  "audit.provenanceNone": "Nezveřejněna (většina autorů ji nezveřejňuje; neznamená to, že byl ZIP změněn)",
+  "audit.provenanceError": "Nepodařilo se ověřit",
+  "audit.provenanceScope": "Říká, který workflow sestavil tento ZIP, ne co dělá jeho kód.",
+  "audit.hosts": "Internetové adresy v kódu",
+  "audit.hostsScope": "Uvedeny ve vlastním kódu pluginu: nemusí je nikdy kontaktovat a může kontaktovat jiné.",
+  "audit.outside": "Cesty mimo složky Decky",
+  "audit.outsideScope": "Uvedeny v kódu; nemusí tam zapisovat. Decky Loader tam soubory spolu s pluginem neodstraní.",
+  "audit.noneFound": "Nic nenalezeno",
+  "audit.notChecked": "Zatím nezkontrolováno",
   "appcard.warning.no-tls-check": "Přeskakuje kontroly HTTPS",
   "appcard.warning.no-tls-check.hint":
     "Audit našel kód, který vypíná kontrolu certifikátů, takže to, co stahuje, může být podvrženo.",
@@ -248,6 +261,8 @@ export const cs: Record<MessageKey, string> = {
   "appcard.update": "Aktualizovat",
   "appcard.uninstall": "Odinstalovat",
   "appcard.uninstallTitle": "Odinstalovat {name}?",
+  "appcard.uninstallLeaves":
+    "Kontrola našla v jeho kódu cesty mimo složky Decky. Decky Loader tam soubory neodstraní: {paths}",
   "appcard.uninstallDescription":
     "Tímto odeberete plugin a jeho nastavení z tohoto zařízení. Později ho můžete nainstalovat znovu.",
   "appcard.uninstallByName":

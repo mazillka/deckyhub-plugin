@@ -13,6 +13,7 @@ import {
 } from "react-icons/fa";
 import { askGithubSource } from "./StoreSource";
 import { getDeckyHubInfo } from "../api";
+import { independentAuditOf } from "../independentAudit";
 import { ownerOf } from "../author";
 import { openExternalWeb } from "../external";
 import type { useRepoPreference } from "../hooks/useRepoPreference";
@@ -39,13 +40,18 @@ export const uninstallNameOf = (app: App) => app.pluginName ?? app.uninstallName
 
 function confirmUninstall(t: TFunc, app: App, closeModal: Close, onUninstalled: () => void) {
   const name = uninstallNameOf(app)!;
+  // Paths outside Decky's folders named in the scanned release's code: Decky Loader removes only its own folders.
+  const outside = independentAuditOf(app.scan ?? null)?.outside?.map((item) => item.target) ?? [];
+  const leaves = outside.length
+    ? ` ${t("appcard.uninstallLeaves", { paths: outside.slice(0, 8).join(", ") + (outside.length > 8 ? ", …" : "") })}`
+    : "";
   showModal(
     <WideConfirmModal
       strTitle={t("appcard.uninstallTitle", { name: app.name })}
       strDescription={
-        app.identityUnverified
+        (app.identityUnverified
           ? `${t("appcard.uninstallByName", { name })} ${t("appcard.uninstallDescription")}`
-          : t("appcard.uninstallDescription")
+          : t("appcard.uninstallDescription")) + leaves
       }
       strOKButtonText={t("appcard.uninstall")}
       bDestructiveWarning

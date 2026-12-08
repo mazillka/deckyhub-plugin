@@ -101,6 +101,8 @@ export const uk: Record<MessageKey, string> = {
   "appcard.latest": "Остання версія ({name})",
   "appcard.releasePage": "Сторінка релізу",
   "details.about": "Опис",
+  "details.screenshots": "Знімки екрана",
+  "details.screenshotsNote": "З README плагіна, як їх виклав автор.",
   "details.whatsNew": "Що нового в {version}",
   "appcard.byAuthor": "від {author}",
   "details.moreFromAuthor": "Ще від {author} ({count})",
@@ -239,6 +241,19 @@ export const uk: Record<MessageKey, string> = {
   "audit.rootNo": "Маніфест не запитує root; привілеї все одно можуть використовуватися",
   "audit.rootUnknown": "Запит root невідомий",
   "audit.more": "Інші знахідки: {count}",
+  "audit.provenance": "Атестація збірки",
+  "audit.provenanceVerified": "Підписано GitHub: зібрано {workflow} з {ref}",
+  "audit.provenanceNone": "Не опубліковано (більшість авторів її не публікують; це не означає, що ZIP змінено)",
+  "audit.provenanceError": "Не вдалося перевірити",
+  "audit.provenanceScope": "Каже, який workflow зібрав цей ZIP, а не що робить його код.",
+  "audit.hosts": "Інтернет-адреси в коді",
+  "audit.hostsScope":
+    "Згадані у власному коді плагіна: він може ніколи до них не звертатися, а може звертатися до інших.",
+  "audit.outside": "Шляхи поза папками Decky",
+  "audit.outsideScope":
+    "Згадані в коді; плагін може туди й не писати. Decky Loader не видаляє файли там разом із плагіном.",
+  "audit.noneFound": "Не знайдено",
+  "audit.notChecked": "Ще не перевірено",
   "appcard.warning.no-tls-check": "Вимикає перевірку HTTPS",
   "appcard.warning.no-tls-check.hint":
     "Аудит знайшов код, який вимикає перевірку сертифікатів, тож завантажене ним можуть підмінити.",
@@ -250,6 +265,8 @@ export const uk: Record<MessageKey, string> = {
   "appcard.update": "Оновити",
   "appcard.uninstall": "Видалити",
   "appcard.uninstallTitle": "Видалити {name}?",
+  "appcard.uninstallLeaves":
+    "Перевірка знайшла в його коді шляхи поза папками Decky. Decky Loader не видаляє файли там: {paths}",
   "appcard.uninstallDescription":
     "Плагін і його налаштування буде видалено з цього пристрою. Пізніше його можна встановити знову.",
   "appcard.uninstallByName":
