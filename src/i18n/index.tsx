@@ -98,8 +98,10 @@ function detectLocale(): Locale {
 
 const I18nContext = createContext<TFunc | null>(null);
 // The language plugin descriptions and release notes are machine-translated into, or null
-// for English or when Settings → Language has machine translations turned off.
-const TextLocaleContext = createContext<Locale | null>(null);
+// for English or when Settings → Language has machine translations turned off. Windows opened
+// with showModal() render outside every provider: they read the one a provider last resolved.
+const TextLocaleContext = createContext<Locale | null | undefined>(undefined);
+let lastTextLocale: Locale | null = null;
 
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [preference, setPreference] = useState<string>("auto");
@@ -149,18 +151,19 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const t: TFunc = (key, vars) => substitute(messages[key], vars);
 
   useEffect(() => setTranslator(t), [messages]);
+  const textLocale = machineTranslations && locale !== "en" ? locale : null;
+  lastTextLocale = textLocale;
 
   return (
     <I18nContext.Provider value={t}>
-      <TextLocaleContext.Provider value={machineTranslations && locale !== "en" ? locale : null}>
-        {children}
-      </TextLocaleContext.Provider>
+      <TextLocaleContext.Provider value={textLocale}>{children}</TextLocaleContext.Provider>
     </I18nContext.Provider>
   );
 }
 
 export function useTextLocale(): string | null {
-  return useContext(TextLocaleContext);
+  const locale = useContext(TextLocaleContext);
+  return locale === undefined ? lastTextLocale : locale;
 }
 
 export function useT(): TFunc {
