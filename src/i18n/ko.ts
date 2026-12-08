@@ -102,6 +102,9 @@ export const ko: Record<MessageKey, string> = {
   "details.about": "정보",
   "details.screenshots": "스크린샷",
   "details.screenshotsNote": "플러그인의 README에서 작성자가 올린 그대로 가져왔습니다.",
+  "translation.machine": "기계 번역",
+  "translation.showOriginal": "원문 보기",
+  "translation.showTranslation": "번역 보기",
   "details.whatsNew": "{version}의 새로운 기능",
   "appcard.byAuthor": "제작: {author}",
   "details.moreFromAuthor": "{author}의 다른 플러그인 ({count})",
@@ -401,6 +404,9 @@ export const ko: Record<MessageKey, string> = {
   "settings.language": "언어",
   "settings.autoDetect": "자동 감지",
   "settings.languageHint": "영어 외의 번역은 자동으로 만들어져 오류가 있을 수 있습니다.",
+  "settings.machineTranslations": "플러그인 설명과 릴리스 노트 번역",
+  "settings.machineTranslationsHint":
+    "작성자의 영어를 DeckyHub 레지스트리가 Firefox의 오프라인 번역 모델로 기계 번역한 것입니다. 이름과 용어가 틀릴 수 있습니다.",
   "settings.displaySettings": "화면 설정",
   "settings.about": "정보",
   "settings.aboutText":

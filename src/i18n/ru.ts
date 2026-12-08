@@ -102,6 +102,9 @@ export const ru: Record<MessageKey, string> = {
   "details.about": "Описание",
   "details.screenshots": "Скриншоты",
   "details.screenshotsNote": "Из README плагина, как их выложил автор.",
+  "translation.machine": "Машинный перевод",
+  "translation.showOriginal": "Показать оригинал",
+  "translation.showTranslation": "Показать перевод",
   "details.whatsNew": "Что нового в {version}",
   "appcard.byAuthor": "от {author}",
   "details.moreFromAuthor": "Ещё от {author} ({count})",
@@ -407,6 +410,9 @@ export const ru: Record<MessageKey, string> = {
   "settings.language": "Язык",
   "settings.autoDetect": "Определять автоматически",
   "settings.languageHint": "Переводы, кроме английского, сделаны автоматически и могут содержать ошибки.",
+  "settings.machineTranslations": "Переводить описания плагинов и заметки к релизам",
+  "settings.machineTranslationsHint":
+    "Машинный перевод английского текста авторов, сделанный реестром DeckyHub офлайн-моделями перевода Firefox. Может ошибаться в названиях и терминах.",
   "settings.displaySettings": "Настройки вида",
   "settings.about": "О плагине",
   "settings.aboutText":

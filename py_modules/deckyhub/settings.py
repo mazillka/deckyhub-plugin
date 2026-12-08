@@ -56,6 +56,9 @@ def coerce_settings(settings: dict) -> dict:
         # moves (navFeedback() in src/haptics.ts).
         "haptics": bool(settings.get("haptics", True)),
         "navSound": bool(settings.get("navSound", True)),
+        # The registry's machine translations of plugin descriptions and release notes
+        # (src/machineTranslation.ts); off shows the authors' English.
+        "machineTranslations": bool(settings.get("machineTranslations", True)),
         # DeckyHub's own icon in Steam's Quick Access tab strip (QuickAccessTab.tsx).
         # Off leaves DeckyHub in Decky's plugin list.
         "quickAccessTab": bool(settings.get("quickAccessTab", True)),

@@ -229,6 +229,8 @@ export type Settings = {
   hideRemoteWhenOff: boolean;
   // Tell about GitHub releases newer than the Decky store's (off: say nothing). Installs nothing either way.
   storeGithubNotices?: boolean;
+  // Show the registry's machine translations of plugin descriptions and release notes (off: English).
+  machineTranslations?: boolean;
   uiStyle: UiStyle;
   hiddenButtons: HideableButton[];
   remoteInstall?: boolean;

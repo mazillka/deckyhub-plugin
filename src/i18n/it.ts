@@ -103,6 +103,9 @@ export const it: Record<MessageKey, string> = {
   "details.about": "Informazioni",
   "details.screenshots": "Screenshot",
   "details.screenshotsNote": "Dal README del plugin, così come li ha pubblicati l'autore.",
+  "translation.machine": "Traduzione automatica",
+  "translation.showOriginal": "Mostra originale",
+  "translation.showTranslation": "Mostra traduzione",
   "details.whatsNew": "Novità della {version}",
   "appcard.byAuthor": "di {author}",
   "details.moreFromAuthor": "Altro da {author} ({count})",
@@ -414,6 +417,9 @@ export const it: Record<MessageKey, string> = {
   "settings.autoDetect": "Rilevamento automatico",
   "settings.languageHint":
     "Le traduzioni diverse dall'inglese sono generate automaticamente e possono contenere errori.",
+  "settings.machineTranslations": "Traduci descrizioni dei plugin e note di rilascio",
+  "settings.machineTranslationsHint":
+    "Traduzioni automatiche dell'inglese degli autori, fatte dal registro di DeckyHub con i modelli di traduzione offline di Firefox. Possono sbagliare nomi e termini.",
   "settings.displaySettings": "Impostazioni di visualizzazione",
   "settings.about": "Informazioni",
   "settings.aboutText":

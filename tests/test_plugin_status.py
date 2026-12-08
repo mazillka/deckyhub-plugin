@@ -396,6 +396,16 @@ class PluginStatusTests(unittest.TestCase):
             self.assertIs(asyncio.run(plugin.save_settings({}))["haptics"], True)
             self.assertIs(asyncio.run(plugin.save_settings({"haptics": False}))["haptics"], False)
 
+    def test_machine_translations_default_on_and_can_be_turned_off(self):
+        with tempfile.TemporaryDirectory() as home:
+            plugin = Plugin()
+            plugin.settings_path = Path(home) / "settings.json"
+
+            self.assertIs(asyncio.run(plugin.save_settings({}))["machineTranslations"], True)
+            self.assertIs(
+                asyncio.run(plugin.save_settings({"machineTranslations": False}))["machineTranslations"], False
+            )
+
     def test_navigation_sound_default_on_and_can_be_turned_off(self):
         with tempfile.TemporaryDirectory() as home:
             plugin = Plugin()

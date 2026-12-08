@@ -102,6 +102,9 @@ export const tr: Record<MessageKey, string> = {
   "details.about": "Hakkında",
   "details.screenshots": "Ekran görüntüleri",
   "details.screenshotsNote": "Eklentinin README dosyasından, yazarının paylaştığı gibi.",
+  "translation.machine": "Makine çevirisi",
+  "translation.showOriginal": "Orijinali göster",
+  "translation.showTranslation": "Çeviriyi göster",
   "details.whatsNew": "{version} sürümündeki yenilikler",
   "appcard.byAuthor": "{author} tarafından",
   "details.moreFromAuthor": "{author} tarafından diğerleri ({count})",
@@ -403,6 +406,9 @@ export const tr: Record<MessageKey, string> = {
   "settings.language": "Dil",
   "settings.autoDetect": "Otomatik algıla",
   "settings.languageHint": "İngilizce dışındaki çeviriler otomatik olarak yapılır ve hata içerebilir.",
+  "settings.machineTranslations": "Eklenti açıklamalarını ve sürüm notlarını çevir",
+  "settings.machineTranslationsHint":
+    "Yazarların İngilizce metninin, DeckyHub kayıt deposu tarafından Firefox'un çevrimdışı çeviri modelleriyle yapılmış makine çevirileri. Adları ve terimleri yanlış çevirebilir.",
   "settings.displaySettings": "Görüntü ayarları",
   "settings.about": "Hakkında",
   "settings.aboutText":

@@ -99,6 +99,27 @@ export const fetchPluginStats = cachedRawJson<Record<string, PluginStats>>(
   {},
 );
 
+// Machine translations of plugin descriptions and release notes into one language, keyed by
+// textKey() of the English text: the registry's translate workflow (scripts/translate.py
+// there) publishes them on their own branch, the same for both Registry channels, made
+// offline with Firefox's translation models. A missing file leaves the English.
+type TranslationKind = "descriptions" | "notes";
+const translationFiles = new Map<string, (force?: boolean) => Promise<Record<string, string> | null>>();
+export function fetchTranslations(locale: string, kind: TranslationKind, force = false) {
+  const path = `${locale.replace("-", "")}/${kind}.json`;
+  let fetcher = translationFiles.get(path);
+  if (!fetcher) {
+    fetcher = cachedRawJson<Record<string, string> | null>(
+      path,
+      (file) => (file.texts && typeof file.texts === "object" && !Array.isArray(file.texts) ? file.texts : null),
+      null,
+      (file) => [`${REGISTRY_RAW}translations/${file}`],
+    );
+    translationFiles.set(path, fetcher);
+  }
+  return fetcher(force);
+}
+
 // ClamAV's report for every plugin ZIP in both release indexes (DeckyHub's own too),
 // keyed by download URL: the registry's virus-scan workflow (scripts/virus_scan.py
 // there) publishes it on its own branch, the same for both Registry channels.
