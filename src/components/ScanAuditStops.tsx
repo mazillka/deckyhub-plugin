@@ -129,7 +129,58 @@ function DependencyAudit({ t, dependencies }: { t: TFunc; dependencies: Audit["d
   );
 }
 
-// The independent audit: what it is, then its three parts.
+// Whether GitHub holds a signed build attestation for this ZIP, and from which workflow and ref.
+function BuildAudit({ t, provenance }: { t: TFunc; provenance: Audit["provenance"] }) {
+  const line = !provenance
+    ? t("audit.notChecked")
+    : provenance.result === "verified"
+      ? t("audit.provenanceVerified", { workflow: provenance.workflow ?? "?", ref: provenance.ref ?? "?" })
+      : t(provenance.result === "none" ? "audit.provenanceNone" : "audit.provenanceError");
+  return (
+    <>
+      <Stop>
+        <strong>{t("audit.provenance")}</strong>: {line}
+      </Stop>
+      {provenance?.result === "verified" && provenance.commit && <Stop>{provenance.commit}</Stop>}
+      <Stop>
+        <small style={{ color: MUTED }}>{t("audit.provenanceScope")}</small>
+      </Stop>
+    </>
+  );
+}
+
+// Hosts or paths outside Decky's folders named in the code, each with where it was found.
+function ReachAudit({
+  t,
+  title,
+  scope,
+  items,
+}: {
+  t: TFunc;
+  title: "audit.hosts" | "audit.outside";
+  scope: "audit.hostsScope" | "audit.outsideScope";
+  items?: { name: string; path: string; line: number }[];
+}) {
+  return (
+    <>
+      <Stop>
+        <strong>{t(title)}</strong>:{" "}
+        {!items ? t("audit.notChecked") : items.length ? items.length : t("audit.noneFound")}
+      </Stop>
+      <Stop>
+        <small style={{ color: MUTED }}>{t(scope)}</small>
+      </Stop>
+      {items?.slice(0, LISTED).map((item, index) => (
+        <Stop key={`${title}-${index}`}>
+          {item.name} — {item.path}:{item.line}
+        </Stop>
+      ))}
+      {items && items.length > LISTED && <Stop>{t("audit.more", { count: items.length - LISTED })}</Stop>}
+    </>
+  );
+}
+
+// The independent audit: what it is, then its parts.
 export function AuditStops({ t, audit }: { t: TFunc; audit: Audit | null }) {
   return (
     <>
@@ -146,6 +197,19 @@ export function AuditStops({ t, audit }: { t: TFunc; audit: Audit | null }) {
           <FilesAudit t={t} audit={audit} />
           <SourceAudit t={t} source={audit.source} />
           <DependencyAudit t={t} dependencies={audit.dependencies} />
+          <BuildAudit t={t} provenance={audit.provenance} />
+          <ReachAudit
+            t={t}
+            title="audit.hosts"
+            scope="audit.hostsScope"
+            items={audit.hosts?.map((item) => ({ ...item, name: item.host }))}
+          />
+          <ReachAudit
+            t={t}
+            title="audit.outside"
+            scope="audit.outsideScope"
+            items={audit.outside?.map((item) => ({ ...item, name: item.target }))}
+          />
           <Stop>{t("scan.scannedAt", { date: new Date(audit.scannedAt).toLocaleString() })}</Stop>
         </>
       )}

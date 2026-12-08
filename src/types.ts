@@ -104,6 +104,8 @@ export type PluginStats = {
   rust?: boolean;
   // The links in the repository's .github/FUNDING.yml, where its author takes support. Missing when it has none.
   funding?: FundingLink[];
+  // Up to four https addresses of pictures in the repository's README: the author's own, nobody checks them.
+  screenshots?: string[];
   warnings?: string[];
   prereleaseWarnings?: string[];
 };
@@ -179,6 +181,20 @@ export type IndependentAudit = {
     issues: string[];
     binaries?: { path: string; size: number; format: string }[];
   };
+  // Whether GitHub holds a signed build attestation for the ZIP from the plugin's own repository: verified (which
+  // workflow built it, from which ref and commit), none (the author published none) or error. Missing: not checked yet.
+  provenance?: {
+    result: "verified" | "none" | "error";
+    workflow?: string;
+    ref?: string;
+    commit?: string;
+    run?: string;
+    reason?: string;
+  };
+  // Internet hosts and paths outside Decky's folders named in the plugin's own code, first place each was found.
+  // Signs of what the code may reach, not proof. Missing: not checked yet.
+  hosts?: { host: string; path: string; line: number }[];
+  outside?: { target: string; path: string; line: number }[];
   scannedAt: string;
 };
 export type VirusScan = ScanVerdict & {

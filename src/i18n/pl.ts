@@ -100,6 +100,8 @@ export const pl: Record<MessageKey, string> = {
   "appcard.latest": "Najnowsze ({name})",
   "appcard.releasePage": "Strona wydania",
   "details.about": "Informacje",
+  "details.screenshots": "Zrzuty ekranu",
+  "details.screenshotsNote": "Z README wtyczki, tak jak opublikował je autor.",
   "details.whatsNew": "Co nowego w {version}",
   "appcard.byAuthor": "autor: {author}",
   "details.moreFromAuthor": "Więcej od {author} ({count})",
@@ -238,6 +240,18 @@ export const pl: Record<MessageKey, string> = {
   "audit.rootNo": "Manifest nie wymaga uprawnień root; uprawnienia nadal mogą być używane",
   "audit.rootUnknown": "Żądanie root nieznane",
   "audit.more": "Więcej wyników: {count}",
+  "audit.provenance": "Atestacja kompilacji",
+  "audit.provenanceVerified": "Podpisana przez GitHub: zbudowano przez {workflow} z {ref}",
+  "audit.provenanceNone": "Brak (większość autorów jej nie publikuje; to nie znaczy, że ZIP zmieniono)",
+  "audit.provenanceError": "Nie udało się sprawdzić",
+  "audit.provenanceScope": "Mówi, który workflow zbudował ten ZIP, a nie co robi jego kod.",
+  "audit.hosts": "Adresy internetowe w kodzie",
+  "audit.hostsScope": "Wymienione we własnym kodzie wtyczki: może nigdy się z nimi nie łączyć, a łączyć z innymi.",
+  "audit.outside": "Ścieżki poza folderami Decky",
+  "audit.outsideScope":
+    "Wymienione w kodzie; może tam nie zapisywać. Decky Loader nie usuwa tam plików razem z wtyczką.",
+  "audit.noneFound": "Nie znaleziono",
+  "audit.notChecked": "Jeszcze nie sprawdzono",
   "appcard.warning.no-tls-check": "Pomija kontrolę HTTPS",
   "appcard.warning.no-tls-check.hint":
     "Audyt wykrył kod, który wyłącza sprawdzanie certyfikatów, więc to, co pobiera, może zostać zmienione.",
@@ -249,6 +263,8 @@ export const pl: Record<MessageKey, string> = {
   "appcard.update": "Zaktualizuj",
   "appcard.uninstall": "Odinstaluj",
   "appcard.uninstallTitle": "Odinstalować {name}?",
+  "appcard.uninstallLeaves":
+    "Sprawdzenie znalazło w jej kodzie ścieżki poza folderami Decky. Decky Loader nie usuwa tam plików: {paths}",
   "appcard.uninstallDescription":
     "Usuwa wtyczkę i jej ustawienia z tego urządzenia. Możesz ją później zainstalować ponownie.",
   "appcard.uninstallByName":

@@ -100,6 +100,8 @@ export const tr: Record<MessageKey, string> = {
   "appcard.latest": "En son ({name})",
   "appcard.releasePage": "Sürüm sayfası",
   "details.about": "Hakkında",
+  "details.screenshots": "Ekran görüntüleri",
+  "details.screenshotsNote": "Eklentinin README dosyasından, yazarının paylaştığı gibi.",
   "details.whatsNew": "{version} sürümündeki yenilikler",
   "appcard.byAuthor": "{author} tarafından",
   "details.moreFromAuthor": "{author} tarafından diğerleri ({count})",
@@ -236,6 +238,18 @@ export const tr: Record<MessageKey, string> = {
   "audit.rootNo": "Bildirim dosyası root istemiyor; yine de ayrıcalıklar kullanılabilir",
   "audit.rootUnknown": "Root isteği bilinmiyor",
   "audit.more": "Diğer bulgular: {count}",
+  "audit.provenance": "Derleme onayı",
+  "audit.provenanceVerified": "GitHub imzalı: {workflow} tarafından {ref} üzerinden derlendi",
+  "audit.provenanceNone": "Yayımlanmamış (çoğu yazar yayımlamaz; bu ZIP'in değiştirildiği anlamına gelmez)",
+  "audit.provenanceError": "Denetlenemedi",
+  "audit.provenanceScope": "Bu ZIP'i hangi workflow'un derlediğini söyler, kodunun ne yaptığını değil.",
+  "audit.hosts": "Koddaki internet adresleri",
+  "audit.hostsScope": "Eklentinin kendi kodunda geçiyor: onlara hiç bağlanmayabilir, başkalarına bağlanabilir.",
+  "audit.outside": "Decky klasörleri dışındaki yollar",
+  "audit.outsideScope":
+    "Kodda geçiyor; oraya yazmayabilir. Decky Loader oradaki dosyaları eklentiyle birlikte kaldırmaz.",
+  "audit.noneFound": "Bulunamadı",
+  "audit.notChecked": "Henüz denetlenmedi",
   "appcard.warning.no-tls-check": "HTTPS denetimini atlar",
   "appcard.warning.no-tls-check.hint":
     "Denetim, sertifika denetimlerini kapatan kod buldu; bu yüzden indirdikleri kurcalanabilir.",
@@ -248,6 +262,8 @@ export const tr: Record<MessageKey, string> = {
   "appcard.update": "Güncelle",
   "appcard.uninstall": "Kaldır",
   "appcard.uninstallTitle": "{name} kaldırılsın mı?",
+  "appcard.uninstallLeaves":
+    "Bir denetim kodunda Decky klasörleri dışında yollar buldu. Decky Loader oradaki dosyaları kaldırmaz: {paths}",
   "appcard.uninstallDescription":
     "Bu, eklentiyi ve ayarlarını bu cihazdan kaldırır. Daha sonra yeniden yükleyebilirsin.",
   "appcard.uninstallByName":

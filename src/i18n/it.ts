@@ -101,6 +101,8 @@ export const it: Record<MessageKey, string> = {
   "appcard.latest": "Ultima ({name})",
   "appcard.releasePage": "Pagina della release",
   "details.about": "Informazioni",
+  "details.screenshots": "Screenshot",
+  "details.screenshotsNote": "Dal README del plugin, così come li ha pubblicati l'autore.",
   "details.whatsNew": "Novità della {version}",
   "appcard.byAuthor": "di {author}",
   "details.moreFromAuthor": "Altro da {author} ({count})",
@@ -243,6 +245,19 @@ export const it: Record<MessageKey, string> = {
   "audit.rootNo": "Il manifesto non richiede root; i privilegi potrebbero comunque essere usati",
   "audit.rootUnknown": "Richiesta root sconosciuta",
   "audit.more": "Altri risultati: {count}",
+  "audit.provenance": "Attestazione di build",
+  "audit.provenanceVerified": "Firmata da GitHub: compilato da {workflow} da {ref}",
+  "audit.provenanceNone":
+    "Nessuna pubblicata (la maggior parte degli autori non la pubblica; non significa che lo ZIP sia stato modificato)",
+  "audit.provenanceError": "Impossibile verificare",
+  "audit.provenanceScope": "Dice quale workflow ha compilato questo ZIP, non cosa fa il suo codice.",
+  "audit.hosts": "Indirizzi Internet nel codice",
+  "audit.hostsScope": "Citati nel codice del plugin stesso: potrebbe non contattarli mai, e contattarne altri.",
+  "audit.outside": "Percorsi fuori dalle cartelle di Decky",
+  "audit.outsideScope":
+    "Citati nel codice; potrebbe non scriverci. Decky Loader non rimuove i file lì insieme al plugin.",
+  "audit.noneFound": "Nessuno trovato",
+  "audit.notChecked": "Non ancora verificato",
   "appcard.warning.no-tls-check": "Salta i controlli HTTPS",
   "appcard.warning.no-tls-check.hint":
     "L'analisi ha trovato codice che disattiva il controllo dei certificati, quindi ciò che scarica potrebbe essere manomesso.",
@@ -254,6 +269,8 @@ export const it: Record<MessageKey, string> = {
   "appcard.update": "Aggiorna",
   "appcard.uninstall": "Disinstalla",
   "appcard.uninstallTitle": "Disinstallare {name}?",
+  "appcard.uninstallLeaves":
+    "Un controllo ha trovato nel suo codice percorsi fuori dalle cartelle di Decky. Decky Loader non rimuove i file lì: {paths}",
   "appcard.uninstallDescription":
     "Rimuove il plugin e le sue impostazioni da questo dispositivo. Potrai installarlo di nuovo più tardi.",
   "appcard.uninstallByName":

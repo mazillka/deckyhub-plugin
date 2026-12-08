@@ -100,6 +100,8 @@ export const ru: Record<MessageKey, string> = {
   "appcard.latest": "Последняя версия ({name})",
   "appcard.releasePage": "Страница релиза",
   "details.about": "Описание",
+  "details.screenshots": "Скриншоты",
+  "details.screenshotsNote": "Из README плагина, как их выложил автор.",
   "details.whatsNew": "Что нового в {version}",
   "appcard.byAuthor": "от {author}",
   "details.moreFromAuthor": "Ещё от {author} ({count})",
@@ -238,6 +240,19 @@ export const ru: Record<MessageKey, string> = {
   "audit.rootNo": "Манифест не запрашивает root; привилегии всё же могут использоваться",
   "audit.rootUnknown": "Запрос root неизвестен",
   "audit.more": "Другие находки: {count}",
+  "audit.provenance": "Аттестация сборки",
+  "audit.provenanceVerified": "Подписано GitHub: собрано {workflow} из {ref}",
+  "audit.provenanceNone": "Не опубликована (большинство авторов её не публикуют; это не значит, что ZIP изменён)",
+  "audit.provenanceError": "Не удалось проверить",
+  "audit.provenanceScope": "Говорит, какой workflow собрал этот ZIP, а не что делает его код.",
+  "audit.hosts": "Интернет-адреса в коде",
+  "audit.hostsScope":
+    "Упомянуты в собственном коде плагина: он может никогда к ним не обращаться, а может обращаться к другим.",
+  "audit.outside": "Пути вне папок Decky",
+  "audit.outsideScope":
+    "Упомянуты в коде; плагин может туда и не писать. Decky Loader не удаляет файлы там вместе с плагином.",
+  "audit.noneFound": "Не найдено",
+  "audit.notChecked": "Ещё не проверено",
   "appcard.warning.no-tls-check": "Отключает проверку HTTPS",
   "appcard.warning.no-tls-check.hint":
     "Аудит нашёл код, который отключает проверку сертификатов, поэтому загружаемое им может быть подменено.",
@@ -249,6 +264,8 @@ export const ru: Record<MessageKey, string> = {
   "appcard.update": "Обновить",
   "appcard.uninstall": "Удалить",
   "appcard.uninstallTitle": "Удалить {name}?",
+  "appcard.uninstallLeaves":
+    "Проверка нашла в его коде пути вне папок Decky. Decky Loader не удаляет файлы там: {paths}",
   "appcard.uninstallDescription":
     "Плагин и его настройки будут удалены с этого устройства. Позже его можно установить снова.",
   "appcard.uninstallByName":

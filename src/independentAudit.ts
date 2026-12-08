@@ -33,6 +33,25 @@ const dependenciesValid = (deps: Audit["dependencies"]): deps is NonNullable<Aud
     deps.issues.every(str),
   );
 
+const lineOk = (value: unknown) => Number.isSafeInteger(value) && (value as number) > 0;
+
+// Whether the attestation check is well formed; a malformed one is dropped (shown as not checked), not shown.
+const provenanceValid = (provenance: Audit["provenance"]): boolean =>
+  Boolean(
+    provenance &&
+    ["verified", "none", "error"].includes(provenance.result) &&
+    (["workflow", "ref", "commit", "run", "reason"] as const).every(
+      (key) => provenance[key] === undefined || str(provenance[key]),
+    ) &&
+    (provenance.run === undefined || provenance.run.startsWith("https://")),
+  );
+
+// Whether a hosts or outside-paths list is well formed; a malformed one is dropped, not shown.
+const reachValid = (items: unknown, key: "host" | "target"): boolean =>
+  Array.isArray(items) &&
+  items.length <= 1000 &&
+  items.every((item) => item && str(item[key]) && str(item.path) && lineOk(item.line));
+
 // Registry data is untrusted at runtime; never present a partial or mismatched report as complete.
 export function independentAuditOf(scan: VirusScan | null): IndependentAudit | null {
   if (!scan || scan.unverifiedMatch || !scan.audit || typeof scan.audit !== "object") return null;
@@ -75,6 +94,9 @@ export function independentAuditOf(scan: VirusScan | null): IndependentAudit | n
     result: findings.length !== audit.findings.length && audit.result === "complete" ? "incomplete" : audit.result,
   };
   if (!validSource) delete result.source;
+  if (!provenanceValid(audit.provenance)) delete result.provenance;
+  if (!reachValid(audit.hosts, "host")) delete result.hosts;
+  if (!reachValid(audit.outside, "target")) delete result.outside;
   if (!validDeps) delete result.dependencies;
   else if (
     deps.binaries !== undefined &&

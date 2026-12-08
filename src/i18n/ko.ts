@@ -100,6 +100,8 @@ export const ko: Record<MessageKey, string> = {
   "appcard.latest": "최신 ({name})",
   "appcard.releasePage": "릴리스 페이지",
   "details.about": "정보",
+  "details.screenshots": "스크린샷",
+  "details.screenshotsNote": "플러그인의 README에서 작성자가 올린 그대로 가져왔습니다.",
   "details.whatsNew": "{version}의 새로운 기능",
   "appcard.byAuthor": "제작: {author}",
   "details.moreFromAuthor": "{author}의 다른 플러그인 ({count})",
@@ -235,6 +237,19 @@ export const ko: Record<MessageKey, string> = {
   "audit.rootNo": "매니페스트가 root를 요청하지 않지만 권한이 사용될 수 있음",
   "audit.rootUnknown": "root 요청 여부를 알 수 없음",
   "audit.more": "추가 발견: {count}개",
+  "audit.provenance": "빌드 증명",
+  "audit.provenanceVerified": "GitHub 서명: {ref}에서 {workflow}로 빌드됨",
+  "audit.provenanceNone": "게시되지 않음(대부분의 작성자는 게시하지 않으며, ZIP이 변경되었다는 뜻은 아닙니다)",
+  "audit.provenanceError": "확인할 수 없습니다",
+  "audit.provenanceScope": "이 ZIP을 어떤 워크플로가 빌드했는지 알려 줄 뿐, 코드가 무엇을 하는지는 알려 주지 않습니다.",
+  "audit.hosts": "코드 속 인터넷 주소",
+  "audit.hostsScope":
+    "플러그인 자체 코드에 적혀 있습니다. 실제로 접속하지 않을 수도 있고 다른 곳에 접속할 수도 있습니다.",
+  "audit.outside": "Decky 폴더 밖의 경로",
+  "audit.outsideScope":
+    "코드에 적혀 있습니다. 실제로 쓰지 않을 수도 있습니다. Decky Loader는 플러그인과 함께 그곳의 파일을 삭제하지 않습니다.",
+  "audit.noneFound": "찾지 못함",
+  "audit.notChecked": "아직 확인하지 않음",
   "appcard.warning.no-tls-check": "HTTPS 검사 건너뜀",
   "appcard.warning.no-tls-check.hint":
     "감사에서 인증서 검사를 끄는 코드가 발견되었습니다. 그 코드가 다운로드하는 내용은 변조될 수 있습니다.",
@@ -246,6 +261,8 @@ export const ko: Record<MessageKey, string> = {
   "appcard.update": "업데이트",
   "appcard.uninstall": "제거",
   "appcard.uninstallTitle": "{name}을(를) 제거할까요?",
+  "appcard.uninstallLeaves":
+    "검사에서 코드에 Decky 폴더 밖의 경로가 발견되었습니다. Decky Loader는 그곳의 파일을 삭제하지 않습니다: {paths}",
   "appcard.uninstallDescription": "이 기기에서 플러그인과 설정이 삭제됩니다. 나중에 다시 설치할 수 있습니다.",
   "appcard.uninstallByName":
     "DeckyHub가 설치된 플러그인을 이 항목과 연결하지 못해, Decky Loader가 “{name}”로 알고 있는 플러그인을 제거합니다.",
