@@ -121,6 +121,7 @@ export const en = {
   "appcard.installVersion": "Install v{version}",
   "appcard.downloads": "Combined approximate activity: {count}; includes repeat downloads, not unique installs.",
   "appcard.githubDownloads": "{count} GitHub downloads",
+  "appcard.downloadsWeek": "{count} GitHub downloads in the last 7 days",
   "appcard.storeDownloads": "{count} Decky store downloads",
   "appcard.downloadsBreakdown": "GitHub {github} · Decky store {store}",
   "appcard.storeActivity": "Decky store activity (downloads + updates): {count}; matched by name, repeats included",

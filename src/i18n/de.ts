@@ -124,6 +124,7 @@ export const de: Record<MessageKey, string> = {
   "appcard.downloads":
     "Ungefähre Gesamtaktivität: {count}; wiederholte Downloads sind enthalten, keine eindeutigen Installationen.",
   "appcard.githubDownloads": "{count} GitHub-Downloads",
+  "appcard.downloadsWeek": "{count} GitHub-Downloads in den letzten 7 Tagen",
   "appcard.storeDownloads": "{count} Downloads aus dem Decky-Store",
   "appcard.downloadsBreakdown": "GitHub: {github} · Decky-Store: {store}",
   "appcard.storeActivity":

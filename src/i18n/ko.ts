@@ -121,6 +121,7 @@ export const ko: Record<MessageKey, string> = {
   "appcard.installVersion": "v{version} 설치",
   "appcard.downloads": "총 활동 추정치: {count}; 반복 다운로드가 포함되며 고유 설치 수가 아닙니다.",
   "appcard.githubDownloads": "GitHub 다운로드 {count}회",
+  "appcard.downloadsWeek": "최근 7일 GitHub 다운로드 {count}회",
   "appcard.storeDownloads": "Decky 스토어 다운로드 {count}회",
   "appcard.downloadsBreakdown": "GitHub: {github} · Decky 스토어: {store}",
   "appcard.storeActivity": "Decky 스토어 활동(다운로드 + 업데이트): {count}; 이름으로 일치하며 반복 포함",

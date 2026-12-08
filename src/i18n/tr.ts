@@ -121,6 +121,7 @@ export const tr: Record<MessageKey, string> = {
   "appcard.installVersion": "v{version} yükle",
   "appcard.downloads": "Yaklaşık toplam etkinlik: {count}; yinelenen indirmeler dahildir, benzersiz kurulum değildir.",
   "appcard.githubDownloads": "{count} GitHub indirmesi",
+  "appcard.downloadsWeek": "Son 7 günde {count} GitHub indirmesi",
   "appcard.storeDownloads": "Decky mağazasından {count} indirme",
   "appcard.downloadsBreakdown": "GitHub: {github} · Decky mağazası: {store}",
   "appcard.storeActivity":

@@ -121,6 +121,7 @@ export const pl: Record<MessageKey, string> = {
   "appcard.installVersion": "Zainstaluj v{version}",
   "appcard.downloads": "Przybliżona łączna aktywność: {count}; obejmuje powtórne pobrania, nie unikalne instalacje.",
   "appcard.githubDownloads": "{count} pobrań z GitHuba",
+  "appcard.downloadsWeek": "{count} pobrań z GitHuba w ostatnich 7 dniach",
   "appcard.storeDownloads": "{count} pobrań ze sklepu Decky",
   "appcard.downloadsBreakdown": "GitHub: {github} · sklep Decky: {store}",
   "appcard.storeActivity":

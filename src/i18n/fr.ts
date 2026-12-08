@@ -123,6 +123,7 @@ export const fr: Record<MessageKey, string> = {
   "appcard.downloads":
     "Activité totale approximative : {count} ; inclut les téléchargements répétés, pas des installations uniques.",
   "appcard.githubDownloads": "{count} téléchargements GitHub",
+  "appcard.downloadsWeek": "{count} téléchargements GitHub ces 7 derniers jours",
   "appcard.storeDownloads": "{count} téléchargements depuis la boutique Decky",
   "appcard.downloadsBreakdown": "GitHub : {github} · boutique Decky : {store}",
   "appcard.storeActivity":

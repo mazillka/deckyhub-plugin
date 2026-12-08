@@ -119,6 +119,7 @@ export const zh: Record<MessageKey, string> = {
   "appcard.installVersion": "安装 v{version}",
   "appcard.downloads": "总活动量估算：{count}；包含重复下载，不代表唯一安装次数。",
   "appcard.githubDownloads": "GitHub 下载 {count} 次",
+  "appcard.downloadsWeek": "过去 7 天 GitHub 下载 {count} 次",
   "appcard.storeDownloads": "Decky 商店下载 {count} 次",
   "appcard.downloadsBreakdown": "GitHub：{github} · Decky 商店：{store}",
   "appcard.storeActivity": "Decky 商店活动（下载 + 更新）：{count}；按名称匹配，包含重复次数",

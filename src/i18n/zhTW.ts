@@ -120,6 +120,7 @@ export const zhTW: Record<MessageKey, string> = {
   "appcard.installVersion": "安裝 v{version}",
   "appcard.downloads": "總活動量估算：{count}；包含重複下載，不代表唯一安裝次數。",
   "appcard.githubDownloads": "GitHub 下載 {count} 次",
+  "appcard.downloadsWeek": "過去 7 天 GitHub 下載 {count} 次",
   "appcard.storeDownloads": "Decky 商店下載 {count} 次",
   "appcard.downloadsBreakdown": "GitHub：{github} · Decky 商店：{store}",
   "appcard.storeActivity": "Decky 商店活動（下載 + 更新）：{count}；依名稱比對，包含重複次數",

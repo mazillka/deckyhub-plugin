@@ -123,6 +123,7 @@ export const uk: Record<MessageKey, string> = {
   "appcard.downloads":
     "Приблизна загальна активність: {count}; повторні завантаження враховано, це не унікальні встановлення.",
   "appcard.githubDownloads": "{count} завантажень з GitHub",
+  "appcard.downloadsWeek": "{count} завантажень з GitHub за останні 7 днів",
   "appcard.storeDownloads": "{count} завантажень зі сховища Decky",
   "appcard.downloadsBreakdown": "GitHub: {github} · сховище Decky: {store}",
   "appcard.storeActivity":

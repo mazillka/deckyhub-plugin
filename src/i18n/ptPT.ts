@@ -124,6 +124,7 @@ export const ptPT: Record<MessageKey, string> = {
   "appcard.downloads":
     "Atividade total aproximada: {count}; inclui transferências repetidas, não são instalações únicas.",
   "appcard.githubDownloads": "{count} transferências do GitHub",
+  "appcard.downloadsWeek": "{count} transferências do GitHub nos últimos 7 dias",
   "appcard.storeDownloads": "{count} transferências da loja do Decky",
   "appcard.downloadsBreakdown": "GitHub: {github} · loja do Decky: {store}",
   "appcard.storeActivity":

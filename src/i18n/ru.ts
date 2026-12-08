@@ -121,6 +121,7 @@ export const ru: Record<MessageKey, string> = {
   "appcard.installVersion": "Установить v{version}",
   "appcard.downloads": "Примерная общая активность: {count}; повторные загрузки учтены, это не уникальные установки.",
   "appcard.githubDownloads": "{count} загрузок с GitHub",
+  "appcard.downloadsWeek": "{count} загрузок с GitHub за последние 7 дней",
   "appcard.storeDownloads": "{count} загрузок из магазина Decky",
   "appcard.downloadsBreakdown": "GitHub: {github} · магазин Decky: {store}",
   "appcard.storeActivity":

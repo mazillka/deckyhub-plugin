@@ -121,6 +121,7 @@ export const cs: Record<MessageKey, string> = {
   "appcard.installVersion": "Instalovat v{version}",
   "appcard.downloads": "Přibližná celková aktivita: {count}; zahrnuje opakovaná stažení, nejde o jedinečné instalace.",
   "appcard.githubDownloads": "{count} stažení z GitHubu",
+  "appcard.downloadsWeek": "{count} stažení z GitHubu za posledních 7 dní",
   "appcard.storeDownloads": "{count} stažení z obchodu Decky",
   "appcard.downloadsBreakdown": "GitHub: {github} · obchod Decky: {store}",
   "appcard.storeActivity":

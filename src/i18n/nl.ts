@@ -123,6 +123,7 @@ export const nl: Record<MessageKey, string> = {
   "appcard.downloads":
     "Geschatte totale activiteit: {count}; herhaalde downloads inbegrepen, geen unieke installaties.",
   "appcard.githubDownloads": "{count} GitHub-downloads",
+  "appcard.downloadsWeek": "{count} GitHub-downloads in de afgelopen 7 dagen",
   "appcard.storeDownloads": "{count} downloads uit de Decky-store",
   "appcard.downloadsBreakdown": "GitHub: {github} · Decky-store: {store}",
   "appcard.storeActivity":

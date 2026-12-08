@@ -122,6 +122,7 @@ export const ja: Record<MessageKey, string> = {
   "appcard.downloads":
     "合計アクティビティの概算: {count}。繰り返しダウンロードを含み、固有のインストール数ではありません。",
   "appcard.githubDownloads": "GitHub ダウンロード {count} 回",
+  "appcard.downloadsWeek": "過去7日間の GitHub ダウンロード {count} 回",
   "appcard.storeDownloads": "Decky ストアでのダウンロード {count} 件",
   "appcard.downloadsBreakdown": "GitHub: {github} · Decky ストア: {store}",
   "appcard.storeActivity":
