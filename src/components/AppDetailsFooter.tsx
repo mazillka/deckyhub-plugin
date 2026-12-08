@@ -33,7 +33,7 @@ type Pref = ReturnType<typeof useRepoPreference>;
 
 const halfButtonStyle = { ...modalButtonStyle, width: "auto", flex: "1 1 auto" };
 
-// Installed Decky plugins can be removed through Decky Loader � never
+// Installed Decky plugins can be removed through Decky Loader, never
 // DeckyHub itself from here. The loader doesn't confirm, so we do.
 // An unverified one is removed by the name Decky knows it by, when that name is unique (uninstallName).
 export const uninstallNameOf = (app: App) => app.pluginName ?? app.uninstallName;

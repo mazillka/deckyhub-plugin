@@ -12,6 +12,8 @@ import {
   DeprecatedBadge,
   findingsOf,
   ForkBadge,
+  InstalledRiskBadge,
+  installedRiskShown,
   NewProjectBadge,
   RustBadge,
   SelfUpdateBadge,
@@ -104,8 +106,10 @@ export function Row({ app, selected, onSelect, t }: { app: App; selected: boolea
           <ShownDescription app={app} t={t} fallback={t("repos.noDescription")} />
         </small>
       </div>
-      {findings.length > 0 && <FaExclamationTriangle aria-label={t("risk.title")} color={colors.caution} />}
-      {!app.store && <Dot color={DOT[scanOf(app)]} label={scanLabel(scanOf(app), t)} />}
+      {(findings.length > 0 || installedRiskShown(app)) && (
+        <FaExclamationTriangle aria-label={t("risk.title")} color={colors.caution} />
+      )}
+      {!app.store && app.scan !== undefined && <Dot color={DOT[scanOf(app)]} label={scanLabel(scanOf(app), t)} />}
     </Focusable>
   );
 }
@@ -164,10 +168,13 @@ function ScanFacts({ app, t }: { app: App; t: TFunc }) {
   const scan = scanOf(app);
   return (
     <>
-      <span style={factRow}>
-        <Dot color={DOT[scan]} />
-        <span>{scanLabel(scan, t)}</span>
-      </span>
+      {/* Not looked up (the Updates page loads no scans): saying "Not scanned yet" would be a guess. */}
+      {app.scan !== undefined && (
+        <span style={factRow}>
+          <Dot color={DOT[scan]} />
+          <span>{scanLabel(scan, t)}</span>
+        </span>
+      )}
       {app.storeRule && <span>{storeRuleNote(t, app)}</span>}
       {findingsOf(app)
         .findings.filter(notTheScanState)
@@ -239,6 +246,7 @@ export function Detail({
       >
         <ScanFacts app={app} t={t} />
         <span style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: 6 }}>
+          {installedRiskShown(app) && <InstalledRiskBadge t={t} risk={app.installedRisk!} />}
           <SelfUpdateBadge t={t} method={app.stats?.selfUpdate} root={app.stats?.root} />
           <DeprecatedBadge t={t} source={app.stats?.deprecated} />
           {isNewProject(app.stats?.created) && <NewProjectBadge t={t} created={app.stats?.created} />}

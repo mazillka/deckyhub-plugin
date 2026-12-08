@@ -20,6 +20,10 @@ test("a ZIP without a scan report is reported as not scanned, not as clean", () 
   assert.deepEqual(collectFindings({ ...none, scan: null }), { findings: [], scanned: false });
 });
 
+test("a scan nobody looked up is unknown: neither scanned nor not scanned", () => {
+  assert.deepEqual(collectFindings({ ...none, scan: undefined }), { findings: [], scanned: undefined });
+});
+
 test("each fact is listed with what explains it, and there is no verdict or score", () => {
   const result = collectFindings({ ...none, scan: "infected", warnings: ["persistence"], root: true });
   assert.deepEqual(Object.keys(result), ["findings", "scanned"]);

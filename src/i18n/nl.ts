@@ -197,6 +197,14 @@ export const nl: Record<MessageKey, string> = {
     "Geen auditwaarschuwingen of scanbevindingen. Dat betekent niet dat het veilig is: DeckyHub controleert deze plugins niet.",
   "appcard.badgesNotice": "Wat de labels bij plugins betekenen",
   "appcard.noReleaseInYear": "Al een jaar geen release",
+  "appcard.noReleaseInYearHint":
+    "De nieuwste release is meer dan een jaar oud. Hij kan nog werken, of niet meer onderhouden worden.",
+  "appcard.inStoreLegend":
+    "De Decky-store heeft een plugin met deze naam. De store noemt geen repository, dus controleer of het deze is.",
+  "appcard.installedFlaggedLegend":
+    "De audit of een virusscan heeft de geïnstalleerde versie gemarkeerd. Het kan vals alarm zijn: bekijk de plugin en beslis of je hem houdt.",
+  "settings.deleteBackupDescription":
+    "Hiermee verwijder je de back-up van {date}. Dit kan niet ongedaan worden gemaakt.",
   "appcard.prereleaseOnly": "Alleen pre-releases",
   "appcard.prereleaseOnlyHint":
     "Er is geen stabiele release, dus DeckyHub biedt de pre-releases aan, die onaf of instabiel kunnen zijn.",

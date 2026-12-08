@@ -6,6 +6,7 @@ import { tr } from "./translate";
 import { type App, type Asset } from "./types";
 import { compareVersions, displayVersion, normalizeVersion, releaseVersion, storeAllows } from "./version";
 import { callDeckyLoader } from "./deckyLoader";
+import { manifestName } from "./github";
 import { confirmDeckyPrompt, traceDeckyInstall } from "./deckyInstallEvents";
 
 // Shared by both version pickers: label each release with "v" plus
@@ -104,6 +105,11 @@ function handOff() {
   const handedOver = new Promise<void>((resolve) => (done = resolve));
   return { handedOver, done };
 }
+
+// A repo the user added has no detect names, so installAction() falls back to its "owner/name";
+// Decky needs the plugin's own name from its plugin.json. Every install path asks here.
+export const deckyNameOf = async (repo: string, name: string) =>
+  name === repo ? ((await manifestName(repo)) ?? repo) : name;
 
 export async function installDeckyPlugin(
   asset: Asset,

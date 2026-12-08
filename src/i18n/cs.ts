@@ -194,6 +194,12 @@ export const cs: Record<MessageKey, string> = {
     "Žádná varování auditu ani nálezy skenů. Neznamená to, že je plugin bezpečný: DeckyHub tyto pluginy nekontroluje.",
   "appcard.badgesNotice": "Co znamenají štítky u pluginů",
   "appcard.noReleaseInYear": "Rok bez vydání",
+  "appcard.noReleaseInYearHint": "Nejnovější vydání je starší než rok. Může stále fungovat, nebo už není udržován.",
+  "appcard.inStoreLegend":
+    "Obchod Decky uvádí plugin s tímto názvem. Obchod neuvádí žádný repozitář, proto ověřte, že jde o tento.",
+  "appcard.installedFlaggedLegend":
+    "Audit nebo antivirová kontrola označily verzi, kterou máte nainstalovanou. Může jít o planý poplach: prověřte plugin a rozhodněte, zda si ho ponecháte.",
+  "settings.deleteBackupDescription": "Tímto smažete zálohu z {date}. Nelze to vrátit zpět.",
   "appcard.prereleaseOnly": "Jen předběžná vydání",
   "appcard.prereleaseOnlyHint":
     "Nemá žádné stabilní vydání, a tak DeckyHub nabízí jeho předběžná vydání, která mohou být nedokončená nebo chybová.",

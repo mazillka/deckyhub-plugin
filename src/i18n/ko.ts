@@ -192,6 +192,13 @@ export const ko: Record<MessageKey, string> = {
     "감사 경고나 검사 결과가 없습니다. 안전하다는 뜻은 아닙니다. DeckyHub는 이 플러그인들을 검토하지 않습니다.",
   "appcard.badgesNotice": "플러그인 배지의 의미",
   "appcard.noReleaseInYear": "1년 넘게 릴리스 없음",
+  "appcard.noReleaseInYearHint":
+    "최신 릴리스가 1년이 넘었습니다. 아직 작동할 수도 있고, 더 이상 관리되지 않을 수도 있습니다.",
+  "appcard.inStoreLegend":
+    "Decky 스토어에 이 이름의 플러그인이 있습니다. 스토어는 저장소를 밝히지 않으니 이 플러그인이 맞는지 확인하세요.",
+  "appcard.installedFlaggedLegend":
+    "감사 또는 바이러스 검사에서 설치된 버전이 표시되었습니다. 오탐일 수 있습니다. 플러그인을 확인하고 유지할지 결정하세요.",
+  "settings.deleteBackupDescription": "{date}의 백업을 삭제합니다. 되돌릴 수 없습니다.",
   "appcard.prereleaseOnly": "시험판만 있음",
   "appcard.prereleaseOnlyHint":
     "안정 릴리스가 없어 DeckyHub가 시험판 릴리스를 제공합니다. 미완성이거나 버그가 있을 수 있습니다.",

@@ -19,6 +19,7 @@ import { V2Library } from "./v2/V2Library";
 import { Welcome } from "./Welcome";
 import { StoreOffers } from "./StoreSource";
 import { refreshRegistry } from "../api";
+import { totalDownloads } from "../sorting";
 
 // A deliberate refresh retries the catalog as well as the release checks.
 const refreshCatalog = (data: ReturnType<typeof useApps>) =>
@@ -98,7 +99,7 @@ function PageHeader({ view, experimental, info, data, browse, discover, actions,
         <ContentBadge
           view={view}
           updateCount={discover.updateCount}
-          totalDownloads={data.apps.reduce((sum, app) => sum + (app.stats?.downloads ?? 0), 0)}
+          totalDownloads={data.apps.reduce((sum, app) => sum + (totalDownloads(app.stats) ?? 0), 0)}
           registryChannel={data.registryChannel}
         />
       }

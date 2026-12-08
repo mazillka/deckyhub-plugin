@@ -5,7 +5,7 @@ import { WideConfirmModal } from "./WideModal";
 import type { TFunc } from "../i18n/en";
 import { isAuditWarning, type Asset } from "../types";
 import { keepInView } from "./KeepInView";
-import { getDeckyBackend, installDeckyPlugin, manifestName, needsFreshInstall } from "../utils";
+import { deckyNameOf, getDeckyBackend, installDeckyPlugin, needsFreshInstall } from "../utils";
 import { VirusScanReport } from "./VirusScanReport";
 import { RootBadge, WarningBadge } from "./AppBadges";
 import { colors } from "../styles";
@@ -117,9 +117,7 @@ export function startPluginInstall(
   }
   // Settles once Decky has the request (its own dialog is up) or it failed.
   const start = async () => {
-    // A repo the user added has no detect names, so installAction() falls back to
-    // its "owner/name"; Decky needs the plugin's own name from its plugin.json.
-    const name = action.name === repo ? ((await manifestName(repo)) ?? repo) : action.name;
+    const name = await deckyNameOf(repo, action.name);
     const request = installDeckyPlugin(asset, repo, name, tag, action.type).then(
       () => undefined,
       (error: unknown) => void toaster.toast({ title: "DeckyHub", body: String(error) }),

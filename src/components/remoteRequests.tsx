@@ -15,8 +15,7 @@ import { fetchPluginStats } from "../registryData";
 import { listAppReleases, withStoreRule } from "../releases";
 import { getDeckyBackend } from "../deckyLoader";
 import { runsUnattended } from "../remoteTrusted";
-import { installAction, installDeckyPlugin, needsFreshInstall, PLUGIN_INSTALL_TYPE } from "../install";
-import { manifestName } from "../utils";
+import { deckyNameOf, installAction, installDeckyPlugin, needsFreshInstall, PLUGIN_INSTALL_TYPE } from "../install";
 import { confirmPluginInstall } from "./InstallFlow";
 import { approveRemoteToggle } from "./RemotePluginToggle";
 import { approveRemoteUninstall } from "./RemotePluginUninstall";
@@ -104,8 +103,7 @@ async function reverify(request: RemoteInstallRequest, t: TFunc, found: Resolved
     asset.sha256 !== release.assets[0].sha256
   )
     throw new Error(t("appcard.noMatchingAsset"));
-  const name =
-    freshAction.name === current.repo ? ((await manifestName(current.repo)) ?? current.repo) : freshAction.name;
+  const name = await deckyNameOf(current.repo, freshAction.name);
   return { current, refreshed, freshAction, asset, name };
 }
 

@@ -18,9 +18,12 @@ import {
   DeprecatedBadge,
   PrereleaseOnlyBadge,
   RootBadge,
+  StaleBadge,
+  StoreBadge,
+  InstalledRiskBadge,
   WarningBadge,
 } from "./AppBadges";
-import { SCAN_BADGES, ScanBadge } from "./ScanBadges";
+import { NotScannedBadge, SCAN_BADGES, ScanBadge } from "./ScanBadges";
 import { PageHeader } from "./Card";
 import { KeepInView } from "./KeepInView";
 import { LayoutToggle, type Layout } from "./LayoutToggle";
@@ -177,6 +180,30 @@ export const badgeLegend = (t: TFunc): ReactElement[] => [
     <NoDescriptionBadge t={t} />
     <span>{t("appcard.noDescriptionHint")}</span>
   </div>,
+  <div
+    key="deckyhub-store-legend"
+    className="deckyhub-store-legend"
+    style={{ display: "flex", alignItems: "center", gap: 4 }}
+  >
+    <StoreBadge t={t} downloads={0} />
+    <span>{t("appcard.inStoreLegend")}</span>
+  </div>,
+  <div
+    key="deckyhub-installed-flagged-legend"
+    className="deckyhub-installed-flagged-legend"
+    style={{ display: "flex", alignItems: "center", gap: 4 }}
+  >
+    <InstalledRiskBadge t={t} risk={{ threat: true, warnings: [] }} />
+    <span>{t("appcard.installedFlaggedLegend")}</span>
+  </div>,
+  <div
+    key="deckyhub-stale-legend"
+    className="deckyhub-stale-legend"
+    style={{ display: "flex", alignItems: "center", gap: 4 }}
+  >
+    <StaleBadge t={t} />
+    <span>{t("appcard.noReleaseInYearHint")}</span>
+  </div>,
   <div key="deckyhub-scan-legend" className="deckyhub-scan-legend" style={{ display: "grid", gap: 6 }}>
     {SCAN_BADGES.map((kind) => (
       <div key={kind} style={{ display: "flex", alignItems: "center", gap: 4 }}>
@@ -184,6 +211,10 @@ export const badgeLegend = (t: TFunc): ReactElement[] => [
         <span>{t(`appcard.scan.${kind}.hint`)}</span>
       </div>
     ))}
+    <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
+      <NotScannedBadge t={t} />
+      <span>{t("scan.notScanned")}</span>
+    </div>
   </div>,
   <div key="deckyhub-warning-legend" className="deckyhub-warning-legend" style={{ display: "grid", gap: 6 }}>
     <span>{t("appcard.warningsIntro")}</span>

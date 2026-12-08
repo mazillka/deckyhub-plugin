@@ -199,6 +199,13 @@ export const fr: Record<MessageKey, string> = {
     "Aucun avertissement d'audit ni résultat d'analyse. Cela ne veut pas dire que c'est sûr : DeckyHub ne vérifie pas ces plugins.",
   "appcard.badgesNotice": "Ce que signifient les badges des plugins",
   "appcard.noReleaseInYear": "Aucune version depuis un an",
+  "appcard.noReleaseInYearHint":
+    "Sa dernière version a plus d'un an. Il peut encore fonctionner, ou ne plus être maintenu.",
+  "appcard.inStoreLegend":
+    "Le store Decky propose un plugin portant ce nom. Le store n'indique aucun dépôt : vérifiez qu'il s'agit bien de celui-ci.",
+  "appcard.installedFlaggedLegend":
+    "L'audit ou une analyse antivirus a signalé la version que vous avez installée. Il peut s'agir d'un faux positif : examinez le plugin et décidez de le garder ou non.",
+  "settings.deleteBackupDescription": "Cela supprime la sauvegarde du {date}. Impossible de revenir en arrière.",
   "appcard.prereleaseOnly": "Préliminaires uniquement",
   "appcard.prereleaseOnlyHint":
     "Il n'a aucune version stable : DeckyHub propose donc ses versions préliminaires, qui peuvent être inachevées ou boguées.",
