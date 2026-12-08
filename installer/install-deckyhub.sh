@@ -340,7 +340,7 @@ install_all() {
         # Decky's script picks the channel from its own file name, so it's saved under that name.
         local decky_script=install_release.sh
         [ "$DECKYHUB_DECKY_CHANNEL" = prerelease ] && decky_script=install_prerelease.sh
-        if ! curl -fsSL --connect-timeout 60 -o "${WORK}/${decky_script}" "${DECKY_INSTALLER_URL}/${decky_script}" >> "$LOG" 2>&1; then
+        if ! curl -fsSL --connect-timeout 60 --speed-limit 1024 --speed-time 60 -o "${WORK}/${decky_script}" "${DECKY_INSTALLER_URL}/${decky_script}" >> "$LOG" 2>&1; then
             echo "$(t error.deckyDownload url https://decky.xyz)" > "$STATUS_FILE"; return
         fi
         bash "${WORK}/${decky_script}" >> "$LOG" 2>&1
@@ -352,7 +352,7 @@ install_all() {
 
     (( NEED_DECKY )) || step 10 "$(t progress.checkingDecky)"
     step 40 "$(t progress.downloading tag "$TAG")"
-    if ! curl -fsSL --connect-timeout 60 -o "${WORK}/DeckyHub.zip" "$ZIP_URL" >> "$LOG" 2>&1; then
+    if ! curl -fsSL --connect-timeout 60 --speed-limit 1024 --speed-time 60 -o "${WORK}/DeckyHub.zip" "$ZIP_URL" >> "$LOG" 2>&1; then
         echo "$(t error.hubDownload tag "$TAG" url "https://github.com/${REPO}/releases/tag/${TAG}")" > "$STATUS_FILE"; return
     fi
     ACTUAL_SHA=$(sha256sum "${WORK}/DeckyHub.zip" | cut -d' ' -f1)
