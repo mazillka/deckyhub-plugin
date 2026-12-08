@@ -119,6 +119,7 @@ function PageBody(ctx: ContentContext) {
   const Filters = experimental ? ExpDiscoverFilters : DiscoverFilters;
   const { query, installedFilter } = browse;
   const filtering = Boolean(query || installedFilter !== "All" || discover.activeCategory);
+  const filtered = (view === "discover" && browse.browsing) || view === "installed";
   const clearFilters = () => {
     browse.setQuery("");
     browse.setInstalledFilter("All");
@@ -141,13 +142,12 @@ function PageBody(ctx: ContentContext) {
       renderCard={cards.renderCard}
       renderGrid={cards.renderGrid}
       filters={
-        view === "discover" &&
-        browse.browsing && (
+        filtered && (
           <Filters
             query={query}
             onQuery={browse.setQuery}
-            installed={installedFilter}
-            onInstalled={browse.setInstalledFilter}
+            installed={discover.installed}
+            onInstalled={view === "discover" ? browse.setInstalledFilter : undefined}
             category={discover.activeCategory}
             onCategory={browse.setCategoryFilter}
             categories={discover.categories}
@@ -163,7 +163,7 @@ function PageBody(ctx: ContentContext) {
       restoredCount={browse.restored?.count}
       emptyTitle={info.empty}
       offers={<UpdateOffers {...ctx} />}
-      onClear={view === "discover" && filtering ? clearFilters : undefined}
+      onClear={filtered && filtering ? clearFilters : undefined}
     />
   );
 }
