@@ -79,6 +79,8 @@ export type FundingLink = { platform: string; url: string };
 
 export type PluginStats = {
   downloads?: number;
+  // GitHub downloads in the last 7 days. Missing until the registry has a count from a week ago.
+  downloadsWeek?: number;
   stars?: number | null;
   updated?: string | null;
   root?: boolean | null;

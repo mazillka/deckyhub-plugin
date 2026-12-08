@@ -4,7 +4,7 @@ import { AppCard } from "../components/AppCard";
 import type { CardLayout } from "./useCardActions";
 import { ExpAppCard } from "../components/experimental/ExpAppCard";
 import { FocusableGrid } from "../components/FocusableGrid";
-import { compareBy, type SortOrder } from "../sorting";
+import { compareBy, downloadsWeekOf, type SortOrder } from "../sorting";
 import type { App, Asset, HideableButton, RepoPreference, View } from "../types";
 import type { useAppActions } from "./useAppActions";
 import type { useBrowseState } from "./useBrowseState";
@@ -57,7 +57,11 @@ export function useCards(o: {
   );
   // A shelf is one row of cards, or in the list view a few rows (it follows the Grid / List choice).
   const shelfSize = o.layout === "list" ? 4 : o.columns;
+  // Rising this week lists only plugins downloaded this week, so it stays empty (and hidden) until the registry has a week of counts.
   const shelf = (order: SortOrder, size = shelfSize) =>
-    [...apps].sort((a, b) => compareBy(order, a, b, apps) || compareBy("az", a, b, apps)).slice(0, size);
+    apps
+      .filter((app) => order !== "rising" || (downloadsWeekOf(app.stats) ?? 0) > 0)
+      .sort((a, b) => compareBy(order, a, b, apps) || compareBy("az", a, b, apps))
+      .slice(0, size);
   return { cardProps, renderCard, renderGrid, shelf };
 }
