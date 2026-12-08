@@ -104,6 +104,9 @@ export const cs: Record<MessageKey, string> = {
   "details.about": "O pluginu",
   "details.screenshots": "Snímky obrazovky",
   "details.screenshotsNote": "Z README pluginu, jak je autor zveřejnil.",
+  "translation.machine": "Strojový překlad",
+  "translation.showOriginal": "Zobrazit originál",
+  "translation.showTranslation": "Zobrazit překlad",
   "details.whatsNew": "Novinky ve verzi {version}",
   "appcard.byAuthor": "od {author}",
   "details.moreFromAuthor": "Více od {author} ({count})",
@@ -406,6 +409,9 @@ export const cs: Record<MessageKey, string> = {
   "settings.language": "Jazyk",
   "settings.autoDetect": "Automaticky",
   "settings.languageHint": "Překlady kromě angličtiny jsou vytvářeny automaticky a mohou obsahovat chyby.",
+  "settings.machineTranslations": "Překládat popisy pluginů a poznámky k vydání",
+  "settings.machineTranslationsHint":
+    "Strojové překlady anglického textu autorů, které vytváří registr DeckyHub offline překladovými modely Firefoxu. Mohou chybovat v názvech a termínech.",
   "settings.displaySettings": "Nastavení zobrazení",
   "settings.about": "O aplikaci",
   "settings.aboutText":

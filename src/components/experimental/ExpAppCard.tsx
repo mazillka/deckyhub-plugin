@@ -9,6 +9,8 @@ import { latestVersionText, storeRuleNote, type CardActions } from "../AppCardPa
 import { ownerOf, titleOf } from "../../author";
 import { useCardActions, type AppCardProps } from "../../hooks/useCardActions";
 import type { App } from "../../types";
+import type { ReactNode } from "react";
+import { ShownDescription } from "../MachineTranslation";
 
 function Status({ app, a }: { app: App; a: CardActions }) {
   return (
@@ -57,14 +59,17 @@ function Buttons({ a }: { a: CardActions }) {
 }
 
 // What an update brings, or what the plugin is.
-function textOf(app: App, a: CardActions) {
+function textOf(app: App, a: CardActions): ReactNode {
   const { t, latest, notes } = a;
   if (!app.error && notes) return `${t("details.whatsNew", { version: `v${latest}` })}: ${notes}`;
   if (app.store) return t("release.inStore");
   return (
-    app.error ||
-    (app.storeRule && `${storeRuleNote(t, app)} · ${app.description ?? ""}`) ||
-    `${t("appcard.byAuthor", { author: ownerOf(app) })} · ${app.description ?? ""}`
+    app.error || (
+      <>
+        {app.storeRule ? storeRuleNote(t, app) : t("appcard.byAuthor", { author: ownerOf(app) })} ·{" "}
+        <ShownDescription app={app} t={t} />
+      </>
+    )
   );
 }
 

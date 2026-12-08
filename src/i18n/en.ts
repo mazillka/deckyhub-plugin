@@ -104,6 +104,9 @@ export const en = {
   "details.about": "About",
   "details.screenshots": "Screenshots",
   "details.screenshotsNote": "From the plugin's README, as its author posted them.",
+  "translation.machine": "Machine translation",
+  "translation.showOriginal": "Show original",
+  "translation.showTranslation": "Show translation",
   "details.whatsNew": "What's new in {version}",
   "appcard.byAuthor": "by {author}",
   "details.moreFromAuthor": "More from {author} ({count})",
@@ -405,6 +408,9 @@ export const en = {
   "settings.language": "Language",
   "settings.autoDetect": "Auto-detect",
   "settings.languageHint": "Translations other than English are made automatically and may contain mistakes.",
+  "settings.machineTranslations": "Translate plugin descriptions and release notes",
+  "settings.machineTranslationsHint":
+    "Machine translations of the authors' English, made by the DeckyHub registry with Firefox's offline translation models. They can get names and terms wrong.",
   "settings.displaySettings": "Display Settings",
   "settings.about": "About",
   "settings.aboutText":

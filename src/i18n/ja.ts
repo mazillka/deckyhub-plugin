@@ -104,6 +104,9 @@ export const ja: Record<MessageKey, string> = {
   "details.about": "概要",
   "details.screenshots": "スクリーンショット",
   "details.screenshotsNote": "プラグインの README から、作者が載せたとおりに表示しています。",
+  "translation.machine": "機械翻訳",
+  "translation.showOriginal": "原文を表示",
+  "translation.showTranslation": "翻訳を表示",
   "details.whatsNew": "{version} の新機能",
   "appcard.byAuthor": "作者: {author}",
   "details.moreFromAuthor": "{author} の他のプラグイン ({count})",
@@ -410,6 +413,9 @@ export const ja: Record<MessageKey, string> = {
   "settings.language": "言語",
   "settings.autoDetect": "自動検出",
   "settings.languageHint": "英語以外の翻訳は自動で作成されているため、誤りが含まれる場合があります。",
+  "settings.machineTranslations": "プラグインの説明とリリースノートを翻訳する",
+  "settings.machineTranslationsHint":
+    "作者の英語を DeckyHub レジストリが Firefox のオフライン翻訳モデルで機械翻訳したものです。名前や用語を誤ることがあります。",
   "settings.displaySettings": "表示設定",
   "settings.about": "このプラグインについて",
   "settings.aboutText":

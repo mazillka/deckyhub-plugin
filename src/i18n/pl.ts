@@ -104,6 +104,9 @@ export const pl: Record<MessageKey, string> = {
   "details.about": "Informacje",
   "details.screenshots": "Zrzuty ekranu",
   "details.screenshotsNote": "Z README wtyczki, tak jak opublikował je autor.",
+  "translation.machine": "Tłumaczenie maszynowe",
+  "translation.showOriginal": "Pokaż oryginał",
+  "translation.showTranslation": "Pokaż tłumaczenie",
   "details.whatsNew": "Co nowego w {version}",
   "appcard.byAuthor": "autor: {author}",
   "details.moreFromAuthor": "Więcej od {author} ({count})",
@@ -409,6 +412,9 @@ export const pl: Record<MessageKey, string> = {
   "settings.language": "Język",
   "settings.autoDetect": "Wykryj automatycznie",
   "settings.languageHint": "Tłumaczenia inne niż angielskie są tworzone automatycznie i mogą zawierać błędy.",
+  "settings.machineTranslations": "Tłumacz opisy wtyczek i informacje o wydaniach",
+  "settings.machineTranslationsHint":
+    "Tłumaczenia maszynowe angielskiego tekstu autorów, wykonane przez rejestr DeckyHub offline'owymi modelami tłumaczenia Firefoksa. Mogą mylić nazwy i terminy.",
   "settings.displaySettings": "Ustawienia wyświetlania",
   "settings.about": "Informacje",
   "settings.aboutText":

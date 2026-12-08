@@ -9,6 +9,7 @@ import { AppStats } from "./AppStats";
 import { CardButtons, cardTitleStyle, fullRow, latestVersionText, StatusPills, storeRuleNote } from "./AppCardParts";
 import type { CardActions } from "./AppCardParts";
 import { colors } from "../styles";
+import { ShownDescription } from "./MachineTranslation";
 
 // Card chrome. The top border takes the status color (see statusColor()).
 const cardStyle = {
@@ -54,9 +55,12 @@ function RowDescription({ app, a }: { app: App; a: CardActions }) {
     >
       {app.store
         ? t("release.inStore")
-        : app.error ||
-          (app.storeRule && `${storeRuleNote(t, app)} · ${app.description ?? ""}`) ||
-          `${t("appcard.byAuthor", { author: ownerOf(app) })} · ${app.description ?? ""}`}
+        : app.error || (
+            <>
+              {app.storeRule ? storeRuleNote(t, app) : t("appcard.byAuthor", { author: ownerOf(app) })} ·{" "}
+              <ShownDescription app={app} t={t} />
+            </>
+          )}
     </small>
   );
 }
@@ -194,7 +198,7 @@ function AppTile({ app, a }: { app: App; a: CardActions }) {
         <AppBadges app={app} t={t} />
       </div>
       <small style={{ ...cardDescriptionStyle, ...fullRow, gridRow: 4, display: "-webkit-box", color: colors.muted }}>
-        {app.description || " "}
+        <ShownDescription app={app} t={t} fallback=" " />
       </small>
       <CardVersions app={app} a={a} />
       <CardProblem app={app} a={a} />

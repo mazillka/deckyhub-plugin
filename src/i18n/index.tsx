@@ -97,9 +97,13 @@ function detectLocale(): Locale {
 }
 
 const I18nContext = createContext<TFunc | null>(null);
+// The language plugin descriptions and release notes are machine-translated into, or null
+// for English or when Settings → Language has machine translations turned off.
+const TextLocaleContext = createContext<Locale | null>(null);
 
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [preference, setPreference] = useState<string>("auto");
+  const [machineTranslations, setMachineTranslations] = useState(true);
 
   useEffect(() => {
     // Every route mounts its own I18nProvider instance (see index.tsx), so
@@ -110,6 +114,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     const refresh = () =>
       void getSettings().then((settings) => {
         setPreference(settings.language || "auto");
+        setMachineTranslations(settings.machineTranslations !== false);
         setGithubToken(settings.githubToken || "");
         setRegistryChannel(settings.registryChannel);
         applyDensity(settings.density);
@@ -145,7 +150,17 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => setTranslator(t), [messages]);
 
-  return <I18nContext.Provider value={t}>{children}</I18nContext.Provider>;
+  return (
+    <I18nContext.Provider value={t}>
+      <TextLocaleContext.Provider value={machineTranslations && locale !== "en" ? locale : null}>
+        {children}
+      </TextLocaleContext.Provider>
+    </I18nContext.Provider>
+  );
+}
+
+export function useTextLocale(): string | null {
+  return useContext(TextLocaleContext);
 }
 
 export function useT(): TFunc {

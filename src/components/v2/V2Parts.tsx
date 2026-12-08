@@ -22,6 +22,7 @@ import { scanSummary } from "../ScanBadges";
 import { ownerOf, titleOf } from "../../author";
 import { useCardActions, type AppCardProps } from "../../hooks/useCardActions";
 import { keepInView } from "../KeepInView";
+import { ShownDescription } from "../MachineTranslation";
 
 // The pane's height: the screen less Steam's 64px header and the 8px gaps above (its sticky top) and below it.
 const PANE_HEIGHT = "calc(100vh - 80px)";
@@ -99,7 +100,8 @@ export function Row({ app, selected, onSelect, t }: { app: App; selected: boolea
       <div style={{ flex: 1, minWidth: 0, display: "grid" }}>
         <strong style={ellipsis}>{titleOf(app, t)}</strong>
         <small style={{ color: colors.muted, ...ellipsis }}>
-          {t("appcard.byAuthor", { author: ownerOf(app) })} · {app.description || t("repos.noDescription")}
+          {t("appcard.byAuthor", { author: ownerOf(app) })} ·{" "}
+          <ShownDescription app={app} t={t} fallback={t("repos.noDescription")} />
         </small>
       </div>
       {findings.length > 0 && <FaExclamationTriangle aria-label={t("risk.title")} color={colors.caution} />}
@@ -226,7 +228,7 @@ export function Detail({
         </Button>
       )}
       <Focusable onActivate={() => {}} onFocus={keepInView} style={{ overflowWrap: "anywhere" }}>
-        {app.description || t("repos.noDescription")}
+        <ShownDescription app={app} t={t} fallback={t("repos.noDescription")} />
       </Focusable>
       <Focusable
         onActivate={() => {}}

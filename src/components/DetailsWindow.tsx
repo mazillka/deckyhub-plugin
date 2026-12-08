@@ -2,12 +2,14 @@ import { usePopClass, useUiStyle } from "../uiStyle";
 import { ExpDetailsLayout } from "./experimental/ExpDetailsLayout";
 import { Focusable } from "@decky/ui";
 import { WideModalRoot } from "./WideModal";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import type { TFunc } from "../i18n/en";
 import { MotionStyle } from "../motion";
 import type { UpdateChannel } from "../types";
 import { displayVersion } from "../version";
 import { plainNotes } from "./ReleaseInfo";
+import { useMachineTranslation } from "../machineTranslation";
+import { TranslationNote } from "./MachineTranslation";
 import {
   DetailsAbout,
   DetailsHeader,
@@ -64,10 +66,18 @@ type BodyProps = { window: DetailsWindowProps; picker: VersionPickerProps; notes
 // release's notes on the left and on the right the main action, the version box and
 // whatever else the caller adds, most important first.
 export function DetailsWindow(props: DetailsWindowProps) {
-  const { t, closeModal, icon, title, aside, meta, description, release, primary, scan, report, footer } = props;
+  const { t, closeModal, icon, title, aside, meta, release, primary, scan, report, footer } = props;
   const popClass = usePopClass();
   const experimental = useUiStyle() === "experimental";
-  const notes = plainNotes(release?.notes);
+  // The registry's machine translations, labelled, with the author's English one press away.
+  const [original, setOriginal] = useState(false);
+  const descriptionTranslation = useMachineTranslation("descriptions", props.description);
+  const notesTranslation = useMachineTranslation("notes", release?.notes);
+  const translationNote = (descriptionTranslation || notesTranslation) && (
+    <TranslationNote t={t} original={original} onToggle={() => setOriginal(!original)} />
+  );
+  const description = (!original && descriptionTranslation) || props.description;
+  const notes = (!original && notesTranslation) || plainNotes(release?.notes);
   const notesPreview =
     notes.length > NOTES_PREVIEW ? `${notes.slice(0, NOTES_PREVIEW).replace(/\s+\S*$/, "")}…` : notes;
   const picker: VersionPickerProps = {
@@ -88,7 +98,7 @@ export function DetailsWindow(props: DetailsWindowProps) {
       <div className={popClass}>
         {experimental ? (
           <ExpDetailsLayout
-            {...{ t, icon, title, aside, meta, description, release, notesPreview, primary, footer }}
+            {...{ t, icon, title, aside, meta, description, release, notesPreview, primary, footer, translationNote }}
             scan={
               <>
                 {scan}
@@ -100,6 +110,7 @@ export function DetailsWindow(props: DetailsWindowProps) {
         ) : (
           <Focusable flow-children="down" className="deckyhub-details" style={{ display: "grid", gap: 18 }}>
             <DetailsHeader icon={icon} title={title} aside={aside} meta={meta} />
+            {translationNote}
             {description && <DetailsAbout t={t} description={description} />}
             {/* Is it safe? comes before which version and Install: the scan box sits above the actions. */}
             {scan}

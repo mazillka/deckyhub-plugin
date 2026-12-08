@@ -69,6 +69,14 @@ export function LanguageSection({ settings, update }: { settings: Settings; upda
             onChange={({ data }) => update({ language: data })}
           />
         </PanelSectionRow>
+        <PanelSectionRow>
+          <ToggleField
+            label={t("settings.machineTranslations")}
+            description={t("settings.machineTranslationsHint")}
+            checked={settings.machineTranslations !== false}
+            onChange={(checked) => update({ machineTranslations: checked })}
+          />
+        </PanelSectionRow>
       </PanelSection>
     </Card>
   );

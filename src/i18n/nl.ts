@@ -105,6 +105,9 @@ export const nl: Record<MessageKey, string> = {
   "details.about": "Over",
   "details.screenshots": "Schermafbeeldingen",
   "details.screenshotsNote": "Uit de README van de plugin, zoals de auteur ze plaatste.",
+  "translation.machine": "Machinevertaling",
+  "translation.showOriginal": "Origineel tonen",
+  "translation.showTranslation": "Vertaling tonen",
   "details.whatsNew": "Nieuw in {version}",
   "appcard.byAuthor": "door {author}",
   "details.moreFromAuthor": "Meer van {author} ({count})",
@@ -416,6 +419,9 @@ export const nl: Record<MessageKey, string> = {
   "settings.language": "Taal",
   "settings.autoDetect": "Automatisch detecteren",
   "settings.languageHint": "Vertalingen anders dan Engels worden automatisch gemaakt en kunnen fouten bevatten.",
+  "settings.machineTranslations": "Pluginbeschrijvingen en release-opmerkingen vertalen",
+  "settings.machineTranslationsHint":
+    "Machinevertalingen van het Engels van de auteurs, gemaakt door het DeckyHub-register met de offline vertaalmodellen van Firefox. Namen en termen kunnen fout zijn.",
   "settings.displaySettings": "Weergave-instellingen",
   "settings.about": "Over",
   "settings.aboutText":
