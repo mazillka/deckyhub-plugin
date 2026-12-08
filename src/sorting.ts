@@ -60,3 +60,13 @@ export const compareBy = (order: SortOrder, a: App, b: App, apps: App[]) =>
 export const NEW_PROJECT_DAYS = 30;
 export const isNewProject = (created: string | undefined, now = Date.now()) =>
   now - Date.parse(created ?? "") < NEW_PROJECT_DAYS * 24 * 60 * 60 * 1000;
+
+// Search results: repos whose name contains every word of the query first, GitHub's order kept
+// otherwise. Punctuation is ignored, so "fsr4" matches "FSR4Injector" and "fsr-4".
+const letters = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+export const nameMatchesFirst = <T extends { full_name: string }>(repos: T[], query: string): T[] => {
+  const words = query.split(/\s+/).map(letters).filter(Boolean);
+  const named = (repo: T) =>
+    words.length > 0 && words.every((word) => letters(repo.full_name.split("/").pop() ?? "").includes(word));
+  return [...repos.filter(named), ...repos.filter((repo) => !named(repo))];
+};
