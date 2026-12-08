@@ -2,6 +2,7 @@ import { useState } from "react";
 import { withStoreRule } from "../releases";
 import { addCustomRepo, getApps, getSettings, REGISTRY_UPDATED } from "../api";
 import { inInstalledList } from "../discover";
+import { nameMatchesFirst } from "../sorting";
 import type { App, SearchRepo } from "../types";
 import { githubFetch, githubResponseError, log, manifestName } from "../utils";
 
@@ -67,7 +68,7 @@ export function useRepoSearch() {
             return { ...repo, parent };
           }),
       );
-      setResults(found);
+      setResults(nameMatchesFirst(found, query));
     } catch (error) {
       log(`Repository search failed: ${error}`);
       setSearchError(String(error));
