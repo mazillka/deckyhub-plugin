@@ -127,6 +127,10 @@ jobs:
     timeout-minutes: 45
     permissions:
       contents: write
+      # Signing the build attestation below: a Sigstore certificate (id-token) and storing it (attestations).
+      # Here, not in build: this job runs no third-party packages, so nothing else can sign with them.
+      id-token: write
+      attestations: write
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -135,6 +139,16 @@ jobs:
         continue-on-error: true
         with:
           name: clamav-report
+      # A signed SLSA build provenance attestation for every file the release installs, before they're public, so
+      # `gh attestation verify <file> --repo mazillka/deckyhub-plugin` (and the registry's scan) can tell they were
+      # built by this workflow from this tag. It says how the files were built, not what the code does.
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            DeckyHub-${{ github.ref_name }}.zip
+            DeckyHub.zip
+            Install-DeckyHub.desktop
+            install-deckyhub.sh
       - name: Create GitHub Release
         run: |
           prerelease=()
@@ -170,7 +184,7 @@ jobs:
           md_line=""
           [[ -n "$md" ]] && md_line="- **MetaDefender:** $md"$'\n'
           # Kept as the last section when the notes are rewritten (AGENTS.md's Release section).
-          notes="## Security checks"$'\n\n'"- **Virus scan:** $scan"$'\n'"$vt_line""$md_line""- **Desktop installer (\`install-deckyhub.sh\` and its \`.desktop\` launcher):** scans still running; this line is filled in a few minutes after the release."$'\n'"- **Code analysis:** GitHub [CodeQL](https://github.com/${GITHUB_REPOSITORY}/actions/workflows/codeql.yml) checks the Python and TypeScript code on every change."
+          notes="## Security checks"$'\n\n'"- **Virus scan:** $scan"$'\n'"$vt_line""$md_line""- **Desktop installer (\`install-deckyhub.sh\` and its \`.desktop\` launcher):** scans still running; this line is filled in a few minutes after the release."$'\n'"- **Code analysis:** GitHub [CodeQL](https://github.com/${GITHUB_REPOSITORY}/actions/workflows/codeql.yml) checks the Python and TypeScript code on every change."$'\n'"- **Build attestation:** GitHub signed a record that this workflow built these files from this tag. Check one with \`gh attestation verify $zip --repo ${GITHUB_REPOSITORY}\`. It says how the files were built, not what the code does."
           gh release create "$GITHUB_REF_NAME" "${files[@]}" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes --notes "$notes" "${prerelease[@]}"
         env:
           GH_TOKEN: ${{ github.token }}
