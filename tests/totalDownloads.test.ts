@@ -47,3 +47,13 @@ test("a project is new while its repository is under 30 days old", () => {
   assert.equal(isNewProject(undefined, now), false);
   assert.equal(isNewProject("not a date", now), false);
 });
+
+test("Rising this week orders by this week's GitHub downloads, plugins without a count last", () => {
+  const app = (name: string, downloadsWeek?: number) => ({ name, stats: { downloads: 1000, downloadsWeek } }) as App;
+  const apps = [app("old"), app("slow", 3), app("fast", 40), app("bad", -5)];
+  const sorted = [...apps].sort((a, b) => compareBy("rising", a, b, apps) || compareBy("az", a, b, apps));
+  assert.deepEqual(
+    sorted.map((a) => a.name),
+    ["fast", "slow", "bad", "old"],
+  );
+});

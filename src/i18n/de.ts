@@ -53,6 +53,7 @@ export const de: Record<MessageKey, string> = {
   "discover.allPlugins": "Alle Plugins",
   "discover.pluginCount": "{count} Plugins",
   "discover.popular": "Am beliebtesten",
+  "discover.rising": "Diese Woche im Kommen",
   "discover.recent": "Kürzlich aktualisiert",
   "discover.new": "Neu in DeckyHub",
   "discover.seeAll": "Alle",
@@ -79,6 +80,7 @@ export const de: Record<MessageKey, string> = {
   "sort.za": "Z bis A",
   "sort.added": "Zuletzt hinzugefügt",
   "sort.downloads": "Meiste Downloads",
+  "sort.rising": "Diese Woche im Kommen",
   "sort.stars": "Meiste Sterne",
   "sort.updated": "Kürzlich aktualisiert",
   "view.totalDownloads": "{count} Downloads",
@@ -122,6 +124,7 @@ export const de: Record<MessageKey, string> = {
   "appcard.downloads":
     "Ungefähre Gesamtaktivität: {count}; wiederholte Downloads sind enthalten, keine eindeutigen Installationen.",
   "appcard.githubDownloads": "{count} GitHub-Downloads",
+  "appcard.downloadsWeek": "{count} GitHub-Downloads in den letzten 7 Tagen",
   "appcard.storeDownloads": "{count} Downloads aus dem Decky-Store",
   "appcard.downloadsBreakdown": "GitHub: {github} · Decky-Store: {store}",
   "appcard.storeActivity":

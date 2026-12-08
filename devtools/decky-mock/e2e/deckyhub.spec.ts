@@ -1100,6 +1100,7 @@ test("Discover shows each plugin's stats, sorts by them and counts every filter 
     "A to Z",
     "Z to A",
     "Most downloaded",
+    "Rising this week",
     "Most stars",
     "Recently updated",
     "Recently added",

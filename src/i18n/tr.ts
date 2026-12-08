@@ -51,6 +51,7 @@ export const tr: Record<MessageKey, string> = {
   "discover.allPlugins": "Tüm eklentiler",
   "discover.pluginCount": "{count} eklenti",
   "discover.popular": "En popüler",
+  "discover.rising": "Bu hafta yükselenler",
   "discover.recent": "Son güncellenenler",
   "discover.new": "DeckyHub'da yeni",
   "discover.seeAll": "Tümünü gör",
@@ -77,6 +78,7 @@ export const tr: Record<MessageKey, string> = {
   "sort.za": "Z'den A'ya",
   "sort.added": "Son eklenenler",
   "sort.downloads": "En çok indirilenler",
+  "sort.rising": "Bu hafta yükselenler",
   "sort.stars": "En çok yıldız",
   "sort.updated": "Son güncellenenler",
   "view.totalDownloads": "{count} indirme",
@@ -119,6 +121,7 @@ export const tr: Record<MessageKey, string> = {
   "appcard.installVersion": "v{version} yükle",
   "appcard.downloads": "Yaklaşık toplam etkinlik: {count}; yinelenen indirmeler dahildir, benzersiz kurulum değildir.",
   "appcard.githubDownloads": "{count} GitHub indirmesi",
+  "appcard.downloadsWeek": "Son 7 günde {count} GitHub indirmesi",
   "appcard.storeDownloads": "Decky mağazasından {count} indirme",
   "appcard.downloadsBreakdown": "GitHub: {github} · Decky mağazası: {store}",
   "appcard.storeActivity":

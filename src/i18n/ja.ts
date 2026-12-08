@@ -51,6 +51,7 @@ export const ja: Record<MessageKey, string> = {
   "discover.allPlugins": "すべてのプラグイン",
   "discover.pluginCount": "{count}個のプラグイン",
   "discover.popular": "人気",
+  "discover.rising": "今週の注目上昇",
   "discover.recent": "最近の更新",
   "discover.new": "DeckyHubの新着",
   "discover.seeAll": "すべて表示",
@@ -77,6 +78,7 @@ export const ja: Record<MessageKey, string> = {
   "sort.za": "Z→A",
   "sort.added": "最近追加",
   "sort.downloads": "ダウンロード数順",
+  "sort.rising": "今週の注目上昇",
   "sort.stars": "スター数順",
   "sort.updated": "最近の更新順",
   "view.totalDownloads": "{count} ダウンロード",
@@ -120,6 +122,7 @@ export const ja: Record<MessageKey, string> = {
   "appcard.downloads":
     "合計アクティビティの概算: {count}。繰り返しダウンロードを含み、固有のインストール数ではありません。",
   "appcard.githubDownloads": "GitHub ダウンロード {count} 回",
+  "appcard.downloadsWeek": "過去7日間の GitHub ダウンロード {count} 回",
   "appcard.storeDownloads": "Decky ストアでのダウンロード {count} 件",
   "appcard.downloadsBreakdown": "GitHub: {github} · Decky ストア: {store}",
   "appcard.storeActivity":

@@ -52,6 +52,7 @@ export const uk: Record<MessageKey, string> = {
   "discover.allPlugins": "Усі плагіни",
   "discover.pluginCount": "Плагінів: {count}",
   "discover.popular": "Популярні",
+  "discover.rising": "Набирають популярність цього тижня",
   "discover.recent": "Нещодавно оновлені",
   "discover.new": "Нове в DeckyHub",
   "discover.seeAll": "Усі",
@@ -78,6 +79,7 @@ export const uk: Record<MessageKey, string> = {
   "sort.za": "Я–А",
   "sort.added": "Нещодавно додані",
   "sort.downloads": "Найбільше завантажень",
+  "sort.rising": "Набирають популярність цього тижня",
   "sort.stars": "Найбільше зірок",
   "sort.updated": "Нещодавно оновлені",
   "view.totalDownloads": "{count} завантажень",
@@ -121,6 +123,7 @@ export const uk: Record<MessageKey, string> = {
   "appcard.downloads":
     "Приблизна загальна активність: {count}; повторні завантаження враховано, це не унікальні встановлення.",
   "appcard.githubDownloads": "{count} завантажень з GitHub",
+  "appcard.downloadsWeek": "{count} завантажень з GitHub за останні 7 днів",
   "appcard.storeDownloads": "{count} завантажень зі сховища Decky",
   "appcard.downloadsBreakdown": "GitHub: {github} · сховище Decky: {store}",
   "appcard.storeActivity":

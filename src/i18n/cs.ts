@@ -51,6 +51,7 @@ export const cs: Record<MessageKey, string> = {
   "discover.allPlugins": "Všechny pluginy",
   "discover.pluginCount": "Pluginy: {count}",
   "discover.popular": "Nejoblíbenější",
+  "discover.rising": "Tento týden na vzestupu",
   "discover.recent": "Nedávno aktualizované",
   "discover.new": "Novinky v DeckyHub",
   "discover.seeAll": "Zobrazit vše",
@@ -77,6 +78,7 @@ export const cs: Record<MessageKey, string> = {
   "sort.za": "Z až A",
   "sort.added": "Nedávno přidané",
   "sort.downloads": "Nejstahovanější",
+  "sort.rising": "Tento týden na vzestupu",
   "sort.stars": "Nejvíce hvězdiček",
   "sort.updated": "Nedávno aktualizované",
   "view.totalDownloads": "Stažení: {count}",
@@ -119,6 +121,7 @@ export const cs: Record<MessageKey, string> = {
   "appcard.installVersion": "Instalovat v{version}",
   "appcard.downloads": "Přibližná celková aktivita: {count}; zahrnuje opakovaná stažení, nejde o jedinečné instalace.",
   "appcard.githubDownloads": "{count} stažení z GitHubu",
+  "appcard.downloadsWeek": "{count} stažení z GitHubu za posledních 7 dní",
   "appcard.storeDownloads": "{count} stažení z obchodu Decky",
   "appcard.downloadsBreakdown": "GitHub: {github} · obchod Decky: {store}",
   "appcard.storeActivity":
