@@ -2,7 +2,10 @@ import { fetchNoCors } from "@decky/api";
 import { getSettings } from "./api";
 import { log } from "./log";
 import { createRawCache } from "./rawCache";
+import { scanFor } from "./scanMatch";
 import type { Asset, PluginStats, UpdateChannel, VirusScan } from "./types";
+
+export { scanFor };
 
 // GitHub's unauthenticated core API allows 60 requests/hour per IP, easy to
 // burn through when Discover/Updates check every tracked app. Release lists
@@ -131,16 +134,6 @@ const fetchVirusScansResult = cachedRawJson<Record<string, VirusScan> | null>(
 );
 export async function fetchVirusScans(force = false): Promise<Record<string, VirusScan>> {
   return (await fetchVirusScansResult(force)) ?? {};
-}
-
-// The report for this exact file: one for a ZIP since replaced under the same name
-// (a different SHA-256) doesn't count.
-export function scanFor(scans: Record<string, VirusScan>, asset: Asset | undefined): VirusScan | null {
-  const scan = asset && scans[asset.url];
-  if (!asset || !scan) return null;
-  const validHash = (hash?: string) => /^[0-9a-f]{64}$/i.test(hash ?? "");
-  if (!validHash(asset.sha256) || !validHash(scan.sha256)) return { ...scan, unverifiedMatch: true };
-  return scan.sha256!.toLowerCase() === asset.sha256!.toLowerCase() ? scan : null;
 }
 
 export async function virusScanOf(asset: Asset, force = false): Promise<VirusScan | null> {

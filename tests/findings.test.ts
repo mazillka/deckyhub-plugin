@@ -36,6 +36,7 @@ test("each fact is listed with what explains it, and there is no verdict or scor
 test("the colours match the badges: blocked, not-in-source and a threat are red, the rest amber", () => {
   const tones = (input: Partial<FindingsInput>) => collectFindings({ ...none, ...input }).findings.map((f) => f.tone);
   assert.deepEqual(tones({ warnings: ["blocked", "obfuscated"] }), ["danger", "caution"]);
+  assert.deepEqual(tones({ warnings: ["not-in-source"] }), ["danger"]);
   assert.deepEqual(tones({ sourceMismatch: true }), ["danger"]);
   assert.deepEqual(tones({ scan: "infected" }), ["danger"]);
   assert.deepEqual(tones({ scan: "partial", root: true, prereleaseOnly: true, stale: true }), [

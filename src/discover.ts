@@ -1,7 +1,7 @@
 import type { TFunc } from "./i18n/en";
 import { compareBy, type SortOrder } from "./sorting";
 import type { App, HideableButton, View } from "./types";
-import { installAction, needsFreshInstall, PLUGIN_INSTALL_TYPE } from "./utils";
+import { installAction, needsFreshInstall, PLUGIN_INSTALL_TYPE } from "./installRules";
 
 // What a page is called and says, and what it shows when nothing matches.
 export function viewInfo(t: TFunc, view: View) {
