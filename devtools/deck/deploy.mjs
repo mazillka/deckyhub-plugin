@@ -9,7 +9,7 @@ import { execSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { createSocket } from "node:dgram";
 import { lookup } from "node:dns/promises";
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -31,7 +31,9 @@ const stage = join(tmpdir(), "deckyhub-deck-deploy");
 if (!published) {
   rmSync(stage, { recursive: true, force: true });
   mkdirSync(join(stage, "DeckyHub", "dist"), { recursive: true });
-  cpSync(join(root, "dist", "index.js"), join(stage, "DeckyHub", "dist", "index.js"));
+  // index.js and the per-language chunks it imports, like release.yml (no source maps).
+  for (const file of readdirSync(join(root, "dist")).filter((name) => name.endsWith(".js")))
+    cpSync(join(root, "dist", file), join(stage, "DeckyHub", "dist", file));
   for (const file of ["LICENSE.md", "THIRD_PARTY_NOTICES.md", "main.py", "plugin.json"])
     cpSync(join(root, file), join(stage, "DeckyHub", file));
   cpSync(join(root, "py_modules"), join(stage, "DeckyHub", "py_modules"), {
