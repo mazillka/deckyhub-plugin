@@ -272,7 +272,7 @@ if (( EUID != 0 )); then
     fi
 
     # Before asking for a password, so nobody types it just to hit an error.
-    if ! curl -Is --connect-timeout 30 https://github.com | head -1 | grep -q " 200"; then
+    if ! curl -Is --connect-timeout 30 --max-time 30 https://github.com | head -1 | grep -q " 200"; then
         fail "$(t error.noGithub)"
     fi
 
