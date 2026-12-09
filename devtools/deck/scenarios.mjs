@@ -143,7 +143,8 @@ const FIT = (mustFit) => `(() => {
 })()`;
 const WINDOWS = [
   ["Pair a device", "the pairing window", true, () => original.remoteInstall],
-  ["Support Development", "the Support window", true, () => true],
+  // Not there when the user hid it (Settings → "Hide the Support Development button").
+  ["Support Development", "the Support window", true, () => !original.hideSupport],
   // Only there while a DeckyHub update is waiting.
   ["Manage", "the DeckyHub update window", false, () => false],
 ];
@@ -177,7 +178,7 @@ async function auditWindows(scenario) {
     await sleep(3000);
     const clicked = await openWithDpad(button);
     if (!clicked) {
-      // The button only exists with Remote access on / an update waiting: not finding it then is no problem.
+      // The button only exists with Remote access on / an update waiting / Support not hidden: not finding it then is no problem.
       if (!expected()) continue;
       record(scenario, label, [
         `the D-pad never reached "${button}" in Quick Access (is Remote access on, and DeckyHub's tab shown?)`,
