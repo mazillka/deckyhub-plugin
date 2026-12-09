@@ -59,7 +59,15 @@ declare -A T
 messages en
 messages "$INSTALLER_LANG"
 # t <key> [name value]...: the text, with each {name} replaced (quoted, so & stays literal in bash 5.2).
-t() { local s="${T[$1]}"; shift; while (( $# > 1 )); do s="${s//"{$1}"/"$2"}"; shift 2; done; printf '%s' "$s"; }
+t() {
+    local s="${T[$1]}" v; shift
+    while (( $# > 1 )); do
+        # A {url} is a link showing the address without https:// (plain gives the terminal the address).
+        v="$2"; [ "$1" = url ] && v="<a href=\"$2\">${2#https://}</a>"
+        s="${s//"{$1}"/"$v"}"; shift 2
+    done
+    printf '%s' "$s"
+}
 TITLE="$(t title)"
 
 for arg in "$@"; do
@@ -85,10 +93,22 @@ zen() {
     "${as[@]}" zenity 2> >(grep -v 'Gtk' >&2) --window-icon=system-software-install "$@"
 }
 # Texts use Pango markup (bold, colors, sizes) in zenity; the terminal gets them without the tags.
-plain() { printf '%b\n' "$1" | sed -e 's/<[^>]*>//g'; }
+plain() { printf '%b\n' "$1" | sed -e 's/<a href="\([^"]*\)">[^<]*<\/a>/\1/g' -e 's/<[^>]*>//g'; }
+# Fine print: smaller and grey, so the main message stands out.
+small() { printf "<span size='small' foreground='%s'>%s</span>" "$C_DIM" "$1"; }
 say() { if has_zenity; then zen --title="$TITLE" --width=480 --icon-name=dialog-information --info --text="$1"; else plain "$1"; fi; }
 warn() { if has_zenity; then zen --title="$TITLE" --width=480 --icon-name=dialog-warning --warning --text="$1"; else plain "$1"; fi; }
-fail() { if has_zenity; then zen --title="$TITLE" --width=480 --icon-name=dialog-error --error --text="$1"; else plain "$(t error.prefix) $1" >&2; fi; exit 1; }
+# An error's first line is its headline, like "All done!" on success.
+fail() {
+    local head="${1%%\\n*}" rest=""
+    [ "$head" != "$1" ] && rest="\\n${1#*\\n}"
+    if has_zenity; then
+        zen --title="$TITLE" --width=480 --icon-name=dialog-error --error --text="<span size='large'><b>${head}</b></span>${rest}"
+    else
+        plain "$(t error.prefix) $1" >&2
+    fi
+    exit 1
+}
 
 # The version of the DeckyHub in folder $1 (from its package.json), or nothing.
 installed_version() { sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' "$1/package.json" 2> /dev/null | head -1; }
@@ -259,7 +279,7 @@ if (( EUID != 0 )); then
     fi
     extras=""
     (( ${#STARTER_PLUGINS[@]} )) && { has_zenity || [ -n "$PLUGINS_ARG" ]; } && extras="$(t intro.extras)\n\n"
-    intro_text="${headline}\n\n$(t intro.steps)\n${steps}\n${extras}${why}\n\n${PRIVACY}\n\n${OTHER_WAY}\n\n${WARRANTY}"
+    intro_text="${headline}\n\n$(t intro.steps)\n${steps}\n${extras}${why}\n\n$(small "$PRIVACY")\n\n$(small "$OTHER_WAY")\n\n$(small "$WARRANTY")"
 
     if has_zenity; then
         zen --title="$TITLE" --width=560 --icon-name=system-software-install --question --ok-label="${verb_label}" --cancel-label="$(t app.cancel)" --text="$intro_text" || { [ $? -eq 1 ] && exit 0; t intro.noDialog >&2; echo >&2; exit 1; }
@@ -441,7 +461,7 @@ if [ "$INSTALL_STATUS" != "ok" ]; then
     saved_log="${USER_HOME}/deckyhub-install.log"
     as_user=()
     [ -n "$SUDO_USER" ] && as_user=(sudo -u "$SUDO_USER")
-    "${as_user[@]}" tee "$saved_log" < "$LOG" > /dev/null 2>&1 && INSTALL_STATUS+="\n\n$(t error.logSaved path "$saved_log")"
+    "${as_user[@]}" tee "$saved_log" < "$LOG" > /dev/null 2>&1 && INSTALL_STATUS+="\n\n$(small "$(t error.logSaved path "$saved_log")")"
     fail "$INSTALL_STATUS"
 fi
 

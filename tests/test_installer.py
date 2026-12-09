@@ -485,6 +485,30 @@ echo "PICKS=$PICKS"
         self.assertFalse((self.fixtures / "systemctl.log").exists())
 
 
+@unittest.skipIf(os.name == "nt" or not shutil.which("bash"), "needs a POSIX bash")
+class TextStyleTests(unittest.TestCase):
+    """The installer's own text helpers (t, plain, small, fail), with zen recording what a dialog would get."""
+
+    def run_helpers(self, commands, zenity):
+        script = fill(SCRIPT.read_text(encoding="utf-8"), TAG, "0" * 64)
+        script = script[: script.index("# Not root yet")]
+        script += "zen() { printf '%s' \"${@: -1}\"; }\nhas_zenity() { " + ("true" if zenity else "false") + "; }\n"
+        result = subprocess.run(
+            ["bash"], input=script + commands, capture_output=True, text=True, env={**os.environ, "LANG": "en_US.UTF-8"}
+        )
+        return result.stdout + result.stderr
+
+    def test_an_error_dialog_leads_with_its_first_line_and_links_are_short(self):
+        shown = self.run_helpers('fail "$(t error.hubDownload tag v1 url https://github.com/o/r/releases/tag/v1)"', True)
+        self.assertTrue(shown.startswith("--text=<span size='large'><b>Couldn't download DeckyHub v1.</b></span>\\n"))
+        self.assertIn('<a href="https://github.com/o/r/releases/tag/v1">github.com/o/r/releases/tag/v1</a>', shown)
+
+    def test_the_terminal_gets_the_whole_address_and_no_tags(self):
+        shown = self.run_helpers('fail "$(t error.hubDownload tag v1 url https://github.com/o/r)\\n\\n$(small x)"', False)
+        self.assertIn("\nhttps://github.com/o/r\n", shown)
+        self.assertNotIn("<", shown)
+
+
 class TranslationTests(unittest.TestCase):
     """The installer's texts in every app language (installer/i18n/, plus a few from src/i18n/)."""
 
