@@ -499,12 +499,16 @@ class TextStyleTests(unittest.TestCase):
         return result.stdout + result.stderr
 
     def test_an_error_dialog_leads_with_its_first_line_and_links_are_short(self):
-        shown = self.run_helpers('fail "$(t error.hubDownload tag v1 url https://github.com/o/r/releases/tag/v1)"', True)
+        shown = self.run_helpers(
+            'fail "$(t error.hubDownload tag v1 url https://github.com/o/r/releases/tag/v1)"', True
+        )
         self.assertTrue(shown.startswith("--text=<span size='large'><b>Couldn't download DeckyHub v1.</b></span>\\n"))
         self.assertIn('<a href="https://github.com/o/r/releases/tag/v1">github.com/o/r/releases/tag/v1</a>', shown)
 
     def test_the_terminal_gets_the_whole_address_and_no_tags(self):
-        shown = self.run_helpers('fail "$(t error.hubDownload tag v1 url https://github.com/o/r)\\n\\n$(small x)"', False)
+        shown = self.run_helpers(
+            'fail "$(t error.hubDownload tag v1 url https://github.com/o/r)\\n\\n$(small x)"', False
+        )
         self.assertIn("\nhttps://github.com/o/r\n", shown)
         self.assertNotIn("<", shown)
 
