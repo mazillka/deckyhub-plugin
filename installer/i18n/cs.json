@@ -78,6 +78,8 @@
   "error.restore": "Aktualizace selhala a váš starý DeckyHub se nepodařilo automaticky vrátit.\nJe uložený zde: {path}",
   "error.place": "Soubory DeckyHub se nepodařilo umístit na místo.\n\nUjistěte se, že má vaše zařízení volné místo, a zkuste to znovu.",
   "error.unexpected": "Instalátor se nečekaně zastavil.\n\nUjistěte se, že má vaše zařízení volné místo a Wi-Fi, a zkuste to znovu.",
+  "error.logSaved": "Úplný záznam instalátoru je uložen zde: {path}\nPřipojte ho, pokud budete problém hlásit.",
+  "error.noHome": "Nepodařilo se najít vaši domovskou složku, takže DeckyHub není kam umístit.\n\nSpusťte instalátor ze svého účtu v režimu plochy, ne jako root.",
   "done.title": "Hotovo!",
   "done.deckyInstalled": "Decky Loader nainstalován",
   "done.deckyAlready": "Decky Loader už byl nainstalovaný",

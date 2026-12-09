@@ -78,6 +78,8 @@
   "error.restore": "업데이트에 실패했고 기존 DeckyHub를 자동으로 복원하지 못했습니다.\n저장 위치: {path}",
   "error.place": "DeckyHub 파일을 제자리에 넣지 못했습니다.\n\n기기에 여유 공간이 있는지 확인하고 다시 시도하세요.",
   "error.unexpected": "설치 프로그램이 예기치 않게 멈췄습니다.\n\n기기에 여유 공간과 Wi-Fi가 있는지 확인하고 다시 시도하세요.",
+  "error.logSaved": "설치 프로그램의 전체 로그가 여기에 저장되었습니다: {path}\n문제를 신고할 때 첨부해 주세요.",
+  "error.noHome": "홈 폴더를 찾을 수 없어 DeckyHub를 설치할 곳이 없습니다.\n\nroot가 아닌 데스크톱 모드의 본인 계정에서 설치 프로그램을 실행하세요.",
   "done.title": "모두 완료!",
   "done.deckyInstalled": "Decky Loader 설치됨",
   "done.deckyAlready": "Decky Loader가 이미 설치되어 있었음",

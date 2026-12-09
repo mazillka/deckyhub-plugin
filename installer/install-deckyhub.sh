@@ -314,6 +314,8 @@ fi
 
 # Root from here on.
 USER_HOME="${DECKYHUB_USER_HOME:-$(getent passwd "${SUDO_USER:-deck}" | cut -d: -f6)}"
+# Run as root without sudo on a device with no "deck" user, there's no home: it would install into /homebrew.
+[ -n "$USER_HOME" ] && [ -d "$USER_HOME" ] || fail "$(t error.noHome)"
 HOMEBREW="${USER_HOME}/homebrew"
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
@@ -423,15 +425,25 @@ install_all() {
     echo "100"; echo "# $(t progress.done)"
 }
 
+# Closing the progress window must not stop the install halfway: its next progress line would kill it (SIGPIPE).
 if has_zenity; then
-    install_all | zen --progress --title="$TITLE" --width=480 \
+    ( trap '' PIPE; install_all ) | zen --progress --title="$TITLE" --width=480 \
         --text="$(t progress.start)" --percentage=0 --auto-close --no-cancel
 else
-    install_all | grep '^# ' | sed 's/^# //'
+    ( trap '' PIPE; install_all ) | grep '^# ' | sed 's/^# //'
 fi
 
 INSTALL_STATUS=$(cat "$STATUS_FILE" 2> /dev/null)
-[ "$INSTALL_STATUS" = "ok" ] || fail "${INSTALL_STATUS:-$(t error.unexpected)}"
+if [ "$INSTALL_STATUS" != "ok" ]; then
+    INSTALL_STATUS="${INSTALL_STATUS:-$(t error.unexpected)}"
+    # $WORK goes when the installer ends: keep the log where the user can find it and attach it to a report.
+    # Written as the user, so a link planted at that name can't make root overwrite another file.
+    saved_log="${USER_HOME}/deckyhub-install.log"
+    as_user=()
+    [ -n "$SUDO_USER" ] && as_user=(sudo -u "$SUDO_USER")
+    "${as_user[@]}" tee "$saved_log" < "$LOG" > /dev/null 2>&1 && INSTALL_STATUS+="\n\n$(t error.logSaved path "$saved_log")"
+    fail "$INSTALL_STATUS"
+fi
 
 # What was done, then what to do next.
 done_text=""

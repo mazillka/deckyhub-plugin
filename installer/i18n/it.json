@@ -78,6 +78,8 @@
   "error.restore": "L'aggiornamento non è riuscito e il tuo vecchio DeckyHub non è stato ripristinato automaticamente.\nÈ salvato qui: {path}",
   "error.place": "Impossibile mettere a posto i file di DeckyHub.\n\nAssicurati che il tuo dispositivo abbia spazio libero, poi riprova.",
   "error.unexpected": "L'installer si è fermato inaspettatamente.\n\nAssicurati che il tuo dispositivo abbia spazio libero e il Wi-Fi, poi riprova.",
+  "error.logSaved": "Il registro completo del programma di installazione è salvato qui: {path}\nAllegalo se segnali il problema.",
+  "error.noHome": "Impossibile trovare la tua cartella home, quindi non c'è dove mettere DeckyHub.\n\nAvvia il programma di installazione dal tuo account in modalità Desktop, non come root.",
   "done.title": "Tutto fatto!",
   "done.deckyInstalled": "Decky Loader installato",
   "done.deckyAlready": "Decky Loader era già installato",

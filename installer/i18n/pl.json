@@ -78,6 +78,8 @@
   "error.restore": "Aktualizacja się nie udała, a starego DeckyHub nie dało się automatycznie przywrócić.\nJest zapisany tutaj: {path}",
   "error.place": "Nie udało się umieścić plików DeckyHub na miejscu.\n\nUpewnij się, że na urządzeniu jest wolne miejsce, i spróbuj ponownie.",
   "error.unexpected": "Instalator nieoczekiwanie się zatrzymał.\n\nUpewnij się, że na urządzeniu jest wolne miejsce i Wi-Fi, i spróbuj ponownie.",
+  "error.logSaved": "Pełny dziennik instalatora zapisano tutaj: {path}\nDołącz go, jeśli zgłaszasz problem.",
+  "error.noHome": "Nie znaleziono Twojego folderu domowego, więc nie ma gdzie umieścić DeckyHub.\n\nUruchom instalator ze swojego konta w trybie pulpitu, a nie jako root.",
   "done.title": "Gotowe!",
   "done.deckyInstalled": "Decky Loader zainstalowany",
   "done.deckyAlready": "Decky Loader był już zainstalowany",

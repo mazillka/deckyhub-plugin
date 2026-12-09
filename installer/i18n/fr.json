@@ -78,6 +78,8 @@
   "error.restore": "La mise à jour a échoué et votre ancien DeckyHub n'a pas pu être remis en place automatiquement.\nIl est conservé ici : {path}",
   "error.place": "Impossible de mettre en place les fichiers de DeckyHub.\n\nVérifiez que votre appareil a de l'espace libre, puis réessayez.",
   "error.unexpected": "L'installateur s'est arrêté de façon inattendue.\n\nVérifiez que votre appareil a de l'espace libre et du Wi-Fi, puis réessayez.",
+  "error.logSaved": "Le journal complet de l'installateur est enregistré ici : {path}\nJoignez-le si vous signalez le problème.",
+  "error.noHome": "Impossible de trouver votre dossier personnel : DeckyHub n'a nulle part où s'installer.\n\nLancez l'installateur depuis votre propre compte en mode Bureau, pas en tant que root.",
   "done.title": "C'est fait !",
   "done.deckyInstalled": "Decky Loader installé",
   "done.deckyAlready": "Decky Loader était déjà installé",

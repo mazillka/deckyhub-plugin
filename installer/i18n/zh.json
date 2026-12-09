@@ -78,6 +78,8 @@
   "error.restore": "更新失败，且无法自动恢复你的旧 DeckyHub。\n它保存在这里：{path}",
   "error.place": "无法将 DeckyHub 的文件放到位。\n\n请确保你的设备有可用空间，然后重试。",
   "error.unexpected": "安装程序意外停止。\n\n请确保你的设备有可用空间和 Wi-Fi，然后重试。",
+  "error.logSaved": "安装程序的完整日志已保存在此处：{path}\n报告问题时请附上它。",
+  "error.noHome": "找不到你的主文件夹，因此无处放置 DeckyHub。\n\n请在桌面模式下从你自己的账户启动安装程序，而不是以 root 身份运行。",
   "done.title": "全部完成！",
   "done.deckyInstalled": "Decky Loader 已安装",
   "done.deckyAlready": "Decky Loader 之前已安装",

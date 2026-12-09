@@ -78,6 +78,8 @@
   "error.restore": "The update failed, and your old DeckyHub couldn't be put back automatically.\nIt's saved here: {path}",
   "error.place": "Couldn't put DeckyHub's files in place.\n\nMake sure your device has free space, then try again.",
   "error.unexpected": "The installer stopped unexpectedly.\n\nMake sure your device has free space and Wi-Fi, then try again.",
+  "error.logSaved": "The installer's full log is saved here: {path}\nAttach it if you report the problem.",
+  "error.noHome": "Couldn't find your home folder, so there's nowhere to put DeckyHub.\n\nStart the installer from your own account in Desktop Mode, not as root.",
   "done.title": "All done!",
   "done.deckyInstalled": "Decky Loader installed",
   "done.deckyAlready": "Decky Loader was already installed",

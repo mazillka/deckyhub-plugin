@@ -78,6 +78,8 @@
   "error.restore": "A atualização falhou e o seu DeckyHub antigo não pôde ser restaurado automaticamente.\nEle está salvo aqui: {path}",
   "error.place": "Não foi possível colocar os arquivos do DeckyHub no lugar.\n\nVerifique se o seu dispositivo tem espaço livre e tente de novo.",
   "error.unexpected": "O instalador parou inesperadamente.\n\nVerifique se o seu dispositivo tem espaço livre e Wi-Fi e tente de novo.",
+  "error.logSaved": "O registro completo do instalador está salvo aqui: {path}\nAnexe-o se for relatar o problema.",
+  "error.noHome": "Não foi possível encontrar sua pasta pessoal, então não há onde colocar o DeckyHub.\n\nInicie o instalador pela sua própria conta no modo Desktop, não como root.",
   "done.title": "Tudo pronto!",
   "done.deckyInstalled": "Decky Loader instalado",
   "done.deckyAlready": "O Decky Loader já estava instalado",

@@ -78,6 +78,8 @@
   "error.restore": "De update is mislukt en je oude DeckyHub kon niet automatisch worden teruggezet.\nHet staat hier: {path}",
   "error.place": "Kon de bestanden van DeckyHub niet op hun plek zetten.\n\nZorg dat je apparaat vrije ruimte heeft en probeer het opnieuw.",
   "error.unexpected": "Het installatieprogramma is onverwacht gestopt.\n\nZorg dat je apparaat vrije ruimte en wifi heeft en probeer het opnieuw.",
+  "error.logSaved": "Het volledige logboek van het installatieprogramma staat hier: {path}\nVoeg het toe als je het probleem meldt.",
+  "error.noHome": "Je thuismap is niet gevonden, dus DeckyHub kan nergens worden geplaatst.\n\nStart het installatieprogramma vanuit je eigen account in de bureaubladmodus, niet als root.",
   "done.title": "Helemaal klaar!",
   "done.deckyInstalled": "Decky Loader geïnstalleerd",
   "done.deckyAlready": "Decky Loader was al geïnstalleerd",

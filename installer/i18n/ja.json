@@ -78,6 +78,8 @@
   "error.restore": "アップデートに失敗し、古い DeckyHub を自動で元に戻せませんでした。\n保存場所: {path}",
   "error.place": "DeckyHub のファイルを配置できませんでした。\n\nデバイスに空き容量があることを確認して、もう一度お試しください。",
   "error.unexpected": "インストーラーが予期せず停止しました。\n\nデバイスに空き容量と Wi-Fi があることを確認して、もう一度お試しください。",
+  "error.logSaved": "インストーラーの完全なログはここに保存されています: {path}\n問題を報告するときに添付してください。",
+  "error.noHome": "ホームフォルダーが見つからないため、DeckyHub を置く場所がありません。\n\nroot ではなく、デスクトップモードで自分のアカウントからインストーラーを起動してください。",
   "done.title": "完了しました!",
   "done.deckyInstalled": "Decky Loader をインストールしました",
   "done.deckyAlready": "Decky Loader はすでにインストールされていました",

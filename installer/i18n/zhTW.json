@@ -78,6 +78,8 @@
   "error.restore": "更新失敗，且無法自動還原你的舊 DeckyHub。\n它儲存在這裡：{path}",
   "error.place": "無法將 DeckyHub 的檔案放到定位。\n\n請確認你的裝置有可用空間，然後再試一次。",
   "error.unexpected": "安裝程式意外停止。\n\n請確認你的裝置有可用空間和 Wi-Fi，然後再試一次。",
+  "error.logSaved": "安裝程式的完整記錄已儲存在此處：{path}\n回報問題時請附上它。",
+  "error.noHome": "找不到你的家目錄，因此無處放置 DeckyHub。\n\n請在桌面模式下從你自己的帳號啟動安裝程式，而不是以 root 身分執行。",
   "done.title": "全部完成！",
   "done.deckyInstalled": "Decky Loader 已安裝",
   "done.deckyAlready": "Decky Loader 之前已安裝",
