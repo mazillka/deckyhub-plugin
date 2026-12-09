@@ -2,6 +2,7 @@ import asyncio
 import io
 import json
 import logging
+import shutil
 import sys
 import tarfile
 import tempfile
@@ -115,6 +116,9 @@ class BackupTests(unittest.TestCase):
 
     def test_only_a_listed_backup_of_that_plugin_can_be_restored_or_deleted(self):
         made = backups.make_backup("Some Plugin")["file"]
+        # A copy under another plugin's folder exists, so only the name check can refuse it.
+        (backups._backup_root() / "Other").mkdir()
+        shutil.copy(backups._backup_root() / "Some Plugin" / made, backups._backup_root() / "Other" / made)
         for folder, file in (
             ("Other", made),
             ("Some Plugin", "../../config.json"),
