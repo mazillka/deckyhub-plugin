@@ -8,6 +8,8 @@ import { compareVersions, displayVersion, normalizeVersion, releaseVersion } fro
 import { needsFreshInstall, PLUGIN_INSTALL_TYPE } from "./installRules";
 export * from "./installRules";
 import { callDeckyLoader } from "./deckyLoader";
+import { deckyName } from "./deckyName";
+import { manifestName } from "./github";
 import { confirmDeckyPrompt, traceDeckyInstall } from "./deckyInstallEvents";
 
 // Shared by both version pickers: label each release with "v" plus
@@ -84,6 +86,9 @@ function handOff() {
   const handedOver = new Promise<void>((resolve) => (done = resolve));
   return { handedOver, done };
 }
+
+// Every install path asks here for the name to hand Decky (see deckyName).
+export const deckyNameOf = (repo: string, name: string) => deckyName(repo, name, manifestName);
 
 export async function installDeckyPlugin(
   asset: Asset,

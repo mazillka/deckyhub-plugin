@@ -193,6 +193,13 @@ export const en = {
     "No audit warnings or scan findings. That doesn't mean it's safe: DeckyHub doesn't review these plugins.",
   "appcard.badgesNotice": "What the badges on plugins mean",
   "appcard.noReleaseInYear": "No release in a year",
+  "appcard.noReleaseInYearHint":
+    "Its newest release is over a year old. It may still work, or no longer be maintained.",
+  "appcard.inStoreLegend":
+    "The Decky store lists a plugin with this name. The store names no repository, so check that it is this one.",
+  "appcard.installedFlaggedLegend":
+    "The audit or a virus scan flagged the version you have installed. It may be a false positive: check the plugin and decide whether to keep it.",
+  "settings.deleteBackupDescription": "This deletes the backup from {date}. It can't be undone.",
   "appcard.prereleaseOnly": "Pre-release only",
   "appcard.prereleaseOnlyHint":
     "It has no stable release, so DeckyHub offers its pre-releases, which may be unfinished or buggy.",

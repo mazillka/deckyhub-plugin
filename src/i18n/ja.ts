@@ -195,6 +195,13 @@ export const ja: Record<MessageKey, string> = {
     "監査の警告もスキャンの検出もありません。安全という意味ではありません。DeckyHub はこれらのプラグインをレビューしていません。",
   "appcard.badgesNotice": "プラグインのバッジの意味",
   "appcard.noReleaseInYear": "1 年以上リリースなし",
+  "appcard.noReleaseInYearHint":
+    "最新リリースは1年以上前のものです。まだ動作するかもしれませんし、もうメンテナンスされていないかもしれません。",
+  "appcard.inStoreLegend":
+    "Deckyストアにこの名前のプラグインがあります。ストアはリポジトリを示さないため、これと同じものか確認してください。",
+  "appcard.installedFlaggedLegend":
+    "監査またはウイルススキャンが、インストール済みのバージョンにフラグを付けました。誤検知の可能性もあります。プラグインを確認し、残すかどうか判断してください。",
+  "settings.deleteBackupDescription": "{date} のバックアップを削除します。元に戻せません。",
   "appcard.prereleaseOnly": "プレリリースのみ",
   "appcard.prereleaseOnlyHint":
     "安定版リリースがないため、DeckyHub はプレリリースを提供します。未完成だったり不具合があったりする可能性があります。",

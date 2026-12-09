@@ -195,6 +195,12 @@ export const pl: Record<MessageKey, string> = {
     "Brak ostrzeżeń audytu i wyników skanów. To nie znaczy, że jest bezpieczne: DeckyHub nie sprawdza tych wtyczek.",
   "appcard.badgesNotice": "Co oznaczają plakietki przy wtyczkach",
   "appcard.noReleaseInYear": "Brak wydań od roku",
+  "appcard.noReleaseInYearHint": "Najnowsze wydanie ma ponad rok. Może nadal działać albo nie być już rozwijane.",
+  "appcard.inStoreLegend":
+    "Sklep Decky ma wtyczkę o tej nazwie. Sklep nie podaje repozytorium, więc sprawdź, czy to ta sama.",
+  "appcard.installedFlaggedLegend":
+    "Audyt lub skan antywirusowy oznaczył zainstalowaną wersję. To może być fałszywy alarm: sprawdź wtyczkę i zdecyduj, czy ją zostawić.",
+  "settings.deleteBackupDescription": "To usuwa kopię zapasową z {date}. Tego nie można cofnąć.",
   "appcard.prereleaseOnly": "Tylko przedpremierowe",
   "appcard.prereleaseOnlyHint":
     "Nie ma stabilnego wydania, więc DeckyHub oferuje wydania przedpremierowe, które mogą być niedokończone lub zawierać błędy.",

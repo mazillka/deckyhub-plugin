@@ -198,6 +198,14 @@ export const de: Record<MessageKey, string> = {
     "Keine Audit-Warnungen oder Scan-Funde. Das heißt nicht, dass es sicher ist: DeckyHub prüft diese Plugins nicht.",
   "appcard.badgesNotice": "Was die Abzeichen an Plugins bedeuten",
   "appcard.noReleaseInYear": "Seit einem Jahr kein Release",
+  "appcard.noReleaseInYearHint":
+    "Das neueste Release ist über ein Jahr alt. Es kann noch funktionieren oder nicht mehr gepflegt werden.",
+  "appcard.inStoreLegend":
+    "Der Decky Store führt ein Plugin mit diesem Namen. Der Store nennt kein Repository, prüfe also, ob es dieses ist.",
+  "appcard.installedFlaggedLegend":
+    "Das Audit oder ein Virenscan hat die installierte Version markiert. Es kann ein Fehlalarm sein: Prüfe das Plugin und entscheide, ob du es behältst.",
+  "settings.deleteBackupDescription":
+    "Damit wird die Sicherung vom {date} gelöscht. Das lässt sich nicht rückgängig machen.",
   "appcard.prereleaseOnly": "Nur Vorabversionen",
   "appcard.prereleaseOnlyHint":
     "Es gibt kein stabiles Release, daher bietet DeckyHub seine Vorabversionen an, die unfertig oder fehlerhaft sein können.",

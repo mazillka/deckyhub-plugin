@@ -6,7 +6,7 @@ import type { TFunc } from "../i18n/en";
 import { fetchPluginStats, fetchVirusScans, metaDefenderReportOf, scanFor, virusTotalReportOf } from "../registryData";
 import { colors } from "../styles";
 import type { App, AppReleaseOption, Settings } from "../types";
-import { hydrate, installAction, listAppReleases, needsFreshInstall, updateDeckyPlugins } from "../utils";
+import { deckyNameOf, hydrate, installAction, listAppReleases, needsFreshInstall, updateDeckyPlugins } from "../utils";
 import {
   displayVersion,
   installedRelease,
@@ -245,9 +245,9 @@ function RestorePackModal({ pack, t, closeModal }: ModalProps) {
       strOKButtonText={t("pending.install")}
       bOKDisabled={!installs.length}
       onOK={() =>
-        void updateDeckyPlugins(installs).catch((error: unknown) =>
-          toaster.toast({ title: "DeckyHub", body: String(error) }),
-        )
+        void Promise.all(installs.map(async (item) => ({ ...item, name: await deckyNameOf(item.repo, item.name) })))
+          .then((named) => updateDeckyPlugins(named))
+          .catch((error: unknown) => toaster.toast({ title: "DeckyHub", body: String(error) }))
       }
     >
       {!rows && <p style={{ color: failure ? colors.caution : colors.muted }}>{failure ?? t("restore.loading")}</p>}

@@ -193,6 +193,13 @@ export const tr: Record<MessageKey, string> = {
     "Denetim uyarısı veya tarama bulgusu yok. Bu güvenli olduğu anlamına gelmez: DeckyHub bu eklentileri incelemiyor.",
   "appcard.badgesNotice": "Eklentilerdeki rozetlerin anlamı",
   "appcard.noReleaseInYear": "Bir yıldır sürüm yok",
+  "appcard.noReleaseInYearHint":
+    "En yeni sürümü bir yıldan eski. Hâlâ çalışabilir ya da artık bakımı yapılmıyor olabilir.",
+  "appcard.inStoreLegend":
+    "Decky mağazasında bu adda bir eklenti var. Mağaza depo belirtmez, bu yüzden bunun o eklenti olduğunu kontrol edin.",
+  "appcard.installedFlaggedLegend":
+    "Denetim ya da bir virüs taraması kurulu sürümünüzü işaretledi. Yanlış alarm olabilir: eklentiyi inceleyin ve tutup tutmayacağınıza karar verin.",
+  "settings.deleteBackupDescription": "Bu, {date} tarihli yedeği siler. Geri alınamaz.",
   "appcard.prereleaseOnly": "Yalnızca ön sürüm",
   "appcard.prereleaseOnlyHint":
     "Kararlı sürümü yok, bu yüzden DeckyHub ön sürümlerini sunar; bunlar yarım ya da hatalı olabilir.",

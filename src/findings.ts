@@ -10,8 +10,9 @@ export type FindingsInput = {
   warnings: string[];
   // The independent audit found the ZIP's code doesn't match its repository.
   sourceMismatch: boolean;
-  // The worse of the scanners' verdicts (scanSummary), null while the ZIP has no report.
-  scan: "clean" | "infected" | "partial" | null;
+  // The worse of the scanners' verdicts (scanSummary), null while the ZIP has no report, undefined when no report
+  // was looked up (the Updates page loads none): unknown, so neither "no findings" nor "not scanned".
+  scan: "clean" | "infected" | "partial" | null | undefined;
   root: boolean;
   // stats.json's selfUpdate: "own" or "decky"; anything else is nothing.
   selfUpdate?: string;
@@ -50,7 +51,7 @@ export type Finding = { label: string; hint?: string; tone: "danger" | "caution"
 // The warnings whose badges are red.
 const RED = ["blocked", "not-in-source"];
 
-export function collectFindings(input: FindingsInput): { findings: Finding[]; scanned: boolean } {
+export function collectFindings(input: FindingsInput): { findings: Finding[]; scanned: boolean | undefined } {
   const findings: Finding[] = [];
   const add = (tone: Finding["tone"], label: string, hint?: string) => findings.push({ tone, label, hint });
   for (const warning of input.warnings)
@@ -66,7 +67,7 @@ export function collectFindings(input: FindingsInput): { findings: Finding[]; sc
   if (deprecation) add("caution", "appcard.deprecated", deprecation);
   if (input.prereleaseOnly) add("caution", "appcard.prereleaseOnly", "appcard.prereleaseOnlyHint");
   if (input.stale) add("caution", "appcard.noReleaseInYear");
-  return { findings, scanned: input.scan !== null };
+  return { findings, scanned: input.scan === undefined ? undefined : input.scan !== null };
 }
 
 // The colour of the virus scan box (the Manage window and the install confirmation), by the same rule as the scan
