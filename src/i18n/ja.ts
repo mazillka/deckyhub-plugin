@@ -105,7 +105,8 @@ export const ja: Record<MessageKey, string> = {
   "details.screenshots": "スクリーンショット",
   "details.screenshotsNote": "プラグインの README から、作者が載せたとおりに表示しています。",
   "details.videos": "動画",
-  "details.videosNote": "このプラグインに関する動画として DeckyHub のレジストリに載っています。DeckyHub は内容を確認も保証もしません。",
+  "details.videosNote":
+    "このプラグインに関する動画として DeckyHub のレジストリに載っています。DeckyHub は内容を確認も保証もしません。",
   "translation.machine": "機械翻訳",
   "translation.showOriginal": "原文を表示",
   "translation.showTranslation": "翻訳を表示",

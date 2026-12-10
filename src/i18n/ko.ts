@@ -105,7 +105,8 @@ export const ko: Record<MessageKey, string> = {
   "details.screenshots": "스크린샷",
   "details.screenshotsNote": "플러그인의 README에서 작성자가 올린 그대로 가져왔습니다.",
   "details.videos": "동영상",
-  "details.videosNote": "이 플러그인에 관한 영상이라 DeckyHub 레지스트리에 올라 있습니다. DeckyHub는 내용을 검토하거나 보증하지 않습니다.",
+  "details.videosNote":
+    "이 플러그인에 관한 영상이라 DeckyHub 레지스트리에 올라 있습니다. DeckyHub는 내용을 검토하거나 보증하지 않습니다.",
   "translation.machine": "기계 번역",
   "translation.showOriginal": "원문 보기",
   "translation.showTranslation": "번역 보기",
