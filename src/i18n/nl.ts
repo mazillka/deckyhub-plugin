@@ -105,6 +105,8 @@ export const nl: Record<MessageKey, string> = {
   "details.about": "Over",
   "details.screenshots": "Schermafbeeldingen",
   "details.screenshotsNote": "Uit de README van de plugin, zoals de auteur ze plaatste.",
+  "details.videos": "Video's",
+  "details.videosNote": "Opgenomen in het register van DeckyHub omdat ze over deze plugin gaan. DeckyHub beoordeelt ze niet en staat niet in voor wat erin gezegd wordt.",
   "translation.machine": "Machinevertaling",
   "translation.showOriginal": "Origineel tonen",
   "translation.showTranslation": "Vertaling tonen",

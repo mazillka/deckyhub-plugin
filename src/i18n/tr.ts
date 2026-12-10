@@ -104,6 +104,8 @@ export const tr: Record<MessageKey, string> = {
   "details.about": "Hakkında",
   "details.screenshots": "Ekran görüntüleri",
   "details.screenshotsNote": "Eklentinin README dosyasından, yazarının paylaştığı gibi.",
+  "details.videos": "Videolar",
+  "details.videosNote": "Bu eklentiyle ilgili oldukları için DeckyHub kayıt defterinde listelenir. DeckyHub bunları incelemez ve içeriklerini onaylamaz.",
   "translation.machine": "Makine çevirisi",
   "translation.showOriginal": "Orijinali göster",
   "translation.showTranslation": "Çeviriyi göster",

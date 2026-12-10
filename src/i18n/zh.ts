@@ -102,6 +102,8 @@ export const zh: Record<MessageKey, string> = {
   "details.about": "简介",
   "details.screenshots": "截图",
   "details.screenshotsNote": "来自插件的 README，按作者发布的原样显示。",
+  "details.videos": "视频",
+  "details.videosNote": "因与此插件相关而列在 DeckyHub 注册表中。DeckyHub 不审核也不担保其内容。",
   "translation.machine": "机器翻译",
   "translation.showOriginal": "显示原文",
   "translation.showTranslation": "显示译文",

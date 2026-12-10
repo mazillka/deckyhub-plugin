@@ -104,6 +104,8 @@ export const pl: Record<MessageKey, string> = {
   "details.about": "Informacje",
   "details.screenshots": "Zrzuty ekranu",
   "details.screenshotsNote": "Z README wtyczki, tak jak opublikował je autor.",
+  "details.videos": "Filmy",
+  "details.videosNote": "Są w rejestrze DeckyHub, bo dotyczą tej wtyczki. DeckyHub ich nie sprawdza i nie ręczy za ich treść.",
   "translation.machine": "Tłumaczenie maszynowe",
   "translation.showOriginal": "Pokaż oryginał",
   "translation.showTranslation": "Pokaż tłumaczenie",

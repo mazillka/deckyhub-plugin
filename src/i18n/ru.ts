@@ -104,6 +104,8 @@ export const ru: Record<MessageKey, string> = {
   "details.about": "Описание",
   "details.screenshots": "Скриншоты",
   "details.screenshotsNote": "Из README плагина, как их выложил автор.",
+  "details.videos": "Видео",
+  "details.videosNote": "В реестре DeckyHub, потому что они об этом плагине. DeckyHub не проверяет их и не ручается за их содержание.",
   "translation.machine": "Машинный перевод",
   "translation.showOriginal": "Показать оригинал",
   "translation.showTranslation": "Показать перевод",

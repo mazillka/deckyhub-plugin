@@ -105,6 +105,8 @@ export const fr: Record<MessageKey, string> = {
   "details.about": "À propos",
   "details.screenshots": "Captures d'écran",
   "details.screenshotsNote": "Tirées du README du plugin, telles que son auteur les a publiées.",
+  "details.videos": "Vidéos",
+  "details.videosNote": "Listées dans le registre de DeckyHub car elles parlent de ce plugin. DeckyHub ne les examine pas et ne garantit pas leur contenu.",
   "translation.machine": "Traduction automatique",
   "translation.showOriginal": "Voir l'original",
   "translation.showTranslation": "Voir la traduction",

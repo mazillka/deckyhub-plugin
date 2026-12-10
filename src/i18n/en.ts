@@ -104,6 +104,8 @@ export const en = {
   "details.about": "About",
   "details.screenshots": "Screenshots",
   "details.screenshotsNote": "From the plugin's README, as its author posted them.",
+  "details.videos": "Videos",
+  "details.videosNote": "Listed in DeckyHub's registry because they're about this plugin. DeckyHub doesn't review or vouch for what they say.",
   "translation.machine": "Machine translation",
   "translation.showOriginal": "Show original",
   "translation.showTranslation": "Show translation",
