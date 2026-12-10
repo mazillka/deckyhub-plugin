@@ -1100,6 +1100,7 @@ test("Discover shows each plugin's stats, sorts by them and counts every filter 
     "A to Z",
     "Z to A",
     "Most downloaded",
+    "Rising this week",
     "Most stars",
     "Recently updated",
     "Recently added",
@@ -1157,6 +1158,31 @@ test("Installed lists only installed plugins and handles missing badge data", as
   }
   await page.reload();
   await expect(mock(page).getByText("No installed plugins found.")).toBeVisible();
+});
+
+test("Installed has Discover's search, sort and category filters but no Status", async ({ page }) => {
+  const removeMako = seedPlugin("e2e-mako", "MAKO - Frame Generation", "1.0.0");
+  const removeNexus = seedPlugin("e2e-nexus", "Nexus Mods", "1.0.0", "RedRanger14/decky-nexus");
+  try {
+    await mockMakoReleases(page, [makoRelease("plugin-v2.0.0", "c".repeat(64))]);
+    await page.goto("/?preview=/deckyhub/installed&bridge=http://127.0.0.1:8643");
+    const app = mock(page);
+    await expect(app.getByRole("heading", { name: "MAKO Decky" })).toBeVisible();
+    await expect(app.getByRole("heading", { name: /Nexus/ })).toBeVisible();
+    await app.getByLabel("Search", { exact: true }).fill("nexus");
+    await expect(app.getByRole("heading", { name: "MAKO Decky" })).toHaveCount(0);
+    await expect(app.getByRole("heading", { name: /Nexus/ })).toBeVisible();
+    // Only installed plugins match, so the Status menu isn't offered and counts no filter.
+    await app.getByRole("button", { name: "Filters", exact: true }).click();
+    await expect(app.getByLabel("Status")).toHaveCount(0);
+    await expect(app.getByLabel("Category")).toBeVisible();
+    await app.getByLabel("Search", { exact: true }).fill("no such plugin");
+    await app.getByRole("button", { name: /Clear/ }).click();
+    await expect(app.getByRole("heading", { name: "MAKO Decky" })).toBeVisible();
+  } finally {
+    removeMako();
+    removeNexus();
+  }
 });
 
 test("Installed shows Discover's stats and security badges", async ({ page }) => {

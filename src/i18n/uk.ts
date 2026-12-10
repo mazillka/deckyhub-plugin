@@ -52,6 +52,7 @@ export const uk: Record<MessageKey, string> = {
   "discover.allPlugins": "Усі плагіни",
   "discover.pluginCount": "Плагінів: {count}",
   "discover.popular": "Популярні",
+  "discover.rising": "Набирають популярність цього тижня",
   "discover.recent": "Нещодавно оновлені",
   "discover.new": "Нове в DeckyHub",
   "discover.seeAll": "Усі",
@@ -78,6 +79,7 @@ export const uk: Record<MessageKey, string> = {
   "sort.za": "Я–А",
   "sort.added": "Нещодавно додані",
   "sort.downloads": "Найбільше завантажень",
+  "sort.rising": "Набирають популярність цього тижня",
   "sort.stars": "Найбільше зірок",
   "sort.updated": "Нещодавно оновлені",
   "view.totalDownloads": "{count} завантажень",
@@ -101,6 +103,14 @@ export const uk: Record<MessageKey, string> = {
   "appcard.latest": "Остання версія ({name})",
   "appcard.releasePage": "Сторінка релізу",
   "details.about": "Опис",
+  "details.screenshots": "Знімки екрана",
+  "details.screenshotsNote": "З README плагіна, як їх виклав автор.",
+  "details.videos": "Відео",
+  "details.videosNote":
+    "У реєстрі DeckyHub, бо вони про цей плагін. DeckyHub не перевіряє їх і не ручається за їхній зміст.",
+  "translation.machine": "Машинний переклад",
+  "translation.showOriginal": "Показати оригінал",
+  "translation.showTranslation": "Показати переклад",
   "details.whatsNew": "Що нового в {version}",
   "appcard.byAuthor": "від {author}",
   "details.moreFromAuthor": "Ще від {author} ({count})",
@@ -119,6 +129,7 @@ export const uk: Record<MessageKey, string> = {
   "appcard.downloads":
     "Приблизна загальна активність: {count}; повторні завантаження враховано, це не унікальні встановлення.",
   "appcard.githubDownloads": "{count} завантажень з GitHub",
+  "appcard.downloadsWeek": "{count} завантажень з GitHub за останні 7 днів",
   "appcard.storeDownloads": "{count} завантажень зі сховища Decky",
   "appcard.downloadsBreakdown": "GitHub: {github} · сховище Decky: {store}",
   "appcard.storeActivity":
@@ -188,6 +199,13 @@ export const uk: Record<MessageKey, string> = {
     "Немає попереджень аудиту чи знахідок перевірки. Це не означає, що плагін безпечний: DeckyHub їх не перевіряє.",
   "appcard.badgesNotice": "Що означають значки біля плагінів",
   "appcard.noReleaseInYear": "Немає релізів понад рік",
+  "appcard.noReleaseInYearHint":
+    "Найновішому релізу понад рік. Плагін може ще працювати, а може вже не підтримуватися.",
+  "appcard.inStoreLegend":
+    "У магазині Decky є плагін із такою назвою. Магазин не вказує репозиторій, тож перевірте, що це саме він.",
+  "appcard.installedFlaggedLegend":
+    "Аудит або антивірусна перевірка позначили встановлену у вас версію. Це може бути хибне спрацювання: перевірте плагін і вирішіть, чи залишати його.",
+  "settings.deleteBackupDescription": "Резервну копію від {date} буде видалено. Це не можна скасувати.",
   "appcard.prereleaseOnly": "Лише пре-релізи",
   "appcard.prereleaseOnlyHint":
     "Він не має стабільного релізу, тож DeckyHub пропонує його пре-релізи, які можуть бути незавершеними чи з помилками.",
@@ -239,6 +257,19 @@ export const uk: Record<MessageKey, string> = {
   "audit.rootNo": "Маніфест не запитує root; привілеї все одно можуть використовуватися",
   "audit.rootUnknown": "Запит root невідомий",
   "audit.more": "Інші знахідки: {count}",
+  "audit.provenance": "Атестація збірки",
+  "audit.provenanceVerified": "Підписано GitHub: зібрано {workflow} з {ref}",
+  "audit.provenanceNone": "Не опубліковано (більшість авторів її не публікують; це не означає, що ZIP змінено)",
+  "audit.provenanceError": "Не вдалося перевірити",
+  "audit.provenanceScope": "Каже, який workflow зібрав цей ZIP, а не що робить його код.",
+  "audit.hosts": "Інтернет-адреси в коді",
+  "audit.hostsScope":
+    "Згадані у власному коді плагіна: він може ніколи до них не звертатися, а може звертатися до інших.",
+  "audit.outside": "Шляхи поза папками Decky",
+  "audit.outsideScope":
+    "Згадані в коді; плагін може туди й не писати. Decky Loader не видаляє файли там разом із плагіном.",
+  "audit.noneFound": "Не знайдено",
+  "audit.notChecked": "Ще не перевірено",
   "appcard.warning.no-tls-check": "Вимикає перевірку HTTPS",
   "appcard.warning.no-tls-check.hint":
     "Аудит знайшов код, який вимикає перевірку сертифікатів, тож завантажене ним можуть підмінити.",
@@ -250,6 +281,8 @@ export const uk: Record<MessageKey, string> = {
   "appcard.update": "Оновити",
   "appcard.uninstall": "Видалити",
   "appcard.uninstallTitle": "Видалити {name}?",
+  "appcard.uninstallLeaves":
+    "Перевірка знайшла в його коді шляхи поза папками Decky. Decky Loader не видаляє файли там: {paths}",
   "appcard.uninstallDescription":
     "Плагін і його налаштування буде видалено з цього пристрою. Пізніше його можна встановити знову.",
   "appcard.uninstallByName":
@@ -391,6 +424,9 @@ export const uk: Record<MessageKey, string> = {
   "settings.language": "Мова",
   "settings.autoDetect": "Визначати автоматично",
   "settings.languageHint": "Переклади, крім англійської, створено автоматично, тож можливі помилки.",
+  "settings.machineTranslations": "Перекладати описи плагінів і нотатки до релізів",
+  "settings.machineTranslationsHint":
+    "Машинний переклад англійського тексту авторів, зроблений реєстром DeckyHub офлайн-моделями перекладу Firefox. Може помилятися в назвах і термінах.",
   "settings.displaySettings": "Налаштування вигляду",
   "settings.about": "Про плагін",
   "settings.aboutText":

@@ -36,7 +36,7 @@ function Menu<T>({
   );
 }
 
-// Experimental: Discover's browsing filters always in view as one bar. Search with Sort
+// Experimental: Discover's browsing filters (and Installed's, without Status) always in view as one bar. Search with Sort
 // and Then by beside it, then Status as a segmented switch (with counts) and Category.
 export function ExpDiscoverFilters({
   query,
@@ -70,15 +70,17 @@ export function ExpDiscoverFilters({
         <Menu label={t("filter.thenBy")} options={sorts} selected={thenBy} onChange={onThenBy} />
       </Focusable>
       <Focusable flow-children="right" className="dh-exp-filter-row">
-        <Focusable flow-children="right" className="dh-exp-segmented" aria-label={t("filter.status")}>
-          {STATUSES.map(([value, label]) => (
-            <div key={value} className={installed === value ? "is-active" : undefined}>
-              <Button onClick={() => onInstalled(value)}>
-                {t(label)} <small>{countWith(value, category)}</small>
-              </Button>
-            </div>
-          ))}
-        </Focusable>
+        {onInstalled && (
+          <Focusable flow-children="right" className="dh-exp-segmented" aria-label={t("filter.status")}>
+            {STATUSES.map(([value, label]) => (
+              <div key={value} className={installed === value ? "is-active" : undefined}>
+                <Button onClick={() => onInstalled(value)}>
+                  {t(label)} <small>{countWith(value, category)}</small>
+                </Button>
+              </div>
+            ))}
+          </Focusable>
+        )}
         <Menu
           label={t("filter.category")}
           options={[

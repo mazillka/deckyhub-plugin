@@ -44,7 +44,7 @@ function Menu<T>({
   );
 }
 
-// Discover's Search while browsing, with Status, Category, Sort and Then by behind
+// Discover's Search while browsing (and Installed's, without Status), with Status, Category, Sort and Then by behind
 // a Filters button (it counts the ones narrowing the list), so the first plugins
 // show above the fold. Each Status and Category option says how many it would list.
 export function DiscoverFilters({
@@ -64,7 +64,8 @@ export function DiscoverFilters({
   query: string;
   onQuery: (query: string) => void;
   installed: string;
-  onInstalled: (installed: string) => void;
+  // Absent (Installed page): no Status menu.
+  onInstalled?: (installed: string) => void;
   category: string;
   onCategory: (category: string) => void;
   categories: string[];
@@ -78,7 +79,7 @@ export function DiscoverFilters({
   const withCount = (label: string, count: number) => `${label} (${count})`;
   const sorts = SORT_ORDERS.map((order) => ({ label: t(`sort.${order}`), data: order }));
   const [open, setOpen] = useState(false);
-  const active = Number(installed !== "All") + Number(category !== "");
+  const active = Number(Boolean(onInstalled) && installed !== "All") + Number(category !== "");
   return (
     <Card>
       <PanelSection>
@@ -106,19 +107,21 @@ export function DiscoverFilters({
         {open && (
           <PanelSectionRow>
             <Focusable flow-children="right" style={{ display: "flex", gap: 12, marginTop: 8 }}>
-              <Menu
-                label={t("filter.status")}
-                options={[
-                  { label: withCount(t("filter.all"), countWith("All", category)), data: "All" },
-                  { label: withCount(t("filter.installed"), countWith("Installed", category)), data: "Installed" },
-                  {
-                    label: withCount(t("filter.notInstalled"), countWith("Not Installed", category)),
-                    data: "Not Installed",
-                  },
-                ]}
-                selected={installed}
-                onChange={onInstalled}
-              />
+              {onInstalled && (
+                <Menu
+                  label={t("filter.status")}
+                  options={[
+                    { label: withCount(t("filter.all"), countWith("All", category)), data: "All" },
+                    { label: withCount(t("filter.installed"), countWith("Installed", category)), data: "Installed" },
+                    {
+                      label: withCount(t("filter.notInstalled"), countWith("Not Installed", category)),
+                      data: "Not Installed",
+                    },
+                  ]}
+                  selected={installed}
+                  onChange={onInstalled}
+                />
+              )}
               <Menu
                 label={t("filter.category")}
                 options={[

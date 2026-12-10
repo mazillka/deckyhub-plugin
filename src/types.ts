@@ -79,6 +79,8 @@ export type FundingLink = { platform: string; url: string };
 
 export type PluginStats = {
   downloads?: number;
+  // GitHub downloads in the last 7 days. Missing until the registry has a count from a week ago.
+  downloadsWeek?: number;
   stars?: number | null;
   updated?: string | null;
   root?: boolean | null;
@@ -104,6 +106,8 @@ export type PluginStats = {
   rust?: boolean;
   // The links in the repository's .github/FUNDING.yml, where its author takes support. Missing when it has none.
   funding?: FundingLink[];
+  // Up to four https addresses of pictures in the repository's README: the author's own, nobody checks them.
+  screenshots?: string[];
   warnings?: string[];
   prereleaseWarnings?: string[];
 };
@@ -179,6 +183,20 @@ export type IndependentAudit = {
     issues: string[];
     binaries?: { path: string; size: number; format: string }[];
   };
+  // Whether GitHub holds a signed build attestation for the ZIP from the plugin's own repository: verified (which
+  // workflow built it, from which ref and commit), none (the author published none) or error. Missing: not checked yet.
+  provenance?: {
+    result: "verified" | "none" | "error";
+    workflow?: string;
+    ref?: string;
+    commit?: string;
+    run?: string;
+    reason?: string;
+  };
+  // Internet hosts and paths outside Decky's folders named in the plugin's own code, first place each was found.
+  // Signs of what the code may reach, not proof. Missing: not checked yet.
+  hosts?: { host: string; path: string; line: number }[];
+  outside?: { target: string; path: string; line: number }[];
   scannedAt: string;
 };
 export type VirusScan = ScanVerdict & {
@@ -213,6 +231,8 @@ export type Settings = {
   hideRemoteWhenOff: boolean;
   // Tell about GitHub releases newer than the Decky store's (off: say nothing). Installs nothing either way.
   storeGithubNotices?: boolean;
+  // Show the registry's machine translations of plugin descriptions and release notes (off: English).
+  machineTranslations?: boolean;
   uiStyle: UiStyle;
   hiddenButtons: HideableButton[];
   remoteInstall?: boolean;

@@ -61,9 +61,24 @@ export function BackupsSection({
       />,
     );
 
+  // Deleting can't be undone (backups.py unlinks the file), so it asks first, like Restore.
   const remove = (backup: SettingsBackup) =>
-    void deleteSettingsBackup(backup.plugin, backup.file).then(refresh, (error: unknown) =>
-      toaster.toast({ title: "DeckyHub", body: String(error) }),
+    showModal(
+      <WideConfirmModal
+        strTitle={backup.plugin}
+        strDescription={t("settings.deleteBackupDescription", { date: new Date(backup.created).toLocaleString() })}
+        strOKButtonText={t("repos.removeConfirm")}
+        bDestructiveWarning
+        onOK={() =>
+          void deleteSettingsBackup(backup.plugin, backup.file).then(
+            (result) => {
+              if (result.error) toaster.toast({ title: "DeckyHub", body: result.error });
+              refresh();
+            },
+            (error: unknown) => toaster.toast({ title: "DeckyHub", body: String(error) }),
+          )
+        }
+      />,
     );
 
   return (

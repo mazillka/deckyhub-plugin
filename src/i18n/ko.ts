@@ -51,6 +51,7 @@ export const ko: Record<MessageKey, string> = {
   "discover.allPlugins": "모든 플러그인",
   "discover.pluginCount": "플러그인 {count}개",
   "discover.popular": "인기",
+  "discover.rising": "이번 주 급상승",
   "discover.recent": "최근 업데이트",
   "discover.new": "DeckyHub 신규",
   "discover.seeAll": "모두 보기",
@@ -77,6 +78,7 @@ export const ko: Record<MessageKey, string> = {
   "sort.za": "가나다 역순",
   "sort.added": "최근 추가",
   "sort.downloads": "다운로드 많은 순",
+  "sort.rising": "이번 주 급상승",
   "sort.stars": "스타 많은 순",
   "sort.updated": "최근 업데이트",
   "view.totalDownloads": "다운로드 {count}회",
@@ -100,6 +102,14 @@ export const ko: Record<MessageKey, string> = {
   "appcard.latest": "최신 ({name})",
   "appcard.releasePage": "릴리스 페이지",
   "details.about": "정보",
+  "details.screenshots": "스크린샷",
+  "details.screenshotsNote": "플러그인의 README에서 작성자가 올린 그대로 가져왔습니다.",
+  "details.videos": "동영상",
+  "details.videosNote":
+    "이 플러그인에 관한 영상이라 DeckyHub 레지스트리에 올라 있습니다. DeckyHub는 내용을 검토하거나 보증하지 않습니다.",
+  "translation.machine": "기계 번역",
+  "translation.showOriginal": "원문 보기",
+  "translation.showTranslation": "번역 보기",
   "details.whatsNew": "{version}의 새로운 기능",
   "appcard.byAuthor": "제작: {author}",
   "details.moreFromAuthor": "{author}의 다른 플러그인 ({count})",
@@ -117,6 +127,7 @@ export const ko: Record<MessageKey, string> = {
   "appcard.installVersion": "v{version} 설치",
   "appcard.downloads": "총 활동 추정치: {count}; 반복 다운로드가 포함되며 고유 설치 수가 아닙니다.",
   "appcard.githubDownloads": "GitHub 다운로드 {count}회",
+  "appcard.downloadsWeek": "최근 7일 GitHub 다운로드 {count}회",
   "appcard.storeDownloads": "Decky 스토어 다운로드 {count}회",
   "appcard.downloadsBreakdown": "GitHub: {github} · Decky 스토어: {store}",
   "appcard.storeActivity": "Decky 스토어 활동(다운로드 + 업데이트): {count}; 이름으로 일치하며 반복 포함",
@@ -184,6 +195,13 @@ export const ko: Record<MessageKey, string> = {
     "감사 경고나 검사 결과가 없습니다. 안전하다는 뜻은 아닙니다. DeckyHub는 이 플러그인들을 검토하지 않습니다.",
   "appcard.badgesNotice": "플러그인 배지의 의미",
   "appcard.noReleaseInYear": "1년 넘게 릴리스 없음",
+  "appcard.noReleaseInYearHint":
+    "최신 릴리스가 1년이 넘었습니다. 아직 작동할 수도 있고, 더 이상 관리되지 않을 수도 있습니다.",
+  "appcard.inStoreLegend":
+    "Decky 스토어에 이 이름의 플러그인이 있습니다. 스토어는 저장소를 밝히지 않으니 이 플러그인이 맞는지 확인하세요.",
+  "appcard.installedFlaggedLegend":
+    "감사 또는 바이러스 검사에서 설치된 버전이 표시되었습니다. 오탐일 수 있습니다. 플러그인을 확인하고 유지할지 결정하세요.",
+  "settings.deleteBackupDescription": "{date}의 백업을 삭제합니다. 되돌릴 수 없습니다.",
   "appcard.prereleaseOnly": "시험판만 있음",
   "appcard.prereleaseOnlyHint":
     "안정 릴리스가 없어 DeckyHub가 시험판 릴리스를 제공합니다. 미완성이거나 버그가 있을 수 있습니다.",
@@ -235,6 +253,19 @@ export const ko: Record<MessageKey, string> = {
   "audit.rootNo": "매니페스트가 root를 요청하지 않지만 권한이 사용될 수 있음",
   "audit.rootUnknown": "root 요청 여부를 알 수 없음",
   "audit.more": "추가 발견: {count}개",
+  "audit.provenance": "빌드 증명",
+  "audit.provenanceVerified": "GitHub 서명: {ref}에서 {workflow}로 빌드됨",
+  "audit.provenanceNone": "게시되지 않음(대부분의 작성자는 게시하지 않으며, ZIP이 변경되었다는 뜻은 아닙니다)",
+  "audit.provenanceError": "확인할 수 없습니다",
+  "audit.provenanceScope": "이 ZIP을 어떤 워크플로가 빌드했는지 알려 줄 뿐, 코드가 무엇을 하는지는 알려 주지 않습니다.",
+  "audit.hosts": "코드 속 인터넷 주소",
+  "audit.hostsScope":
+    "플러그인 자체 코드에 적혀 있습니다. 실제로 접속하지 않을 수도 있고 다른 곳에 접속할 수도 있습니다.",
+  "audit.outside": "Decky 폴더 밖의 경로",
+  "audit.outsideScope":
+    "코드에 적혀 있습니다. 실제로 쓰지 않을 수도 있습니다. Decky Loader는 플러그인과 함께 그곳의 파일을 삭제하지 않습니다.",
+  "audit.noneFound": "찾지 못함",
+  "audit.notChecked": "아직 확인하지 않음",
   "appcard.warning.no-tls-check": "HTTPS 검사 건너뜀",
   "appcard.warning.no-tls-check.hint":
     "감사에서 인증서 검사를 끄는 코드가 발견되었습니다. 그 코드가 다운로드하는 내용은 변조될 수 있습니다.",
@@ -246,6 +277,8 @@ export const ko: Record<MessageKey, string> = {
   "appcard.update": "업데이트",
   "appcard.uninstall": "제거",
   "appcard.uninstallTitle": "{name}을(를) 제거할까요?",
+  "appcard.uninstallLeaves":
+    "검사에서 코드에 Decky 폴더 밖의 경로가 발견되었습니다. Decky Loader는 그곳의 파일을 삭제하지 않습니다: {paths}",
   "appcard.uninstallDescription": "이 기기에서 플러그인과 설정이 삭제됩니다. 나중에 다시 설치할 수 있습니다.",
   "appcard.uninstallByName":
     "DeckyHub가 설치된 플러그인을 이 항목과 연결하지 못해, Decky Loader가 “{name}”로 알고 있는 플러그인을 제거합니다.",
@@ -384,6 +417,9 @@ export const ko: Record<MessageKey, string> = {
   "settings.language": "언어",
   "settings.autoDetect": "자동 감지",
   "settings.languageHint": "영어 외의 번역은 자동으로 만들어져 오류가 있을 수 있습니다.",
+  "settings.machineTranslations": "플러그인 설명과 릴리스 노트 번역",
+  "settings.machineTranslationsHint":
+    "작성자의 영어를 DeckyHub 레지스트리가 Firefox의 오프라인 번역 모델로 기계 번역한 것입니다. 이름과 용어가 틀릴 수 있습니다.",
   "settings.displaySettings": "화면 설정",
   "settings.about": "정보",
   "settings.aboutText":

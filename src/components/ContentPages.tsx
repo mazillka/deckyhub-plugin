@@ -19,6 +19,7 @@ import { V2Library } from "./v2/V2Library";
 import { Welcome } from "./Welcome";
 import { StoreOffers } from "./StoreSource";
 import { refreshRegistry } from "../api";
+import { totalDownloads } from "../sorting";
 
 // A deliberate refresh retries the catalog as well as the release checks.
 const refreshCatalog = (data: ReturnType<typeof useApps>) =>
@@ -98,7 +99,7 @@ function PageHeader({ view, experimental, info, data, browse, discover, actions,
         <ContentBadge
           view={view}
           updateCount={discover.updateCount}
-          totalDownloads={data.apps.reduce((sum, app) => sum + (app.stats?.downloads ?? 0), 0)}
+          totalDownloads={data.apps.reduce((sum, app) => sum + (totalDownloads(app.stats) ?? 0), 0)}
           registryChannel={data.registryChannel}
         />
       }
@@ -119,6 +120,7 @@ function PageBody(ctx: ContentContext) {
   const Filters = experimental ? ExpDiscoverFilters : DiscoverFilters;
   const { query, installedFilter } = browse;
   const filtering = Boolean(query || installedFilter !== "All" || discover.activeCategory);
+  const filtered = (view === "discover" && browse.browsing) || view === "installed";
   const clearFilters = () => {
     browse.setQuery("");
     browse.setInstalledFilter("All");
@@ -141,13 +143,12 @@ function PageBody(ctx: ContentContext) {
       renderCard={cards.renderCard}
       renderGrid={cards.renderGrid}
       filters={
-        view === "discover" &&
-        browse.browsing && (
+        filtered && (
           <Filters
             query={query}
             onQuery={browse.setQuery}
-            installed={installedFilter}
-            onInstalled={browse.setInstalledFilter}
+            installed={discover.installed}
+            onInstalled={view === "discover" ? browse.setInstalledFilter : undefined}
             category={discover.activeCategory}
             onCategory={browse.setCategoryFilter}
             categories={discover.categories}
@@ -163,7 +164,7 @@ function PageBody(ctx: ContentContext) {
       restoredCount={browse.restored?.count}
       emptyTitle={info.empty}
       offers={<UpdateOffers {...ctx} />}
-      onClear={view === "discover" && filtering ? clearFilters : undefined}
+      onClear={filtered && filtering ? clearFilters : undefined}
     />
   );
 }

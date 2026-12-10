@@ -11,6 +11,7 @@ import { keepInView } from "./KeepInView";
 // Discover's home shelves, each the top of the list in one order, with See all for the rest.
 const SHELVES = [
   ["popular", "downloads"],
+  ["rising", "rising"],
   ["recent", "updated"],
   ["new", "added"],
 ] as const;
@@ -62,7 +63,8 @@ export function DiscoverHome({
           )}
         </FocusableGrid>
       </div>
-      {SHELVES.map(([name, order]) => (
+      {/* A shelf with nothing in it (Rising this week before the registry has a week of counts) is left out. */}
+      {SHELVES.filter(([, order]) => shelf(order).length > 0).map(([name, order]) => (
         <section key={name} className={`deckyhub-shelf-${name}`}>
           <Focusable
             flow-children="right"

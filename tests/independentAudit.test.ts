@@ -100,3 +100,31 @@ test("prerelease-only and unknown releases preserve the applicable warning cover
   };
   assert.deepEqual(installWarnings(unknown as never), ["blocked", "not-in-source"]);
 });
+
+test("the attestation, hosts and outside paths are validated on their own", () => {
+  const provenance = {
+    result: "verified",
+    workflow: ".github/workflows/release.yml",
+    ref: "refs/tags/v1",
+    run: "https://github.com/o/p/actions/runs/1",
+  };
+  const hosts = [{ host: "api.steamgriddb.com", path: "main.py", line: 4 }];
+  const outside = [{ target: "/etc/udev/rules.d/99-x.rules", path: "install.sh", line: 2 }];
+  const good = independentAuditOf({ ...scan, audit: { ...audit, provenance, hosts, outside } } as never);
+  assert.deepEqual([good?.provenance, good?.hosts, good?.outside], [provenance, hosts, outside]);
+  const bad = independentAuditOf({
+    ...scan,
+    audit: {
+      ...audit,
+      provenance: { result: "verified", run: "javascript:alert(1)" },
+      hosts: [{ host: "x.org", path: "main.py", line: 0 }],
+      outside: "not a list",
+    },
+  } as never);
+  assert.equal(bad?.result, "complete", "a malformed optional part doesn't change the rest");
+  assert.deepEqual([bad?.provenance, bad?.hosts, bad?.outside], [undefined, undefined, undefined]);
+  assert.deepEqual(
+    independentAuditOf({ ...scan, audit: { ...audit, provenance: { result: "none" } } } as never)?.provenance,
+    { result: "none" },
+  );
+});

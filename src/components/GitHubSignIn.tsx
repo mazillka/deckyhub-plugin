@@ -5,8 +5,7 @@ import { useT } from "../i18n";
 import { colors } from "../styles";
 import { compactButtonStyle } from "../utils";
 import { IconNote } from "./Card";
-
-const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+import { formatClock } from "./PairingParts";
 
 // "Sign in with GitHub" (github_auth.py): a short code to enter on github.com/login/device from any device,
 // instead of making and typing a token. Shown only when this build has an OAuth app's Client ID.
@@ -50,7 +49,7 @@ export function GitHubSignIn({ onToken }: { onToken: (token: string) => void }) 
           </div>
           {qr && <img src={qr} alt="" style={{ maxWidth: "100%", height: "auto" }} />}
           <span style={{ color: remaining <= 60 ? colors.warning : colors.muted, fontVariantNumeric: "tabular-nums" }}>
-            {t("remote.expiresIn", { time: clock(remaining) })}
+            {t("remote.expiresIn", { time: formatClock(remaining) })}
           </span>
         </div>
       </PanelSectionRow>

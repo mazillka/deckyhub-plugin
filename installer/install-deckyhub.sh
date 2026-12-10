@@ -59,7 +59,15 @@ declare -A T
 messages en
 messages "$INSTALLER_LANG"
 # t <key> [name value]...: the text, with each {name} replaced (quoted, so & stays literal in bash 5.2).
-t() { local s="${T[$1]}"; shift; while (( $# > 1 )); do s="${s//"{$1}"/"$2"}"; shift 2; done; printf '%s' "$s"; }
+t() {
+    local s="${T[$1]}" v; shift
+    while (( $# > 1 )); do
+        # A {url} is a link showing the address without https:// (plain gives the terminal the address).
+        v="$2"; [ "$1" = url ] && v="<a href=\"$2\">${2#https://}</a>"
+        s="${s//"{$1}"/"$v"}"; shift 2
+    done
+    printf '%s' "$s"
+}
 TITLE="$(t title)"
 
 for arg in "$@"; do
@@ -85,10 +93,22 @@ zen() {
     "${as[@]}" zenity 2> >(grep -v 'Gtk' >&2) --window-icon=system-software-install "$@"
 }
 # Texts use Pango markup (bold, colors, sizes) in zenity; the terminal gets them without the tags.
-plain() { printf '%b\n' "$1" | sed -e 's/<[^>]*>//g'; }
+plain() { printf '%b\n' "$1" | sed -e 's/<a href="\([^"]*\)">[^<]*<\/a>/\1/g' -e 's/<[^>]*>//g'; }
+# Fine print: smaller and grey, so the main message stands out.
+small() { printf "<span size='small' foreground='%s'>%s</span>" "$C_DIM" "$1"; }
 say() { if has_zenity; then zen --title="$TITLE" --width=480 --icon-name=dialog-information --info --text="$1"; else plain "$1"; fi; }
 warn() { if has_zenity; then zen --title="$TITLE" --width=480 --icon-name=dialog-warning --warning --text="$1"; else plain "$1"; fi; }
-fail() { if has_zenity; then zen --title="$TITLE" --width=480 --icon-name=dialog-error --error --text="$1"; else plain "$(t error.prefix) $1" >&2; fi; exit 1; }
+# An error's first line is its headline, like "All done!" on success.
+fail() {
+    local head="${1%%\\n*}" rest=""
+    [ "$head" != "$1" ] && rest="\\n${1#*\\n}"
+    if has_zenity; then
+        zen --title="$TITLE" --width=480 --icon-name=dialog-error --error --text="<span size='large'><b>${head}</b></span>${rest}"
+    else
+        plain "$(t error.prefix) $1" >&2
+    fi
+    exit 1
+}
 
 # The version of the DeckyHub in folder $1 (from its package.json), or nothing.
 installed_version() { sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' "$1/package.json" 2> /dev/null | head -1; }
@@ -259,7 +279,7 @@ if (( EUID != 0 )); then
     fi
     extras=""
     (( ${#STARTER_PLUGINS[@]} )) && { has_zenity || [ -n "$PLUGINS_ARG" ]; } && extras="$(t intro.extras)\n\n"
-    intro_text="${headline}\n\n$(t intro.steps)\n${steps}\n${extras}${why}\n\n${PRIVACY}\n\n${OTHER_WAY}\n\n${WARRANTY}"
+    intro_text="${headline}\n\n$(t intro.steps)\n${steps}\n${extras}${why}\n\n$(small "$PRIVACY")\n\n$(small "$OTHER_WAY")\n\n$(small "$WARRANTY")"
 
     if has_zenity; then
         zen --title="$TITLE" --width=560 --icon-name=system-software-install --question --ok-label="${verb_label}" --cancel-label="$(t app.cancel)" --text="$intro_text" || { [ $? -eq 1 ] && exit 0; t intro.noDialog >&2; echo >&2; exit 1; }
@@ -272,7 +292,7 @@ if (( EUID != 0 )); then
     fi
 
     # Before asking for a password, so nobody types it just to hit an error.
-    if ! curl -Is --connect-timeout 30 https://github.com | head -1 | grep -q " 200"; then
+    if ! curl -Is --connect-timeout 30 --max-time 30 https://github.com | head -1 | grep -q " 200"; then
         fail "$(t error.noGithub)"
     fi
 
@@ -314,6 +334,8 @@ fi
 
 # Root from here on.
 USER_HOME="${DECKYHUB_USER_HOME:-$(getent passwd "${SUDO_USER:-deck}" | cut -d: -f6)}"
+# Run as root without sudo on a device with no "deck" user, there's no home: it would install into /homebrew.
+[ -n "$USER_HOME" ] && [ -d "$USER_HOME" ] || fail "$(t error.noHome)"
 HOMEBREW="${USER_HOME}/homebrew"
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
@@ -340,7 +362,7 @@ install_all() {
         # Decky's script picks the channel from its own file name, so it's saved under that name.
         local decky_script=install_release.sh
         [ "$DECKYHUB_DECKY_CHANNEL" = prerelease ] && decky_script=install_prerelease.sh
-        if ! curl -fsSL --connect-timeout 60 -o "${WORK}/${decky_script}" "${DECKY_INSTALLER_URL}/${decky_script}" >> "$LOG" 2>&1; then
+        if ! curl -fsSL --connect-timeout 60 --speed-limit 1024 --speed-time 60 -o "${WORK}/${decky_script}" "${DECKY_INSTALLER_URL}/${decky_script}" >> "$LOG" 2>&1; then
             echo "$(t error.deckyDownload url https://decky.xyz)" > "$STATUS_FILE"; return
         fi
         bash "${WORK}/${decky_script}" >> "$LOG" 2>&1
@@ -352,7 +374,7 @@ install_all() {
 
     (( NEED_DECKY )) || step 10 "$(t progress.checkingDecky)"
     step 40 "$(t progress.downloading tag "$TAG")"
-    if ! curl -fsSL --connect-timeout 60 -o "${WORK}/DeckyHub.zip" "$ZIP_URL" >> "$LOG" 2>&1; then
+    if ! curl -fsSL --connect-timeout 60 --speed-limit 1024 --speed-time 60 -o "${WORK}/DeckyHub.zip" "$ZIP_URL" >> "$LOG" 2>&1; then
         echo "$(t error.hubDownload tag "$TAG" url "https://github.com/${REPO}/releases/tag/${TAG}")" > "$STATUS_FILE"; return
     fi
     ACTUAL_SHA=$(sha256sum "${WORK}/DeckyHub.zip" | cut -d' ' -f1)
@@ -423,15 +445,25 @@ install_all() {
     echo "100"; echo "# $(t progress.done)"
 }
 
+# Closing the progress window must not stop the install halfway: its next progress line would kill it (SIGPIPE).
 if has_zenity; then
-    install_all | zen --progress --title="$TITLE" --width=480 \
+    ( trap '' PIPE; install_all ) | zen --progress --title="$TITLE" --width=480 \
         --text="$(t progress.start)" --percentage=0 --auto-close --no-cancel
 else
-    install_all | grep '^# ' | sed 's/^# //'
+    ( trap '' PIPE; install_all ) | grep '^# ' | sed 's/^# //'
 fi
 
 INSTALL_STATUS=$(cat "$STATUS_FILE" 2> /dev/null)
-[ "$INSTALL_STATUS" = "ok" ] || fail "${INSTALL_STATUS:-$(t error.unexpected)}"
+if [ "$INSTALL_STATUS" != "ok" ]; then
+    INSTALL_STATUS="${INSTALL_STATUS:-$(t error.unexpected)}"
+    # $WORK goes when the installer ends: keep the log where the user can find it and attach it to a report.
+    # Written as the user, so a link planted at that name can't make root overwrite another file.
+    saved_log="${USER_HOME}/deckyhub-install.log"
+    as_user=()
+    [ -n "$SUDO_USER" ] && as_user=(sudo -u "$SUDO_USER")
+    "${as_user[@]}" tee "$saved_log" < "$LOG" > /dev/null 2>&1 && INSTALL_STATUS+="\n\n$(small "$(t error.logSaved path "$saved_log")")"
+    fail "$INSTALL_STATUS"
+fi
 
 # What was done, then what to do next.
 done_text=""

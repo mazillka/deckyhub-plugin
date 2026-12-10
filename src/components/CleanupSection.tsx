@@ -60,7 +60,7 @@ function ClearDownloadsModal({
                   {item.directory ? "/" : ""}
                 </span>
               ))}
-              {downloads.length > CLEAR_LIST_LIMIT && <span> · +{downloads.length - CLEAR_LIST_LIMIT} more</span>}
+              {downloads.length > CLEAR_LIST_LIMIT && <span> · +{downloads.length - CLEAR_LIST_LIMIT}</span>}
             </div>
           )}
           <Button

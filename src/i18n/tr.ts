@@ -51,6 +51,7 @@ export const tr: Record<MessageKey, string> = {
   "discover.allPlugins": "Tüm eklentiler",
   "discover.pluginCount": "{count} eklenti",
   "discover.popular": "En popüler",
+  "discover.rising": "Bu hafta yükselenler",
   "discover.recent": "Son güncellenenler",
   "discover.new": "DeckyHub'da yeni",
   "discover.seeAll": "Tümünü gör",
@@ -77,6 +78,7 @@ export const tr: Record<MessageKey, string> = {
   "sort.za": "Z'den A'ya",
   "sort.added": "Son eklenenler",
   "sort.downloads": "En çok indirilenler",
+  "sort.rising": "Bu hafta yükselenler",
   "sort.stars": "En çok yıldız",
   "sort.updated": "Son güncellenenler",
   "view.totalDownloads": "{count} indirme",
@@ -100,6 +102,14 @@ export const tr: Record<MessageKey, string> = {
   "appcard.latest": "En son ({name})",
   "appcard.releasePage": "Sürüm sayfası",
   "details.about": "Hakkında",
+  "details.screenshots": "Ekran görüntüleri",
+  "details.screenshotsNote": "Eklentinin README dosyasından, yazarının paylaştığı gibi.",
+  "details.videos": "Videolar",
+  "details.videosNote":
+    "Bu eklentiyle ilgili oldukları için DeckyHub kayıt defterinde listelenir. DeckyHub bunları incelemez ve içeriklerini onaylamaz.",
+  "translation.machine": "Makine çevirisi",
+  "translation.showOriginal": "Orijinali göster",
+  "translation.showTranslation": "Çeviriyi göster",
   "details.whatsNew": "{version} sürümündeki yenilikler",
   "appcard.byAuthor": "{author} tarafından",
   "details.moreFromAuthor": "{author} tarafından diğerleri ({count})",
@@ -117,6 +127,7 @@ export const tr: Record<MessageKey, string> = {
   "appcard.installVersion": "v{version} yükle",
   "appcard.downloads": "Yaklaşık toplam etkinlik: {count}; yinelenen indirmeler dahildir, benzersiz kurulum değildir.",
   "appcard.githubDownloads": "{count} GitHub indirmesi",
+  "appcard.downloadsWeek": "Son 7 günde {count} GitHub indirmesi",
   "appcard.storeDownloads": "Decky mağazasından {count} indirme",
   "appcard.downloadsBreakdown": "GitHub: {github} · Decky mağazası: {store}",
   "appcard.storeActivity":
@@ -185,6 +196,13 @@ export const tr: Record<MessageKey, string> = {
     "Denetim uyarısı veya tarama bulgusu yok. Bu güvenli olduğu anlamına gelmez: DeckyHub bu eklentileri incelemiyor.",
   "appcard.badgesNotice": "Eklentilerdeki rozetlerin anlamı",
   "appcard.noReleaseInYear": "Bir yıldır sürüm yok",
+  "appcard.noReleaseInYearHint":
+    "En yeni sürümü bir yıldan eski. Hâlâ çalışabilir ya da artık bakımı yapılmıyor olabilir.",
+  "appcard.inStoreLegend":
+    "Decky mağazasında bu adda bir eklenti var. Mağaza depo belirtmez, bu yüzden bunun o eklenti olduğunu kontrol edin.",
+  "appcard.installedFlaggedLegend":
+    "Denetim ya da bir virüs taraması kurulu sürümünüzü işaretledi. Yanlış alarm olabilir: eklentiyi inceleyin ve tutup tutmayacağınıza karar verin.",
+  "settings.deleteBackupDescription": "Bu, {date} tarihli yedeği siler. Geri alınamaz.",
   "appcard.prereleaseOnly": "Yalnızca ön sürüm",
   "appcard.prereleaseOnlyHint":
     "Kararlı sürümü yok, bu yüzden DeckyHub ön sürümlerini sunar; bunlar yarım ya da hatalı olabilir.",
@@ -236,6 +254,18 @@ export const tr: Record<MessageKey, string> = {
   "audit.rootNo": "Bildirim dosyası root istemiyor; yine de ayrıcalıklar kullanılabilir",
   "audit.rootUnknown": "Root isteği bilinmiyor",
   "audit.more": "Diğer bulgular: {count}",
+  "audit.provenance": "Derleme onayı",
+  "audit.provenanceVerified": "GitHub imzalı: {workflow} tarafından {ref} üzerinden derlendi",
+  "audit.provenanceNone": "Yayımlanmamış (çoğu yazar yayımlamaz; bu ZIP'in değiştirildiği anlamına gelmez)",
+  "audit.provenanceError": "Denetlenemedi",
+  "audit.provenanceScope": "Bu ZIP'i hangi workflow'un derlediğini söyler, kodunun ne yaptığını değil.",
+  "audit.hosts": "Koddaki internet adresleri",
+  "audit.hostsScope": "Eklentinin kendi kodunda geçiyor: onlara hiç bağlanmayabilir, başkalarına bağlanabilir.",
+  "audit.outside": "Decky klasörleri dışındaki yollar",
+  "audit.outsideScope":
+    "Kodda geçiyor; oraya yazmayabilir. Decky Loader oradaki dosyaları eklentiyle birlikte kaldırmaz.",
+  "audit.noneFound": "Bulunamadı",
+  "audit.notChecked": "Henüz denetlenmedi",
   "appcard.warning.no-tls-check": "HTTPS denetimini atlar",
   "appcard.warning.no-tls-check.hint":
     "Denetim, sertifika denetimlerini kapatan kod buldu; bu yüzden indirdikleri kurcalanabilir.",
@@ -248,6 +278,8 @@ export const tr: Record<MessageKey, string> = {
   "appcard.update": "Güncelle",
   "appcard.uninstall": "Kaldır",
   "appcard.uninstallTitle": "{name} kaldırılsın mı?",
+  "appcard.uninstallLeaves":
+    "Bir denetim kodunda Decky klasörleri dışında yollar buldu. Decky Loader oradaki dosyaları kaldırmaz: {paths}",
   "appcard.uninstallDescription":
     "Bu, eklentiyi ve ayarlarını bu cihazdan kaldırır. Daha sonra yeniden yükleyebilirsin.",
   "appcard.uninstallByName":
@@ -387,6 +419,9 @@ export const tr: Record<MessageKey, string> = {
   "settings.language": "Dil",
   "settings.autoDetect": "Otomatik algıla",
   "settings.languageHint": "İngilizce dışındaki çeviriler otomatik olarak yapılır ve hata içerebilir.",
+  "settings.machineTranslations": "Eklenti açıklamalarını ve sürüm notlarını çevir",
+  "settings.machineTranslationsHint":
+    "Yazarların İngilizce metninin, DeckyHub kayıt deposu tarafından Firefox'un çevrimdışı çeviri modelleriyle yapılmış makine çevirileri. Adları ve terimleri yanlış çevirebilir.",
   "settings.displaySettings": "Görüntü ayarları",
   "settings.about": "Hakkında",
   "settings.aboutText":

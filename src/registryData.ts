@@ -2,7 +2,10 @@ import { fetchNoCors } from "@decky/api";
 import { getSettings } from "./api";
 import { log } from "./log";
 import { createRawCache } from "./rawCache";
+import { scanFor } from "./scanMatch";
 import type { Asset, PluginStats, UpdateChannel, VirusScan } from "./types";
+
+export { scanFor };
 
 // GitHub's unauthenticated core API allows 60 requests/hour per IP, easy to
 // burn through when Discover/Updates check every tracked app. Release lists
@@ -99,6 +102,39 @@ export const fetchPluginStats = cachedRawJson<Record<string, PluginStats>>(
   {},
 );
 
+// Videos about listed plugins (registry/videos.json, keyed by repo), read from the registry's source branch: main,
+// or develop first on the Pre-release channel. A missing file leaves them out.
+export const fetchVideos = cachedRawJson<Record<string, unknown> | null>(
+  "videos.json",
+  (file) => (file.videos && typeof file.videos === "object" && !Array.isArray(file.videos) ? file.videos : null),
+  null,
+  (file) => [
+    ...(registryChannel === "prerelease" ? [`${REGISTRY_RAW}refs/heads/develop/registry/${file}`] : []),
+    `${REGISTRY_RAW}refs/heads/main/registry/${file}`,
+  ],
+);
+
+// Machine translations of plugin descriptions and release notes into one language, keyed by
+// textKey() of the English text: the registry's translate workflow (scripts/translate.py
+// there) publishes them on their own branch, the same for both Registry channels, made
+// offline with Firefox's translation models. A missing file leaves the English.
+type TranslationKind = "descriptions" | "notes";
+const translationFiles = new Map<string, (force?: boolean) => Promise<Record<string, string> | null>>();
+export function fetchTranslations(locale: string, kind: TranslationKind, force = false) {
+  const path = `${locale.replace("-", "")}/${kind}.json`;
+  let fetcher = translationFiles.get(path);
+  if (!fetcher) {
+    fetcher = cachedRawJson<Record<string, string> | null>(
+      path,
+      (file) => (file.texts && typeof file.texts === "object" && !Array.isArray(file.texts) ? file.texts : null),
+      null,
+      (file) => [`${REGISTRY_RAW}translations/${file}`],
+    );
+    translationFiles.set(path, fetcher);
+  }
+  return fetcher(force);
+}
+
 // ClamAV's report for every plugin ZIP in both release indexes (DeckyHub's own too),
 // keyed by download URL: the registry's virus-scan workflow (scripts/virus_scan.py
 // there) publishes it on its own branch, the same for both Registry channels.
@@ -110,16 +146,6 @@ const fetchVirusScansResult = cachedRawJson<Record<string, VirusScan> | null>(
 );
 export async function fetchVirusScans(force = false): Promise<Record<string, VirusScan>> {
   return (await fetchVirusScansResult(force)) ?? {};
-}
-
-// The report for this exact file: one for a ZIP since replaced under the same name
-// (a different SHA-256) doesn't count.
-export function scanFor(scans: Record<string, VirusScan>, asset: Asset | undefined): VirusScan | null {
-  const scan = asset && scans[asset.url];
-  if (!asset || !scan) return null;
-  const validHash = (hash?: string) => /^[0-9a-f]{64}$/i.test(hash ?? "");
-  if (!validHash(asset.sha256) || !validHash(scan.sha256)) return { ...scan, unverifiedMatch: true };
-  return scan.sha256!.toLowerCase() === asset.sha256!.toLowerCase() ? scan : null;
 }
 
 export async function virusScanOf(asset: Asset, force = false): Promise<VirusScan | null> {

@@ -14,11 +14,14 @@ export function useDiscoverView(
   const categories = [...new Set(apps.map((app) => app.category))].sort((a, b) => a.localeCompare(b));
   // A category that vanished on reload (registry change) stops filtering rather than hiding everything.
   const activeCategory = categories.includes(categoryFilter) ? categoryFilter : "";
-  const filters = { query, installed: installedFilter, category: activeCategory };
+  // Installed searches and sorts like Discover, always within the installed plugins.
+  const installed = view === "installed" ? "Installed" : installedFilter;
+  const filters = { query, installed, category: activeCategory };
   const shown = visibleApps(apps, view, filters, sortOrder, thenBy);
   return {
     categories,
     activeCategory,
+    installed,
     shown,
     home: view === "discover" && !browsing,
     batchUpdates: batchUpdatesOf(shown, view, hiddenButtons),

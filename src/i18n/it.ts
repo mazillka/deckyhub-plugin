@@ -52,6 +52,7 @@ export const it: Record<MessageKey, string> = {
   "discover.allPlugins": "Tutti i plugin",
   "discover.pluginCount": "{count} plugin",
   "discover.popular": "Più popolari",
+  "discover.rising": "In crescita questa settimana",
   "discover.recent": "Aggiornati di recente",
   "discover.new": "Novità in DeckyHub",
   "discover.seeAll": "Vedi tutti",
@@ -78,6 +79,7 @@ export const it: Record<MessageKey, string> = {
   "sort.za": "Dalla Z alla A",
   "sort.added": "Aggiunti di recente",
   "sort.downloads": "Più scaricati",
+  "sort.rising": "In crescita questa settimana",
   "sort.stars": "Più stelle",
   "sort.updated": "Aggiornati di recente",
   "view.totalDownloads": "{count} download",
@@ -101,6 +103,14 @@ export const it: Record<MessageKey, string> = {
   "appcard.latest": "Ultima ({name})",
   "appcard.releasePage": "Pagina della release",
   "details.about": "Informazioni",
+  "details.screenshots": "Screenshot",
+  "details.screenshotsNote": "Dal README del plugin, così come li ha pubblicati l'autore.",
+  "details.videos": "Video",
+  "details.videosNote":
+    "Elencati nel registro di DeckyHub perché parlano di questo plugin. DeckyHub non li esamina e non garantisce ciò che dicono.",
+  "translation.machine": "Traduzione automatica",
+  "translation.showOriginal": "Mostra originale",
+  "translation.showTranslation": "Mostra traduzione",
   "details.whatsNew": "Novità della {version}",
   "appcard.byAuthor": "di {author}",
   "details.moreFromAuthor": "Altro da {author} ({count})",
@@ -119,6 +129,7 @@ export const it: Record<MessageKey, string> = {
   "appcard.downloads":
     "Attività totale approssimativa: {count}; include download ripetuti, non sono installazioni uniche.",
   "appcard.githubDownloads": "{count} download da GitHub",
+  "appcard.downloadsWeek": "{count} download da GitHub negli ultimi 7 giorni",
   "appcard.storeDownloads": "{count} download dallo store di Decky",
   "appcard.downloadsBreakdown": "GitHub: {github} · store di Decky: {store}",
   "appcard.storeActivity":
@@ -190,6 +201,13 @@ export const it: Record<MessageKey, string> = {
     "Nessun avviso di audit né rilievo delle scansioni. Non significa che sia sicuro: DeckyHub non controlla questi plugin.",
   "appcard.badgesNotice": "Cosa significano i badge sui plugin",
   "appcard.noReleaseInYear": "Nessuna release da un anno",
+  "appcard.noReleaseInYearHint":
+    "La sua release più recente ha più di un anno. Potrebbe funzionare ancora o non essere più mantenuto.",
+  "appcard.inStoreLegend":
+    "Lo store di Decky elenca un plugin con questo nome. Lo store non indica alcun repository, quindi verifica che sia questo.",
+  "appcard.installedFlaggedLegend":
+    "L'audit o una scansione antivirus ha segnalato la versione che hai installato. Potrebbe essere un falso positivo: controlla il plugin e decidi se tenerlo.",
+  "settings.deleteBackupDescription": "Questo elimina il backup del {date}. Non si può annullare.",
   "appcard.prereleaseOnly": "Solo pre-release",
   "appcard.prereleaseOnlyHint":
     "Non ha release stabili, quindi DeckyHub offre le sue pre-release, che possono essere incomplete o avere bug.",
@@ -243,6 +261,19 @@ export const it: Record<MessageKey, string> = {
   "audit.rootNo": "Il manifesto non richiede root; i privilegi potrebbero comunque essere usati",
   "audit.rootUnknown": "Richiesta root sconosciuta",
   "audit.more": "Altri risultati: {count}",
+  "audit.provenance": "Attestazione di build",
+  "audit.provenanceVerified": "Firmata da GitHub: compilato da {workflow} da {ref}",
+  "audit.provenanceNone":
+    "Nessuna pubblicata (la maggior parte degli autori non la pubblica; non significa che lo ZIP sia stato modificato)",
+  "audit.provenanceError": "Impossibile verificare",
+  "audit.provenanceScope": "Dice quale workflow ha compilato questo ZIP, non cosa fa il suo codice.",
+  "audit.hosts": "Indirizzi Internet nel codice",
+  "audit.hostsScope": "Citati nel codice del plugin stesso: potrebbe non contattarli mai, e contattarne altri.",
+  "audit.outside": "Percorsi fuori dalle cartelle di Decky",
+  "audit.outsideScope":
+    "Citati nel codice; potrebbe non scriverci. Decky Loader non rimuove i file lì insieme al plugin.",
+  "audit.noneFound": "Nessuno trovato",
+  "audit.notChecked": "Non ancora verificato",
   "appcard.warning.no-tls-check": "Salta i controlli HTTPS",
   "appcard.warning.no-tls-check.hint":
     "L'analisi ha trovato codice che disattiva il controllo dei certificati, quindi ciò che scarica potrebbe essere manomesso.",
@@ -254,6 +285,8 @@ export const it: Record<MessageKey, string> = {
   "appcard.update": "Aggiorna",
   "appcard.uninstall": "Disinstalla",
   "appcard.uninstallTitle": "Disinstallare {name}?",
+  "appcard.uninstallLeaves":
+    "Un controllo ha trovato nel suo codice percorsi fuori dalle cartelle di Decky. Decky Loader non rimuove i file lì: {paths}",
   "appcard.uninstallDescription":
     "Rimuove il plugin e le sue impostazioni da questo dispositivo. Potrai installarlo di nuovo più tardi.",
   "appcard.uninstallByName":
@@ -397,6 +430,9 @@ export const it: Record<MessageKey, string> = {
   "settings.autoDetect": "Rilevamento automatico",
   "settings.languageHint":
     "Le traduzioni diverse dall'inglese sono generate automaticamente e possono contenere errori.",
+  "settings.machineTranslations": "Traduci descrizioni dei plugin e note di rilascio",
+  "settings.machineTranslationsHint":
+    "Traduzioni automatiche dell'inglese degli autori, fatte dal registro di DeckyHub con i modelli di traduzione offline di Firefox. Possono sbagliare nomi e termini.",
   "settings.displaySettings": "Impostazioni di visualizzazione",
   "settings.about": "Informazioni",
   "settings.aboutText":

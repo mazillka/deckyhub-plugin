@@ -1,5 +1,5 @@
 import type { TFunc } from "../i18n/en";
-import { storeActivityOf, storeCountOf, totalDownloads, validCount } from "../sorting";
+import { downloadsWeekOf, storeActivityOf, storeCountOf, totalDownloads, validCount } from "../sorting";
 import type { App } from "../types";
 import { compactNumber, timeAgo } from "../utils";
 
@@ -29,6 +29,7 @@ export function AppStats({
   const github = validCount(githubCount) ? githubCount : undefined;
   const storeActivity = storeActivityOf(app.stats);
   const store = storeCountOf(app.stats);
+  const week = downloadsWeekOf(app.stats);
   return (
     <>
       {!noUpdated && released > 0 && !isStale(released) && (
@@ -39,6 +40,7 @@ export function AppStats({
           title={[
             downloads !== undefined && t("appcard.downloads", { count: compactNumber(downloads) }),
             github !== undefined && t("appcard.githubDownloads", { count: github.toLocaleString() }),
+            week !== undefined && t("appcard.downloadsWeek", { count: week.toLocaleString() }),
             storeActivity !== undefined
               ? t("appcard.storeActivity", { count: storeActivity.toLocaleString() })
               : store !== undefined && t("appcard.storeDownloads", { count: store.toLocaleString() }),
@@ -69,6 +71,7 @@ export function AppStats({
           )}
         </span>
       )}
+      {detailed && week !== undefined && <span>{t("appcard.downloadsWeek", { count: compactNumber(week) })}</span>}
       {stars != null && (
         <span title={t("appcard.stars", { count: stars.toLocaleString() })}>★ {compactNumber(stars)}</span>
       )}

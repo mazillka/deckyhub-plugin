@@ -384,6 +384,42 @@ echo "PICKS=$PICKS"
         self.assertIn("Decky Loader couldn't restart by itself. Restart your device", result.stdout)
         self.assertNotIn("✓ Decky Loader restarted", result.stdout)
 
+    def test_closing_the_progress_window_doesnt_stop_the_install(self):
+        # A zenity that goes away after the first progress line, as when its window is closed.
+        (self.bin / "zenity").write_text('#!/bin/bash\ncase "$*" in *--progress*) read -r _ ;; esac\nexit 0\n')
+        (self.bin / "zenity").chmod(0o755)
+        result = self.run_installer(locale={"DISPLAY": ":0"})
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.plugin("dist/index.js").read_text(), "// new")
+        self.assertIn("restart plugin_loader", (self.fixtures / "systemctl.log").read_text())
+
+    def test_a_failed_install_keeps_its_log_in_the_users_home(self):
+        (self.fixtures / "install_release.sh").write_text("#!/bin/bash\necho 'no space left on device'\n")
+        result = self.run_installer()
+        self.assertEqual(result.returncode, 1)
+        log = self.home / "deckyhub-install.log"
+        self.assertIn(f"The installer's full log is saved here: {log}", result.stderr)
+        self.assertIn("no space left on device", log.read_text())
+        self.assertEqual(log.stat().st_uid, os.geteuid(), "written as the user, not root")
+
+    @unittest.skipIf(hasattr(os, "geteuid") and os.geteuid() == 0, "the user here is root")
+    def test_a_link_at_the_logs_name_cant_make_root_overwrite_a_file(self):
+        target = self.dir / "roots-file"
+        subprocess.run(["sudo", "-n", "sh", "-c", f"echo keep > '{target}'"], check=True)
+        (self.home / "deckyhub-install.log").symlink_to(target)
+        result = self.run_installer(sha256="0" * 64)
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(target.read_text(), "keep\n")
+        self.assertNotIn("full log is saved", result.stderr)
+
+    def test_without_a_home_folder_it_stops_before_downloading_anything(self):
+        self.home = self.dir / "missing"
+        result = self.run_installer()
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("Couldn't find your home folder", result.stderr)
+        self.assertFalse(self.home.exists())
+        self.assertFalse((self.fixtures / "curl.log").exists())
+
     def test_a_decky_loader_run_as_a_user_service_is_restarted_there(self):
         # beallio's Rust fork: no system service, only the user's own.
         (self.bin / "systemctl").write_text('#!/bin/bash\necho "$*" >> "$FIXTURES/systemctl.log"\n[ "$1" = --user ]\n')
@@ -447,6 +483,34 @@ echo "PICKS=$PICKS"
         self.assertIn("its checksum doesn't match", result.stderr)
         self.assertEqual(self.plugin("dist/index.js").read_text(), "// old")
         self.assertFalse((self.fixtures / "systemctl.log").exists())
+
+
+@unittest.skipIf(os.name == "nt" or not shutil.which("bash"), "needs a POSIX bash")
+class TextStyleTests(unittest.TestCase):
+    """The installer's own text helpers (t, plain, small, fail), with zen recording what a dialog would get."""
+
+    def run_helpers(self, commands, zenity):
+        script = fill(SCRIPT.read_text(encoding="utf-8"), TAG, "0" * 64)
+        script = script[: script.index("# Not root yet")]
+        script += "zen() { printf '%s' \"${@: -1}\"; }\nhas_zenity() { " + ("true" if zenity else "false") + "; }\n"
+        result = subprocess.run(
+            ["bash"], input=script + commands, capture_output=True, text=True, env={**os.environ, "LANG": "en_US.UTF-8"}
+        )
+        return result.stdout + result.stderr
+
+    def test_an_error_dialog_leads_with_its_first_line_and_links_are_short(self):
+        shown = self.run_helpers(
+            'fail "$(t error.hubDownload tag v1 url https://github.com/o/r/releases/tag/v1)"', True
+        )
+        self.assertTrue(shown.startswith("--text=<span size='large'><b>Couldn't download DeckyHub v1.</b></span>\\n"))
+        self.assertIn('<a href="https://github.com/o/r/releases/tag/v1">github.com/o/r/releases/tag/v1</a>', shown)
+
+    def test_the_terminal_gets_the_whole_address_and_no_tags(self):
+        shown = self.run_helpers(
+            'fail "$(t error.hubDownload tag v1 url https://github.com/o/r)\\n\\n$(small x)"', False
+        )
+        self.assertIn("\nhttps://github.com/o/r\n", shown)
+        self.assertNotIn("<", shown)
 
 
 class TranslationTests(unittest.TestCase):

@@ -22,6 +22,7 @@ export function ExpDetailsLayout({
   primary,
   scan,
   footer,
+  translationNote,
 }: {
   t: TFunc;
   icon: ReactNode;
@@ -35,6 +36,8 @@ export function ExpDetailsLayout({
   primary: ReactNode;
   scan?: ReactNode;
   footer: ReactNode;
+  // Says the description or notes are a machine translation, with a button back to the English.
+  translationNote?: ReactNode;
 }) {
   const sections = (text: string, onActivate: () => void) =>
     textSections(text).map((section, index) => (
@@ -83,6 +86,7 @@ export function ExpDetailsLayout({
           </Focusable>
         </Focusable>
         <Focusable flow-children="down" className="dh-exp-details-main">
+          {translationNote}
           {description && (
             <section className="deckyhub-details-about">
               <h3 className="dh-exp-label">{t("details.about")}</h3>

@@ -51,6 +51,7 @@ export const cs: Record<MessageKey, string> = {
   "discover.allPlugins": "Všechny pluginy",
   "discover.pluginCount": "Pluginy: {count}",
   "discover.popular": "Nejoblíbenější",
+  "discover.rising": "Tento týden na vzestupu",
   "discover.recent": "Nedávno aktualizované",
   "discover.new": "Novinky v DeckyHub",
   "discover.seeAll": "Zobrazit vše",
@@ -77,6 +78,7 @@ export const cs: Record<MessageKey, string> = {
   "sort.za": "Z až A",
   "sort.added": "Nedávno přidané",
   "sort.downloads": "Nejstahovanější",
+  "sort.rising": "Tento týden na vzestupu",
   "sort.stars": "Nejvíce hvězdiček",
   "sort.updated": "Nedávno aktualizované",
   "view.totalDownloads": "Stažení: {count}",
@@ -100,6 +102,14 @@ export const cs: Record<MessageKey, string> = {
   "appcard.latest": "Nejnovější ({name})",
   "appcard.releasePage": "Stránka vydání",
   "details.about": "O pluginu",
+  "details.screenshots": "Snímky obrazovky",
+  "details.screenshotsNote": "Z README pluginu, jak je autor zveřejnil.",
+  "details.videos": "Videa",
+  "details.videosNote":
+    "Jsou v registru DeckyHub, protože jsou o tomto pluginu. DeckyHub je nekontroluje a neručí za jejich obsah.",
+  "translation.machine": "Strojový překlad",
+  "translation.showOriginal": "Zobrazit originál",
+  "translation.showTranslation": "Zobrazit překlad",
   "details.whatsNew": "Novinky ve verzi {version}",
   "appcard.byAuthor": "od {author}",
   "details.moreFromAuthor": "Více od {author} ({count})",
@@ -117,6 +127,7 @@ export const cs: Record<MessageKey, string> = {
   "appcard.installVersion": "Instalovat v{version}",
   "appcard.downloads": "Přibližná celková aktivita: {count}; zahrnuje opakovaná stažení, nejde o jedinečné instalace.",
   "appcard.githubDownloads": "{count} stažení z GitHubu",
+  "appcard.downloadsWeek": "{count} stažení z GitHubu za posledních 7 dní",
   "appcard.storeDownloads": "{count} stažení z obchodu Decky",
   "appcard.downloadsBreakdown": "GitHub: {github} · obchod Decky: {store}",
   "appcard.storeActivity":
@@ -186,6 +197,12 @@ export const cs: Record<MessageKey, string> = {
     "Žádná varování auditu ani nálezy skenů. Neznamená to, že je plugin bezpečný: DeckyHub tyto pluginy nekontroluje.",
   "appcard.badgesNotice": "Co znamenají štítky u pluginů",
   "appcard.noReleaseInYear": "Rok bez vydání",
+  "appcard.noReleaseInYearHint": "Nejnovější vydání je starší než rok. Může stále fungovat, nebo už není udržován.",
+  "appcard.inStoreLegend":
+    "Obchod Decky uvádí plugin s tímto názvem. Obchod neuvádí žádný repozitář, proto ověřte, že jde o tento.",
+  "appcard.installedFlaggedLegend":
+    "Audit nebo antivirová kontrola označily verzi, kterou máte nainstalovanou. Může jít o planý poplach: prověřte plugin a rozhodněte, zda si ho ponecháte.",
+  "settings.deleteBackupDescription": "Tímto smažete zálohu z {date}. Nelze to vrátit zpět.",
   "appcard.prereleaseOnly": "Jen předběžná vydání",
   "appcard.prereleaseOnlyHint":
     "Nemá žádné stabilní vydání, a tak DeckyHub nabízí jeho předběžná vydání, která mohou být nedokončená nebo chybová.",
@@ -237,6 +254,17 @@ export const cs: Record<MessageKey, string> = {
   "audit.rootNo": "Manifest nevyžaduje root; oprávnění přesto mohou být použita",
   "audit.rootUnknown": "Požadavek na root není znám",
   "audit.more": "Další nálezy: {count}",
+  "audit.provenance": "Atestace sestavení",
+  "audit.provenanceVerified": "Podepsáno GitHubem: sestaveno pomocí {workflow} z {ref}",
+  "audit.provenanceNone": "Nezveřejněna (většina autorů ji nezveřejňuje; neznamená to, že byl ZIP změněn)",
+  "audit.provenanceError": "Nepodařilo se ověřit",
+  "audit.provenanceScope": "Říká, který workflow sestavil tento ZIP, ne co dělá jeho kód.",
+  "audit.hosts": "Internetové adresy v kódu",
+  "audit.hostsScope": "Uvedeny ve vlastním kódu pluginu: nemusí je nikdy kontaktovat a může kontaktovat jiné.",
+  "audit.outside": "Cesty mimo složky Decky",
+  "audit.outsideScope": "Uvedeny v kódu; nemusí tam zapisovat. Decky Loader tam soubory spolu s pluginem neodstraní.",
+  "audit.noneFound": "Nic nenalezeno",
+  "audit.notChecked": "Zatím nezkontrolováno",
   "appcard.warning.no-tls-check": "Přeskakuje kontroly HTTPS",
   "appcard.warning.no-tls-check.hint":
     "Audit našel kód, který vypíná kontrolu certifikátů, takže to, co stahuje, může být podvrženo.",
@@ -248,6 +276,8 @@ export const cs: Record<MessageKey, string> = {
   "appcard.update": "Aktualizovat",
   "appcard.uninstall": "Odinstalovat",
   "appcard.uninstallTitle": "Odinstalovat {name}?",
+  "appcard.uninstallLeaves":
+    "Kontrola našla v jeho kódu cesty mimo složky Decky. Decky Loader tam soubory neodstraní: {paths}",
   "appcard.uninstallDescription":
     "Tímto odeberete plugin a jeho nastavení z tohoto zařízení. Později ho můžete nainstalovat znovu.",
   "appcard.uninstallByName":
@@ -388,6 +418,9 @@ export const cs: Record<MessageKey, string> = {
   "settings.language": "Jazyk",
   "settings.autoDetect": "Automaticky",
   "settings.languageHint": "Překlady kromě angličtiny jsou vytvářeny automaticky a mohou obsahovat chyby.",
+  "settings.machineTranslations": "Překládat popisy pluginů a poznámky k vydání",
+  "settings.machineTranslationsHint":
+    "Strojové překlady anglického textu autorů, které vytváří registr DeckyHub offline překladovými modely Firefoxu. Mohou chybovat v názvech a termínech.",
   "settings.displaySettings": "Nastavení zobrazení",
   "settings.about": "O aplikaci",
   "settings.aboutText":

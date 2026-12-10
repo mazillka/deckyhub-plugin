@@ -3,9 +3,13 @@ import { showInstallDownloadModal } from "./components/DownloadProgress";
 import { type TFunc } from "./i18n/en";
 import { log } from "./log";
 import { tr } from "./translate";
-import { type App, type Asset } from "./types";
-import { compareVersions, displayVersion, normalizeVersion, releaseVersion, storeAllows } from "./version";
+import { type Asset } from "./types";
+import { compareVersions, displayVersion, normalizeVersion, releaseVersion } from "./version";
+import { needsFreshInstall, PLUGIN_INSTALL_TYPE } from "./installRules";
+export * from "./installRules";
 import { callDeckyLoader } from "./deckyLoader";
+import { deckyName } from "./deckyName";
+import { manifestName } from "./github";
 import { confirmDeckyPrompt, traceDeckyInstall } from "./deckyInstallEvents";
 
 // Shared by both version pickers: label each release with "v" plus
@@ -29,16 +33,6 @@ export function buildVersionOptions<T extends { tag: string; pluginVersion?: str
         : "";
     return { data: item.tag, label: `${displayVersion(item.tag)}${suffix}` };
   });
-}
-
-// Decky Loader's PluginInstallType enum (backend enums.py) — passed to the
-// global `utilities/install_plugin` route to tell its native installer what
-// kind of operation this is.
-export const PLUGIN_INSTALL_TYPE = { INSTALL: 0, REINSTALL: 1, UPDATE: 2, DOWNGRADE: 3 } as const;
-
-export function resolveDeckyHubInstallType(latestVersion: string, installedVersion: string): 1 | 2 | 3 {
-  const cmp = compareVersions(latestVersion, installedVersion) ?? 1;
-  return cmp > 0 ? PLUGIN_INSTALL_TYPE.UPDATE : cmp < 0 ? PLUGIN_INSTALL_TYPE.DOWNGRADE : PLUGIN_INSTALL_TYPE.REINSTALL;
 }
 
 // Saves the plugin's settings first (backups.py), unless turned off in Settings: Decky deletes a removed
@@ -73,18 +67,6 @@ async function noteChange(action: HistoryAction, name: string, repo: string, to:
 // SHA-256 check and install itself. DeckyHub's backend downloads the ZIP first
 // (stage_install in py_modules/deckyhub/downloads.py: Decky's own download of a GitHub URL can hang) and
 // Decky reads it as file://.
-//
-// Plugins that are uninstalled first and then installed fresh instead of
-// updated in place. Decky Loader's in-place update uninstalls the old version
-// mid-install, which turns its file watcher back on: the watcher starts the new
-// version while it's still being installed, and the installer then stops that
-// copy seconds into its startup. Unifideck hangs there, and Decky grew to 9.6 GB
-// and froze the Deck. A fresh install keeps the watcher off throughout.
-const FRESH_INSTALL_PLUGINS = ["Unifideck"];
-
-export const needsFreshInstall = (pluginName: string, installType: number) =>
-  installType !== PLUGIN_INSTALL_TYPE.INSTALL && FRESH_INSTALL_PLUGINS.includes(pluginName);
-
 // Its progress window stays open, spinning once the ZIP is in, until `handedOver`
 // settles (Decky's dialog is up, or it failed); without one, until it's staged.
 export async function localZip(asset: Asset, repo: string, handedOver?: Promise<void>) {
@@ -104,6 +86,9 @@ function handOff() {
   const handedOver = new Promise<void>((resolve) => (done = resolve));
   return { handedOver, done };
 }
+
+// Every install path asks here for the name to hand Decky (see deckyName).
+export const deckyNameOf = (repo: string, name: string) => deckyName(repo, name, manifestName);
 
 export async function installDeckyPlugin(
   asset: Asset,
@@ -196,42 +181,6 @@ export async function uninstallDeckyPlugin(pluginName: string, backUp = true) {
 // Decky Loader's own switch for a plugin: it stops or starts the plugin and remembers the choice (nothing is deleted).
 export const setDeckyPluginEnabled = (pluginName: string, enabled: boolean) =>
   callDeckyLoader(enabled ? "utilities/enable_plugin" : "utilities/disable_plugin", pluginName);
-
-// What the Manage window can hand to Decky Loader's installer for the selected
-// release, if anything: "Update" for an installed Decky plugin when
-// the release is newer, "Install" for a registry Decky plugin that isn't
-// installed yet. A fresh install has no installed manifest to name it, so it
-// uses the detection rule's first name (the plugin's manifest name).
-// Releases without a GitHub checksum (assets uploaded before mid-2025) can
-// still be installed; Decky Loader skips verification for an empty hash.
-export function installAction(
-  app: App,
-  release: { tag: string; pluginVersion?: string; assets: Asset[] },
-): { type: 0 | 1 | 2 | 3; name: string } | null {
-  if (!release.assets[0] || app.identityUnverified || !storeAllows(app, release)) return null;
-  if (app.pluginName)
-    return {
-      type: resolveDeckyHubInstallType(releaseVersion(release), app.installedVersion ?? ""),
-      name: app.pluginName,
-    };
-  if (!app.installedVersion && app.detect?.type === "decky-plugin")
-    return { type: PLUGIN_INSTALL_TYPE.INSTALL, name: app.detect.names?.[0] ?? app.name };
-  return null;
-}
-
-// Install or update an unverified plugin on the user's say-so: the one name Decky can address it by
-// (uninstallName), which the confirmation names. Only offered where that name is unambiguous.
-export function unverifiedInstallAction(
-  app: App,
-  release: { tag: string; pluginVersion?: string; assets: Asset[] },
-): { type: 0 | 1 | 2 | 3; name: string } | null {
-  if (app.storeRule?.blocked) return null;
-  if (!app.identityUnverified || !app.uninstallName || !app.installedVersion || !release.assets[0]) return null;
-  return {
-    type: resolveDeckyHubInstallType(releaseVersion(release), app.installedVersion),
-    name: app.uninstallName,
-  };
-}
 
 export function installTypeLabel(
   t: TFunc,

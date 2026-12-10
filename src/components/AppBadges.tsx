@@ -182,6 +182,16 @@ export const NoDescriptionBadge = ({ t }: { t: TFunc }) => (
   </span>
 );
 
+// No release in a year. Also shown in Discover's legend.
+export const StaleBadge = ({ t, released }: { t: TFunc; released?: number }) => (
+  <span
+    title={released ? new Date(released).toLocaleDateString() : t("appcard.noReleaseInYearHint")}
+    style={{ ...pillStyle, ...tint(colors.dangerSoft) }}
+  >
+    {t("appcard.noReleaseInYear")}
+  </span>
+);
+
 // What an update changes in the audit's warnings, against the installed version's.
 function UpdateWarningChanges({ app, t }: { app: App; t: TFunc }) {
   if (!app.updateAvailable || !app.installedAssets?.[0]) return null;
@@ -203,7 +213,11 @@ function UpdateWarningChanges({ app, t }: { app: App; t: TFunc }) {
 }
 
 // The other badges describe the release the card would install; this one, first, the installed version when that's another one.
-const InstalledRiskBadge = ({ t, risk }: { t: TFunc; risk: NonNullable<App["installedRisk"]> }) => {
+// Shown only when that's another release than the card's: its badges already describe the card's own.
+export const installedRiskShown = (app: App) =>
+  Boolean(app.installedRisk) && app.installedAssets?.[0]?.url !== app.assets[0]?.url;
+
+export const InstalledRiskBadge = ({ t, risk }: { t: TFunc; risk: NonNullable<App["installedRisk"]> }) => {
   const reasons = installedRiskReasons(t, risk);
   return reasons ? (
     <span
@@ -232,7 +246,12 @@ export const findingsOf = (app: App) =>
   collectFindings({
     warnings: auditKeys(app),
     sourceMismatch: Boolean(app.scan && (independentAuditOf(app.scan)?.source?.findings.length ?? 0) > 0),
-    scan: app.scan && !app.scan.unverifiedMatch ? scanSummary(app.scan, app.virusTotal, app.metaDefender).kind : null,
+    scan:
+      app.scan === undefined
+        ? undefined
+        : app.scan && !app.scan.unverifiedMatch
+          ? scanSummary(app.scan, app.virusTotal, app.metaDefender).kind
+          : null,
     root: app.stats?.root === true,
     selfUpdate: app.stats?.selfUpdate,
     deprecated: app.stats?.deprecated,
@@ -266,14 +285,14 @@ export function FindingsSummary({ app, t }: { app: App; t: TFunc }) {
           ))}
         </ul>
       ) : (
-        scanned && <small>{t("risk.none")}</small>
+        scanned === true && <small>{t("risk.none")}</small>
       )}
       {app.stats?.selfUpdate && app.stats.selfUpdateSigns?.length ? (
         <small style={{ overflowWrap: "anywhere" }}>
           {t("appcard.selfUpdate.where", { where: app.stats.selfUpdateSigns.join(", ") })}
         </small>
       ) : null}
-      {!scanned && (
+      {scanned === false && (
         <small style={{ color: colors.caution }}>
           {t(app.scan?.unverifiedMatch ? "scan.unverifiedMatch" : "scan.notScanned")}
         </small>
@@ -296,9 +315,7 @@ export function AppBadges({ app, t }: { app: App; t: TFunc }) {
   return (
     <>
       {/* Installed the card's own release: its badges already describe it. */}
-      {app.installedRisk && app.installedAssets?.[0]?.url !== app.assets[0]?.url && (
-        <InstalledRiskBadge t={t} risk={app.installedRisk} />
-      )}
+      {installedRiskShown(app) && <InstalledRiskBadge t={t} risk={app.installedRisk!} />}
       {app.stats?.root && <RootBadge t={t} />}
       <SelfUpdateBadge t={t} method={app.stats?.selfUpdate} root={app.stats?.root} />
       <DeprecatedBadge t={t} source={app.stats?.deprecated} />
@@ -321,11 +338,7 @@ export function AppBadges({ app, t }: { app: App; t: TFunc }) {
         ))}
       {app.scan === null && <NotScannedBadge t={t} />}
       <UpdateWarningChanges app={app} t={t} />
-      {isStale(released) && (
-        <span title={new Date(released).toLocaleDateString()} style={{ ...pillStyle, ...tint(colors.dangerSoft) }}>
-          {t("appcard.noReleaseInYear")}
-        </span>
-      )}
+      {isStale(released) && <StaleBadge t={t} released={released} />}
     </>
   );
 }

@@ -18,6 +18,7 @@ const DEFAULTS: Settings = {
   navSound: true,
   quickAccessTab: true,
   storeGithubNotices: true,
+  machineTranslations: true,
   hideSupport: false,
   hideRemoteWhenOff: false,
   uiStyle: "default",
@@ -73,6 +74,7 @@ export function useSettings() {
       // and the GitHub token off this event — see i18n/index.tsx.
       if (
         "language" in next ||
+        "machineTranslations" in next ||
         "githubToken" in next ||
         "density" in next ||
         "haptics" in next ||

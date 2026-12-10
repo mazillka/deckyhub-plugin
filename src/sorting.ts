@@ -1,6 +1,6 @@
 import type { App, PluginStats } from "./types";
 
-export const SORT_ORDERS = ["az", "za", "downloads", "stars", "updated", "added"] as const;
+export const SORT_ORDERS = ["az", "za", "downloads", "rising", "stars", "updated", "added"] as const;
 export type SortOrder = (typeof SORT_ORDERS)[number];
 
 // The registry's date for the release a card shows, else the card's own release check.
@@ -34,23 +34,39 @@ export const totalDownloads = (stats?: PluginStats) => {
   return validCount(total) ? total : undefined;
 };
 
+// GitHub downloads in the last 7 days (repeat downloads too), when the registry has a count from a week ago.
+export const downloadsWeekOf = (stats?: PluginStats) =>
+  validCount(stats?.downloadsWeek) ? stats.downloadsWeek : undefined;
+
 // One Sort option's order over the list as loaded; 0 for a tie. The registry only ever
 // appends (custom repos come after it), so "Recently added" is that order reversed.
 // Plugins without stats (added repos) go last when sorting by them.
 export const compareBy = (order: SortOrder, a: App, b: App, apps: App[]) =>
   order === "downloads"
     ? (totalDownloads(b.stats) ?? -1) - (totalDownloads(a.stats) ?? -1)
-    : order === "stars"
-      ? (b.stats?.stars ?? -1) - (a.stats?.stars ?? -1)
-      : order === "updated"
-        ? releasedAt(b) - releasedAt(a)
-        : order === "added"
-          ? apps.indexOf(b) - apps.indexOf(a)
-          : order === "za"
-            ? b.name.localeCompare(a.name)
-            : a.name.localeCompare(b.name);
+    : order === "rising"
+      ? (downloadsWeekOf(b.stats) ?? -1) - (downloadsWeekOf(a.stats) ?? -1)
+      : order === "stars"
+        ? (b.stats?.stars ?? -1) - (a.stats?.stars ?? -1)
+        : order === "updated"
+          ? releasedAt(b) - releasedAt(a)
+          : order === "added"
+            ? apps.indexOf(b) - apps.indexOf(a)
+            : order === "za"
+              ? b.name.localeCompare(a.name)
+              : a.name.localeCompare(b.name);
 
 // The New project badge: a GitHub repository under 30 days old. A missing or unreadable date isn't new.
 export const NEW_PROJECT_DAYS = 30;
 export const isNewProject = (created: string | undefined, now = Date.now()) =>
   now - Date.parse(created ?? "") < NEW_PROJECT_DAYS * 24 * 60 * 60 * 1000;
+
+// Search results: repos whose name contains every word of the query first, GitHub's order kept
+// otherwise. Punctuation is ignored, so "fsr4" matches "FSR4Injector" and "fsr-4".
+const letters = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+export const nameMatchesFirst = <T extends { full_name: string }>(repos: T[], query: string): T[] => {
+  const words = query.split(/\s+/).map(letters).filter(Boolean);
+  const named = (repo: T) =>
+    words.length > 0 && words.every((word) => letters(repo.full_name.split("/").pop() ?? "").includes(word));
+  return [...repos.filter(named), ...repos.filter((repo) => !named(repo))];
+};

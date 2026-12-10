@@ -5,13 +5,15 @@ import { buildVersionOptions, listAppReleases, PLUGIN_INSTALL_TYPE } from "../ut
 import { useAppInstall } from "../hooks/useAppInstall";
 import { useRepoPreference } from "../hooks/useRepoPreference";
 import { titleOf } from "../author";
-import { fetchPluginStats } from "../registryData";
+import { fetchPluginStats, metaDefenderReportOf, virusScanOf, virusTotalReportOf } from "../registryData";
 import { AppMonogram } from "./AppIdentity";
 import { FindingsSummary } from "./AppBadges";
 import { AppMeta, DownloadButtons, InstallButton, StoreInstallSteps, UnverifiedActions } from "./AppDetailsParts";
 import { AppFooter } from "./AppDetailsFooter";
 import { DetailsWindow } from "./DetailsWindow";
 import { KnownIssues } from "./KnownIssues";
+import { Screenshots } from "./Screenshots";
+import { Videos } from "./Videos";
 import { useReleasePicker } from "./VersionPickerPanel";
 import { VirusScanReport } from "./VirusScanReport";
 
@@ -34,22 +36,33 @@ export type Props = {
 // passed in from AppCard — calling useT() here throws on mount.
 export function AppDetailsModal(props: Props) {
   const { t, closeModal } = props;
-  const shouldLoadStoreStats = props.loadStoreStats && props.app.store;
+  const { store, assets } = props.app;
   const repo = props.app.repo.toLowerCase();
-  const [storeStats, setStoreStats] = useState<PluginStats>();
+  // A card from the Updates page carries only the audit warnings and no scan (useApps): load the rest, so this
+  // window says what Discover's would, and a scan nobody looked up never reads as "no findings".
+  const loadFacts = store ? props.loadStoreStats : props.app.scan === undefined;
+  const [facts, setFacts] = useState<Partial<App>>();
   useEffect(() => {
-    if (!shouldLoadStoreStats) return;
+    if (!loadFacts) return;
     let active = true;
-    void fetchPluginStats()
-      .then((plugins) => {
-        if (active) setStoreStats(plugins[repo]);
-      })
-      .catch(() => {});
+    const asset = store ? undefined : assets[0];
+    void Promise.all([
+      fetchPluginStats().then(
+        (plugins) => plugins[repo] as PluginStats | undefined,
+        () => undefined,
+      ),
+      asset && virusScanOf(asset).catch(() => undefined),
+      asset && virusTotalReportOf(asset).catch(() => null),
+      asset && metaDefenderReportOf(asset).catch(() => null),
+    ]).then(([stats, scan, virusTotal, metaDefender]) => {
+      if (!active) return;
+      setFacts({ ...(stats && { stats }), ...(scan !== undefined && { scan, virusTotal, metaDefender }) });
+    });
     return () => {
       active = false;
     };
-  }, [repo, shouldLoadStoreStats]);
-  const app = storeStats ? { ...props.app, stats: storeStats } : props.app;
+  }, [repo, loadFacts, assets[0]?.url]);
+  const app = facts ? { ...props.app, ...facts } : props.app;
   const pref = useRepoPreference(app, props.preference, props.onPreferenceChange);
   const { channel } = pref;
   const picker = useReleasePicker((force) => listAppReleases(app, force), channel);
@@ -76,6 +89,7 @@ export function AppDetailsModal(props: Props) {
       primary={
         <AppPrimary
           {...props}
+          app={app}
           release={release}
           pref={pref}
           install={install}
@@ -104,6 +118,7 @@ export function AppDetailsModal(props: Props) {
       footer={
         <AppFooter
           {...props}
+          app={app}
           release={release}
           pref={pref}
           loading={picker.loading}
@@ -117,6 +132,8 @@ export function AppDetailsModal(props: Props) {
 function ScanSummary({ t, app, closeModal }: { t: TFunc; app: App; closeModal?: () => void }) {
   return (
     <>
+      <Screenshots t={t} urls={app.stats?.screenshots} />
+      <Videos t={t} repo={app.repo} closeModal={closeModal} />
       <FindingsSummary app={app} t={t} />
       {app.knownIssues?.length ? <KnownIssues t={t} issues={app.knownIssues} closeModal={closeModal} /> : null}
     </>

@@ -51,6 +51,7 @@ export const en = {
   "discover.allPlugins": "All plugins",
   "discover.pluginCount": "{count} plugins",
   "discover.popular": "Most popular",
+  "discover.rising": "Rising this week",
   "discover.recent": "Recently updated",
   "discover.new": "New in DeckyHub",
   "discover.seeAll": "See all",
@@ -77,6 +78,7 @@ export const en = {
   "sort.za": "Z to A",
   "sort.added": "Recently added",
   "sort.downloads": "Most downloaded",
+  "sort.rising": "Rising this week",
   "sort.stars": "Most stars",
   "sort.updated": "Recently updated",
   "view.totalDownloads": "{count} downloads",
@@ -100,6 +102,14 @@ export const en = {
   "appcard.latest": "Latest ({name})",
   "appcard.releasePage": "Release Page",
   "details.about": "About",
+  "details.screenshots": "Screenshots",
+  "details.screenshotsNote": "From the plugin's README, as its author posted them.",
+  "details.videos": "Videos",
+  "details.videosNote":
+    "Listed in DeckyHub's registry because they're about this plugin. DeckyHub doesn't review or vouch for what they say.",
+  "translation.machine": "Machine translation",
+  "translation.showOriginal": "Show original",
+  "translation.showTranslation": "Show translation",
   "details.whatsNew": "What's new in {version}",
   "appcard.byAuthor": "by {author}",
   "details.moreFromAuthor": "More from {author} ({count})",
@@ -117,6 +127,7 @@ export const en = {
   "appcard.installVersion": "Install v{version}",
   "appcard.downloads": "Combined approximate activity: {count}; includes repeat downloads, not unique installs.",
   "appcard.githubDownloads": "{count} GitHub downloads",
+  "appcard.downloadsWeek": "{count} GitHub downloads in the last 7 days",
   "appcard.storeDownloads": "{count} Decky store downloads",
   "appcard.downloadsBreakdown": "GitHub {github} · Decky store {store}",
   "appcard.storeActivity": "Decky store activity (downloads + updates): {count}; matched by name, repeats included",
@@ -185,6 +196,13 @@ export const en = {
     "No audit warnings or scan findings. That doesn't mean it's safe: DeckyHub doesn't review these plugins.",
   "appcard.badgesNotice": "What the badges on plugins mean",
   "appcard.noReleaseInYear": "No release in a year",
+  "appcard.noReleaseInYearHint":
+    "Its newest release is over a year old. It may still work, or no longer be maintained.",
+  "appcard.inStoreLegend":
+    "The Decky store lists a plugin with this name. The store names no repository, so check that it is this one.",
+  "appcard.installedFlaggedLegend":
+    "The audit or a virus scan flagged the version you have installed. It may be a false positive: check the plugin and decide whether to keep it.",
+  "settings.deleteBackupDescription": "This deletes the backup from {date}. It can't be undone.",
   "appcard.prereleaseOnly": "Pre-release only",
   "appcard.prereleaseOnlyHint":
     "It has no stable release, so DeckyHub offers its pre-releases, which may be unfinished or buggy.",
@@ -235,6 +253,18 @@ export const en = {
   "audit.rootNo": "Manifest does not request root; privileges may still be used",
   "audit.rootUnknown": "Root request unknown",
   "audit.more": "{count} more findings",
+  "audit.provenance": "Build attestation",
+  "audit.provenanceVerified": "Signed by GitHub: built by {workflow} from {ref}",
+  "audit.provenanceNone": "None published (most authors don't; this doesn't mean the ZIP was changed)",
+  "audit.provenanceError": "Couldn't be checked",
+  "audit.provenanceScope": "Says which workflow built this ZIP, not what its code does.",
+  "audit.hosts": "Internet addresses in the code",
+  "audit.hostsScope": "Named in the plugin's own code: it may never contact them, and may contact others.",
+  "audit.outside": "Paths outside Decky's folders",
+  "audit.outsideScope":
+    "Named in the code; it may not write there. Decky Loader doesn't remove files there with the plugin.",
+  "audit.noneFound": "None found",
+  "audit.notChecked": "Not checked yet",
   "appcard.warning.no-tls-check": "Skips HTTPS checks",
   "appcard.warning.no-tls-check.hint":
     "The audit found code that turns off certificate checks, so what it downloads could be tampered with.",
@@ -246,6 +276,8 @@ export const en = {
   "appcard.update": "Update",
   "appcard.uninstall": "Uninstall",
   "appcard.uninstallTitle": "Uninstall {name}?",
+  "appcard.uninstallLeaves":
+    "A check found paths outside Decky's folders in its code. Decky Loader doesn't remove files there: {paths}",
   "appcard.uninstallDescription":
     "This removes the plugin and its settings from this device. You can install it again later.",
   "appcard.uninstallByName":
@@ -386,6 +418,9 @@ export const en = {
   "settings.language": "Language",
   "settings.autoDetect": "Auto-detect",
   "settings.languageHint": "Translations other than English are made automatically and may contain mistakes.",
+  "settings.machineTranslations": "Translate plugin descriptions and release notes",
+  "settings.machineTranslationsHint":
+    "Machine translations of the authors' English, made by the DeckyHub registry with Firefox's offline translation models. They can get names and terms wrong.",
   "settings.displaySettings": "Display Settings",
   "settings.about": "About",
   "settings.aboutText":

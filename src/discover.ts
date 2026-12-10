@@ -1,7 +1,7 @@
 import type { TFunc } from "./i18n/en";
 import { compareBy, type SortOrder } from "./sorting";
 import type { App, HideableButton, View } from "./types";
-import { installAction, needsFreshInstall, PLUGIN_INSTALL_TYPE } from "./utils";
+import { installAction, needsFreshInstall, PLUGIN_INSTALL_TYPE } from "./installRules";
 
 // What a page is called and says, and what it shows when nothing matches.
 export function viewInfo(t: TFunc, view: View) {
@@ -17,7 +17,7 @@ export const inInstalledList = (app: App) => Boolean(app.installedVersion) && !a
 
 export type Filters = { query: string; installed: string; category: string };
 
-// Discover's filters; Status and Category are overridable so each dropdown option can say
+// Discover's and Installed's filters (Installed's Status is always "Installed"); Status and Category are overridable so each dropdown option can say
 // how many cards it would show next to the other filters.
 export const matchesFilters = (app: App, { query, installed, category }: Filters) =>
   (!query ||
@@ -26,11 +26,7 @@ export const matchesFilters = (app: App, { query, installed, category }: Filters
   (!category || app.category === category);
 
 const isShown = (app: App, view: View, filters: Filters) =>
-  view === "updates"
-    ? app.updateAvailable === true
-    : view === "installed"
-      ? inInstalledList(app)
-      : matchesFilters(app, filters);
+  view === "updates" ? app.updateAvailable === true : matchesFilters(app, filters);
 
 // Apps with an update first; Updates keeps registry order otherwise, Discover follows the Sort
 // dropdown. The registry only ever appends (custom repos come after it), so "Recently added" is

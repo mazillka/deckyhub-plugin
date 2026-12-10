@@ -6,7 +6,7 @@ import type { TFunc } from "../i18n/en";
 import { fetchPluginStats } from "../registryData";
 import { displayVersion } from "../version";
 import type { App } from "../types";
-import { hydrate, installAction, PLUGIN_INSTALL_TYPE, updateDeckyPlugins } from "../utils";
+import { deckyNameOf, hydrate, installAction, PLUGIN_INSTALL_TYPE, updateDeckyPlugins } from "../utils";
 import { AppBadges } from "./AppBadges";
 import { colors } from "../styles";
 
@@ -42,7 +42,10 @@ async function installPending(t: TFunc, apps: App[]) {
       toaster.toast({ title: "DeckyHub", body: `${app.name}: ${hydrated.error ?? reason}` });
     }
   }
-  if (updates.length) await updateDeckyPlugins(updates, PLUGIN_INSTALL_TYPE.INSTALL);
+  const named = await Promise.all(
+    updates.map(async (item) => ({ ...item, name: await deckyNameOf(item.repo, item.name) })),
+  );
+  if (named.length) await updateDeckyPlugins(named, PLUGIN_INSTALL_TYPE.INSTALL);
 }
 
 // A toast at startup, so the picks aren't forgotten.

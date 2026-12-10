@@ -52,6 +52,7 @@ export const nl: Record<MessageKey, string> = {
   "discover.allPlugins": "Alle plugins",
   "discover.pluginCount": "{count} plugins",
   "discover.popular": "Populairst",
+  "discover.rising": "Deze week in opkomst",
   "discover.recent": "Recent bijgewerkt",
   "discover.new": "Nieuw in DeckyHub",
   "discover.seeAll": "Alles bekijken",
@@ -78,6 +79,7 @@ export const nl: Record<MessageKey, string> = {
   "sort.za": "Z tot A",
   "sort.added": "Recent toegevoegd",
   "sort.downloads": "Meest gedownload",
+  "sort.rising": "Deze week in opkomst",
   "sort.stars": "Meeste sterren",
   "sort.updated": "Recent bijgewerkt",
   "view.totalDownloads": "{count} downloads",
@@ -101,6 +103,14 @@ export const nl: Record<MessageKey, string> = {
   "appcard.latest": "Nieuwste ({name})",
   "appcard.releasePage": "Releasepagina",
   "details.about": "Over",
+  "details.screenshots": "Schermafbeeldingen",
+  "details.screenshotsNote": "Uit de README van de plugin, zoals de auteur ze plaatste.",
+  "details.videos": "Video's",
+  "details.videosNote":
+    "Opgenomen in het register van DeckyHub omdat ze over deze plugin gaan. DeckyHub beoordeelt ze niet en staat niet in voor wat erin gezegd wordt.",
+  "translation.machine": "Machinevertaling",
+  "translation.showOriginal": "Origineel tonen",
+  "translation.showTranslation": "Vertaling tonen",
   "details.whatsNew": "Nieuw in {version}",
   "appcard.byAuthor": "door {author}",
   "details.moreFromAuthor": "Meer van {author} ({count})",
@@ -119,6 +129,7 @@ export const nl: Record<MessageKey, string> = {
   "appcard.downloads":
     "Geschatte totale activiteit: {count}; herhaalde downloads inbegrepen, geen unieke installaties.",
   "appcard.githubDownloads": "{count} GitHub-downloads",
+  "appcard.downloadsWeek": "{count} GitHub-downloads in de afgelopen 7 dagen",
   "appcard.storeDownloads": "{count} downloads uit de Decky-store",
   "appcard.downloadsBreakdown": "GitHub: {github} · Decky-store: {store}",
   "appcard.storeActivity":
@@ -189,6 +200,14 @@ export const nl: Record<MessageKey, string> = {
     "Geen auditwaarschuwingen of scanbevindingen. Dat betekent niet dat het veilig is: DeckyHub controleert deze plugins niet.",
   "appcard.badgesNotice": "Wat de labels bij plugins betekenen",
   "appcard.noReleaseInYear": "Al een jaar geen release",
+  "appcard.noReleaseInYearHint":
+    "De nieuwste release is meer dan een jaar oud. Hij kan nog werken, of niet meer onderhouden worden.",
+  "appcard.inStoreLegend":
+    "De Decky-store heeft een plugin met deze naam. De store noemt geen repository, dus controleer of het deze is.",
+  "appcard.installedFlaggedLegend":
+    "De audit of een virusscan heeft de geïnstalleerde versie gemarkeerd. Het kan vals alarm zijn: bekijk de plugin en beslis of je hem houdt.",
+  "settings.deleteBackupDescription":
+    "Hiermee verwijder je de back-up van {date}. Dit kan niet ongedaan worden gemaakt.",
   "appcard.prereleaseOnly": "Alleen pre-releases",
   "appcard.prereleaseOnlyHint":
     "Er is geen stabiele release, dus DeckyHub biedt de pre-releases aan, die onaf of instabiel kunnen zijn.",
@@ -243,6 +262,19 @@ export const nl: Record<MessageKey, string> = {
   "audit.rootNo": "Manifest vraagt geen root aan; rechten kunnen alsnog worden gebruikt",
   "audit.rootUnknown": "Rootaanvraag onbekend",
   "audit.more": "Meer bevindingen: {count}",
+  "audit.provenance": "Build-attestatie",
+  "audit.provenanceVerified": "Ondertekend door GitHub: gebouwd door {workflow} vanaf {ref}",
+  "audit.provenanceNone":
+    "Geen gepubliceerd (de meeste auteurs doen dat niet; het betekent niet dat de ZIP is gewijzigd)",
+  "audit.provenanceError": "Kon niet worden gecontroleerd",
+  "audit.provenanceScope": "Zegt welke workflow deze ZIP bouwde, niet wat de code doet.",
+  "audit.hosts": "Internetadressen in de code",
+  "audit.hostsScope": "Genoemd in de eigen code van de plugin: misschien maakt hij nooit contact, en wel met andere.",
+  "audit.outside": "Paden buiten de mappen van Decky",
+  "audit.outsideScope":
+    "Genoemd in de code; misschien schrijft hij er niet. Decky Loader verwijdert daar geen bestanden met de plugin.",
+  "audit.noneFound": "Geen gevonden",
+  "audit.notChecked": "Nog niet gecontroleerd",
   "appcard.warning.no-tls-check": "Slaat HTTPS-controles over",
   "appcard.warning.no-tls-check.hint":
     "De audit vond code die certificaatcontroles uitschakelt, dus wat die downloadt kan worden gemanipuleerd.",
@@ -254,6 +286,8 @@ export const nl: Record<MessageKey, string> = {
   "appcard.update": "Bijwerken",
   "appcard.uninstall": "Verwijderen",
   "appcard.uninstallTitle": "{name} verwijderen?",
+  "appcard.uninstallLeaves":
+    "Een controle vond in de code paden buiten de mappen van Decky. Decky Loader verwijdert daar geen bestanden: {paths}",
   "appcard.uninstallDescription":
     "Dit verwijdert de plugin en zijn instellingen van dit apparaat. Je kunt hem later opnieuw installeren.",
   "appcard.uninstallByName":
@@ -396,6 +430,9 @@ export const nl: Record<MessageKey, string> = {
   "settings.language": "Taal",
   "settings.autoDetect": "Automatisch detecteren",
   "settings.languageHint": "Vertalingen anders dan Engels worden automatisch gemaakt en kunnen fouten bevatten.",
+  "settings.machineTranslations": "Pluginbeschrijvingen en release-opmerkingen vertalen",
+  "settings.machineTranslationsHint":
+    "Machinevertalingen van het Engels van de auteurs, gemaakt door het DeckyHub-register met de offline vertaalmodellen van Firefox. Namen en termen kunnen fout zijn.",
   "settings.displaySettings": "Weergave-instellingen",
   "settings.about": "Over",
   "settings.aboutText":
