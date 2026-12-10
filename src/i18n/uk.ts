@@ -105,6 +105,9 @@ export const uk: Record<MessageKey, string> = {
   "details.about": "Опис",
   "details.screenshots": "Знімки екрана",
   "details.screenshotsNote": "З README плагіна, як їх виклав автор.",
+  "details.videos": "Відео",
+  "details.videosNote":
+    "У реєстрі DeckyHub, бо вони про цей плагін. DeckyHub не перевіряє їх і не ручається за їхній зміст.",
   "translation.machine": "Машинний переклад",
   "translation.showOriginal": "Показати оригінал",
   "translation.showTranslation": "Показати переклад",

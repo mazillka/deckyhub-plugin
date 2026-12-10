@@ -102,6 +102,18 @@ export const fetchPluginStats = cachedRawJson<Record<string, PluginStats>>(
   {},
 );
 
+// Videos about listed plugins (registry/videos.json, keyed by repo), read from the registry's source branch: main,
+// or develop first on the Pre-release channel. A missing file leaves them out.
+export const fetchVideos = cachedRawJson<Record<string, unknown> | null>(
+  "videos.json",
+  (file) => (file.videos && typeof file.videos === "object" && !Array.isArray(file.videos) ? file.videos : null),
+  null,
+  (file) => [
+    ...(registryChannel === "prerelease" ? [`${REGISTRY_RAW}refs/heads/develop/registry/${file}`] : []),
+    `${REGISTRY_RAW}refs/heads/main/registry/${file}`,
+  ],
+);
+
 // Machine translations of plugin descriptions and release notes into one language, keyed by
 // textKey() of the English text: the registry's translate workflow (scripts/translate.py
 // there) publishes them on their own branch, the same for both Registry channels, made

@@ -106,6 +106,9 @@ export const ptPT: Record<MessageKey, string> = {
   "details.about": "Sobre",
   "details.screenshots": "Capturas de ecrã",
   "details.screenshotsNote": "Do README do plugin, tal como o autor as publicou.",
+  "details.videos": "Vídeos",
+  "details.videosNote":
+    "Listados no registo do DeckyHub porque falam deste plugin. O DeckyHub não os revê nem garante o que dizem.",
   "translation.machine": "Tradução automática",
   "translation.showOriginal": "Mostrar original",
   "translation.showTranslation": "Mostrar tradução",

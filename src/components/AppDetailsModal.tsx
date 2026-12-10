@@ -13,6 +13,7 @@ import { AppFooter } from "./AppDetailsFooter";
 import { DetailsWindow } from "./DetailsWindow";
 import { KnownIssues } from "./KnownIssues";
 import { Screenshots } from "./Screenshots";
+import { Videos } from "./Videos";
 import { useReleasePicker } from "./VersionPickerPanel";
 import { VirusScanReport } from "./VirusScanReport";
 
@@ -132,6 +133,7 @@ function ScanSummary({ t, app, closeModal }: { t: TFunc; app: App; closeModal?: 
   return (
     <>
       <Screenshots t={t} urls={app.stats?.screenshots} />
+      <Videos t={t} repo={app.repo} closeModal={closeModal} />
       <FindingsSummary app={app} t={t} />
       {app.knownIssues?.length ? <KnownIssues t={t} issues={app.knownIssues} closeModal={closeModal} /> : null}
     </>

@@ -103,6 +103,8 @@ export const zhTW: Record<MessageKey, string> = {
   "details.about": "簡介",
   "details.screenshots": "螢幕截圖",
   "details.screenshotsNote": "來自外掛的 README，依作者發布的原樣顯示。",
+  "details.videos": "影片",
+  "details.videosNote": "因與此外掛相關而列在 DeckyHub 登錄庫中。DeckyHub 不審核也不保證其內容。",
   "translation.machine": "機器翻譯",
   "translation.showOriginal": "顯示原文",
   "translation.showTranslation": "顯示譯文",
