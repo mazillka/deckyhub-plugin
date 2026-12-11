@@ -1,6 +1,6 @@
 {
   "name": "deckyhub",
-  "version": "3.6.0",
+  "version": "3.6.1-rc.1",
   "description": "Discover, track, and safely download GitHub releases for Decky plugins from Gaming Mode.",
   "author": "Andrii Shevchuk-Yuhanets",
   "license": "GPL-3.0-or-later",
@@ -31,7 +31,7 @@
     "format": "prettier --write \"src/**/*.{ts,tsx}\" \"tests/**/*.ts\" \"devtools/**/*.{ts,tsx,mjs}\" \"*.mjs\" && ruff format && ruff check --fix"
   },
   "dependencies": {
-    "@decky/api": "^1.1.3",
+    "@decky/api": "^1.2.0",
     "qrcode-generator": "2.0.4",
     "react-icons": "^5.7.0"
   },
@@ -41,7 +41,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "prettier": "^3.10.2",
-    "rollup": "^4.69.3",
+    "rollup": "^4.70.2",
     "typescript": "^7.0.2"
   }
 }
