@@ -51,8 +51,16 @@ export function useRepoSearch() {
         return ((await response.json()).items || []) as SearchRepo[];
       });
       const seen = new Set<string>();
-      const items = (await Promise.all(searches))
-        .flat()
+      // GitHub's name search can miss a listed plugin on a partial name ("legion"): add the listed
+      // ones whose name, repo or description holds every word of the query; duplicates drop below.
+      const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+      const listed = listedApps
+        .filter((app) => {
+          const text = `${app.name} ${app.repo} ${app.description ?? ""}`.toLowerCase();
+          return words.every((word) => text.includes(word));
+        })
+        .map((app) => ({ full_name: app.repo, description: app.description }) as SearchRepo);
+      const items = [...(await Promise.all(searches)).flat(), ...listed]
         .filter((repo) => !seen.has(repo.full_name.toLowerCase()) && seen.add(repo.full_name.toLowerCase()));
       const plugins = await Promise.all(
         items.map((repo) => existing.has(repo.full_name.toLowerCase()) || manifestName(repo.full_name).then(Boolean)),
