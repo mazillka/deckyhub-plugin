@@ -463,9 +463,10 @@ export const fr: Record<MessageKey, string> = {
   "settings.quickAccessTabHint": "Désactivé, ouvrez DeckyHub depuis la liste des plugins de Decky.",
   "settings.uiStyle": "Style d'interface",
   "settings.uiStyleHint":
-    "Expérimental et Expérimental V2 sont encore en cours de développement. Ils peuvent être défaillants et ne sont pas faits pour un usage quotidien. Choisissez Par défaut en cas de problème.",
-  "settings.uiStyleDefault": "Par défaut",
-  "settings.uiStyleExperimental": "Expérimental",
+    "Cartes et Divisé sont encore en cours de développement. Ils peuvent être défaillants et ne sont pas faits pour un usage quotidien. Choisissez Classique en cas de problème.",
+  "settings.uiStyleDefault": "Classique",
+  "settings.uiStyleExperimental": "Cartes",
+  "settings.uiStyleSplit": "Divisé",
   "search.noData": "Aucune donnée d'audit ou d'analyse : ce plugin n'est pas dans le registre.",
   "search.inRegistry": "Dans le registre : ses résultats d'audit et d'analyse sont sur sa carte Discover.",
   "install.prerelease": "C'est une préversion : elle peut être inachevée ou boguée.",

@@ -458,9 +458,10 @@ export const nl: Record<MessageKey, string> = {
   "settings.quickAccessTabHint": "Als dit uit staat, open je DeckyHub vanuit de pluginlijst van Decky.",
   "settings.uiStyle": "UI-stijl",
   "settings.uiStyleHint":
-    "Experimenteel en Experimenteel V2 zijn nog in ontwikkeling. Ze kunnen kapot zijn en zijn niet bedoeld voor dagelijks gebruik. Kies Standaard als er iets misgaat.",
-  "settings.uiStyleDefault": "Standaard",
-  "settings.uiStyleExperimental": "Experimenteel",
+    "Kaarten en Gesplitst zijn nog in ontwikkeling. Ze kunnen kapot zijn en zijn niet bedoeld voor dagelijks gebruik. Kies Klassiek als er iets misgaat.",
+  "settings.uiStyleDefault": "Klassiek",
+  "settings.uiStyleExperimental": "Kaarten",
+  "settings.uiStyleSplit": "Gesplitst",
   "search.noData": "Geen audit- of scangegevens: deze plugin staat niet in het register.",
   "search.inRegistry": "In het register: de audit- en scanresultaten staan op de Discover-kaart.",
   "install.prerelease": "Dit is een pre-release en kan onaf of foutief zijn.",

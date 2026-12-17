@@ -447,9 +447,10 @@ export const en = {
   "settings.quickAccessTabHint": "When off, open DeckyHub from Decky's plugin list.",
   "settings.uiStyle": "UI Style",
   "settings.uiStyleHint":
-    "Experimental and Experimental V2 are still being built. They may be broken and aren't meant for daily use. Choose Default if something goes wrong.",
-  "settings.uiStyleDefault": "Default",
-  "settings.uiStyleExperimental": "Experimental",
+    "Cards and Split are still being built. They may be broken and aren't meant for daily use. Choose Classic if something goes wrong.",
+  "settings.uiStyleDefault": "Classic",
+  "settings.uiStyleExperimental": "Cards",
+  "settings.uiStyleSplit": "Split",
   "search.noData": "No audit or scan data: this plugin isn't in the registry.",
   "search.inRegistry": "In the registry: its audit and scan results are on its Discover card.",
   "install.prerelease": "This is a pre-release, so it may be unfinished or buggy.",

@@ -446,9 +446,10 @@ export const ko: Record<MessageKey, string> = {
   "settings.quickAccessTabHint": "끄면 Decky 플러그인 목록에서 DeckyHub를 엽니다.",
   "settings.uiStyle": "UI 스타일",
   "settings.uiStyleHint":
-    "실험적과 실험적 V2는 아직 개발 중입니다. 오작동할 수 있으며 일상적인 사용에는 적합하지 않습니다. 문제가 생기면 기본을 선택하세요.",
-  "settings.uiStyleDefault": "기본",
-  "settings.uiStyleExperimental": "실험적",
+    "카드와 분할은 아직 개발 중입니다. 오작동할 수 있으며 일상적인 사용에는 적합하지 않습니다. 문제가 생기면 클래식을 선택하세요.",
+  "settings.uiStyleDefault": "클래식",
+  "settings.uiStyleExperimental": "카드",
+  "settings.uiStyleSplit": "분할",
   "search.noData": "감사·검사 데이터 없음: 이 플러그인은 레지스트리에 없습니다.",
   "search.inRegistry": "레지스트리에 있음: 감사·검사 결과는 Discover 카드에 있습니다.",
   "install.prerelease": "프리릴리스이므로 미완성이거나 버그가 있을 수 있습니다.",

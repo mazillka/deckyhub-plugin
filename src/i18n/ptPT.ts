@@ -460,9 +460,10 @@ export const ptPT: Record<MessageKey, string> = {
   "settings.quickAccessTabHint": "Quando desativado, abra o DeckyHub a partir da lista de plugins do Decky.",
   "settings.uiStyle": "Estilo da interface",
   "settings.uiStyleHint":
-    "Experimental e Experimental V2 ainda estão em desenvolvimento. Podem ter falhas e não se destinam a uso diário. Escolha Predefinido se algo correr mal.",
-  "settings.uiStyleDefault": "Predefinido",
-  "settings.uiStyleExperimental": "Experimental",
+    "Cartões e Dividido ainda estão em desenvolvimento. Podem ter falhas e não se destinam a uso diário. Escolha Clássico se algo correr mal.",
+  "settings.uiStyleDefault": "Clássico",
+  "settings.uiStyleExperimental": "Cartões",
+  "settings.uiStyleSplit": "Dividido",
   "search.noData": "Sem dados de auditoria ou verificação: este plugin não está no registo.",
   "search.inRegistry": "No registo: os resultados de auditoria e verificação estão no cartão dele em Discover.",
   "install.prerelease": "Esta é uma pré-versão, pelo que pode estar inacabada ou ter erros.",

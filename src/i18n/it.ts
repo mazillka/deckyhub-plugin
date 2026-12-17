@@ -458,9 +458,10 @@ export const it: Record<MessageKey, string> = {
   "settings.quickAccessTabHint": "Se disattivata, apri DeckyHub dall'elenco dei plugin di Decky.",
   "settings.uiStyle": "Stile interfaccia",
   "settings.uiStyleHint":
-    "Sperimentale e Sperimentale V2 sono ancora in sviluppo. Potrebbero non funzionare bene e non sono pensati per l'uso quotidiano. Scegli Predefinito se qualcosa va storto.",
-  "settings.uiStyleDefault": "Predefinito",
-  "settings.uiStyleExperimental": "Sperimentale",
+    "Schede e Diviso sono ancora in sviluppo. Potrebbero non funzionare bene e non sono pensati per l'uso quotidiano. Scegli Classico se qualcosa va storto.",
+  "settings.uiStyleDefault": "Classico",
+  "settings.uiStyleExperimental": "Schede",
+  "settings.uiStyleSplit": "Diviso",
   "search.noData": "Nessun dato di audit o scansione: questo plugin non è nel registro.",
   "search.inRegistry": "Nel registro: i risultati di audit e scansione sono sulla sua scheda in Discover.",
   "install.prerelease": "È una pre-release, quindi può essere incompleta o difettosa.",

@@ -464,9 +464,10 @@ export const de: Record<MessageKey, string> = {
   "settings.quickAccessTabHint": "Wenn aus, öffne DeckyHub über die Plugin-Liste von Decky.",
   "settings.uiStyle": "UI-Stil",
   "settings.uiStyleHint":
-    "Experimentell und Experimentell V2 sind noch in Arbeit. Sie können Fehler haben und sind nicht für den täglichen Gebrauch gedacht. Wähle Standard, wenn etwas schiefgeht.",
-  "settings.uiStyleDefault": "Standard",
-  "settings.uiStyleExperimental": "Experimentell",
+    "Karten und Geteilt sind noch in Arbeit. Sie können Fehler haben und sind nicht für den täglichen Gebrauch gedacht. Wähle Klassisch, wenn etwas schiefgeht.",
+  "settings.uiStyleDefault": "Klassisch",
+  "settings.uiStyleExperimental": "Karten",
+  "settings.uiStyleSplit": "Geteilt",
   "search.noData": "Keine Audit- oder Scan-Daten: Dieses Plugin ist nicht in der Registry.",
   "search.inRegistry": "In der Registry: Audit- und Scan-Ergebnisse stehen auf seiner Discover-Karte.",
   "install.prerelease": "Dies ist ein Pre-Release und kann unfertig oder fehlerhaft sein.",

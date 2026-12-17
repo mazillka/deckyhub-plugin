@@ -15,15 +15,14 @@ export function UiStyleSection() {
     <Card>
       <PanelSection title={t("settings.uiStyle")}>
         <PanelSectionRow>
-          {/* The menu under its label: beside it, "Experimental" was cut short in Quick Access. */}
+          {/* The menu under its label: beside it, a long style name was cut short in Quick Access. */}
           <DropdownItem
             layout="below"
             label={t("settings.uiStyle")}
             rgOptions={[
               { label: t("settings.uiStyleDefault"), data: "default" },
               { label: t("settings.uiStyleExperimental"), data: "experimental" },
-              // A name, not a sentence: the same in every language.
-              { label: "Experimental V2", data: "v2" },
+              { label: t("settings.uiStyleSplit"), data: "v2" },
             ]}
             selectedOption={style}
             onChange={({ data }) => {
