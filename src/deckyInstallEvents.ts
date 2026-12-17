@@ -33,19 +33,18 @@ export function traceDeckyInstall(pluginName: string, version?: string) {
   // download error leaves it at 95%), so warn once its events go quiet.
   // Remote binaries download with no progress events, so that stage gets longer.
   let idleTimer = 0;
-  const armIdle = (stage?: string) => {
+  const armIdle = (ms = 45_000) => {
     window.clearTimeout(idleTimer);
-    idleTimer = window.setTimeout(
-      () => {
-        log(`Decky install ${pluginName}: no progress after ${elapsed()} — check journalctl -u plugin_loader`);
-        toaster.toast({
-          title: tr("toast.installStalledTitle", { name: pluginName }),
-          body: tr("toast.installStalledBody"),
-        });
-        stop();
-      },
-      stage?.endsWith("download_remote") ? 120_000 : 45_000,
-    );
+    idleTimer = window.setTimeout(() => {
+      log(
+        `Decky install ${pluginName}: no progress after ${elapsed()} — check journalctl -u plugin_loader (--user on the Rust fork)`,
+      );
+      toaster.toast({
+        title: tr("toast.installStalledTitle", { name: pluginName }),
+        body: tr("toast.installStalledBody"),
+      });
+      stop();
+    }, ms);
   };
   const onStart = (name: string) => {
     log(`Decky install start ${name} at ${elapsed()}`);
@@ -55,8 +54,11 @@ export function traceDeckyInstall(pluginName: string, version?: string) {
   };
   const onInfo = (progress: number, stage: string) => {
     log(`Decky install ${pluginName} ${progress}% ${stage} at ${elapsed()}`);
-    armIdle(stage);
+    armIdle(stage?.endsWith("download_remote") ? 120_000 : 45_000);
   };
+  // beallio's Rust fork asks for the password before installing a root plugin, and sends nothing while it
+  // waits (args: name, version, request id, install type, download host, seconds it waits).
+  const onRootPrompt = (...args: unknown[]) => armIdle((Number(args[5]) || 300) * 1000 + 45_000);
   const stop = () => {
     setInstalling(pluginName, false);
     window.clearTimeout(timer);
@@ -64,6 +66,7 @@ export function traceDeckyInstall(pluginName: string, version?: string) {
     backend.removeEventListener("loader/plugin_download_start", onStart);
     backend.removeEventListener("loader/plugin_download_info", onInfo);
     backend.removeEventListener("loader/plugin_download_finish", onFinish);
+    backend.removeEventListener("loader/root_plugin_install_prompt", onRootPrompt);
   };
   const onFinish = (name: string) => {
     log(`Decky install finish ${name} at ${elapsed()}`);
@@ -82,7 +85,9 @@ export function traceDeckyInstall(pluginName: string, version?: string) {
   // Backstop: Decky never sends finish after a silent failure.
   const timer = window.setTimeout(
     () => {
-      log(`Decky install ${pluginName}: no finish after ${elapsed()} — check journalctl -u plugin_loader`);
+      log(
+        `Decky install ${pluginName}: no finish after ${elapsed()} — check journalctl -u plugin_loader (--user on the Rust fork)`,
+      );
       stop();
     },
     10 * 60 * 1000,
@@ -90,6 +95,7 @@ export function traceDeckyInstall(pluginName: string, version?: string) {
   backend.addEventListener("loader/plugin_download_start", onStart);
   backend.addEventListener("loader/plugin_download_info", onInfo);
   backend.addEventListener("loader/plugin_download_finish", onFinish);
+  backend.addEventListener("loader/root_plugin_install_prompt", onRootPrompt);
 }
 
 // Decky Loader announces each install with `loader/add_plugin_install_prompt` (name, version,
