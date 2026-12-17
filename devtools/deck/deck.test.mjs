@@ -514,18 +514,25 @@ test("Plugin details: every sampled window shows all its info, aligned and acces
     const found = await audit(main, ".deckyhub-details");
     if (index === 0) {
       await save(main, "details");
-      // Steam only scrolls to follow focus: Down alone has to reach the bottom.
+      // Steam only scrolls to follow focus: the D-pad has to be able to reach the bottom.
       const scroll = `(() => { let el = document.querySelector(".deckyhub-details"); while (el && !(el.scrollHeight > el.clientHeight + 2 && /auto|scroll/.test(getComputedStyle(el).overflowY))) el = el.parentElement; return el ? el.scrollHeight - el.clientHeight - el.scrollTop : 0; })()`;
       const columns = await main.eval(`!!document.querySelector(".dh-exp-details-cols")`);
-      if (columns) {
-        // Experimental: the actions on the left (the window's bottom is theirs), the text on the right (Right, then Down).
-        // The text column's reach is checked by the release-notes test above.
-        for (let i = 0; i < 4; i++) await press(shared, BUTTON.DOWN, 400);
-      } else {
+      const toBottom = async () => {
+        for (let i = 0; i < 40 && (await main.eval(scroll)) > 2; i++) await press(shared, BUTTON.DOWN, 400);
+      };
+      if (!columns) {
         const { missed } = await explore(shared, main, { root: ".deckyhub-details" });
         found.push(...missed.map((label) => `D-pad never reaches: ${label}`));
       }
-      for (let i = 0; i < 40 && (await main.eval(scroll)) > 2; i++) await press(shared, BUTTON.DOWN, 400);
+      await toBottom();
+      // Experimental: actions on the left, text on the right. Down stays in its column, so when the text is the
+      // taller one, its end is reached from an action near the top: Right, then Down.
+      if (columns && (await main.eval(scroll)) > 2) {
+        for (let i = 0; i < 12; i++) await press(shared, BUTTON.UP, 250);
+        await press(shared, BUTTON.DOWN, 400);
+        await press(shared, BUTTON.RIGHT, 400);
+        await toBottom();
+      }
       if ((await main.eval(scroll)) > 2) found.push("Down never scrolls to the bottom of the window");
     }
     if (found.length) problems[plugin] = found;
