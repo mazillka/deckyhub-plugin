@@ -433,6 +433,8 @@ export const ja: Record<MessageKey, string> = {
   "settings.aboutSource": "GitHubのDeckyHub",
   "settings.thanks":
     "DeckyHubのリストの多くのプラグインは、2つのコミュニティカタログを通じて見つかりました。作者の皆さんに感謝します！",
+  "settings.thanksDecky":
+    "DeckyHub は Decky Loader 向けに作られています。Decky Loader チームと貢献者の皆さんに感謝します！",
   "settings.catalogBy": "{name}（作者: {author}）",
   "settings.layout": "表示",
   "settings.density": "インターフェース",

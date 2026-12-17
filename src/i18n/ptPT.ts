@@ -441,6 +441,8 @@ export const ptPT: Record<MessageKey, string> = {
   "settings.aboutSource": "DeckyHub no GitHub",
   "settings.thanks":
     "Muitos plugins da lista do DeckyHub foram encontrados em dois catálogos da comunidade. Obrigado aos seus autores!",
+  "settings.thanksDecky":
+    "O DeckyHub foi feito para o Decky Loader. Obrigado à equipa do Decky Loader e aos colaboradores!",
   "settings.catalogBy": "{name}, de {author}",
   "settings.layout": "Esquema",
   "settings.density": "Interface",

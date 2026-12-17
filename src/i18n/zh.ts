@@ -399,6 +399,7 @@ export const zh: Record<MessageKey, string> = {
   "settings.aboutText": "DeckyHub 直接从作者的 GitHub 发行版安装和更新 Decky 插件。它免费且开源。",
   "settings.aboutSource": "GitHub 上的 DeckyHub",
   "settings.thanks": "DeckyHub 列表中的许多插件是通过两个社区目录找到的。感谢它们的作者！",
+  "settings.thanksDecky": "DeckyHub 为 Decky Loader 而生。感谢 Decky Loader 团队和所有贡献者！",
   "settings.catalogBy": "{name}（作者：{author}）",
   "settings.layout": "布局",
   "settings.density": "界面",

@@ -16,9 +16,31 @@ const CATALOGS = [
   { name: "Decky Extended Plugins", author: "beallio", url: "https://github.com/beallio/decky-plugins-extended" },
 ];
 
+const DECKY = {
+  name: "Decky Loader",
+  author: "SteamDeckHomebrew",
+  url: "https://github.com/SteamDeckHomebrew/decky-loader",
+};
+
 // What DeckyHub is and who to thank, at the bottom of the Quick Access panel.
 export function AboutSection() {
   const t = useT();
+  const link = (catalog: typeof DECKY) => (
+    <PanelSectionRow key={catalog.url}>
+      {/* Name and author on a line each: as one sentence it wrapped to three in the panel. */}
+      <Button
+        style={compactButtonStyle}
+        aria-label={t("settings.catalogBy", { name: catalog.name, author: catalog.author })}
+        onClick={() => openExternalWeb(catalog.url)}
+      >
+        <FaExternalLinkAlt />
+        <span aria-hidden style={{ display: "grid", minWidth: 0, textAlign: "left" }}>
+          <span>{catalog.name}</span>
+          <small style={{ ...ellipsis, opacity: 0.7 }}>@{catalog.author}</small>
+        </span>
+      </Button>
+    </PanelSectionRow>
+  );
   return (
     <Card>
       <PanelSection title={t("settings.about")}>
@@ -37,22 +59,12 @@ export function AboutSection() {
         <PanelSectionRow>
           <IconNote icon={<FaHeart />}>{t("settings.thanks")}</IconNote>
         </PanelSectionRow>
-        {CATALOGS.map((catalog) => (
-          <PanelSectionRow key={catalog.url}>
-            {/* Name and author on a line each: as one sentence it wrapped to three in the panel. */}
-            <Button
-              style={compactButtonStyle}
-              aria-label={t("settings.catalogBy", { name: catalog.name, author: catalog.author })}
-              onClick={() => openExternalWeb(catalog.url)}
-            >
-              <FaExternalLinkAlt />
-              <span aria-hidden style={{ display: "grid", minWidth: 0, textAlign: "left" }}>
-                <span>{catalog.name}</span>
-                <small style={{ ...ellipsis, opacity: 0.7 }}>@{catalog.author}</small>
-              </span>
-            </Button>
-          </PanelSectionRow>
-        ))}
+        {CATALOGS.map(link)}
+        <div aria-hidden style={sectionDividerStyle} />
+        <PanelSectionRow>
+          <IconNote icon={<FaHeart />}>{t("settings.thanksDecky")}</IconNote>
+        </PanelSectionRow>
+        {link(DECKY)}
       </PanelSection>
     </Card>
   );

@@ -2610,6 +2610,7 @@ test("Settings' About thanks both plugin catalogs and links to them", async ({ p
     "Decky Plugins Explorer by SafetZahirovic",
     "Decky Extended Plugins by beallio",
     "DeckyHub on GitHub",
+    "Decky Loader by SteamDeckHomebrew",
   ]) {
     await app.getByRole("button", { name: label, exact: true }).click();
   }
@@ -2619,6 +2620,7 @@ test("Settings' About thanks both plugin catalogs and links to them", async ({ p
       "https://github.com/SafetZahirovic/decky-plugins-explorer",
       "https://github.com/beallio/decky-plugins-extended",
       "https://github.com/mazillka/deckyhub-plugin",
+      "https://github.com/SteamDeckHomebrew/decky-loader",
     ]);
 });
 

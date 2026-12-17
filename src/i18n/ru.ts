@@ -432,6 +432,7 @@ export const ru: Record<MessageKey, string> = {
     "DeckyHub устанавливает и обновляет плагины Decky прямо из GitHub-релизов их авторов. Он бесплатный и с открытым кодом.",
   "settings.aboutSource": "DeckyHub на GitHub",
   "settings.thanks": "Многие плагины из списка DeckyHub найдены через два каталога сообщества. Спасибо их авторам!",
+  "settings.thanksDecky": "DeckyHub создан для Decky Loader. Спасибо команде Decky Loader и всем участникам!",
   "settings.catalogBy": "{name} от {author}",
   "settings.layout": "Вид",
   "settings.density": "Интерфейс",

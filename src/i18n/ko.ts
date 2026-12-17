@@ -427,6 +427,8 @@ export const ko: Record<MessageKey, string> = {
   "settings.aboutSource": "GitHub의 DeckyHub",
   "settings.thanks":
     "DeckyHub 목록의 많은 플러그인은 두 커뮤니티 카탈로그를 통해 찾았습니다. 제작자분들께 감사드립니다!",
+  "settings.thanksDecky":
+    "DeckyHub는 Decky Loader용으로 만들어졌습니다. Decky Loader 팀과 기여자 여러분께 감사드립니다!",
   "settings.catalogBy": "{author}의 {name}",
   "settings.layout": "레이아웃",
   "settings.density": "인터페이스",

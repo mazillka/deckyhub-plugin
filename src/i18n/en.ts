@@ -428,6 +428,8 @@ export const en = {
   "settings.aboutSource": "DeckyHub on GitHub",
   "settings.thanks":
     "Many plugins in DeckyHub's list were found through two community catalogs. Thank you to their authors!",
+  "settings.thanksDecky":
+    "DeckyHub is built for Decky Loader. Thank you to the Decky Loader team and its contributors!",
   "settings.catalogBy": "{name} by {author}",
   "settings.layout": "Layout",
   "settings.density": "Interface",
