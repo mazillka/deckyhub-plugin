@@ -54,9 +54,7 @@ try {
   await open("discover");
   const start = await waitFor(main, STATE, 20000).catch(() => null);
   if (!start) {
-    console.log(
-      "DeckyHub isn't in Experimental V2: set UI Style to Split in DeckyHub's Quick Access, then run again.",
-    );
+    console.log("DeckyHub isn't in Experimental V2: set UI Style to Split in DeckyHub's Quick Access, then run again.");
     process.exit(2);
   }
   check(
