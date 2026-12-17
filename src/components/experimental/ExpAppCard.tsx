@@ -97,6 +97,9 @@ function Row({ app, a }: { app: App; a: CardActions }) {
         <Buttons a={a} />
       </div>
       <div style={{ gridColumn: "2 / -1", gridRow: 3 }}>
+        <small style={{ display: "inline-flex", gap: 10, marginRight: 10, color: "var(--exp-muted)" }}>
+          <AppStats app={app} t={a.t} />
+        </small>
         <AppBadges app={app} t={a.t} />
       </div>
     </div>

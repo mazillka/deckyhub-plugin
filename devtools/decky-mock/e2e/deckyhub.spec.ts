@@ -2138,6 +2138,8 @@ test("Experimental's list rows show the plugin's badges", async ({ page }) => {
     await app.getByRole("button", { name: /^All plugins/ }).click();
     await app.getByLabel("Sort").selectOption("downloads");
     const row = app.locator(".dh-exp-row").filter({ has: app.getByRole("heading", { name: "MAKO Decky" }) });
+    // Cards rows show the same counts as the other styles.
+    await expect(row).toContainText("↓ 10", { timeout: 30_000 });
     for (const badge of ["Runs as root", "Hidden code"])
       await expect(row.getByText(badge, { exact: true })).toBeVisible();
   } finally {

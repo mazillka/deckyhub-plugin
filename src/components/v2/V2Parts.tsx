@@ -1,11 +1,12 @@
-import { storeRuleNote } from "../AppCardParts";
+import { StatusPills, storeRuleNote } from "../AppCardParts";
+import { AppStats } from "../AppStats";
 import { DialogButtonPrimary as Button, Focusable } from "@decky/ui";
 import { FaArrowUp, FaCog, FaExclamationTriangle, FaPlus } from "react-icons/fa";
 import type { TFunc } from "../../i18n/en";
 import type { App } from "../../types";
-import { isNewProject, totalDownloads } from "../../sorting";
+import { isNewProject } from "../../sorting";
 import { colors } from "../../styles";
-import { compactNumber, ellipsis, surfaceStyle } from "../../utils";
+import { ellipsis, surfaceStyle } from "../../utils";
 import { displayVersion } from "../../version";
 import {
   AiBadge,
@@ -18,6 +19,7 @@ import {
   RustBadge,
   SelfUpdateBadge,
   StoreBadge,
+  UpdateWarningChanges,
 } from "../AppBadges";
 import { AppMonogram } from "../AppIdentity";
 import { scanSummary } from "../ScanBadges";
@@ -115,22 +117,18 @@ export function Row({ app, selected, onSelect, t }: { app: App; selected: boolea
 }
 
 // The plugin's name, version and counts.
-function DetailHeader({ app }: { app: App }) {
+function DetailHeader({ app, t }: { app: App; t: TFunc }) {
   const version = app.installedVersion ?? (app.storeRule?.blocked ? app.storeRule.latest : app.latestVersion);
-  const downloads = totalDownloads(app.stats);
   return (
     <Focusable onActivate={() => {}} onFocus={keepInView} style={{ display: "flex", alignItems: "center", gap: 12 }}>
       <AppMonogram app={app} style={{ width: 48, height: 48, borderRadius: 10, fontSize: 18 }} />
       <div style={{ minWidth: 0 }}>
         <strong style={{ fontSize: "1.15em" }}>{app.name}</strong>
         <div style={{ color: colors.subtle, fontSize: "max(12px, 0.85em)" }}>
-          {[
-            version && displayVersion(version),
-            downloads !== undefined && `↓ ${compactNumber(downloads)}`,
-            app.stats?.stars != null && `★ ${compactNumber(app.stats.stars)}`,
-          ]
-            .filter(Boolean)
-            .join(" · ")}
+          <span style={{ display: "flex", flexWrap: "wrap", gap: "2px 10px" }}>
+            {version && <span>{displayVersion(version)}</span>}
+            <AppStats app={app} t={t} />
+          </span>
         </div>
       </div>
     </Focusable>
@@ -168,11 +166,12 @@ function ScanFacts({ app, t }: { app: App; t: TFunc }) {
   const scan = scanOf(app);
   return (
     <>
+      <UpdateWarningChanges app={app} t={t} />
       {/* Not looked up (the Updates page loads no scans): saying "Not scanned yet" would be a guess. */}
       {app.scan !== undefined && (
         <span style={factRow}>
           <Dot color={DOT[scan]} />
-          <span>{scanLabel(scan, t)}</span>
+          <span>{app.scan?.unverifiedMatch ? t("scan.unverifiedMatch") : scanLabel(scan, t)}</span>
         </span>
       )}
       {app.storeRule && <span>{storeRuleNote(t, app)}</span>}
@@ -227,7 +226,7 @@ export function Detail({
         overflowY: "auto",
       }}
     >
-      <DetailHeader app={app} />
+      <DetailHeader app={app} t={t} />
       <DetailActions t={t} a={a} />
       {moreFromAuthor && (
         <Button onClick={moreFromAuthor.onShow}>
@@ -235,6 +234,13 @@ export function Detail({
         </Button>
       )}
       <Focusable onActivate={() => {}} onFocus={keepInView} style={{ overflowWrap: "anywhere" }}>
+        {app.error && <div style={{ color: colors.dangerSoft }}>{app.error}</div>}
+        {!app.error && a.notes && (
+          <div>
+            <strong style={{ color: colors.warning }}>{t("details.whatsNew", { version: `v${a.latest}` })}:</strong>{" "}
+            {a.notes}
+          </div>
+        )}
         <ShownDescription app={app} t={t} fallback={t("repos.noDescription")} />
       </Focusable>
       <Focusable
@@ -246,6 +252,7 @@ export function Detail({
       >
         <ScanFacts app={app} t={t} />
         <span style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: 6 }}>
+          <StatusPills app={app} a={a} />
           {installedRiskShown(app) && <InstalledRiskBadge t={t} risk={app.installedRisk!} />}
           <SelfUpdateBadge t={t} method={app.stats?.selfUpdate} root={app.stats?.root} />
           <DeprecatedBadge t={t} source={app.stats?.deprecated} />

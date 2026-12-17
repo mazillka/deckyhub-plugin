@@ -193,7 +193,7 @@ export const StaleBadge = ({ t, released }: { t: TFunc; released?: number }) => 
 );
 
 // What an update changes in the audit's warnings, against the installed version's.
-function UpdateWarningChanges({ app, t }: { app: App; t: TFunc }) {
+export function UpdateWarningChanges({ app, t }: { app: App; t: TFunc }) {
   if (!app.updateAvailable || !app.installedAssets?.[0]) return null;
   const before = app.installedRisk?.warnings ?? [];
   const after = auditKeys(app);
