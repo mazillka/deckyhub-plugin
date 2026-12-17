@@ -3,7 +3,8 @@ import { withStoreRule } from "../releases";
 import { addCustomRepo, getApps, getSettings, REGISTRY_UPDATED } from "../api";
 import { inInstalledList } from "../discover";
 import { nameMatchesFirst } from "../sorting";
-import type { App, SearchRepo } from "../types";
+import { fetchPluginStats } from "../registryData";
+import type { App, PluginStats, SearchRepo } from "../types";
 import { githubFetch, githubResponseError, log, manifestName } from "../utils";
 
 const lower = (names: Iterable<string>) => new Set([...names].map((name) => name.toLowerCase()));
@@ -51,6 +52,8 @@ export function useRepoSearch() {
         return ((await response.json()).items || []) as SearchRepo[];
       });
       const seen = new Set<string>();
+      // A listed plugin GitHub didn't return takes its stars and fork state from stats.json.
+      const stats = await fetchPluginStats(false).catch(() => ({}) as Record<string, PluginStats>);
       // GitHub's name search can miss a listed plugin on a partial name ("legion"): add the listed
       // ones whose name or repo holds every word of the query; duplicates drop below.
       const words = query.toLowerCase().split(/\s+/).filter(Boolean);
@@ -59,7 +62,15 @@ export function useRepoSearch() {
           const text = `${app.name} ${app.repo}`.toLowerCase();
           return words.every((word) => text.includes(word));
         })
-        .map((app) => ({ full_name: app.repo, description: app.description }) as SearchRepo);
+        .map((app): SearchRepo => {
+          const known = stats[app.repo.toLowerCase()];
+          return {
+            full_name: app.repo,
+            description: app.description,
+            stargazers_count: known?.stars ?? undefined,
+            fork: Boolean(known?.fork),
+          };
+        });
       const items = [...(await Promise.all(searches)).flat(), ...listed].filter(
         (repo) => !seen.has(repo.full_name.toLowerCase()) && seen.add(repo.full_name.toLowerCase()),
       );

@@ -5519,3 +5519,21 @@ test("Settings offers the Large interface, which makes controls and text bigger"
     await bridgeCall(page, "save_settings", { columnsPerRow: 0, density: "default" });
   }
 });
+
+test("Search shows a catalog-only result's stars from stats.json, and none when unknown", async ({ page }) => {
+  // GitHub returns nothing, so every result comes from the catalog.
+  await page.route("https://api.github.com/search/repositories**", (route) => route.fulfill({ json: { items: [] } }));
+  await page.route("**/stats.json*", (route) =>
+    route.fulfill({ json: { plugins: { "mubaraknumann/unifideck": { stars: 7 } } } }),
+  );
+  await page.goto("/?preview=/deckyhub/search&bridge=http://127.0.0.1:8643");
+  const app = mock(page);
+  const row = (name: string) => app.getByRole("heading", { name }).locator("xpath=ancestor::*[.//button][1]");
+  await app.getByLabel("Search GitHub").fill("unifideck");
+  await app.getByLabel("Search GitHub").press("Enter");
+  await expect(row("mubaraknumann/unifideck")).toContainText("★ 7", { timeout: 30_000 });
+  await app.getByLabel("Search GitHub").fill("eugeniosegala/mako");
+  await app.getByLabel("Search GitHub").press("Enter");
+  await expect(row("eugeniosegala/MAKO")).toBeVisible({ timeout: 30_000 });
+  await expect(row("eugeniosegala/MAKO")).not.toContainText("★");
+});

@@ -64,9 +64,11 @@ export function ExpSearchResults({
         <h3 aria-label={repo.full_name}>{name}</h3>
         <div className="dh-exp-meta">
           <span>{t("search.byOwner", { owner })}</span>
-          <span>
-            <FaStar size="0.8em" /> {repo.stargazers_count ?? 0}
-          </span>
+          {repo.stargazers_count != null && (
+            <span>
+              <FaStar size="0.8em" /> {repo.stargazers_count}
+            </span>
+          )}
           {repo.fork && <span>{repo.parent ? t("appcard.forkOf", { repo: repo.parent }) : t("appcard.fork")}</span>}
           {isInstalled(repo.full_name) && <span style={{ color: "#6bb6ff" }}>{t("filter.installed")}</span>}
           {added && (

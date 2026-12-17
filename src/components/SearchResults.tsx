@@ -154,7 +154,7 @@ export function SearchResults({
             <SearchDataNote inRegistry={inRegistry(repo.full_name)} />
           </div>
           <small style={{ gridColumn: 2, gridRow: "1 / 4", color: colors.subtle }}>
-            ★ {repo.stargazers_count ?? 0}
+            {repo.stargazers_count != null && `★ ${repo.stargazers_count}`}
           </small>
           <div style={{ gridColumn: 3, gridRow: "1 / 4" }}>{actions(repo)}</div>
         </Focusable>
@@ -171,7 +171,8 @@ export function SearchResults({
           <div style={{ display: "grid", gap: 6, padding: "10px 0" }}>
             {title(repo)}
             <small style={{ color: colors.muted }}>
-              {repo.description || t("repos.noDescription")} · ★ {repo.stargazers_count ?? 0}
+              {repo.description || t("repos.noDescription")}
+              {repo.stargazers_count != null && ` · ★ ${repo.stargazers_count}`}
             </small>
             <SearchDataNote inRegistry={inRegistry(repo.full_name)} />
             {actions(repo)}
