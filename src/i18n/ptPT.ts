@@ -451,6 +451,8 @@ export const ptPT: Record<MessageKey, string> = {
   "settings.densityLarge": "Grande",
   "settings.itemsPerRow": "Itens por linha",
   "settings.itemsPerRowAuto": "Automático",
+  "settings.showPluginIcons": "Mostrar ícones dos plugins",
+  "settings.showPluginIconsHint": "Mostrar os ícones do registo do DeckyHub em vez das iniciais, quando disponíveis.",
   "settings.haptics": "Vibração ao navegar",
   "settings.navSound": "Som ao navegar",
   "settings.hideSupport": "Ocultar o botão de apoio ao desenvolvimento",

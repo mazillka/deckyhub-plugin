@@ -439,6 +439,8 @@ export const tr: Record<MessageKey, string> = {
   "settings.densityLarge": "Büyük",
   "settings.itemsPerRow": "Satır başına öğe",
   "settings.itemsPerRowAuto": "Otomatik",
+  "settings.showPluginIcons": "Eklenti simgelerini göster",
+  "settings.showPluginIconsHint": "DeckyHub kayıt defterinde simge varsa baş harfler yerine simgeyi gösterir.",
   "settings.haptics": "Gezinirken dokunsal geri bildirim",
   "settings.navSound": "Gezinirken ses",
   "settings.hideSupport": "Geliştirmeyi destekle düğmesini gizle",

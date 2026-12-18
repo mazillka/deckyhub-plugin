@@ -143,6 +143,14 @@ export function DisplaySection({
         )}
         <PanelSectionRow>
           <ToggleField
+            label={t("settings.showPluginIcons")}
+            description={t("settings.showPluginIconsHint")}
+            checked={settings.showPluginIcons}
+            onChange={(checked) => update({ showPluginIcons: checked })}
+          />
+        </PanelSectionRow>
+        <PanelSectionRow>
+          <ToggleField
             label={t("settings.haptics")}
             checked={settings.haptics}
             onChange={(checked) => update({ haptics: checked })}

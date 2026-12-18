@@ -388,6 +388,23 @@ class PluginStatusTests(unittest.TestCase):
             self.assertEqual(asyncio.run(plugin.save_settings({"columnsPerRow": 0}))["columnsPerRow"], 0)
             self.assertEqual(asyncio.run(plugin.save_settings({"columnsPerRow": 5}))["columnsPerRow"], 0)
 
+    def test_registry_icons_default_on_and_respect_opt_out(self) -> None:
+        with tempfile.TemporaryDirectory() as home:
+            plugin = Plugin()
+            plugin.settings_path = Path(home) / "settings.json"
+            self.assertIs(plugin._load_settings()["showPluginIcons"], True)
+            plugin.settings_path.write_text(json.dumps({"haptics": False}), encoding="utf-8")
+            self.assertIs(plugin._load_settings()["showPluginIcons"], True)
+
+            for invalid in ("true", 1):
+                saved = asyncio.run(plugin.save_settings({"showPluginIcons": invalid}))
+                self.assertIs(saved["showPluginIcons"], False)
+
+            asyncio.run(plugin.save_settings({"showPluginIcons": True}))
+            self.assertIs(plugin._load_settings()["showPluginIcons"], True)
+            asyncio.run(plugin.save_settings({"showPluginIcons": False}))
+            self.assertIs(plugin._load_settings()["showPluginIcons"], False)
+
     def test_haptics_default_on_and_can_be_turned_off(self):
         with tempfile.TemporaryDirectory() as home:
             plugin = Plugin()

@@ -443,6 +443,8 @@ export const ja: Record<MessageKey, string> = {
   "settings.densityLarge": "大",
   "settings.itemsPerRow": "1行あたりの項目数",
   "settings.itemsPerRowAuto": "自動",
+  "settings.showPluginIcons": "プラグインのアイコンを表示",
+  "settings.showPluginIconsHint": "DeckyHub レジストリにアイコンがある場合は、頭文字の代わりに表示します。",
   "settings.haptics": "移動時の触覚フィードバック",
   "settings.navSound": "移動時のサウンド",
   "settings.hideSupport": "開発支援ボタンを非表示",

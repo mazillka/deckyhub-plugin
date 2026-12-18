@@ -224,6 +224,7 @@ export type Settings = {
   columnsPerRow: 0 | 1 | 2 | 3 | 4;
   githubToken: string;
   density: "default" | "compact" | "large";
+  showPluginIcons: boolean;
   haptics: boolean;
   navSound: boolean;
   quickAccessTab: boolean;

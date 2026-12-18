@@ -441,6 +441,8 @@ export const ru: Record<MessageKey, string> = {
   "settings.densityLarge": "Крупный",
   "settings.itemsPerRow": "Элементов в строке",
   "settings.itemsPerRowAuto": "Авто",
+  "settings.showPluginIcons": "Показывать значки плагинов",
+  "settings.showPluginIconsHint": "Если в реестре DeckyHub есть значки, показывать их вместо инициалов.",
   "settings.haptics": "Тактильный отклик при навигации",
   "settings.navSound": "Звук при навигации",
   "settings.hideSupport": "Скрыть кнопку поддержки разработки",

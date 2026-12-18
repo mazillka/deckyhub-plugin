@@ -52,6 +52,7 @@ def coerce_settings(settings: dict) -> dict:
         # Only the frontend's api.github.com calls send it (githubHeaders() in src/utils.ts).
         "githubToken": settings["githubToken"].strip()[:255] if isinstance(settings.get("githubToken"), str) else "",
         "density": settings["density"] if settings.get("density") in ("compact", "large") else "default",
+        "showPluginIcons": settings.get("showPluginIcons", True) is True,
         # A haptic click on the Deck's trackpads, and Steam's navigation sound, as focus
         # moves (navFeedback() in src/haptics.ts).
         "haptics": bool(settings.get("haptics", True)),

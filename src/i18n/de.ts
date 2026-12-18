@@ -455,6 +455,8 @@ export const de: Record<MessageKey, string> = {
   "settings.densityLarge": "Groß",
   "settings.itemsPerRow": "Elemente pro Zeile",
   "settings.itemsPerRowAuto": "Automatisch",
+  "settings.showPluginIcons": "Plugin-Symbole anzeigen",
+  "settings.showPluginIconsHint": "Wenn verfügbar, Symbole aus der DeckyHub-Registry statt der Initialen anzeigen.",
   "settings.haptics": "Haptisches Feedback beim Navigieren",
   "settings.navSound": "Ton beim Navigieren",
   "settings.hideSupport": "Schaltfläche zur Unterstützung ausblenden",

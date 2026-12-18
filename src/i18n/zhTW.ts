@@ -410,6 +410,8 @@ export const zhTW: Record<MessageKey, string> = {
   "settings.densityLarge": "大",
   "settings.itemsPerRow": "每列顯示數量",
   "settings.itemsPerRowAuto": "自動",
+  "settings.showPluginIcons": "顯示外掛圖示",
+  "settings.showPluginIconsHint": "如果 DeckyHub 登錄檔中有圖示，則以圖示取代首字母。",
   "settings.haptics": "瀏覽時的觸覺回饋",
   "settings.navSound": "瀏覽時的音效",
   "settings.hideSupport": "隱藏支持開發按鈕",

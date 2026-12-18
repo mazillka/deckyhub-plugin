@@ -441,6 +441,8 @@ export const pl: Record<MessageKey, string> = {
   "settings.densityLarge": "Duży",
   "settings.itemsPerRow": "Elementów w wierszu",
   "settings.itemsPerRowAuto": "Automatycznie",
+  "settings.showPluginIcons": "Pokaż ikony wtyczek",
+  "settings.showPluginIconsHint": "Jeśli w rejestrze DeckyHub są dostępne ikony, wyświetl je zamiast inicjałów.",
   "settings.haptics": "Wibracje podczas nawigacji",
   "settings.navSound": "Dźwięk podczas nawigacji",
   "settings.hideSupport": "Ukryj przycisk wsparcia projektu",

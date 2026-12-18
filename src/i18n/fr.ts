@@ -454,6 +454,8 @@ export const fr: Record<MessageKey, string> = {
   "settings.densityLarge": "Grand",
   "settings.itemsPerRow": "Éléments par ligne",
   "settings.itemsPerRowAuto": "Automatique",
+  "settings.showPluginIcons": "Afficher les icônes des plugins",
+  "settings.showPluginIconsHint": "Si le registre DeckyHub contient des icônes, les afficher à la place des initiales.",
   "settings.haptics": "Retour haptique lors de la navigation",
   "settings.navSound": "Son lors de la navigation",
   "settings.hideSupport": "Masquer le bouton de soutien au développement",

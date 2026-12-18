@@ -437,6 +437,8 @@ export const ko: Record<MessageKey, string> = {
   "settings.densityLarge": "크게",
   "settings.itemsPerRow": "한 줄당 항목 수",
   "settings.itemsPerRowAuto": "자동",
+  "settings.showPluginIcons": "플러그인 아이콘 표시",
+  "settings.showPluginIconsHint": "DeckyHub 레지스트리에 아이콘이 있으면 이니셜 대신 표시합니다.",
   "settings.haptics": "탐색할 때 햅틱 피드백",
   "settings.navSound": "탐색할 때 효과음",
   "settings.hideSupport": "개발 후원 버튼 숨기기",

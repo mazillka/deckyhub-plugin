@@ -211,6 +211,7 @@ test.beforeEach(async ({ page }) => {
   // No release index unless a test serves one, so release lookups use the API stubs.
   await page.route(RELEASE_INDEX_URL, (route) => route.fulfill({ status: 404, body: "404: Not Found" }));
   await page.route(PLUGIN_STATS_URL, (route) => route.fulfill({ status: 404, body: "404: Not Found" }));
+  await page.route("https://raw.githubusercontent.com/**/registry/icons.json", (route) => route.fulfill({ json: [] }));
   await page.route(VIRUS_SCANS_URL, (route) => route.fulfill({ status: 404, body: "404: Not Found" }));
   await page.route(METADEFENDER_URL, (route) => route.fulfill({ status: 404, body: "404: Not Found" }));
   // Search keeps only repos with a Decky plugin.json; every stubbed result has one.
@@ -218,6 +219,59 @@ test.beforeEach(async ({ page }) => {
     route.fulfill({ json: { name: "Test plugin" } }),
   );
   await page.goto("/?bridge=http://127.0.0.1:8643");
+});
+
+test("registry icons default on, respect opt-out and keep initials until a square image loads", async ({ page }) => {
+  const app = mock(page);
+  const settings = (await bridgeCall(page, "get_settings")).result;
+  const registry = "https://raw.githubusercontent.com/mazillka/deckyhub-registry/refs/heads/main/registry/";
+  const catalog = registry + "icons.json";
+  const icon = registry + "icons/eugeniosegala/mako.png";
+  let reads = 0;
+  await page.route(catalog, (route) => {
+    reads++;
+    return route.fulfill({ json: ["eugeniosegala/mako"] });
+  });
+  const discover = async () => {
+    await page.goto("/?preview=/deckyhub/discover&bridge=http://127.0.0.1:8643");
+    await browseAll(page, "MAKO");
+  };
+  const card = app.getByRole("heading", { name: "MAKO Decky" }).locator("..");
+  const initials = card.getByText("MD", { exact: true });
+  const image = card.locator('img[src="' + icon + '"]');
+  const classic = { ...settings, uiStyle: "default", registryChannel: "stable" };
+  try {
+    await bridgeCall(page, "save_settings", { ...classic, showPluginIcons: false });
+    await discover();
+    await expect(initials).toBeVisible();
+    expect(reads).toBe(0);
+    await bridgeCall(page, "save_settings", { ...classic, showPluginIcons: undefined });
+    expect((await bridgeCall(page, "get_settings")).result.showPluginIcons).toBe(true);
+    for (const width of [32, 80, 0]) {
+      await page.route(icon, (route) =>
+        width
+          ? route.fulfill({
+              contentType: "image/svg+xml",
+              body: '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="32"/>',
+            })
+          : route.fulfill({ status: 404 }),
+      );
+      const request = page.waitForRequest(icon);
+      await discover();
+      expect((await request).headers().referer).toBeUndefined();
+      if (width === 32) {
+        await expect(image).toHaveCSS("opacity", "1");
+        await expect(initials).toHaveCount(0);
+      } else {
+        await expect(image).toHaveCount(0);
+        await expect(initials).toBeVisible();
+      }
+      await page.unroute(icon);
+    }
+    expect(reads).toBe(3); // One registry list per fresh page, shared by all its cards.
+  } finally {
+    await bridgeCall(page, "save_settings", settings);
+  }
 });
 
 test("Quick Access navigation opens Discover", async ({ page }) => {

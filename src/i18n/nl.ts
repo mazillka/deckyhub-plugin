@@ -449,6 +449,8 @@ export const nl: Record<MessageKey, string> = {
   "settings.densityLarge": "Groot",
   "settings.itemsPerRow": "Items per rij",
   "settings.itemsPerRowAuto": "Automatisch",
+  "settings.showPluginIcons": "Pluginpictogrammen tonen",
+  "settings.showPluginIconsHint": "Toon waar mogelijk pictogrammen uit het DeckyHub-register in plaats van initialen.",
   "settings.haptics": "Haptische feedback bij navigeren",
   "settings.navSound": "Geluid bij navigeren",
   "settings.hideSupport": "Knop voor ontwikkelingssteun verbergen",

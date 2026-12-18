@@ -408,6 +408,8 @@ export const zh: Record<MessageKey, string> = {
   "settings.densityLarge": "大",
   "settings.itemsPerRow": "每行显示数量",
   "settings.itemsPerRowAuto": "自动",
+  "settings.showPluginIcons": "显示插件图标",
+  "settings.showPluginIconsHint": "如果 DeckyHub 注册表中有图标，则用图标代替首字母。",
   "settings.haptics": "导航时的触觉反馈",
   "settings.navSound": "导航时的音效",
   "settings.hideSupport": "隐藏支持开发按钮",

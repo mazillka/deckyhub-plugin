@@ -437,6 +437,8 @@ export const cs: Record<MessageKey, string> = {
   "settings.densityLarge": "Velké",
   "settings.itemsPerRow": "Položek na řádek",
   "settings.itemsPerRowAuto": "Automaticky",
+  "settings.showPluginIcons": "Zobrazit ikony pluginů",
+  "settings.showPluginIconsHint": "Pokud jsou v registru DeckyHub k dispozici ikony, zobrazit je místo iniciál.",
   "settings.haptics": "Haptická odezva při navigaci",
   "settings.navSound": "Zvuk při navigaci",
   "settings.hideSupport": "Skrýt tlačítko pro podporu vývoje",
