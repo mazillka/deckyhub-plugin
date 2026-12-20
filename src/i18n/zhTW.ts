@@ -402,6 +402,7 @@ export const zhTW: Record<MessageKey, string> = {
   "settings.aboutSource": "GitHub 上的 DeckyHub",
   "settings.thanks": "DeckyHub 清單中的許多插件是透過兩個社群目錄找到的。感謝它們的作者！",
   "settings.thanksDecky": "DeckyHub 是為 Decky Loader 打造的。感謝 Decky Loader 團隊和所有貢獻者！",
+  "settings.thanksContributors": "感謝所有為 DeckyHub 做出貢獻的人：{names}！",
   "settings.catalogBy": "{name}（作者：{author}）",
   "settings.layout": "版面配置",
   "settings.density": "介面",

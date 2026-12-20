@@ -429,6 +429,7 @@ export const cs: Record<MessageKey, string> = {
   "settings.thanks":
     "Mnoho pluginů v seznamu DeckyHub bylo nalezeno díky dvěma komunitním katalogům. Děkujeme jejich autorům!",
   "settings.thanksDecky": "DeckyHub je vytvořen pro Decky Loader. Děkujeme týmu Decky Loader a všem přispěvatelům!",
+  "settings.thanksContributors": "Děkujeme všem, kdo přispěli do DeckyHub: {names}!",
   "settings.catalogBy": "{name} od {author}",
   "settings.layout": "Rozložení",
   "settings.density": "Rozhraní",

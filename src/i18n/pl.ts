@@ -433,6 +433,7 @@ export const pl: Record<MessageKey, string> = {
     "Wiele wtyczek z listy DeckyHub znaleziono dzięki dwóm katalogom społeczności. Dziękujemy ich autorom!",
   "settings.thanksDecky":
     "DeckyHub powstał dla Decky Loader. Dziękujemy zespołowi Decky Loader i wszystkim współtwórcom!",
+  "settings.thanksContributors": "Dziękujemy wszystkim, którzy współtworzyli DeckyHub: {names}!",
   "settings.catalogBy": "{name} – {author}",
   "settings.layout": "Układ",
   "settings.density": "Interfejs",

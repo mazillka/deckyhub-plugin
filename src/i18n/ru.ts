@@ -433,6 +433,7 @@ export const ru: Record<MessageKey, string> = {
   "settings.aboutSource": "DeckyHub на GitHub",
   "settings.thanks": "Многие плагины из списка DeckyHub найдены через два каталога сообщества. Спасибо их авторам!",
   "settings.thanksDecky": "DeckyHub создан для Decky Loader. Спасибо команде Decky Loader и всем участникам!",
+  "settings.thanksContributors": "Спасибо всем, кто внёс вклад в DeckyHub: {names}!",
   "settings.catalogBy": "{name} от {author}",
   "settings.layout": "Вид",
   "settings.density": "Интерфейс",

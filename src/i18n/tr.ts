@@ -431,6 +431,7 @@ export const tr: Record<MessageKey, string> = {
     "DeckyHub listesindeki birçok eklenti iki topluluk kataloğu sayesinde bulundu. Yazarlarına teşekkürler!",
   "settings.thanksDecky":
     "DeckyHub, Decky Loader için geliştirildi. Decky Loader ekibine ve katkıda bulunanlara teşekkürler!",
+  "settings.thanksContributors": "DeckyHub'a katkıda bulunan herkese teşekkürler: {names}!",
   "settings.catalogBy": "{name} - {author}",
   "settings.layout": "Düzen",
   "settings.density": "Arayüz",
