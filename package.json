@@ -41,7 +41,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "prettier": "^3.10.2",
-    "rollup": "^4.70.2",
+    "rollup": "^5.0.2",
     "typescript": "^7.0.2"
   }
 }
