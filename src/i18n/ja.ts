@@ -435,6 +435,7 @@ export const ja: Record<MessageKey, string> = {
     "DeckyHubのリストの多くのプラグインは、2つのコミュニティカタログを通じて見つかりました。作者の皆さんに感謝します！",
   "settings.thanksDecky":
     "DeckyHub は Decky Loader 向けに作られています。Decky Loader チームと貢献者の皆さんに感謝します！",
+  "settings.thanksContributors": "DeckyHub に貢献してくださった皆さん、ありがとうございます：{names}",
   "settings.catalogBy": "{name}（作者: {author}）",
   "settings.layout": "表示",
   "settings.density": "インターフェース",

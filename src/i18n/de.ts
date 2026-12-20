@@ -447,6 +447,7 @@ export const de: Record<MessageKey, string> = {
     "Viele Plugins in der Liste von DeckyHub wurden über zwei Community-Kataloge gefunden. Danke an ihre Autoren!",
   "settings.thanksDecky":
     "DeckyHub ist für Decky Loader gemacht. Danke an das Decky-Loader-Team und alle Mitwirkenden!",
+  "settings.thanksContributors": "Danke an alle, die zu DeckyHub beigetragen haben: {names}!",
   "settings.catalogBy": "{name} von {author}",
   "settings.layout": "Ansicht",
   "settings.density": "Oberfläche",

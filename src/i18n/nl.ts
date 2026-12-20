@@ -441,6 +441,7 @@ export const nl: Record<MessageKey, string> = {
   "settings.thanks":
     "Veel plugins in de lijst van DeckyHub zijn gevonden via twee communitycatalogi. Dank aan hun makers!",
   "settings.thanksDecky": "DeckyHub is gemaakt voor Decky Loader. Dank aan het Decky Loader-team en alle bijdragers!",
+  "settings.thanksContributors": "Dank aan iedereen die heeft bijgedragen aan DeckyHub: {names}!",
   "settings.catalogBy": "{name} door {author}",
   "settings.layout": "Indeling",
   "settings.density": "Interface",
