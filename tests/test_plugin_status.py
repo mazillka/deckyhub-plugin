@@ -66,7 +66,8 @@ class PluginStatusTests(unittest.TestCase):
                 "detect": {"type": "decky-plugin", "names": ["CSS Loader"]},
             }
         ]
-        installed = [({"name": "CSS Loader", "version": "2.1.4"}, {}, "beallio/sdh-cssloader")]
+        package = {"repository": "https://github.com/beallio/SDH-CssLoader"}
+        installed = [({"name": "CSS Loader", "version": "2.1.4"}, package, "beallio/sdh-cssloader")]
         [app] = plugin._apps_with_installed_plugins(installed)["apps"]
         self.assertEqual(app["declaredRepo"], "beallio/sdh-cssloader")
 
