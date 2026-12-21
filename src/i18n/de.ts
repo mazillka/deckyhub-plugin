@@ -296,6 +296,11 @@ export const de: Record<MessageKey, string> = {
   "appcard.uninstallByName":
     "DeckyHub konnte das installierte Plugin nicht diesem Eintrag zuordnen, daher entfernt Decky Loader das Plugin, das es als „{name}“ kennt.",
   "appcard.installAnyway": "Trotzdem installieren",
+  "appcard.declaredFork": "Die installierte Kopie gibt an, aus {repo} zu stammen, einem Fork von {parent}.",
+  "appcard.trackFork": "Diesen Fork verfolgen",
+  "appcard.trackForkTitle": "Diesen Fork verfolgen?",
+  "appcard.trackForkBody":
+    "DeckyHub fügt {repo} zu deinen Repositorys hinzu und ordnet ihm das installierte Plugin zu. Jetzt wird nichts installiert oder geändert. Der Name stammt aus der installierten Kopie selbst, was DeckyHub nicht bestätigen kann. Dieser Fork steht nicht in der Registry, daher gibt es keine Audit- oder Scan-Daten.",
   "appcard.trustPlugin": "Diesem Plugin vertrauen",
   "appcard.untrustPlugin": "Nicht mehr vertrauen",
   "appcard.identityTrusted":

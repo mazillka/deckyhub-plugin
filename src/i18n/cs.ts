@@ -283,6 +283,11 @@ export const cs: Record<MessageKey, string> = {
   "appcard.uninstallByName":
     "DeckyHub nedokázal přiřadit nainstalovaný plugin k tomuto záznamu, proto Decky Loader odstraní plugin, který zná jako „{name}“.",
   "appcard.installAnyway": "Přesto nainstalovat",
+  "appcard.declaredFork": "Nainstalovaná kopie uvádí, že pochází z {repo}, forku {parent}.",
+  "appcard.trackFork": "Sledovat tento fork",
+  "appcard.trackForkTitle": "Sledovat tento fork?",
+  "appcard.trackForkBody":
+    "DeckyHub přidá {repo} mezi vaše repozitáře a přiřadí k němu nainstalovaný plugin. Teď se nic neinstaluje ani nemění. Název pochází ze samotné nainstalované kopie a DeckyHub ho nemůže potvrdit. Tento fork není v registru, takže k němu nejsou údaje z auditu ani skenování.",
   "appcard.trustPlugin": "Důvěřovat tomuto pluginu",
   "appcard.untrustPlugin": "Přestat důvěřovat",
   "appcard.identityTrusted":

@@ -285,6 +285,11 @@ export const tr: Record<MessageKey, string> = {
   "appcard.uninstallByName":
     "DeckyHub yüklü eklentiyi bu girişle eşleştiremedi, bu yüzden Decky Loader “{name}” olarak bildiği eklentiyi kaldıracak.",
   "appcard.installAnyway": "Yine de yükle",
+  "appcard.declaredFork": "Kurulu kopya, {parent} deposunun bir çatalı olan {repo} deposundan geldiğini belirtiyor.",
+  "appcard.trackFork": "Bu çatalı takip et",
+  "appcard.trackForkTitle": "Bu çatal takip edilsin mi?",
+  "appcard.trackForkBody":
+    "DeckyHub {repo} deposunu depolarınıza ekler ve kurulu eklentiyi onunla eşleştirir. Şu anda hiçbir şey kurulmaz veya değiştirilmez. Ad, kurulu kopyanın kendisinden gelir ve DeckyHub bunu doğrulayamaz. Bu çatal kayıt listesinde olmadığı için denetim veya tarama verisi yoktur.",
   "appcard.trustPlugin": "Bu eklentiye güven",
   "appcard.untrustPlugin": "Güvenmeyi bırak",
   "appcard.identityTrusted": "Bu eklentiye güvenmeyi seçtin, bu yüzden DeckyHub doğrulayamasa da güncellenebilir.",

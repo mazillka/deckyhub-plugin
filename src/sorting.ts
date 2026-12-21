@@ -61,6 +61,14 @@ export const NEW_PROJECT_DAYS = 30;
 export const isNewProject = (created: string | undefined, now = Date.now()) =>
   now - Date.parse(created ?? "") < NEW_PROJECT_DAYS * 24 * 60 * 60 * 1000;
 
+// The repository a search text names outright, as "owner/name" or its GitHub address; null for anything else.
+export const repoFromQuery = (query: string): string | null => {
+  const match = query
+    .trim()
+    .match(/^(?:(?:(?:https?:\/\/)?(?:www\.)?github\.com\/([\w-]+\/[\w.-]+)(?:[/?#].*)?)|([\w-]+\/[\w.-]+))$/i);
+  return (match?.[1] ?? match?.[2])?.replace(/\.git$/i, "") ?? null;
+};
+
 // Search results: repos whose name contains every word of the query first, GitHub's order kept
 // otherwise. Punctuation is ignored, so "fsr4" matches "FSR4Injector" and "fsr-4".
 const letters = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");

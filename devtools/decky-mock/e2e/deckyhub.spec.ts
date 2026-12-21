@@ -2837,7 +2837,55 @@ test("Search shows only Decky plugins, under a warning", async ({ page }) => {
 
   await expect(app.getByRole("heading", { name: "example/plugin" })).toBeVisible();
   await expect(app.getByRole("heading", { name: "example/awesome-list" })).toHaveCount(0);
-  expect(query).toBe("frame decky in:name,description,topics,readme");
+  expect(query).toBe("frame decky in:name,description,topics,readme fork:true");
+});
+
+test("Search looks up a repository named as owner/name", async ({ page }) => {
+  await page.route("https://api.github.com/search/repositories**", (route) => route.fulfill({ json: { items: [] } }));
+  await page.route("https://api.github.com/repos/example/forked", (route) =>
+    route.fulfill({ json: { full_name: "example/forked", fork: true, parent: { full_name: "upstream/forked" } } }),
+  );
+  await page.route("https://raw.githubusercontent.com/example/forked/HEAD/plugin.json", (route) =>
+    route.fulfill({ json: { name: "Forked" } }),
+  );
+  await page.goto("/?preview=/deckyhub/search&bridge=http://127.0.0.1:8643");
+  const app = mock(page);
+  await app.getByLabel("Search GitHub").fill("https://github.com/example/forked");
+  await app.getByRole("button", { name: "Search", exact: true }).click();
+
+  await expect(app.getByRole("heading", { name: "example/forked" })).toBeVisible();
+  await expect(app.getByText("Fork of upstream/forked")).toBeVisible();
+});
+
+test("The Manage window offers to track the fork an unmatched installed copy comes from", async ({ page }) => {
+  const pluginDir = new URL("../.dev-data/plugins/e2e-declared-fork/", import.meta.url);
+  mkdirSync(pluginDir, { recursive: true });
+  writeFileSync(
+    new URL("plugin.json", pluginDir),
+    JSON.stringify({ name: "MAKO - Frame Generation", version: "1.0.0" }),
+  );
+  writeFileSync(new URL("package.json", pluginDir), JSON.stringify({ repository: "https://github.com/example/mako" }));
+  await mockMakoReleases(page, [makoRelease("plugin-v1.2.3", "e".repeat(64))]);
+  await page.route("https://api.github.com/repos/example/mako", (route) =>
+    route.fulfill({
+      json: { full_name: "example/MAKO", fork: true, parent: { full_name: "eugeniosegala/MAKO" } },
+    }),
+  );
+  try {
+    await page.goto("/?preview=/deckyhub/installed&bridge=http://127.0.0.1:8643");
+    const app = mock(page);
+    await app.getByRole("button", { name: "Manage", exact: true }).click();
+    const modal = app.locator(".steam-modal");
+    await expect(modal.getByText(/says it comes from example\/MAKO, a fork of eugeniosegala\/MAKO/)).toBeVisible();
+    await modal.getByRole("button", { name: "Track this fork" }).click();
+    await app.locator(".steam-modal").last().getByRole("button", { name: "Track this fork", exact: true }).click();
+    // The installed copy is now listed as the fork's, and only once.
+    await expect(app.getByRole("heading", { name: "example/MAKO" })).toBeVisible();
+    await expect(app.getByRole("button", { name: "Manage", exact: true })).toHaveCount(1);
+  } finally {
+    await bridgeCall(page, "remove_custom_repo", "example/MAKO");
+    rmSync(pluginDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+  }
 });
 
 test("Search installs a plugin straight from its GitHub release", async ({ page }) => {

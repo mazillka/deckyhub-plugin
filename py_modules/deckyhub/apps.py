@@ -94,6 +94,9 @@ class AppsMixin:
         # that card's, so installed lists leave this one out. The card keeps its warnings.
         elsewhere = [False] * len(apps)
         listed = {app["repo"].casefold() for app in apps if app.get("detect", {}).get("type") == "decky-plugin"}
+        # For an unmatched copy that names a repository DeckyHub doesn't list: that repository, so the user can
+        # be offered to track it (the frontend only offers a fork of this entry's).
+        declared_repos = [None] * len(apps)
         trusted = self.settings.get("repoSettings", {})
         for index, app in enumerate(apps):
             if app.get("detect", {}).get("type") == "decky-plugin":
@@ -112,6 +115,8 @@ class AppsMixin:
                 own = candidates[0][0].get("name", "") if len(candidates) == 1 else ""
                 if unverified[index] and own and name_counts[own.casefold()] == 1:
                     uninstall_names[index] = own
+                    if candidates[0][2] not in listed:
+                        declared_repos[index] = candidates[0][2]
                 # Unless the user chose to trust that this entry is the installed one.
                 elsewhere[index] = (
                     bool(candidates)
@@ -130,6 +135,7 @@ class AppsMixin:
                     "identityUnverified": uncertain,
                     "uninstallName": uninstall_name,
                     "installedElsewhere": other,
+                    "declaredRepo": declared,
                     "latestVersion": None,
                     "publishedAt": None,
                     "releaseUrl": None,
@@ -137,8 +143,8 @@ class AppsMixin:
                     "updateAvailable": None,
                     "error": None,
                 }
-                for app, version, name, uncertain, uninstall_name, other in zip(
-                    apps, installed, plugin_names, unverified, uninstall_names, elsewhere
+                for app, version, name, uncertain, uninstall_name, other, declared in zip(
+                    apps, installed, plugin_names, unverified, uninstall_names, elsewhere, declared_repos
                 )
             ]
         }

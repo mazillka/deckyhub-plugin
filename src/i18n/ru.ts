@@ -287,6 +287,11 @@ export const ru: Record<MessageKey, string> = {
   "appcard.uninstallByName":
     "DeckyHub не смог сопоставить установленный плагин с этой записью, поэтому Decky Loader удалит плагин, известный ему как «{name}».",
   "appcard.installAnyway": "Всё равно установить",
+  "appcard.declaredFork": "Установленная копия указывает, что происходит из {repo}, форка {parent}.",
+  "appcard.trackFork": "Отслеживать этот форк",
+  "appcard.trackForkTitle": "Отслеживать этот форк?",
+  "appcard.trackForkBody":
+    "DeckyHub добавит {repo} в ваши репозитории и сопоставит с ним установленный плагин. Сейчас ничего не устанавливается и не меняется. Название взято из самой установленной копии, и DeckyHub не может это подтвердить. Этого форка нет в реестре, поэтому для него нет данных аудита или сканирования.",
   "appcard.trustPlugin": "Доверять этому плагину",
   "appcard.untrustPlugin": "Больше не доверять",
   "appcard.identityTrusted":

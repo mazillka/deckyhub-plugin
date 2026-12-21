@@ -1,0 +1,59 @@
+import { toaster } from "@decky/api";
+import { DialogButtonPrimary as Button, Focusable, showModal } from "@decky/ui";
+import { useEffect, useState } from "react";
+import { FaPlus } from "react-icons/fa";
+import { addCustomRepo, REGISTRY_UPDATED } from "../api";
+import type { TFunc } from "../i18n/en";
+import { colors } from "../styles";
+import type { App } from "../types";
+import { githubFetch, log, modalButtonStyle } from "../utils";
+import { keepInView } from "./KeepInView";
+import { WideConfirmModal } from "./WideModal";
+
+// The installed copy names another repository: when GitHub says that one is a fork of this entry's, offer to track
+// it. Only a fork: a release ZIP often names an old address or a template, which says nothing about the copy.
+export function DeclaredFork({ t, app, closeModal }: { t: TFunc; app: App; closeModal?: () => void }) {
+  const [fork, setFork] = useState<string | null>(null);
+  const declared = app.identityUnverified ? app.declaredRepo : null;
+
+  useEffect(() => {
+    if (!declared) return;
+    void githubFetch(`https://api.github.com/repos/${declared}`)
+      .then((response) => (response.ok ? response.json() : null))
+      .then((repo) => {
+        const origins = [repo?.parent?.full_name, repo?.source?.full_name];
+        if (origins.some((name) => name?.toLowerCase() === app.repo.toLowerCase())) setFork(repo.full_name);
+      })
+      .catch((error) => log(`Fork check failed for ${declared}: ${error}`));
+  }, [declared, app.repo]);
+
+  if (!declared || !fork) return null;
+  const track = async () => {
+    try {
+      await addCustomRepo(fork);
+      window.dispatchEvent(new Event(REGISTRY_UPDATED));
+      toaster.toast({ title: "DeckyHub", body: t("repos.addedToast", { repo: fork }) });
+      closeModal?.();
+    } catch (error) {
+      log(`Couldn't track ${fork}: ${error}`);
+      toaster.toast({ title: "DeckyHub", body: String(error) });
+    }
+  };
+  const confirm = () =>
+    showModal(
+      <WideConfirmModal
+        strTitle={t("appcard.trackForkTitle")}
+        strDescription={t("appcard.trackForkBody", { repo: fork })}
+        strOKButtonText={t("appcard.trackFork")}
+        onOK={() => void track()}
+      />,
+    );
+  return (
+    <Focusable flow-children="down" onFocus={keepInView} style={{ display: "grid", gap: 8 }}>
+      <span style={{ color: colors.caution }}>{t("appcard.declaredFork", { repo: fork, parent: app.repo })}</span>
+      <Button style={modalButtonStyle} onClick={confirm}>
+        <FaPlus /> {t("appcard.trackFork")}
+      </Button>
+    </Focusable>
+  );
+}

@@ -288,6 +288,11 @@ export const ja: Record<MessageKey, string> = {
   "appcard.uninstallByName":
     "DeckyHub はインストール済みのプラグインをこの項目に対応付けられませんでした。そのため Decky Loader が「{name}」として認識しているプラグインを削除します。",
   "appcard.installAnyway": "それでもインストール",
+  "appcard.declaredFork": "インストール済みのコピーは、{parent} のフォーク {repo} から入手したものと申告しています。",
+  "appcard.trackFork": "このフォークを追跡",
+  "appcard.trackForkTitle": "このフォークを追跡しますか？",
+  "appcard.trackForkBody":
+    "DeckyHub は {repo} をリポジトリに追加し、インストール済みのプラグインをそれに対応付けます。この時点では何もインストールも変更もされません。この名前はインストール済みのコピー自体に書かれたもので、DeckyHub は確認できません。このフォークはレジストリにないため、監査やスキャンのデータはありません。",
   "appcard.trustPlugin": "このプラグインを信頼する",
   "appcard.untrustPlugin": "信頼をやめる",
   "appcard.identityTrusted": "このプラグインを信頼すると選んだため、DeckyHub が確認できなくても更新できます。",

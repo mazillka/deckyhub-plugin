@@ -294,6 +294,11 @@ export const ptPT: Record<MessageKey, string> = {
   "appcard.uninstallByName":
     "O DeckyHub não conseguiu associar o plugin instalado a esta entrada, pelo que o Decky Loader removerá o plugin que conhece como “{name}”.",
   "appcard.installAnyway": "Instalar mesmo assim",
+  "appcard.declaredFork": "A cópia instalada indica que vem de {repo}, um fork de {parent}.",
+  "appcard.trackFork": "Seguir este fork",
+  "appcard.trackForkTitle": "Seguir este fork?",
+  "appcard.trackForkBody":
+    "O DeckyHub adiciona {repo} aos teus repositórios e associa-lhe o plugin instalado. Nada é instalado nem alterado agora. O nome vem da própria cópia instalada, e o DeckyHub não o pode confirmar. Este fork não está no registo, por isso não tem dados de auditoria nem de análise.",
   "appcard.trustPlugin": "Confiar neste plugin",
   "appcard.untrustPlugin": "Deixar de confiar",
   "appcard.identityTrusted":

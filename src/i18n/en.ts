@@ -283,6 +283,11 @@ export const en = {
   "appcard.uninstallByName":
     "DeckyHub couldn't match the installed plugin to this entry, so Decky Loader will remove the plugin it knows as “{name}”.",
   "appcard.installAnyway": "Install anyway",
+  "appcard.declaredFork": "The installed copy says it comes from {repo}, a fork of {parent}.",
+  "appcard.trackFork": "Track this fork",
+  "appcard.trackForkTitle": "Track this fork?",
+  "appcard.trackForkBody":
+    "DeckyHub adds {repo} to your repositories and matches the installed plugin to it. Nothing is installed or changed now. The name comes from the installed copy itself, which DeckyHub can't confirm. This fork isn't in the registry, so it has no audit or scan data.",
   "appcard.trustPlugin": "Trust this plugin",
   "appcard.untrustPlugin": "Stop trusting",
   "appcard.identityTrusted":

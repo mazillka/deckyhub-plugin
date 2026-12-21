@@ -285,6 +285,11 @@ export const pl: Record<MessageKey, string> = {
   "appcard.uninstallByName":
     "DeckyHub nie zdołał dopasować zainstalowanej wtyczki do tego wpisu, więc Decky Loader usunie wtyczkę, którą zna jako „{name}”.",
   "appcard.installAnyway": "Zainstaluj mimo to",
+  "appcard.declaredFork": "Zainstalowana kopia podaje, że pochodzi z {repo}, forka {parent}.",
+  "appcard.trackFork": "Śledź ten fork",
+  "appcard.trackForkTitle": "Śledzić ten fork?",
+  "appcard.trackForkBody":
+    "DeckyHub doda {repo} do twoich repozytoriów i dopasuje do niego zainstalowaną wtyczkę. Teraz nic nie jest instalowane ani zmieniane. Nazwa pochodzi z samej zainstalowanej kopii, czego DeckyHub nie może potwierdzić. Tego forka nie ma w rejestrze, więc nie ma dla niego danych audytu ani skanowania.",
   "appcard.trustPlugin": "Ufaj tej wtyczce",
   "appcard.untrustPlugin": "Przestań ufać",
   "appcard.identityTrusted":

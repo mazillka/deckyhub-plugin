@@ -293,6 +293,11 @@ export const nl: Record<MessageKey, string> = {
   "appcard.uninstallByName":
     "DeckyHub kon de geïnstalleerde plugin niet aan dit item koppelen, dus Decky Loader verwijdert de plugin die het kent als “{name}”.",
   "appcard.installAnyway": "Toch installeren",
+  "appcard.declaredFork": "De geïnstalleerde kopie zegt afkomstig te zijn van {repo}, een fork van {parent}.",
+  "appcard.trackFork": "Deze fork volgen",
+  "appcard.trackForkTitle": "Deze fork volgen?",
+  "appcard.trackForkBody":
+    "DeckyHub voegt {repo} toe aan je repository's en koppelt de geïnstalleerde plug-in eraan. Er wordt nu niets geïnstalleerd of gewijzigd. De naam komt uit de geïnstalleerde kopie zelf en DeckyHub kan die niet bevestigen. Deze fork staat niet in het register, dus er zijn geen audit- of scangegevens.",
   "appcard.trustPlugin": "Deze plugin vertrouwen",
   "appcard.untrustPlugin": "Niet meer vertrouwen",
   "appcard.identityTrusted":
