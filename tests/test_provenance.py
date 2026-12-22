@@ -93,7 +93,9 @@ class ProvenanceTests(unittest.TestCase):
     def test_a_release_without_code_or_a_broken_record_is_ignored(self):
         metadata = {name: FILES[name] for name in ("plugin.json", "package.json")}
         self.install(metadata)
-        self.stage(metadata, "fork/project")
+        with self.assertLogs("decky-test", "INFO") as logged:
+            self.stage(metadata, "fork/project")
+        self.assertIn("Not recording", " ".join(logged.output))
         self.assertEqual(provenance.load(), {})
         for broken in ("not json", '{"css loader": [{"repo": 1}]}', '{"css loader": 3}'):
             (self.home / "settings").mkdir(exist_ok=True)

@@ -65,6 +65,11 @@ def remember(archive: Path, repo: str) -> None:
     try:
         found = _zip_record(archive)
         if not found:
+            decky.logger.info(
+                "Not recording where %s came from: it needs one plugin.json and Python or dist/ code, %d MB at most",
+                archive.name,
+                MAX_CODE_BYTES // 1024**2,
+            )
             return
         name, files = found
         records = load()
