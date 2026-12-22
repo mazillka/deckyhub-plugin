@@ -283,6 +283,8 @@ export const en = {
   "appcard.uninstallByName":
     "DeckyHub couldn't match the installed plugin to this entry, so Decky Loader will remove the plugin it knows as “{name}”.",
   "appcard.installAnyway": "Install anyway",
+  "appcard.forkCheckFailed":
+    "Couldn't check whether {repo}, which the installed copy names, is a fork of {parent}. {error}",
   "appcard.declaredFork": "The installed copy says it comes from {repo}, a fork of {parent}.",
   "appcard.trackFork": "Track this fork",
   "appcard.trackForkTitle": "Track this fork?",

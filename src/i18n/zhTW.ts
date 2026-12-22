@@ -261,6 +261,7 @@ export const zhTW: Record<MessageKey, string> = {
   "appcard.uninstallByName":
     "DeckyHub 無法將已安裝的外掛與此項目比對，因此 Decky Loader 將移除它所知的外掛「{name}」。",
   "appcard.installAnyway": "仍然安裝",
+  "appcard.forkCheckFailed": "無法檢查已安裝副本指明的 {repo} 是否為 {parent} 的分支。{error}",
   "appcard.declaredFork": "已安裝的副本宣告它來自 {repo}，即 {parent} 的分支。",
   "appcard.trackFork": "追蹤此分支",
   "appcard.trackForkTitle": "追蹤此分支？",

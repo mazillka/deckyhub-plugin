@@ -6,7 +6,7 @@ import { addCustomRepo, REGISTRY_UPDATED } from "../api";
 import type { TFunc } from "../i18n/en";
 import { colors } from "../styles";
 import type { App } from "../types";
-import { githubFetch, log, modalButtonStyle } from "../utils";
+import { githubFetch, githubResponseError, log, modalButtonStyle } from "../utils";
 import { keepInView } from "./KeepInView";
 import { WideConfirmModal } from "./WideModal";
 
@@ -14,19 +14,33 @@ import { WideConfirmModal } from "./WideModal";
 // it. Only a fork: a release ZIP often names an old address or a template, which says nothing about the copy.
 export function DeclaredFork({ t, app, closeModal }: { t: TFunc; app: App; closeModal?: () => void }) {
   const [fork, setFork] = useState<string | null>(null);
+  // Said in the window: without it a rate limit would look like "no fork to offer".
+  const [error, setError] = useState<string | null>(null);
   const declared = app.identityUnverified ? app.declaredRepo : null;
 
   useEffect(() => {
     if (!declared) return;
-    void githubFetch(`https://api.github.com/repos/${declared}`)
-      .then((response) => (response.ok ? response.json() : null))
-      .then((repo) => {
-        const origins = [repo?.parent?.full_name, repo?.source?.full_name];
-        if (origins.some((name) => name?.toLowerCase() === app.repo.toLowerCase())) setFork(repo.full_name);
-      })
-      .catch((error) => log(`Fork check failed for ${declared}: ${error}`));
+    const check = async () => {
+      const response = await githubFetch(`https://api.github.com/repos/${declared}`);
+      // No such repository: nothing to offer.
+      if (response.status === 404) return;
+      if (!response.ok) throw await githubResponseError(response);
+      const repo = await response.json();
+      const origins = [repo?.parent?.full_name, repo?.source?.full_name];
+      if (origins.some((name) => name?.toLowerCase() === app.repo.toLowerCase())) setFork(repo.full_name);
+    };
+    check().catch((failure) => {
+      log(`Fork check failed for ${declared}: ${failure}`);
+      setError(failure instanceof Error ? failure.message : String(failure));
+    });
   }, [declared, app.repo]);
 
+  if (declared && error)
+    return (
+      <span style={{ color: colors.caution }}>
+        {t("appcard.forkCheckFailed", { repo: declared, parent: app.repo, error })}
+      </span>
+    );
   if (!declared || !fork) return null;
   const track = async () => {
     try {

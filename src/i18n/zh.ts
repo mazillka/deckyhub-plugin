@@ -259,6 +259,7 @@ export const zh: Record<MessageKey, string> = {
   "appcard.uninstallDescription": "将从此设备移除该插件及其设置。之后可以重新安装。",
   "appcard.uninstallByName": "DeckyHub 无法将已安装的插件与此条目匹配，因此 Decky Loader 将移除它所知的插件“{name}”。",
   "appcard.installAnyway": "仍然安装",
+  "appcard.forkCheckFailed": "无法检查已安装副本指明的 {repo} 是否为 {parent} 的复刻。{error}",
   "appcard.declaredFork": "已安装的副本声明它来自 {repo}，即 {parent} 的复刻。",
   "appcard.trackFork": "跟踪此复刻",
   "appcard.trackForkTitle": "跟踪此复刻？",

@@ -38,21 +38,20 @@ export function useRepoSearch() {
       setExistingRepos(existing);
       setInstalledRepos(lower(listedApps.filter(inInstalledList).map((app) => app.repo)));
       setRegistryRepos(lower(listedApps.filter((app) => app.official).map((app) => app.repo)));
-      // A query that names a repository is looked up directly: GitHub's search doesn't match "owner/name".
-      const named = repoFromQuery(query);
-      const direct = named
-        ? githubFetch(`https://api.github.com/repos/${named}`)
-            .then(async (response) => {
-              if (!response.ok) return [];
-              const repo = await response.json();
-              if (typeof repo?.full_name !== "string") return [];
-              return [{ ...repo, parent: repo.parent?.full_name } as SearchRepo];
-            })
-            .catch(() => [] as SearchRepo[])
-        : Promise.resolve([] as SearchRepo[]);
       // Two searches, name matches first: "deck" in the repo name (it also matches "decky-…", forks
       // included), then "decky" anywhere, which misses plugins whose README never says "decky".
       // The plugin.json check below drops the lists and guides that still match.
+      // A query that names a repository is looked up directly first: GitHub's search doesn't match "owner/name".
+      // Only "no such repository" is silent; anything else, a rate limit above all, is the search's error.
+      const named = repoFromQuery(query);
+      const direct = async (): Promise<SearchRepo[]> => {
+        if (!named) return [];
+        const response = await githubFetch(`https://api.github.com/repos/${named}`);
+        if (response.status === 404) return [];
+        if (!response.ok) throw await githubResponseError(response);
+        const repo = await response.json();
+        return typeof repo?.full_name === "string" ? [{ ...repo, parent: repo.parent?.full_name } as SearchRepo] : [];
+      };
       const searches = [
         [`${query} deck in:name fork:true`, ""],
         [`${query} decky in:name,description,topics,readme fork:true`, "&sort=stars&order=desc"],
@@ -63,6 +62,7 @@ export function useRepoSearch() {
         if (!response.ok) throw await githubResponseError(response);
         return ((await response.json()).items || []) as SearchRepo[];
       });
+      searches.unshift(direct());
       const seen = new Set<string>();
       // A listed plugin GitHub didn't return takes its stars and fork state from stats.json.
       const stats = await fetchPluginStats(false).catch(() => ({}) as Record<string, PluginStats>);
@@ -83,7 +83,7 @@ export function useRepoSearch() {
             fork: Boolean(known?.fork),
           };
         });
-      const items = [...(await direct), ...(await Promise.all(searches)).flat(), ...listed].filter(
+      const items = [...(await Promise.all(searches)).flat(), ...listed].filter(
         (repo) => !seen.has(repo.full_name.toLowerCase()) && seen.add(repo.full_name.toLowerCase()),
       );
       const plugins = await Promise.all(

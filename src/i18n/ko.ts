@@ -283,6 +283,7 @@ export const ko: Record<MessageKey, string> = {
   "appcard.uninstallByName":
     "DeckyHub가 설치된 플러그인을 이 항목과 연결하지 못해, Decky Loader가 “{name}”로 알고 있는 플러그인을 제거합니다.",
   "appcard.installAnyway": "그래도 설치",
+  "appcard.forkCheckFailed": "설치된 사본이 가리키는 {repo}이(가) {parent}의 포크인지 확인할 수 없었습니다. {error}",
   "appcard.declaredFork": "설치된 사본은 {parent}의 포크인 {repo}에서 왔다고 밝히고 있습니다.",
   "appcard.trackFork": "이 포크 추적",
   "appcard.trackForkTitle": "이 포크를 추적할까요?",

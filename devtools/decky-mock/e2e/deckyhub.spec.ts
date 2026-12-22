@@ -2857,6 +2857,40 @@ test("Search looks up a repository named as owner/name", async ({ page }) => {
   await expect(app.getByText("Fork of upstream/forked")).toBeVisible();
 });
 
+test("Search says so when a named repository can't be looked up", async ({ page }) => {
+  await page.route("https://api.github.com/search/repositories**", (route) => route.fulfill({ json: { items: [] } }));
+  await page.route("https://api.github.com/repos/example/limited", (route) =>
+    route.fulfill({ status: 403, headers: { "x-ratelimit-remaining": "0" }, json: { message: "rate limit" } }),
+  );
+  await page.goto("/?preview=/deckyhub/search&bridge=http://127.0.0.1:8643");
+  const app = mock(page);
+  await app.getByLabel("Search GitHub").fill("example/limited");
+  await app.getByRole("button", { name: "Search", exact: true }).click();
+  await expect(app.getByText(/rate limit/i).first()).toBeVisible();
+});
+
+test("The Manage window says so when the fork can't be checked", async ({ page }) => {
+  const pluginDir = new URL("../.dev-data/plugins/e2e-fork-unchecked/", import.meta.url);
+  mkdirSync(pluginDir, { recursive: true });
+  writeFileSync(
+    new URL("plugin.json", pluginDir),
+    JSON.stringify({ name: "MAKO - Frame Generation", version: "1.0.0" }),
+  );
+  writeFileSync(new URL("package.json", pluginDir), JSON.stringify({ repository: "https://github.com/example/mako" }));
+  await mockMakoReleases(page, [makoRelease("plugin-v1.2.3", "e".repeat(64))]);
+  await page.route("https://api.github.com/repos/example/mako", (route) =>
+    route.fulfill({ status: 403, headers: { "x-ratelimit-remaining": "0" }, json: { message: "rate limit" } }),
+  );
+  try {
+    await page.goto("/?preview=/deckyhub/installed&bridge=http://127.0.0.1:8643");
+    const app = mock(page);
+    await app.getByRole("button", { name: "Manage", exact: true }).click();
+    await expect(app.locator(".steam-modal").getByText(/Couldn't check whether example\/mako/)).toBeVisible();
+  } finally {
+    rmSync(pluginDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+  }
+});
+
 test("The Manage window offers to track the fork an unmatched installed copy comes from", async ({ page }) => {
   const pluginDir = new URL("../.dev-data/plugins/e2e-declared-fork/", import.meta.url);
   mkdirSync(pluginDir, { recursive: true });

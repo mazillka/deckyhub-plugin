@@ -288,6 +288,8 @@ export const uk: Record<MessageKey, string> = {
   "appcard.uninstallByName":
     "DeckyHub не зміг зіставити встановлений плагін із цим записом, тому Decky Loader видалить плагін, відомий йому як «{name}».",
   "appcard.installAnyway": "Все одно встановити",
+  "appcard.forkCheckFailed":
+    "Не вдалося перевірити, чи є {repo}, вказаний у встановленій копії, форком {parent}. {error}",
   "appcard.declaredFork": "Встановлена копія вказує, що походить з {repo}, форку {parent}.",
   "appcard.trackFork": "Відстежувати цей форк",
   "appcard.trackForkTitle": "Відстежувати цей форк?",

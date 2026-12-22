@@ -285,6 +285,8 @@ export const pl: Record<MessageKey, string> = {
   "appcard.uninstallByName":
     "DeckyHub nie zdołał dopasować zainstalowanej wtyczki do tego wpisu, więc Decky Loader usunie wtyczkę, którą zna jako „{name}”.",
   "appcard.installAnyway": "Zainstaluj mimo to",
+  "appcard.forkCheckFailed":
+    "Nie udało się sprawdzić, czy {repo}, podane przez zainstalowaną kopię, jest forkiem {parent}. {error}",
   "appcard.declaredFork": "Zainstalowana kopia podaje, że pochodzi z {repo}, forka {parent}.",
   "appcard.trackFork": "Śledź ten fork",
   "appcard.trackForkTitle": "Śledzić ten fork?",

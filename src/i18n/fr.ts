@@ -295,6 +295,8 @@ export const fr: Record<MessageKey, string> = {
   "appcard.uninstallByName":
     "DeckyHub n'a pas pu associer le plugin installé à cette entrée ; Decky Loader supprimera donc le plugin qu'il connaît sous le nom « {name} ».",
   "appcard.installAnyway": "Installer quand même",
+  "appcard.forkCheckFailed":
+    "Impossible de vérifier si {repo}, indiqué par la copie installée, est un fork de {parent}. {error}",
   "appcard.declaredFork": "La copie installée indique provenir de {repo}, un fork de {parent}.",
   "appcard.trackFork": "Suivre ce fork",
   "appcard.trackForkTitle": "Suivre ce fork ?",

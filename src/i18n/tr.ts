@@ -285,6 +285,8 @@ export const tr: Record<MessageKey, string> = {
   "appcard.uninstallByName":
     "DeckyHub yüklü eklentiyi bu girişle eşleştiremedi, bu yüzden Decky Loader “{name}” olarak bildiği eklentiyi kaldıracak.",
   "appcard.installAnyway": "Yine de yükle",
+  "appcard.forkCheckFailed":
+    "Kurulu kopyanın belirttiği {repo} deposunun {parent} çatalı olup olmadığı denetlenemedi. {error}",
   "appcard.declaredFork": "Kurulu kopya, {parent} deposunun bir çatalı olan {repo} deposundan geldiğini belirtiyor.",
   "appcard.trackFork": "Bu çatalı takip et",
   "appcard.trackForkTitle": "Bu çatal takip edilsin mi?",
