@@ -55,6 +55,29 @@ class PluginStatusTests(unittest.TestCase):
         self.assertTrue(app["identityUnverified"])
         self.assertIsNone(app["uninstallName"])
 
+    def test_an_unmatched_copy_reports_the_unlisted_repository_it_declares(self):
+        plugin = Plugin()
+        plugin.settings = {"customRepos": []}
+        plugin.apps = [
+            {
+                "id": "css-loader",
+                "name": "CSS Loader",
+                "repo": "DeckThemes/SDH-CssLoader",
+                "detect": {"type": "decky-plugin", "names": ["CSS Loader"]},
+            }
+        ]
+        installed = [({"name": "CSS Loader", "version": "2.1.4"}, {}, "beallio/sdh-cssloader")]
+        [app] = plugin._apps_with_installed_plugins(installed)["apps"]
+        self.assertEqual(app["declaredRepo"], "beallio/sdh-cssloader")
+
+        # Once tracked, the copy is that entry's, verified, and this one offers nothing.
+        plugin.settings["customRepos"] = ["beallio/SDH-CssLoader"]
+        original, fork = plugin._apps_with_installed_plugins(installed)["apps"]
+        self.assertIsNone(original["declaredRepo"])
+        self.assertTrue(original["installedElsewhere"])
+        self.assertFalse(fork["identityUnverified"])
+        self.assertEqual(fork["pluginName"], "CSS Loader")
+
     def test_one_installed_copy_is_listed_once_when_a_fork_shares_its_name(self):
         plugin = Plugin()
         plugin.settings = {"customRepos": []}

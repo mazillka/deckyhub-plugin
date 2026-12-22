@@ -2,7 +2,7 @@ import { useState } from "react";
 import { withStoreRule } from "../releases";
 import { addCustomRepo, getApps, getSettings, REGISTRY_UPDATED } from "../api";
 import { inInstalledList } from "../discover";
-import { nameMatchesFirst } from "../sorting";
+import { nameMatchesFirst, repoFromQuery } from "../sorting";
 import { fetchPluginStats } from "../registryData";
 import type { App, PluginStats, SearchRepo } from "../types";
 import { githubFetch, githubResponseError, log, manifestName } from "../utils";
@@ -41,9 +41,20 @@ export function useRepoSearch() {
       // Two searches, name matches first: "deck" in the repo name (it also matches "decky-…", forks
       // included), then "decky" anywhere, which misses plugins whose README never says "decky".
       // The plugin.json check below drops the lists and guides that still match.
+      // A query that names a repository is looked up directly first: GitHub's search doesn't match "owner/name".
+      // Only "no such repository" is silent; anything else, a rate limit above all, is the search's error.
+      const named = repoFromQuery(query);
+      const direct = async (): Promise<SearchRepo[]> => {
+        if (!named) return [];
+        const response = await githubFetch(`https://api.github.com/repos/${named}`);
+        if (response.status === 404) return [];
+        if (!response.ok) throw await githubResponseError(response);
+        const repo = await response.json();
+        return typeof repo?.full_name === "string" ? [{ ...repo, parent: repo.parent?.full_name } as SearchRepo] : [];
+      };
       const searches = [
         [`${query} deck in:name fork:true`, ""],
-        [`${query} decky in:name,description,topics,readme`, "&sort=stars&order=desc"],
+        [`${query} decky in:name,description,topics,readme fork:true`, "&sort=stars&order=desc"],
       ].map(async ([terms, sort]) => {
         const response = await githubFetch(
           `https://api.github.com/search/repositories?q=${encodeURIComponent(terms)}${sort}&per_page=25`,
@@ -51,6 +62,7 @@ export function useRepoSearch() {
         if (!response.ok) throw await githubResponseError(response);
         return ((await response.json()).items || []) as SearchRepo[];
       });
+      searches.unshift(direct());
       const seen = new Set<string>();
       // A listed plugin GitHub didn't return takes its stars and fork state from stats.json.
       const stats = await fetchPluginStats(false).catch(() => ({}) as Record<string, PluginStats>);
@@ -82,7 +94,7 @@ export function useRepoSearch() {
         items
           .filter((_, index) => plugins[index])
           .map(async (repo) => {
-            if (!repo.fork) return repo;
+            if (!repo.fork || repo.parent) return repo;
             const response = await githubFetch(`https://api.github.com/repos/${repo.full_name}`).catch(() => null);
             const parent = response?.ok ? (await response.json()).parent?.full_name : undefined;
             return { ...repo, parent };

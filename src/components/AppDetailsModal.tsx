@@ -9,6 +9,7 @@ import { fetchPluginStats, metaDefenderReportOf, virusScanOf, virusTotalReportOf
 import { AppMonogram } from "./AppIdentity";
 import { FindingsSummary } from "./AppBadges";
 import { AppMeta, DownloadButtons, InstallButton, StoreInstallSteps, UnverifiedActions } from "./AppDetailsParts";
+import { DeclaredFork } from "./DeclaredFork";
 import { AppFooter } from "./AppDetailsFooter";
 import { DetailsWindow } from "./DetailsWindow";
 import { KnownIssues } from "./KnownIssues";
@@ -182,7 +183,10 @@ function AppPrimary({
 }) {
   if (app.store) return <StoreInstallSteps app={app} t={t} />;
   const unverified = (
-    <UnverifiedActions t={t} app={app} release={release} pref={pref} install={install} closeModal={closeModal} />
+    <>
+      <DeclaredFork t={t} app={app} closeModal={closeModal} />
+      <UnverifiedActions t={t} app={app} release={release} pref={pref} install={install} closeModal={closeModal} />
+    </>
   );
   if (!release) return unverified;
   const { install: action } = install;

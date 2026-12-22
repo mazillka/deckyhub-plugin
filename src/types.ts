@@ -34,6 +34,8 @@ export type App = {
   identityUnverified?: boolean;
   // The copy this card matches by name names another listed plugin's repository (see apps.py).
   installedElsewhere?: boolean;
+  // Set when identityUnverified: the unlisted repository the installed copy says it comes from (see apps.py).
+  declaredRepo?: string | null;
   latestVersion?: string | null;
   // Whether the hydrated card asset comes from a prerelease, independent of the user's filter preference.
   latestPrerelease?: boolean;
