@@ -2908,6 +2908,9 @@ test("The Manage window offers to track the fork an unmatched installed copy com
   try {
     await page.goto("/?preview=/deckyhub/installed&bridge=http://127.0.0.1:8643");
     const app = mock(page);
+    // The fork has its own card, with the offer on it, and the original no longer counts the copy as installed.
+    await expect(app.getByRole("heading", { name: "example/MAKO" })).toBeVisible();
+    await expect(app.getByRole("button", { name: "Track this fork" })).toBeVisible();
     await app.getByRole("button", { name: "Manage", exact: true }).click();
     const modal = app.locator(".steam-modal");
     await expect(modal.getByText(/says it comes from example\/MAKO, a fork of eugeniosegala\/MAKO/)).toBeVisible();

@@ -6,6 +6,7 @@ import { ownerOf, titleOf } from "../author";
 import { AppBadges } from "./AppBadges";
 import { AppMonogram } from "./AppIdentity";
 import { AppStats } from "./AppStats";
+import { DeclaredFork } from "./DeclaredFork";
 import { CardButtons, cardTitleStyle, fullRow, latestVersionText, StatusPills, storeRuleNote } from "./AppCardParts";
 import type { CardActions } from "./AppCardParts";
 import { colors } from "../styles";
@@ -123,6 +124,7 @@ function AppRow({ app, a }: { app: App; a: CardActions }) {
         <AppBadges app={app} t={t} />
       </div>
       <RowDescription app={app} a={a} />
+      <DeclaredFork t={t} app={app} style={{ gridColumn: "2 / 5", gridRow: 4 }} />
       <div style={{ gridColumn: 4, gridRow: "1 / 4" }}>
         <CardButtons a={a} row />
       </div>
@@ -219,6 +221,7 @@ function AppTile({ app, a }: { app: App; a: CardActions }) {
           <strong style={{ color: colors.warning }}>{t("details.whatsNew", { version: `v${latest}` })}:</strong> {notes}
         </small>
       )}
+      <DeclaredFork t={t} app={app} style={{ ...fullRow, gridRow: 8 }} />
       <CardButtons a={a} row={false} />
     </div>
   );

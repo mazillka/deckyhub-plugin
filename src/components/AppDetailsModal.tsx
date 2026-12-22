@@ -184,7 +184,7 @@ function AppPrimary({
   if (app.store) return <StoreInstallSteps app={app} t={t} />;
   const unverified = (
     <>
-      <DeclaredFork t={t} app={app} closeModal={closeModal} />
+      <DeclaredFork t={t} app={app} closeModal={closeModal} explain />
       <UnverifiedActions t={t} app={app} release={release} pref={pref} install={install} closeModal={closeModal} />
     </>
   );
