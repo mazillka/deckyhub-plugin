@@ -3,6 +3,7 @@ import { FaArrowUp, FaCog, FaPlus } from "react-icons/fa";
 import { cardDescriptionStyle, ellipsis, statusKey, visuallyHidden } from "../../utils";
 import { displayVersion } from "../../version";
 import { AppBadges } from "../AppBadges";
+import { DeclaredFork } from "../DeclaredFork";
 import { AppMonogram, categoryHue } from "../AppIdentity";
 import { AppStats } from "../AppStats";
 import { latestVersionText, storeRuleNote, type CardActions } from "../AppCardParts";
@@ -102,6 +103,7 @@ function Row({ app, a }: { app: App; a: CardActions }) {
         </small>
         <AppBadges app={app} t={a.t} />
       </div>
+      <DeclaredFork t={a.t} app={app} style={{ gridColumn: "2 / -1", gridRow: 4 }} />
     </div>
   );
 }
@@ -144,6 +146,7 @@ function Tile({ app, a }: { app: App; a: CardActions }) {
           <AppBadges app={app} t={a.t} />
         </div>
         <div className="dh-exp-spacer" />
+        <DeclaredFork t={a.t} app={app} />
         <Buttons a={a} />
       </div>
     </div>

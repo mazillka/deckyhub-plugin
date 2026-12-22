@@ -36,6 +36,8 @@ export type App = {
   installedElsewhere?: boolean;
   // Set when identityUnverified: the unlisted repository the installed copy says it comes from (see apps.py).
   declaredRepo?: string | null;
+  /** Set on the card made for an installed fork nobody tracks yet: the repository it is a fork of. */
+  untrackedForkOf?: string;
   latestVersion?: string | null;
   // Whether the hydrated card asset comes from a prerelease, independent of the user's filter preference.
   latestPrerelease?: boolean;
