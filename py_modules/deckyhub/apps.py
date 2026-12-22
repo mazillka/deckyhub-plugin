@@ -10,7 +10,7 @@ from pathlib import Path
 
 import decky
 
-from . import paths
+from . import paths, provenance
 from .registry import MAX_REMOTE_REGISTRY_BYTES
 from .validation import MAX_CUSTOM_REPOS, REPOSITORY_NAME
 
@@ -18,10 +18,12 @@ TEMPLATE_REPOSITORIES = {"steamdeckhomebrew/decky-plugin-template"}
 
 
 class AppsMixin:
-    # Each plugin's (plugin.json, package.json or {}, repository), read once per scan.
+    # Each plugin's (plugin.json, package.json or {}, repository), read once per scan. The repository is the one
+    # DeckyHub staged these files from (provenance.py), else the one they declare.
     def _scan_installed_plugins(self) -> list[tuple[dict, dict, str | None]]:
         plugins_dir = Path(decky.DECKY_HOME) / "plugins"
         scanned = []
+        records = provenance.load()
         for manifest_path in plugins_dir.glob("*/plugin.json"):
             try:
                 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -36,7 +38,8 @@ class AppsMixin:
                 package = {}
             if not isinstance(package, dict):
                 package = {}
-            scanned.append((manifest, package, self._plugin_repository(manifest, package)))
+            repo = provenance.source_of(records, manifest.get("name", ""), manifest_path.parent)
+            scanned.append((manifest, package, repo or self._plugin_repository(manifest, package)))
         return scanned
 
     def _match_decky_plugin(
@@ -115,8 +118,9 @@ class AppsMixin:
                 own = candidates[0][0].get("name", "") if len(candidates) == 1 else ""
                 if unverified[index] and own and name_counts[own.casefold()] == 1:
                     uninstall_names[index] = own
-                    if candidates[0][2] not in listed:
-                        declared_repos[index] = candidates[0][2]
+                    declared = self._plugin_repository(*candidates[0][:2])
+                    if declared not in listed:
+                        declared_repos[index] = declared
                 # Unless the user chose to trust that this entry is the installed one.
                 elsewhere[index] = (
                     bool(candidates)

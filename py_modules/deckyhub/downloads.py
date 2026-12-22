@@ -15,7 +15,7 @@ from urllib.request import Request
 
 import decky
 
-from . import paths
+from . import paths, provenance
 from .net import OPENER
 from .validation import REPOSITORY_NAME
 
@@ -175,6 +175,9 @@ class DownloadsMixin:
             self.downloads.pop(job_id, None)
             if job["state"] != "complete":
                 return {"error": job["error"] or f"Download {job['state']}"}
+            # Where these files are from, to recognise them once installed (provenance.py).
+            if repo:
+                await asyncio.to_thread(provenance.remember, target, repo)
             if await asyncio.to_thread(_needs_download_url, target):
                 target.unlink(missing_ok=True)
                 return {"url": asset["url"]}
