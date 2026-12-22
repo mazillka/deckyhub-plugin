@@ -1,5 +1,5 @@
 import { strict as assert } from "node:assert";
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { collectFindings, scanSummary } from "../src/findings.ts";
@@ -10,10 +10,7 @@ import { AUDIT_WARNINGS, type VirusScan } from "../src/types.ts";
 // DECKYHUB_REGISTRY is a checkout's registry/apps.json (the Registry compatibility workflow sets it).
 const folder = process.env.DECKYHUB_REGISTRY ? dirname(process.env.DECKYHUB_REGISTRY) : "";
 const read = (name: string) => JSON.parse(readFileSync(join(folder, name), "utf8"));
-// shortcut: a registry branch without the files is skipped, make this a failure once they're on the registry's main.
-const skip = !folder
-  ? "set DECKYHUB_REGISTRY to a registry/apps.json"
-  : !existsSync(join(folder, "warnings.json")) && "this registry checkout has no warnings.json yet";
+const skip = !folder && "set DECKYHUB_REGISTRY to a registry/apps.json";
 
 test("English warning texts and tones match the registry's warnings.json", { skip }, () => {
   const { warnings } = read("warnings.json");
