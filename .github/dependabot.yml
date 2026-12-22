@@ -16,6 +16,10 @@ updates:
     directory: /
     schedule: { interval: weekly }
     target-branch: develop
+    groups:
+      # CodeQL fails when init and analyze are on different versions.
+      codeql:
+        patterns: ["github/codeql-action*"]
   # ruff, the dev-only Python formatter and linter (requirements-dev.txt).
   - package-ecosystem: pip
     directory: /

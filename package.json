@@ -38,10 +38,10 @@
   "devDependencies": {
     "@decky/rollup": "^1.0.2",
     "@decky/ui": "^5.0.4",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "prettier": "^3.10.2",
-    "rollup": "^4.70.2",
-    "typescript": "^7.0.2"
+    "prettier": "^3.10.3",
+    "rollup": "^5.2.0",
+    "typescript": "^7.1.2"
   }
 }
