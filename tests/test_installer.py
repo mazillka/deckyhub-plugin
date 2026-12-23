@@ -36,6 +36,7 @@ while [ $# -gt 0 ]; do
 done
 echo "$url" >> "$FIXTURES/curl.log"
 case "$url" in
+  *beallio/decky-loader*install-to-deck.sh) cp "$FIXTURES/install-to-deck.sh" "$out" ;;
   *decky-installer*install_release.sh | *decky-installer*install_prerelease.sh) cp "$FIXTURES/install_release.sh" "$out" ;;
   *DeckyHub-*.zip) cp "$FIXTURES/DeckyHub.zip" "$out" ;;
   github.com) : ;;
@@ -48,6 +49,12 @@ DECKY = """#!/bin/bash
 mkdir -p "$DECKYHUB_USER_HOME/homebrew/services" "$DECKYHUB_USER_HOME/homebrew/plugins"
 touch "$DECKYHUB_USER_HOME/homebrew/services/PluginLoader"
 basename "$0" > "$DECKYHUB_USER_HOME/homebrew/services/.loader.version"
+"""
+# The Rust fork's installer: it records the arguments it was run with.
+FORK = """#!/bin/bash
+mkdir -p "$DECKYHUB_USER_HOME/homebrew/services" "$DECKYHUB_USER_HOME/homebrew/plugins"
+touch "$DECKYHUB_USER_HOME/homebrew/services/PluginLoader"
+echo "$*" > "$DECKYHUB_USER_HOME/homebrew/services/.loader.version"
 """
 SYSTEMCTL = '#!/bin/bash\necho "$*" >> "$FIXTURES/systemctl.log"\n'
 
@@ -75,12 +82,13 @@ class InstallerTests(unittest.TestCase):
             (self.bin / name).write_text(text)
             (self.bin / name).chmod(0o755)
         (self.fixtures / "install_release.sh").write_text(DECKY)
+        (self.fixtures / "install-to-deck.sh").write_text(FORK)
         with zipfile.ZipFile(self.fixtures / "DeckyHub.zip", "w") as archive:
             archive.writestr("DeckyHub/plugin.json", '{"name": "DeckyHub"}')
             archive.writestr("DeckyHub/dist/index.js", "// new")
         self.sha256 = hashlib.sha256((self.fixtures / "DeckyHub.zip").read_bytes()).hexdigest()
 
-    def run_installer(self, sha256=None, extra_args=(), picks=None, locale=None, channel=None):
+    def run_installer(self, sha256=None, extra_args=(), picks=None, locale=None, channel=None, loader=None):
         script = self.dir / "install-deckyhub.sh"
         script.write_text(fill(SCRIPT.read_text(), TAG, sha256 or self.sha256))
         env = {
@@ -93,6 +101,8 @@ class InstallerTests(unittest.TestCase):
             env["DECKYHUB_PICKS"] = picks
         if channel is not None:
             env["DECKYHUB_DECKY_CHANNEL"] = channel
+        if loader is not None:
+            env["DECKYHUB_DECKY_LOADER"] = loader
         env.update(locale or {})
         command = ["env", *[f"{key}={value}" for key, value in env.items()], "bash", str(script), *extra_args]
         return subprocess.run(
@@ -143,6 +153,17 @@ class InstallerTests(unittest.TestCase):
         # The finish message says which version arrived (the stand-in's "version" is its file name).
         self.assertIn("✓ Decky Loader installed (install_prerelease.sh)", result.stdout)
 
+    def test_the_rust_fork_is_installed_with_its_own_script(self):
+        for channel, flag in ((None, "stable"), ("prerelease", "preview")):
+            command = ["rm", "-rf", str(self.home / "homebrew")]
+            subprocess.run(command if os.geteuid() == 0 else ["sudo", "-n", *command], check=True)
+            result = self.run_installer(channel=channel, loader="rust")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(
+                self.loader_installed_by(), f"--channel {flag} --homebrew {self.home}/homebrew --non-interactive"
+            )
+        self.assertNotIn("decky-installer", (self.fixtures / "curl.log").read_text())
+
     def run_channel_dialog(self, answer="", status=0, zenity=True):
         """choose_decky_channel() from the real script with a stand-in for zenity: returns
         (the process, zenity's arguments, one per line)."""
@@ -187,7 +208,7 @@ echo "CHANNEL=$DECKY_CHANNEL"
 
     def test_the_channel_is_asked_only_when_decky_loader_is_missing(self):
         # A source check: the questions run only as a normal user with a screen.
-        self.assertIn("(( HAS_DECKY )) || choose_decky_channel\n", SCRIPT.read_text())
+        self.assertIn("(( HAS_DECKY )) || { choose_decky_loader; choose_decky_channel; }\n", SCRIPT.read_text())
 
     def test_with_decky_installed_it_replaces_deckyhub_only(self):
         (self.home / "homebrew" / "services").mkdir(parents=True)

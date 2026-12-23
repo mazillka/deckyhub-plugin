@@ -1,6 +1,6 @@
 #!/bin/bash
 # DeckyHub's Desktop Mode installer: installs Decky Loader first if it isn't there (with
-# Decky's own installer), then DeckyHub, then restarts Decky. Started by
+# the installer of the loader the user chose: official Decky or beallio's Rust fork), then DeckyHub, then restarts Decky. Started by
 # Install-DeckyHub.desktop; release.yml fills in @TAG@ and @SHA256@ for the release it's
 # attached to, so it installs exactly that release's ZIP and refuses any other file.
 #
@@ -17,8 +17,8 @@
 # Options:
 #   --plugins=a,b   Pick optional plugins by id without the checklist (see STARTER_PLUGINS).
 #
-# Only when Decky Loader isn't installed, it also asks which one to install: stable (the
-# default) or pre-release.
+# Only when Decky Loader isn't installed, it also asks which one to install: the official one
+# (the default) or David Beall's Rust fork, and then stable (the default) or pre-release.
 #
 # Optional plugins: a checklist (nothing ticked) offers a few hand-picked plugins with notes
 # on AI help, root and audit warnings, and says DeckyHub isn't responsible for what you install: it's at your own risk. This
@@ -37,6 +37,8 @@ SHA256="@SHA256@"
 REPO="mazillka/deckyhub-plugin"
 ZIP_URL="https://github.com/${REPO}/releases/download/${TAG}/DeckyHub-${TAG}.zip"
 DECKY_INSTALLER_URL="https://github.com/SteamDeckHomebrew/decky-installer/releases/latest/download"
+FORK_URL="https://github.com/beallio/decky-loader"
+FORK_INSTALLER_URL="https://raw.githubusercontent.com/beallio/decky-loader/main/scripts/install-to-deck.sh"
 PLUGINS_ARG=""
 STATS_URL="https://raw.githubusercontent.com/mazillka/deckyhub-registry/release-index/stats.json"
 RELEASES_URL="https://raw.githubusercontent.com/mazillka/deckyhub-registry/release-index/releases.json"
@@ -185,11 +187,34 @@ for arg in sys.argv[1:]:
 ' "${args[@]}" 2> /dev/null || true
 }
 
+# Sets DECKY_LOADER to "rust" (beallio's fork), or "official" (the default), asking the user. Cancel quits.
+choose_decky_loader() {
+    DECKY_LOADER=official
+    local question pick answer
+    question="$(t loader.question url "${FORK_URL}#why-use-this-fork")"
+    if has_zenity; then
+        pick=$(zen --title="$TITLE" --width=600 --height=600 --list --radiolist --text="$question" \
+            --column="" --column=id --column="Decky Loader" --hide-column=2 --print-column=2 \
+            --cancel-label="$(t app.cancel)" \
+            TRUE official "$(t loader.official)" FALSE rust "$(t loader.fork)") || exit 0
+        [ "$pick" = rust ] && DECKY_LOADER=rust
+    elif [ -t 0 ]; then
+        plain "$question"
+        read -r -p "$(t loader.fork) [y/N] " answer
+        [[ "$answer" =~ ^[Yy] ]] && DECKY_LOADER=rust
+    fi
+    return 0
+}
+
 # Sets DECKY_CHANNEL to "prerelease", or "stable" (the default), asking the user. Cancel quits.
 choose_decky_channel() {
     DECKY_CHANNEL=stable
     local question pick answer
-    question="$(t channel.question url https://github.com/SteamDeckHomebrew/decky-loader/releases)"
+    if [ "$DECKY_LOADER" = rust ]; then
+        question="$(t channel.questionFork url "${FORK_URL}/releases")"
+    else
+        question="$(t channel.question url https://github.com/SteamDeckHomebrew/decky-loader/releases)"
+    fi
     if has_zenity; then
         pick=$(zen --title="$TITLE" --width=560 --height=420 --list --radiolist --text="$question" \
             --column="" --column=id --column="Decky Loader" --hide-column=2 --print-column=2 \
@@ -218,12 +243,20 @@ choose_plugins() {
     decky_version="$(t picker.deckyNewest)"
     [ -s "${HOMEBREW_CHECK}/services/.loader.version" ] && decky_version="$(t picker.deckyInstalledVersion version "$(head -n 1 "${HOMEBREW_CHECK}/services/.loader.version")")"
     [ "$DECKY_CHANNEL" = prerelease ] && decky_version="$(t channel.prerelease)"
+    local decky_url="https://github.com/SteamDeckHomebrew/decky-loader"
+    if (( ! HAS_DECKY )) && [ "$DECKY_LOADER" = rust ]; then
+        decky_url="$FORK_URL"
+        decky_version="$(t loader.fork)"
+        [ "$DECKY_CHANNEL" = prerelease ] && decky_version+=", $(t channel.prerelease)"
+    elif grep -qs -- -rust "${HOMEBREW_CHECK}/services/.loader.version"; then
+        decky_url="$FORK_URL"
+    fi
     hub_installed="$(installed_version "${HOMEBREW_CHECK}/plugins/DeckyHub")"
     if (( HAS_DECKY )); then decky_line="$(t picker.deckyChecked)"; else decky_line="$(t picker.deckyFirst)"; fi
     case "$verb" in Update) hub_line="$(t picker.hubUpdated)" ;; Reinstall) hub_line="$(t picker.hubReinstalled)" ;; *) hub_line="$(t picker.hubInstalled)" ;; esac
 
     zen --title="$TITLE" --width=640 --icon-name=package-x-generic --question --ok-label="$(t picker.show)" --cancel-label="$(t picker.skipAll)" --default-cancel \
-        --text="<span size='x-large'><b>$(t picker.heading)</b></span>\n\n<b>$(t picker.eitherWay)</b>\n  ${OK_MARK} <b>Decky Loader</b> ($(t picker.required)): ${decky_line}. $(t picker.version version "$decky_version"). <a href=\"https://github.com/SteamDeckHomebrew/decky-loader\">github.com/SteamDeckHomebrew/decky-loader</a>\n  ${OK_MARK} <b>DeckyHub</b> ($(t picker.required)): ${hub_line}. $(t picker.version version "${TAG}${hub_installed:+ ($(t picker.hubNow version "$hub_installed"))}"). <a href=\"https://github.com/mazillka/deckyhub-plugin\">github.com/mazillka/deckyhub-plugin</a>\n\n$(t picker.next total "$total")\n\n$(t picker.notInstalledHere)" || return 0
+        --text="<span size='x-large'><b>$(t picker.heading)</b></span>\n\n<b>$(t picker.eitherWay)</b>\n  ${OK_MARK} <b>Decky Loader</b> ($(t picker.required)): ${decky_line}. $(t picker.version version "$decky_version"). <a href=\"${decky_url}\">${decky_url#https://}</a>\n  ${OK_MARK} <b>DeckyHub</b> ($(t picker.required)): ${hub_line}. $(t picker.version version "${TAG}${hub_installed:+ ($(t picker.hubNow version "$hub_installed"))}"). <a href=\"https://github.com/mazillka/deckyhub-plugin\">github.com/mazillka/deckyhub-plugin</a>\n\n$(t picker.next total "$total")\n\n$(t picker.notInstalledHere)" || return 0
 
     for entry in "${STARTER_PLUGINS[@]}"; do
         IFS='|' read -r id name repo what tag category <<< "$entry"
@@ -297,8 +330,9 @@ if (( EUID != 0 )); then
     fi
 
     DECKY_CHANNEL=stable
-    (( HAS_DECKY )) || choose_decky_channel
-    export DECKYHUB_DECKY_CHANNEL="$DECKY_CHANNEL"
+    DECKY_LOADER=official
+    (( HAS_DECKY )) || { choose_decky_loader; choose_decky_channel; }
+    export DECKYHUB_DECKY_CHANNEL="$DECKY_CHANNEL" DECKYHUB_DECKY_LOADER="$DECKY_LOADER"
 
     choose_plugins
     export DECKYHUB_PICKS="$PICKS"
@@ -356,18 +390,42 @@ restart_decky() {
         sudo -u "$SUDO_USER" XDG_RUNTIME_DIR="/run/user/$(id -u "$SUDO_USER")" systemctl --user restart plugin_loader
 }
 
+# Official Decky's script runs as root and picks the channel from its own file name, so it's saved under that name.
+install_official_decky() {
+    local decky_script=install_release.sh
+    [ "$DECKYHUB_DECKY_CHANNEL" = prerelease ] && decky_script=install_prerelease.sh
+    curl -fsSL --connect-timeout 60 --speed-limit 1024 --speed-time 60 -o "${WORK}/${decky_script}" "${DECKY_INSTALLER_URL}/${decky_script}" >> "$LOG" 2>&1 || return 1
+    bash "${WORK}/${decky_script}" >> "$LOG" 2>&1
+    return 0
+}
+
+# The Rust fork installs into the user's own account and refuses to run as root, so its script
+# is downloaded and run as the device's user, in a folder of theirs.
+install_rust_decky() {
+    local as_user=() dir channel=stable
+    [ -n "$SUDO_USER" ] && [ -z "$DECKYHUB_USER_HOME" ] &&
+        as_user=(sudo -H -u "$SUDO_USER" env XDG_RUNTIME_DIR="/run/user/$(id -u "$SUDO_USER")")
+    [ "$DECKYHUB_DECKY_CHANNEL" = prerelease ] && channel=preview
+    dir=$("${as_user[@]}" mktemp -d) || return 1
+    if ! "${as_user[@]}" curl -fsSL --connect-timeout 60 --speed-limit 1024 --speed-time 60 -o "${dir}/install-to-deck.sh" "$FORK_INSTALLER_URL" >> "$LOG" 2>&1; then
+        "${as_user[@]}" rm -rf "$dir"
+        return 1
+    fi
+    "${as_user[@]}" bash "${dir}/install-to-deck.sh" --channel "$channel" --homebrew "$HOMEBREW" --non-interactive >> "$LOG" 2>&1
+    "${as_user[@]}" rm -rf "$dir"
+    return 0
+}
+
 install_all() {
     if (( NEED_DECKY )); then
         step 10 "$(t progress.installingDecky)"
-        # Decky's script picks the channel from its own file name, so it's saved under that name.
-        local decky_script=install_release.sh
-        [ "$DECKYHUB_DECKY_CHANNEL" = prerelease ] && decky_script=install_prerelease.sh
-        if ! curl -fsSL --connect-timeout 60 --speed-limit 1024 --speed-time 60 -o "${WORK}/${decky_script}" "${DECKY_INSTALLER_URL}/${decky_script}" >> "$LOG" 2>&1; then
-            echo "$(t error.deckyDownload url https://decky.xyz)" > "$STATUS_FILE"; return
+        local decky_install=install_official_decky decky_site=https://decky.xyz
+        [ "$DECKYHUB_DECKY_LOADER" = rust ] && { decky_install=install_rust_decky; decky_site="$FORK_URL"; }
+        if ! "$decky_install"; then
+            echo "$(t error.deckyDownload url "$decky_site")" > "$STATUS_FILE"; return
         fi
-        bash "${WORK}/${decky_script}" >> "$LOG" 2>&1
         if [ ! -f "${HOMEBREW}/services/PluginLoader" ]; then
-            echo "$(t error.deckyUnfinished url https://decky.xyz)\n\n$(t error.details)\n$(tail -n 5 "$LOG" | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g')" > "$STATUS_FILE"; return
+            echo "$(t error.deckyUnfinished url "$decky_site")\n\n$(t error.details)\n$(tail -n 5 "$LOG" | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g')" > "$STATUS_FILE"; return
         fi
         echo "decky" > "${WORK}/installed-decky"
     fi

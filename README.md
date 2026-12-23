@@ -132,7 +132,20 @@ One download sets up **both Decky Loader and DeckyHub**: it checks for [Decky Lo
 6. Follow the progress window ("Step 3 of 5: …") until the finish message lists what was done and what to do next. If it reports an error, follow the instructions in the message.
 7. Return to Gaming Mode and pick DeckyHub's four-square icon in the Quick Access Menu.
 
-What it does: first it checks that Decky Loader is installed, and if it isn't, runs [Decky Loader's official installer](https://github.com/SteamDeckHomebrew/decky-installer) (its stable script, or its pre-release one if you chose **Pre-release**). Only then does it download that release's `DeckyHub-v*.zip` from GitHub, check its SHA-256 against the one the installer was made with (and stop if they differ), put it in Decky's plugins folder and restart Decky. The password is needed because installing and restarting Decky Loader change the device itself. The script is [`installer/install-deckyhub.sh`](installer/install-deckyhub.sh); each release attaches it filled in with its own version and checksum, and scans it for malware like the ZIP.
+What it does: first it checks that Decky Loader is installed, and if it isn't, asks which one to install (the official one or the Rust fork, see below) and whether stable or pre-release, then runs that loader's own installer: [Decky Loader's official one](https://github.com/SteamDeckHomebrew/decky-installer), or the [fork's](https://github.com/beallio/decky-loader/blob/main/scripts/install-to-deck.sh), run under your own account. Only then does it download that release's `DeckyHub-v*.zip` from GitHub, check its SHA-256 against the one the installer was made with (and stop if they differ), put it in Decky's plugins folder and restart Decky. The password is needed because setting up and restarting Decky Loader can change the device itself. The script is [`installer/install-deckyhub.sh`](installer/install-deckyhub.sh); each release attaches it filled in with its own version and checksum, and scans it for malware like the ZIP.
+
+**Which Decky Loader?** The installer asks only when none is installed; it never switches or replaces one you have. The official one is preselected.
+
+| | [Official Decky Loader](https://github.com/SteamDeckHomebrew/decky-loader) | [Rust fork](https://github.com/beallio/decky-loader) by David Beall ([@beallio](https://github.com/beallio)) |
+|---|---|---|
+| Made by | Steam Deck Homebrew | An independent fork |
+| Backend | Python | Rebuilt in Rust |
+| Runs as | Administrator (`root`), with all plugins | Your own account; plugins that need root are off until you turn them on |
+| Plugin stores | One at a time, with a warning before a custom one | Several at once, no warning when you add one |
+| Updates | From official Decky | From the fork |
+| Devices | See its repository | 64-bit x86 Linux with `systemd` |
+
+The fork's author also reports lower memory use and a faster start ([their comparison](https://github.com/beallio/decky-loader#why-use-this-fork)). DeckyHub hasn't verified those figures or reviewed either loader's code, and the two can change after this was written.
 
 Optional plugins: after the overview, the installer shows a few hand-picked plugins (frame generation, themes and more) **one at a time**. Each card has its version, notes (AI-assisted, runs as root, audit warnings), stars and downloads, and clickable links to its GitHub repository and its page on deckyhub.com with its security scans. **Skip** is the default button, so nothing is added unless you choose **Add this plugin**, and the installer says DeckyHub isn't responsible for what you install: you add plugins at your own risk. The installer doesn't install them: it saves your picks, and the first time you open DeckyHub it lists them again and installs them, with the usual confirmation, only if you agree. Skip it and nothing is saved.
 
@@ -223,6 +236,8 @@ DeckyHub is free and stays free: every feature works without paying, and nothing
 ## Thanks
 
 DeckyHub is built for [Decky Loader](https://github.com/SteamDeckHomebrew/decky-loader). Thank you to the [Decky Loader team](https://github.com/SteamDeckHomebrew) and its contributors for the plugin loader and the libraries that plugins are built with.
+
+Thank you to David Beall ([@beallio](https://github.com/beallio)) for the [Rust fork of Decky Loader](https://github.com/beallio/decky-loader), which the desktop installer offers as a choice.
 
 ## Disclaimer
 
