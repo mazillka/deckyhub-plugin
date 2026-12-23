@@ -61,6 +61,7 @@
   "cmp.9": "SSH-schakelaar in Decky|ja|nee",
   "cmp.10": "Updates komen van|officiële Decky|de fork",
   "cmp.11": "Geheugen · start (volgens de maker)|38,6 MB · 1,94 s|8,4 MB · 0,88 s",
+  "cmp.12": "AI-gebruik (te zien in de repo's)|verboden in pull requests|logboeken van AI-agents in de repo",
   "channel.questionFork": "Welke versie van de Rust-fork moet worden geïnstalleerd? Houd bij twijfel Stabiel.\n\nEen pre-release is een testversie: die kan instabiel zijn.\n\nWat elke versie verandert: {url}",
   "channel.question": "Welke Decky Loader moet worden geïnstalleerd? Twijfel je, houd dan Stabiel.\n\nEen prerelease is een testversie: die kan instabiel zijn of alleen met de Steam-bèta werken. Is er geen nieuwere testversie, dan installeert Decky's installatieprogramma de stabiele.\n\nWat elke versie verandert: {url}",
   "channel.stable": "Stabiel (aanbevolen)",
