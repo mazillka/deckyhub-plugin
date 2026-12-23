@@ -78,6 +78,7 @@ def fill(template: str, tag: str, sha256: str, starter: str | None = None) -> st
         .replace("@SHA256@", sha256)
         .replace("@STARTER_PLUGINS@", starter_lines() if starter is None else starter)
         .replace("@MESSAGES@", message_lines())
+        .replace("@ICON@", (HERE.parent / "promo" / "logo.svg").read_text(encoding="utf-8").strip())
     )
 
 

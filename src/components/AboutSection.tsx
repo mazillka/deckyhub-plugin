@@ -26,6 +26,13 @@ const DECKY = {
   url: "https://github.com/SteamDeckHomebrew/decky-loader",
 };
 
+// beallio's Rust fork, which the desktop installer offers next to the official loader.
+const DECKY_FORK = {
+  name: "Decky Loader (Rust fork)",
+  author: "beallio",
+  url: "https://github.com/beallio/decky-loader",
+};
+
 // What DeckyHub is and who to thank, at the bottom of the Quick Access panel.
 export function AboutSection() {
   const t = useT();
@@ -69,6 +76,7 @@ export function AboutSection() {
           <IconNote icon={<FaHeart />}>{t("settings.thanksDecky")}</IconNote>
         </PanelSectionRow>
         {link(DECKY)}
+        {link(DECKY_FORK)}
         <div aria-hidden style={sectionDividerStyle} />
         <PanelSectionRow>
           <IconNote icon={<FaHeart />}>
