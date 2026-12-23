@@ -48,7 +48,7 @@
   "intro.steps": "接下来会发生：",
   "intro.noDialog": "无法显示安装程序的窗口。",
   "intro.continue": "继续吗？",
-  "loader.question": "要安装哪个 Decky Loader？如果不确定，请保留官方版。\n\n<b>官方版</b>：由 Steam Deck Homebrew 开发。加载器和所有插件都以管理员（root）身份运行。\n\n<b>Rust 分支版</b>：David Beall（beallio）用 Rust 重写的独立版本。它在你自己的账户下运行，需要 root 的插件在你启用前保持关闭。它可以同时使用多个插件商店，添加商店时不会发出警告。更新来自该分支版，而不是官方 Decky。据作者称，它占用内存更少、启动更快。\n\nDeckyHub 没有审查过两者中任何一个的代码。作者的对比：{url}",
+  "loader.question": "要安装哪个 Decky Loader？如果不确定，请保留官方版。\n\n<b>官方版</b>：由 Steam Deck Homebrew 开发。\n加载器和所有插件都以管理员（root）身份运行。\n\n<b>Rust 分支版</b>：David Beall（beallio）用 Rust 重写的独立版本。\n它在你自己的账户下运行，需要 root 的插件在你启用前保持关闭。\n它可以同时使用多个插件商店，添加商店时不会发出警告。\n更新来自该分支版，而不是官方 Decky。\n据作者称，它占用内存更少、启动更快。\n\nDeckyHub 没有审查过两者中任何一个的代码。\n作者的对比：{url}",
   "loader.official": "官方 Decky Loader（Steam Deck Homebrew）",
   "loader.fork": "David Beall（beallio）的 Rust 分支版",
   "channel.questionFork": "要安装 Rust 分支版的哪个版本？如果不确定，请保留稳定版。\n\n预发布版是测试版本，可能不稳定。\n\n各版本的变更：{url}",

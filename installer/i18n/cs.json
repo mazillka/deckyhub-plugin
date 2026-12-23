@@ -48,7 +48,7 @@
   "intro.steps": "Co se stane:",
   "intro.noDialog": "Okno instalátoru se nepodařilo zobrazit.",
   "intro.continue": "Pokračovat?",
-  "loader.question": "Který Decky Loader nainstalovat? Pokud si nejste jistí, ponechte oficiální.\n\n<b>Oficiální</b>: od Steam Deck Homebrew. Loader i všechny pluginy běží jako správce (root).\n\n<b>Fork v Rustu</b>: nezávislá verze od Davida Bealla (beallio), přepsaná v Rustu. Běží pod vaším účtem a pluginy, které potřebují root, zůstávají vypnuté, dokud je nezapnete. Umí používat několik obchodů s pluginy najednou a při přidání obchodu neupozorní. Aktualizace přicházejí z forku, ne z oficiálního Decky. Podle autora zabírá méně paměti a rychleji startuje.\n\nDeckyHub nezkontroloval kód ani jednoho z nich. Srovnání od autora: {url}",
+  "loader.question": "Který Decky Loader nainstalovat? Pokud si nejste jistí, ponechte oficiální.\n\n<b>Oficiální</b>: od Steam Deck Homebrew.\nLoader i všechny pluginy běží jako správce (root).\n\n<b>Fork v Rustu</b>: nezávislá verze od Davida Bealla (beallio), přepsaná v Rustu.\nBěží pod vaším účtem a pluginy, které potřebují root, zůstávají vypnuté, dokud je nezapnete.\nUmí používat několik obchodů s pluginy najednou a při přidání obchodu neupozorní.\nAktualizace přicházejí z forku, ne z oficiálního Decky.\nPodle autora zabírá méně paměti a rychleji startuje.\n\nDeckyHub nezkontroloval kód ani jednoho z nich.\nSrovnání od autora: {url}",
   "loader.official": "Oficiální Decky Loader (Steam Deck Homebrew)",
   "loader.fork": "Fork v Rustu od Davida Bealla (beallio)",
   "channel.questionFork": "Kterou verzi forku v Rustu nainstalovat? Pokud si nejste jistí, ponechte stabilní.\n\nPředběžná verze je testovací: může být nestabilní.\n\nCo která verze mění: {url}",
