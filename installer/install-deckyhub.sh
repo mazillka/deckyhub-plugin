@@ -307,7 +307,7 @@ if (( EUID != 0 )); then
         [ "$(installed_version "${HOMEBREW_CHECK}/plugins/DeckyHub")" = "${TAG#v}" ] && { verb="Reinstall"; verb_label="$(t intro.reinstall)"; }
     fi
     steps=""; n=1
-    add_step() { steps+="  ${n}. $1\n"; n=$((n + 1)); }
+    add_step() { steps+="<span foreground='${C_OK}'><b>${n}</b></span>   $1\n"; n=$((n + 1)); }
     add_step "$(t intro.stepPassword)"
     if (( HAS_DECKY )); then
         add_step "$(t intro.stepDeckyChecked)"
@@ -323,13 +323,14 @@ if (( EUID != 0 )); then
         why="$(t intro.whyInstall)"
     fi
     if (( HAS_DECKY )); then
-        headline="<span size='large'><b>$(t "intro.headline${verb}" tag "$TAG")</b></span>\n$(t intro.deckyOnlyChecked)"
+        headline="$(t "intro.headline${verb}" tag "$TAG")"
     else
-        headline="<span size='large'><b>$(t intro.headlineBoth tag "$TAG")</b></span>"
+        headline="$(t intro.headlineBoth tag "$TAG")"
     fi
+    headline="<span size='x-large'><b>${headline}</b></span>"
     extras=""
     (( ${#STARTER_PLUGINS[@]} )) && { has_zenity || [ -n "$PLUGINS_ARG" ]; } && extras="$(t intro.extras)\n\n"
-    intro_text="${headline}\n\n$(t intro.steps)\n${steps}\n${extras}${why}\n\n$(small "$PRIVACY")\n\n$(small "$OTHER_WAY")\n\n$(small "$WARRANTY")"
+    intro_text="${headline}\n\n${steps}\n${extras}${why}\n\n$(small "$PRIVACY")\n\n$(small "$OTHER_WAY")\n\n$(small "$WARRANTY")"
 
     if has_zenity; then
         zen --title="$TITLE" --width=560 --icon-name=system-software-install --question --ok-label="${verb_label}" --cancel-label="$(t app.cancel)" --text="$intro_text" || { [ $? -eq 1 ] && exit 0; t intro.noDialog >&2; echo >&2; exit 1; }

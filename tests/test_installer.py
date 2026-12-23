@@ -167,17 +167,29 @@ class InstallerTests(unittest.TestCase):
     def test_the_loader_table_has_a_button_for_each_and_defaults_to_official(self):
         def run(answer, status, lang="en_US"):
             text = fill(SCRIPT.read_text(), TAG, self.sha256)
-            patterns = (r"^FORK_URL=[^\n]*$", r"^INSTALLER_LANG=.*?^TITLE=[^\n]*$", r"^choose_decky_loader\(\) \{\n.*?^\}")
+            patterns = (
+                r"^FORK_URL=[^\n]*$",
+                r"^INSTALLER_LANG=.*?^TITLE=[^\n]*$",
+                r"^choose_decky_loader\(\) \{\n.*?^\}",
+            )
             parts = [re.search(p, text, re.MULTILINE | re.DOTALL).group(0) for p in patterns]
             log, harness = self.dir / "loader.log", self.dir / "loader.sh"
-            harness.write_text("\n".join(parts) + f"""
+            harness.write_text(
+                "\n".join(parts)
+                + f"""
 has_zenity() {{ return 0; }}
 zen() {{ printf '%s\\n' "$@" > "{log}"; echo "{answer}"; return {status}; }}
 choose_decky_loader
 echo "LOADER=$DECKY_LOADER"
-""")
-            result = subprocess.run(["bash", str(harness)], env={"PATH": "/usr/bin:/bin", "LANG": lang},
-                                    capture_output=True, text=True, timeout=60)
+"""
+            )
+            result = subprocess.run(
+                ["bash", str(harness)],
+                env={"PATH": "/usr/bin:/bin", "LANG": lang},
+                capture_output=True,
+                text=True,
+                timeout=60,
+            )
             return result.stdout, log.read_text()
 
         output, arguments = run("", 0)
@@ -511,9 +523,8 @@ echo "PICKS=$PICKS"
         self.assertIn("#option-2-manual-zip", script)
         self.assertLess(script.index("t intro.stepDeckyInstall"), script.index("t intro.stepDownload"))
         text = "\n".join(messages("en").values())
-        self.assertIn("Here's what will happen:", text)
-        self.assertIn("This will download and install Decky Loader and DeckyHub", text)
-        self.assertIn("Decky Loader is already installed, so it's only checked.", text)
+        self.assertIn("Install Decky Loader and DeckyHub {tag}", text)
+        self.assertIn("Check Decky Loader (already installed)", text)
         self.assertIn("Why a password?", text)
         self.assertIn("You can also install DeckyHub without this installer", text)
         self.assertIn("not your Steam password", text)
