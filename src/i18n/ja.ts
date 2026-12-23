@@ -288,6 +288,13 @@ export const ja: Record<MessageKey, string> = {
   "appcard.uninstallByName":
     "DeckyHub はインストール済みのプラグインをこの項目に対応付けられませんでした。そのため Decky Loader が「{name}」として認識しているプラグインを削除します。",
   "appcard.installAnyway": "それでもインストール",
+  "appcard.forkCheckFailed":
+    "インストール済みのコピーが示す {repo} が {parent} のフォークかどうかを確認できませんでした。{error}",
+  "appcard.declaredFork": "インストール済みのコピーは、{parent} のフォーク {repo} から入手したものと申告しています。",
+  "appcard.trackFork": "このフォークを追跡",
+  "appcard.trackForkTitle": "このフォークを追跡しますか？",
+  "appcard.trackForkBody":
+    "DeckyHub は {repo} をリポジトリに追加し、インストール済みのプラグインをそれに対応付けます。この時点では何もインストールも変更もされません。この名前はインストール済みのコピー自体に書かれたもので、DeckyHub は確認できません。このフォークはレジストリにないため、監査やスキャンのデータはありません。",
   "appcard.trustPlugin": "このプラグインを信頼する",
   "appcard.untrustPlugin": "信頼をやめる",
   "appcard.identityTrusted": "このプラグインを信頼すると選んだため、DeckyHub が確認できなくても更新できます。",
@@ -435,6 +442,7 @@ export const ja: Record<MessageKey, string> = {
     "DeckyHubのリストの多くのプラグインは、2つのコミュニティカタログを通じて見つかりました。作者の皆さんに感謝します！",
   "settings.thanksDecky":
     "DeckyHub は Decky Loader 向けに作られています。Decky Loader チームと貢献者の皆さんに感謝します！",
+  "settings.thanksContributors": "DeckyHub に貢献してくださった皆さん、ありがとうございます：{names}",
   "settings.catalogBy": "{name}（作者: {author}）",
   "settings.layout": "表示",
   "settings.density": "インターフェース",
@@ -443,6 +451,8 @@ export const ja: Record<MessageKey, string> = {
   "settings.densityLarge": "大",
   "settings.itemsPerRow": "1行あたりの項目数",
   "settings.itemsPerRowAuto": "自動",
+  "settings.showPluginIcons": "プラグインのアイコンを表示",
+  "settings.showPluginIconsHint": "DeckyHub レジストリにアイコンがある場合は、頭文字の代わりに表示します。",
   "settings.haptics": "移動時の触覚フィードバック",
   "settings.navSound": "移動時のサウンド",
   "settings.hideSupport": "開発支援ボタンを非表示",

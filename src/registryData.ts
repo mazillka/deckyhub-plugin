@@ -2,6 +2,7 @@ import { fetchNoCors } from "@decky/api";
 import { getSettings } from "./api";
 import { log } from "./log";
 import { createRawCache } from "./rawCache";
+import { pluginIcons } from "./pluginIcons";
 import { scanFor } from "./scanMatch";
 import type { Asset, PluginStats, UpdateChannel, VirusScan } from "./types";
 
@@ -53,7 +54,7 @@ const RELEASE_INDEX_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
 // `urlsOf` picks where the file lives: the channel's release index by default.
 function cachedRawJson<T>(
   file: string,
-  pick: (data: any) => T,
+  pick: (data: any, url: string) => T,
   fallback: T,
   urlsOf: (file: string) => string[] = indexUrls,
 ) {
@@ -73,13 +74,13 @@ function cachedRawJson<T>(
 
 async function firstRawJson<T>(
   urls: string[],
-  pick: (data: any) => T,
+  pick: (data: any, url: string) => T,
   fallback: T,
 ): Promise<{ value: T; failed: boolean }> {
   for (const url of urls) {
     try {
       const response = await fetchNoCors(url, { signal: AbortSignal.timeout(15_000) });
-      const picked = response.ok ? pick(await response.json()) : fallback;
+      const picked = response.ok ? pick(await response.json(), url) : fallback;
       if (picked !== fallback) return { value: picked, failed: false };
     } catch (error: unknown) {
       log(`${url} unavailable: ${error}`);
@@ -102,16 +103,21 @@ export const fetchPluginStats = cachedRawJson<Record<string, PluginStats>>(
   {},
 );
 
+const registryFiles = (file: string) => [
+  ...(registryChannel === "prerelease" ? [`${REGISTRY_RAW}refs/heads/develop/registry/${file}`] : []),
+  `${REGISTRY_RAW}refs/heads/main/registry/${file}`,
+];
+
+// The icon list and its PNGs must come from the same branch, including on fallback.
+export const fetchPluginIcons = cachedRawJson("icons.json", pluginIcons, null, registryFiles);
+
 // Videos about listed plugins (registry/videos.json, keyed by repo), read from the registry's source branch: main,
 // or develop first on the Pre-release channel. A missing file leaves them out.
 export const fetchVideos = cachedRawJson<Record<string, unknown> | null>(
   "videos.json",
   (file) => (file.videos && typeof file.videos === "object" && !Array.isArray(file.videos) ? file.videos : null),
   null,
-  (file) => [
-    ...(registryChannel === "prerelease" ? [`${REGISTRY_RAW}refs/heads/develop/registry/${file}`] : []),
-    `${REGISTRY_RAW}refs/heads/main/registry/${file}`,
-  ],
+  registryFiles,
 );
 
 // Machine translations of plugin descriptions and release notes into one language, keyed by

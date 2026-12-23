@@ -292,6 +292,13 @@ export const it: Record<MessageKey, string> = {
   "appcard.uninstallByName":
     "DeckyHub non è riuscito ad abbinare il plugin installato a questa voce, quindi Decky Loader rimuoverà il plugin che conosce come «{name}».",
   "appcard.installAnyway": "Installa comunque",
+  "appcard.forkCheckFailed":
+    "Impossibile verificare se {repo}, indicato dalla copia installata, è un fork di {parent}. {error}",
+  "appcard.declaredFork": "La copia installata dichiara di provenire da {repo}, un fork di {parent}.",
+  "appcard.trackFork": "Segui questo fork",
+  "appcard.trackForkTitle": "Seguire questo fork?",
+  "appcard.trackForkBody":
+    "DeckyHub aggiunge {repo} ai tuoi repository e vi abbina il plugin installato. Ora non viene installato né modificato nulla. Il nome viene dalla copia installata stessa e DeckyHub non può confermarlo. Questo fork non è nel registro, quindi non ha dati di audit o di scansione.",
   "appcard.trustPlugin": "Fidati di questo plugin",
   "appcard.untrustPlugin": "Non fidarti più",
   "appcard.identityTrusted":
@@ -441,6 +448,7 @@ export const it: Record<MessageKey, string> = {
   "settings.thanks":
     "Molti plugin nell'elenco di DeckyHub sono stati trovati tramite due cataloghi della community. Grazie ai loro autori!",
   "settings.thanksDecky": "DeckyHub è fatto per Decky Loader. Grazie al team di Decky Loader e a chi vi contribuisce!",
+  "settings.thanksContributors": "Grazie a tutti coloro che hanno contribuito a DeckyHub: {names}!",
   "settings.catalogBy": "{name} di {author}",
   "settings.layout": "Layout",
   "settings.density": "Interfaccia",
@@ -449,6 +457,8 @@ export const it: Record<MessageKey, string> = {
   "settings.densityLarge": "Grande",
   "settings.itemsPerRow": "Elementi per riga",
   "settings.itemsPerRowAuto": "Automatico",
+  "settings.showPluginIcons": "Mostra le icone dei plugin",
+  "settings.showPluginIconsHint": "Se disponibili, mostra le icone del registro di DeckyHub al posto delle iniziali.",
   "settings.haptics": "Feedback aptico durante la navigazione",
   "settings.navSound": "Suono durante la navigazione",
   "settings.hideSupport": "Nascondi il pulsante di supporto allo sviluppo",

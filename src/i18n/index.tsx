@@ -10,7 +10,7 @@ import {
   setTranslator,
   substitute,
 } from "../utils";
-import { setUiStyle } from "../uiStyle";
+import { setShowPluginIcons, setUiStyle } from "../uiStyle";
 import { en, type MessageKey, type TFunc } from "./en";
 
 type Locale =
@@ -124,6 +124,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
         setHaptics(settings.haptics !== false);
         setNavSound(settings.navSound !== false);
         setUiStyle(settings.uiStyle);
+        setShowPluginIcons(settings.showPluginIcons !== false);
       });
     refresh();
     window.addEventListener(LOCALE_CHANGED, refresh);

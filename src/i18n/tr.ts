@@ -285,6 +285,13 @@ export const tr: Record<MessageKey, string> = {
   "appcard.uninstallByName":
     "DeckyHub yüklü eklentiyi bu girişle eşleştiremedi, bu yüzden Decky Loader “{name}” olarak bildiği eklentiyi kaldıracak.",
   "appcard.installAnyway": "Yine de yükle",
+  "appcard.forkCheckFailed":
+    "Kurulu kopyanın belirttiği {repo} deposunun {parent} çatalı olup olmadığı denetlenemedi. {error}",
+  "appcard.declaredFork": "Kurulu kopya, {parent} deposunun bir çatalı olan {repo} deposundan geldiğini belirtiyor.",
+  "appcard.trackFork": "Bu çatalı takip et",
+  "appcard.trackForkTitle": "Bu çatal takip edilsin mi?",
+  "appcard.trackForkBody":
+    "DeckyHub {repo} deposunu depolarınıza ekler ve kurulu eklentiyi onunla eşleştirir. Şu anda hiçbir şey kurulmaz veya değiştirilmez. Ad, kurulu kopyanın kendisinden gelir ve DeckyHub bunu doğrulayamaz. Bu çatal kayıt listesinde olmadığı için denetim veya tarama verisi yoktur.",
   "appcard.trustPlugin": "Bu eklentiye güven",
   "appcard.untrustPlugin": "Güvenmeyi bırak",
   "appcard.identityTrusted": "Bu eklentiye güvenmeyi seçtin, bu yüzden DeckyHub doğrulayamasa da güncellenebilir.",
@@ -431,6 +438,7 @@ export const tr: Record<MessageKey, string> = {
     "DeckyHub listesindeki birçok eklenti iki topluluk kataloğu sayesinde bulundu. Yazarlarına teşekkürler!",
   "settings.thanksDecky":
     "DeckyHub, Decky Loader için geliştirildi. Decky Loader ekibine ve katkıda bulunanlara teşekkürler!",
+  "settings.thanksContributors": "DeckyHub'a katkıda bulunan herkese teşekkürler: {names}!",
   "settings.catalogBy": "{name} - {author}",
   "settings.layout": "Düzen",
   "settings.density": "Arayüz",
@@ -439,6 +447,8 @@ export const tr: Record<MessageKey, string> = {
   "settings.densityLarge": "Büyük",
   "settings.itemsPerRow": "Satır başına öğe",
   "settings.itemsPerRowAuto": "Otomatik",
+  "settings.showPluginIcons": "Eklenti simgelerini göster",
+  "settings.showPluginIconsHint": "DeckyHub kayıt defterinde simge varsa baş harfler yerine simgeyi gösterir.",
   "settings.haptics": "Gezinirken dokunsal geri bildirim",
   "settings.navSound": "Gezinirken ses",
   "settings.hideSupport": "Geliştirmeyi destekle düğmesini gizle",

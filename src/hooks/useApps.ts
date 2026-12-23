@@ -3,6 +3,8 @@ import { getApps, getSettings, REGISTRY_UPDATED } from "../api";
 import type { RegistryStatus } from "../api";
 import { markSharedNames } from "../author";
 import { inInstalledList } from "../discover";
+import { withForks } from "../forks";
+import { forkOf } from "../components/DeclaredFork";
 import { useColumns } from "./useColumns";
 import type { App, HideableButton, PluginStats, RepoPreference, UpdateChannel, View, VirusScan } from "../types";
 import {
@@ -207,7 +209,8 @@ export function useApps(view: View) {
       const [appData, loadedSettings, stats, scans] = await fetchAll(showBadges, force);
       if (run !== loadRun.current) return;
       setRegistryStatus(appData.registryStatus);
-      const local = markSharedNames(appData.apps);
+      const local = markSharedNames(await withForks(appData.apps, forkOf));
+      if (run !== loadRun.current) return;
       const preferences = applySettings(loadedSettings, local);
       const tracked = trackedApps(local, view, showBadges, stats);
       // A card keeps its last release check until this load's replaces it.

@@ -293,6 +293,13 @@ export const nl: Record<MessageKey, string> = {
   "appcard.uninstallByName":
     "DeckyHub kon de geïnstalleerde plugin niet aan dit item koppelen, dus Decky Loader verwijdert de plugin die het kent als “{name}”.",
   "appcard.installAnyway": "Toch installeren",
+  "appcard.forkCheckFailed":
+    "Kon niet controleren of {repo}, dat de geïnstalleerde kopie noemt, een fork van {parent} is. {error}",
+  "appcard.declaredFork": "De geïnstalleerde kopie zegt afkomstig te zijn van {repo}, een fork van {parent}.",
+  "appcard.trackFork": "Deze fork volgen",
+  "appcard.trackForkTitle": "Deze fork volgen?",
+  "appcard.trackForkBody":
+    "DeckyHub voegt {repo} toe aan je repository's en koppelt de geïnstalleerde plug-in eraan. Er wordt nu niets geïnstalleerd of gewijzigd. De naam komt uit de geïnstalleerde kopie zelf en DeckyHub kan die niet bevestigen. Deze fork staat niet in het register, dus er zijn geen audit- of scangegevens.",
   "appcard.trustPlugin": "Deze plugin vertrouwen",
   "appcard.untrustPlugin": "Niet meer vertrouwen",
   "appcard.identityTrusted":
@@ -441,6 +448,7 @@ export const nl: Record<MessageKey, string> = {
   "settings.thanks":
     "Veel plugins in de lijst van DeckyHub zijn gevonden via twee communitycatalogi. Dank aan hun makers!",
   "settings.thanksDecky": "DeckyHub is gemaakt voor Decky Loader. Dank aan het Decky Loader-team en alle bijdragers!",
+  "settings.thanksContributors": "Dank aan iedereen die heeft bijgedragen aan DeckyHub: {names}!",
   "settings.catalogBy": "{name} door {author}",
   "settings.layout": "Indeling",
   "settings.density": "Interface",
@@ -449,6 +457,8 @@ export const nl: Record<MessageKey, string> = {
   "settings.densityLarge": "Groot",
   "settings.itemsPerRow": "Items per rij",
   "settings.itemsPerRowAuto": "Automatisch",
+  "settings.showPluginIcons": "Pluginpictogrammen tonen",
+  "settings.showPluginIconsHint": "Toon waar mogelijk pictogrammen uit het DeckyHub-register in plaats van initialen.",
   "settings.haptics": "Haptische feedback bij navigeren",
   "settings.navSound": "Geluid bij navigeren",
   "settings.hideSupport": "Knop voor ontwikkelingssteun verbergen",

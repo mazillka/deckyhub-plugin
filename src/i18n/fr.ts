@@ -295,6 +295,13 @@ export const fr: Record<MessageKey, string> = {
   "appcard.uninstallByName":
     "DeckyHub n'a pas pu associer le plugin installé à cette entrée ; Decky Loader supprimera donc le plugin qu'il connaît sous le nom « {name} ».",
   "appcard.installAnyway": "Installer quand même",
+  "appcard.forkCheckFailed":
+    "Impossible de vérifier si {repo}, indiqué par la copie installée, est un fork de {parent}. {error}",
+  "appcard.declaredFork": "La copie installée indique provenir de {repo}, un fork de {parent}.",
+  "appcard.trackFork": "Suivre ce fork",
+  "appcard.trackForkTitle": "Suivre ce fork ?",
+  "appcard.trackForkBody":
+    "DeckyHub ajoute {repo} à vos dépôts et y associe le plugin installé. Rien n’est installé ni modifié maintenant. Le nom vient de la copie installée elle-même, ce que DeckyHub ne peut pas confirmer. Ce fork n’est pas dans le registre : il n’a donc ni données d’audit ni analyse.",
   "appcard.trustPlugin": "Faire confiance à ce plugin",
   "appcard.untrustPlugin": "Ne plus faire confiance",
   "appcard.identityTrusted":
@@ -446,6 +453,7 @@ export const fr: Record<MessageKey, string> = {
     "Beaucoup de plugins de la liste de DeckyHub ont été trouvés grâce à deux catalogues de la communauté. Merci à leurs auteurs !",
   "settings.thanksDecky":
     "DeckyHub est conçu pour Decky Loader. Merci à l'équipe de Decky Loader et à ses contributeurs !",
+  "settings.thanksContributors": "Merci à toutes les personnes qui ont contribué à DeckyHub : {names} !",
   "settings.catalogBy": "{name} par {author}",
   "settings.layout": "Affichage",
   "settings.density": "Interface",
@@ -454,6 +462,8 @@ export const fr: Record<MessageKey, string> = {
   "settings.densityLarge": "Grand",
   "settings.itemsPerRow": "Éléments par ligne",
   "settings.itemsPerRowAuto": "Automatique",
+  "settings.showPluginIcons": "Afficher les icônes des plugins",
+  "settings.showPluginIconsHint": "Si le registre DeckyHub contient des icônes, les afficher à la place des initiales.",
   "settings.haptics": "Retour haptique lors de la navigation",
   "settings.navSound": "Son lors de la navigation",
   "settings.hideSupport": "Masquer le bouton de soutien au développement",

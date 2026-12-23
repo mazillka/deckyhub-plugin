@@ -97,7 +97,9 @@ export function UnverifiedActions({
   closeModal: Close;
 }) {
   const { anyway, runInstallAnyway } = install;
-  const trustable = Boolean(app.identityUnverified && app.uninstallName && app.uninstallName !== "DeckyHub");
+  const trustable = Boolean(
+    app.identityUnverified && !app.untrackedForkOf && app.uninstallName && app.uninstallName !== "DeckyHub",
+  );
   if (!anyway && !trustable && !app.identityTrusted) return null;
   const confirmTrust = () =>
     showModal(

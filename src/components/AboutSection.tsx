@@ -16,6 +16,10 @@ const CATALOGS = [
   { name: "Decky Extended Plugins", author: "beallio", url: "https://github.com/beallio/decky-plugins-extended" },
 ];
 
+// People other than the maintainer who have contributed to DeckyHub's repositories (by hand while the list
+// is short; the site's about.html names the same people).
+const CONTRIBUTORS = ["Dragonk", "PrivateiFox", "SnakeTheDev"];
+
 const DECKY = {
   name: "Decky Loader",
   author: "SteamDeckHomebrew",
@@ -65,6 +69,12 @@ export function AboutSection() {
           <IconNote icon={<FaHeart />}>{t("settings.thanksDecky")}</IconNote>
         </PanelSectionRow>
         {link(DECKY)}
+        <div aria-hidden style={sectionDividerStyle} />
+        <PanelSectionRow>
+          <IconNote icon={<FaHeart />}>
+            {t("settings.thanksContributors", { names: CONTRIBUTORS.map((name) => `@${name}`).join(", ") })}
+          </IconNote>
+        </PanelSectionRow>
       </PanelSection>
     </Card>
   );

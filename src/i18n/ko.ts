@@ -283,6 +283,12 @@ export const ko: Record<MessageKey, string> = {
   "appcard.uninstallByName":
     "DeckyHub가 설치된 플러그인을 이 항목과 연결하지 못해, Decky Loader가 “{name}”로 알고 있는 플러그인을 제거합니다.",
   "appcard.installAnyway": "그래도 설치",
+  "appcard.forkCheckFailed": "설치된 사본이 가리키는 {repo}이(가) {parent}의 포크인지 확인할 수 없었습니다. {error}",
+  "appcard.declaredFork": "설치된 사본은 {parent}의 포크인 {repo}에서 왔다고 밝히고 있습니다.",
+  "appcard.trackFork": "이 포크 추적",
+  "appcard.trackForkTitle": "이 포크를 추적할까요?",
+  "appcard.trackForkBody":
+    "DeckyHub가 {repo}을(를) 저장소에 추가하고 설치된 플러그인을 여기에 연결합니다. 지금은 아무것도 설치되거나 변경되지 않습니다. 이 이름은 설치된 사본 자체에 적힌 것으로 DeckyHub는 확인할 수 없습니다. 이 포크는 레지스트리에 없어 감사나 검사 데이터가 없습니다.",
   "appcard.trustPlugin": "이 플러그인 신뢰",
   "appcard.untrustPlugin": "신뢰 해제",
   "appcard.identityTrusted": "이 플러그인을 신뢰하기로 했으므로 DeckyHub가 확인하지 못했어도 업데이트할 수 있습니다.",
@@ -429,6 +435,7 @@ export const ko: Record<MessageKey, string> = {
     "DeckyHub 목록의 많은 플러그인은 두 커뮤니티 카탈로그를 통해 찾았습니다. 제작자분들께 감사드립니다!",
   "settings.thanksDecky":
     "DeckyHub는 Decky Loader용으로 만들어졌습니다. Decky Loader 팀과 기여자 여러분께 감사드립니다!",
+  "settings.thanksContributors": "DeckyHub에 기여해 주신 모든 분께 감사드립니다: {names}!",
   "settings.catalogBy": "{author}의 {name}",
   "settings.layout": "레이아웃",
   "settings.density": "인터페이스",
@@ -437,6 +444,8 @@ export const ko: Record<MessageKey, string> = {
   "settings.densityLarge": "크게",
   "settings.itemsPerRow": "한 줄당 항목 수",
   "settings.itemsPerRowAuto": "자동",
+  "settings.showPluginIcons": "플러그인 아이콘 표시",
+  "settings.showPluginIconsHint": "DeckyHub 레지스트리에 아이콘이 있으면 이니셜 대신 표시합니다.",
   "settings.haptics": "탐색할 때 햅틱 피드백",
   "settings.navSound": "탐색할 때 효과음",
   "settings.hideSupport": "개발 후원 버튼 숨기기",

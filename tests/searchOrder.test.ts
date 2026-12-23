@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { nameMatchesFirst } from "../src/sorting.ts";
+import { nameMatchesFirst, repoFromQuery } from "../src/sorting.ts";
 
 test("repos named after the query come first, in GitHub's order", () => {
   const repos = [
@@ -25,4 +25,16 @@ test("every word must be in the name, punctuation ignored", () => {
     nameMatchesFirst(repos, "  ").map((repo) => repo.full_name.split("/")[1]),
     ["deck-tools", "power-tools-deck"],
   );
+});
+
+test("a search for owner/name or a GitHub address names that repository", () => {
+  for (const query of [
+    "beallio/SDH-CssLoader",
+    " https://github.com/beallio/SDH-CssLoader ",
+    "github.com/beallio/SDH-CssLoader.git",
+    "https://www.github.com/beallio/SDH-CssLoader/releases",
+  ])
+    assert.equal(repoFromQuery(query), "beallio/SDH-CssLoader", query);
+  for (const query of ["beallio", "css loader", "https://example.com/a/b", "a/b c", "github.com/beallio"])
+    assert.equal(repoFromQuery(query), null, query);
 });

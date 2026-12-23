@@ -14,6 +14,7 @@ const DEFAULTS: Settings = {
   columnsPerRow: DEFAULT_COLUMNS_PER_ROW,
   githubToken: "",
   density: "default",
+  showPluginIcons: true,
   haptics: true,
   navSound: true,
   quickAccessTab: true,
@@ -77,6 +78,7 @@ export function useSettings() {
         "machineTranslations" in next ||
         "githubToken" in next ||
         "density" in next ||
+        "showPluginIcons" in next ||
         "haptics" in next ||
         "navSound" in next ||
         "hideSupport" in next ||

@@ -285,6 +285,13 @@ export const pl: Record<MessageKey, string> = {
   "appcard.uninstallByName":
     "DeckyHub nie zdołał dopasować zainstalowanej wtyczki do tego wpisu, więc Decky Loader usunie wtyczkę, którą zna jako „{name}”.",
   "appcard.installAnyway": "Zainstaluj mimo to",
+  "appcard.forkCheckFailed":
+    "Nie udało się sprawdzić, czy {repo}, podane przez zainstalowaną kopię, jest forkiem {parent}. {error}",
+  "appcard.declaredFork": "Zainstalowana kopia podaje, że pochodzi z {repo}, forka {parent}.",
+  "appcard.trackFork": "Śledź ten fork",
+  "appcard.trackForkTitle": "Śledzić ten fork?",
+  "appcard.trackForkBody":
+    "DeckyHub doda {repo} do twoich repozytoriów i dopasuje do niego zainstalowaną wtyczkę. Teraz nic nie jest instalowane ani zmieniane. Nazwa pochodzi z samej zainstalowanej kopii, czego DeckyHub nie może potwierdzić. Tego forka nie ma w rejestrze, więc nie ma dla niego danych audytu ani skanowania.",
   "appcard.trustPlugin": "Ufaj tej wtyczce",
   "appcard.untrustPlugin": "Przestań ufać",
   "appcard.identityTrusted":
@@ -433,6 +440,7 @@ export const pl: Record<MessageKey, string> = {
     "Wiele wtyczek z listy DeckyHub znaleziono dzięki dwóm katalogom społeczności. Dziękujemy ich autorom!",
   "settings.thanksDecky":
     "DeckyHub powstał dla Decky Loader. Dziękujemy zespołowi Decky Loader i wszystkim współtwórcom!",
+  "settings.thanksContributors": "Dziękujemy wszystkim, którzy współtworzyli DeckyHub: {names}!",
   "settings.catalogBy": "{name} – {author}",
   "settings.layout": "Układ",
   "settings.density": "Interfejs",
@@ -441,6 +449,8 @@ export const pl: Record<MessageKey, string> = {
   "settings.densityLarge": "Duży",
   "settings.itemsPerRow": "Elementów w wierszu",
   "settings.itemsPerRowAuto": "Automatycznie",
+  "settings.showPluginIcons": "Pokaż ikony wtyczek",
+  "settings.showPluginIconsHint": "Jeśli w rejestrze DeckyHub są dostępne ikony, wyświetl je zamiast inicjałów.",
   "settings.haptics": "Wibracje podczas nawigacji",
   "settings.navSound": "Dźwięk podczas nawigacji",
   "settings.hideSupport": "Ukryj przycisk wsparcia projektu",

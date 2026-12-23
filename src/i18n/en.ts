@@ -283,6 +283,13 @@ export const en = {
   "appcard.uninstallByName":
     "DeckyHub couldn't match the installed plugin to this entry, so Decky Loader will remove the plugin it knows as “{name}”.",
   "appcard.installAnyway": "Install anyway",
+  "appcard.forkCheckFailed":
+    "Couldn't check whether {repo}, which the installed copy names, is a fork of {parent}. {error}",
+  "appcard.declaredFork": "The installed copy says it comes from {repo}, a fork of {parent}.",
+  "appcard.trackFork": "Track this fork",
+  "appcard.trackForkTitle": "Track this fork?",
+  "appcard.trackForkBody":
+    "DeckyHub adds {repo} to your repositories and matches the installed plugin to it. Nothing is installed or changed now. The name comes from the installed copy itself, which DeckyHub can't confirm. This fork isn't in the registry, so it has no audit or scan data.",
   "appcard.trustPlugin": "Trust this plugin",
   "appcard.untrustPlugin": "Stop trusting",
   "appcard.identityTrusted":
@@ -430,6 +437,7 @@ export const en = {
     "Many plugins in DeckyHub's list were found through two community catalogs. Thank you to their authors!",
   "settings.thanksDecky":
     "DeckyHub is built for Decky Loader. Thank you to the Decky Loader team and its contributors!",
+  "settings.thanksContributors": "Thank you to everyone who has contributed to DeckyHub: {names}!",
   "settings.catalogBy": "{name} by {author}",
   "settings.layout": "Layout",
   "settings.density": "Interface",
@@ -438,6 +446,8 @@ export const en = {
   "settings.densityLarge": "Large",
   "settings.itemsPerRow": "Items Per Row",
   "settings.itemsPerRowAuto": "Auto",
+  "settings.showPluginIcons": "Show plugin icons",
+  "settings.showPluginIconsHint": "Show icons from the DeckyHub registry in place of initials when available.",
   "settings.haptics": "Haptic feedback when navigating",
   "settings.navSound": "Sound when navigating",
   "settings.hideSupport": 'Hide the "Support Development" button',

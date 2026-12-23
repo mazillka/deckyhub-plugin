@@ -1,4 +1,6 @@
-import type { CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
+import { fetchPluginIcons, registryChannel } from "../registryData";
+import { useShowPluginIcons } from "../uiStyle";
 import { colors } from "../styles";
 import type { App } from "../types";
 
@@ -26,14 +28,64 @@ const monogram = (name: string) =>
 export const categoryHue = (category: string) =>
   [...category].reduce((hash, char) => (hash * 31 + char.charCodeAt(0)) % 360, 7);
 
-// The app's initials on its category's color, on its card and in its Manage window.
+// Some publish.image values are screenshots. Keep the initials until a square icon actually loads.
+function PluginIcon({ repo, initials }: { repo: string; initials: string }) {
+  const [url, setUrl] = useState<string>();
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    let current = true;
+    void fetchPluginIcons().then((icons) => {
+      if (current) setUrl(icons?.get(repo.toLowerCase()));
+    });
+    return () => {
+      current = false;
+    };
+  }, [repo]);
+  return (
+    <>
+      {!ready && initials}
+      {url && (
+        <img
+          alt=""
+          src={url}
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          draggable={false}
+          onLoad={({ currentTarget: image }) => {
+            if (image.naturalWidth > 0 && image.naturalWidth === image.naturalHeight) setReady(true);
+            else setUrl(undefined);
+          }}
+          onError={() => setUrl(undefined)}
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            objectFit: "contain",
+            opacity: ready ? 1 : 0,
+          }}
+        />
+      )}
+    </>
+  );
+}
+
 export function AppMonogram({ app, style }: { app: App; style?: CSSProperties }) {
+  const showIcon = useShowPluginIcons() && app.official;
+  const initials = monogram(app.name);
   return (
     <div
       aria-hidden
-      style={{ ...monogramStyle, flexShrink: 0, background: `hsl(${categoryHue(app.category)} 45% 32%)`, ...style }}
+      style={{
+        ...monogramStyle,
+        position: "relative",
+        overflow: "hidden",
+        flexShrink: 0,
+        background: `hsl(${categoryHue(app.category)} 45% 32%)`,
+        ...style,
+      }}
     >
-      {monogram(app.name)}
+      {showIcon ? <PluginIcon key={registryChannel + ":" + app.repo} repo={app.repo} initials={initials} /> : initials}
     </div>
   );
 }

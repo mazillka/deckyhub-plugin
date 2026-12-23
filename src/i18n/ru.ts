@@ -287,6 +287,13 @@ export const ru: Record<MessageKey, string> = {
   "appcard.uninstallByName":
     "DeckyHub не смог сопоставить установленный плагин с этой записью, поэтому Decky Loader удалит плагин, известный ему как «{name}».",
   "appcard.installAnyway": "Всё равно установить",
+  "appcard.forkCheckFailed":
+    "Не удалось проверить, является ли {repo}, указанный в установленной копии, форком {parent}. {error}",
+  "appcard.declaredFork": "Установленная копия указывает, что происходит из {repo}, форка {parent}.",
+  "appcard.trackFork": "Отслеживать этот форк",
+  "appcard.trackForkTitle": "Отслеживать этот форк?",
+  "appcard.trackForkBody":
+    "DeckyHub добавит {repo} в ваши репозитории и сопоставит с ним установленный плагин. Сейчас ничего не устанавливается и не меняется. Название взято из самой установленной копии, и DeckyHub не может это подтвердить. Этого форка нет в реестре, поэтому для него нет данных аудита или сканирования.",
   "appcard.trustPlugin": "Доверять этому плагину",
   "appcard.untrustPlugin": "Больше не доверять",
   "appcard.identityTrusted":
@@ -433,6 +440,7 @@ export const ru: Record<MessageKey, string> = {
   "settings.aboutSource": "DeckyHub на GitHub",
   "settings.thanks": "Многие плагины из списка DeckyHub найдены через два каталога сообщества. Спасибо их авторам!",
   "settings.thanksDecky": "DeckyHub создан для Decky Loader. Спасибо команде Decky Loader и всем участникам!",
+  "settings.thanksContributors": "Спасибо всем, кто внёс вклад в DeckyHub: {names}!",
   "settings.catalogBy": "{name} от {author}",
   "settings.layout": "Вид",
   "settings.density": "Интерфейс",
@@ -441,6 +449,8 @@ export const ru: Record<MessageKey, string> = {
   "settings.densityLarge": "Крупный",
   "settings.itemsPerRow": "Элементов в строке",
   "settings.itemsPerRowAuto": "Авто",
+  "settings.showPluginIcons": "Показывать значки плагинов",
+  "settings.showPluginIconsHint": "Если в реестре DeckyHub есть значки, показывать их вместо инициалов.",
   "settings.haptics": "Тактильный отклик при навигации",
   "settings.navSound": "Звук при навигации",
   "settings.hideSupport": "Скрыть кнопку поддержки разработки",

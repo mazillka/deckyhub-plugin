@@ -55,6 +55,30 @@ class PluginStatusTests(unittest.TestCase):
         self.assertTrue(app["identityUnverified"])
         self.assertIsNone(app["uninstallName"])
 
+    def test_an_unmatched_copy_reports_the_unlisted_repository_it_declares(self):
+        plugin = Plugin()
+        plugin.settings = {"customRepos": []}
+        plugin.apps = [
+            {
+                "id": "css-loader",
+                "name": "CSS Loader",
+                "repo": "DeckThemes/SDH-CssLoader",
+                "detect": {"type": "decky-plugin", "names": ["CSS Loader"]},
+            }
+        ]
+        package = {"repository": "https://github.com/beallio/SDH-CssLoader"}
+        installed = [({"name": "CSS Loader", "version": "2.1.4"}, package, "beallio/sdh-cssloader")]
+        [app] = plugin._apps_with_installed_plugins(installed)["apps"]
+        self.assertEqual(app["declaredRepo"], "beallio/sdh-cssloader")
+
+        # Once tracked, the copy is that entry's, verified, and this one offers nothing.
+        plugin.settings["customRepos"] = ["beallio/SDH-CssLoader"]
+        original, fork = plugin._apps_with_installed_plugins(installed)["apps"]
+        self.assertIsNone(original["declaredRepo"])
+        self.assertTrue(original["installedElsewhere"])
+        self.assertFalse(fork["identityUnverified"])
+        self.assertEqual(fork["pluginName"], "CSS Loader")
+
     def test_one_installed_copy_is_listed_once_when_a_fork_shares_its_name(self):
         plugin = Plugin()
         plugin.settings = {"customRepos": []}
@@ -387,6 +411,23 @@ class PluginStatusTests(unittest.TestCase):
             self.assertEqual(asyncio.run(plugin.save_settings({"columnsPerRow": 4}))["columnsPerRow"], 4)
             self.assertEqual(asyncio.run(plugin.save_settings({"columnsPerRow": 0}))["columnsPerRow"], 0)
             self.assertEqual(asyncio.run(plugin.save_settings({"columnsPerRow": 5}))["columnsPerRow"], 0)
+
+    def test_registry_icons_default_on_and_respect_opt_out(self) -> None:
+        with tempfile.TemporaryDirectory() as home:
+            plugin = Plugin()
+            plugin.settings_path = Path(home) / "settings.json"
+            self.assertIs(plugin._load_settings()["showPluginIcons"], True)
+            plugin.settings_path.write_text(json.dumps({"haptics": False}), encoding="utf-8")
+            self.assertIs(plugin._load_settings()["showPluginIcons"], True)
+
+            for invalid in ("true", 1):
+                saved = asyncio.run(plugin.save_settings({"showPluginIcons": invalid}))
+                self.assertIs(saved["showPluginIcons"], False)
+
+            asyncio.run(plugin.save_settings({"showPluginIcons": True}))
+            self.assertIs(plugin._load_settings()["showPluginIcons"], True)
+            asyncio.run(plugin.save_settings({"showPluginIcons": False}))
+            self.assertIs(plugin._load_settings()["showPluginIcons"], False)
 
     def test_haptics_default_on_and_can_be_turned_off(self):
         with tempfile.TemporaryDirectory() as home:

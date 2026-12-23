@@ -283,6 +283,13 @@ export const cs: Record<MessageKey, string> = {
   "appcard.uninstallByName":
     "DeckyHub nedokázal přiřadit nainstalovaný plugin k tomuto záznamu, proto Decky Loader odstraní plugin, který zná jako „{name}“.",
   "appcard.installAnyway": "Přesto nainstalovat",
+  "appcard.forkCheckFailed":
+    "Nepodařilo se ověřit, zda je {repo}, který uvádí nainstalovaná kopie, forkem {parent}. {error}",
+  "appcard.declaredFork": "Nainstalovaná kopie uvádí, že pochází z {repo}, forku {parent}.",
+  "appcard.trackFork": "Sledovat tento fork",
+  "appcard.trackForkTitle": "Sledovat tento fork?",
+  "appcard.trackForkBody":
+    "DeckyHub přidá {repo} mezi vaše repozitáře a přiřadí k němu nainstalovaný plugin. Teď se nic neinstaluje ani nemění. Název pochází ze samotné nainstalované kopie a DeckyHub ho nemůže potvrdit. Tento fork není v registru, takže k němu nejsou údaje z auditu ani skenování.",
   "appcard.trustPlugin": "Důvěřovat tomuto pluginu",
   "appcard.untrustPlugin": "Přestat důvěřovat",
   "appcard.identityTrusted":
@@ -429,6 +436,7 @@ export const cs: Record<MessageKey, string> = {
   "settings.thanks":
     "Mnoho pluginů v seznamu DeckyHub bylo nalezeno díky dvěma komunitním katalogům. Děkujeme jejich autorům!",
   "settings.thanksDecky": "DeckyHub je vytvořen pro Decky Loader. Děkujeme týmu Decky Loader a všem přispěvatelům!",
+  "settings.thanksContributors": "Děkujeme všem, kdo přispěli do DeckyHub: {names}!",
   "settings.catalogBy": "{name} od {author}",
   "settings.layout": "Rozložení",
   "settings.density": "Rozhraní",
@@ -437,6 +445,8 @@ export const cs: Record<MessageKey, string> = {
   "settings.densityLarge": "Velké",
   "settings.itemsPerRow": "Položek na řádek",
   "settings.itemsPerRowAuto": "Automaticky",
+  "settings.showPluginIcons": "Zobrazit ikony pluginů",
+  "settings.showPluginIconsHint": "Pokud jsou v registru DeckyHub k dispozici ikony, zobrazit je místo iniciál.",
   "settings.haptics": "Haptická odezva při navigaci",
   "settings.navSound": "Zvuk při navigaci",
   "settings.hideSupport": "Skrýt tlačítko pro podporu vývoje",
