@@ -16,6 +16,8 @@ Everything is taken on a real Deck (1280x800, Gaming Mode) through Steam's debug
 | `node devtools/promo/render.mjs devtools/deck/screenshots/readme/discover-promo.png 600+` | `promo/hero.png`, `promo/social.png`, `screenshots/hero.jpg` | |
 | `python devtools/promo/make_gif.py` | `promo/deckyhub.gif` (from the JPGs, so run it last) | |
 
+The `screenshots/installer-*.jpg` pictures are not made by these commands: they are Desktop Mode windows. Ask before switching the device (`steamos-session-select plasma`, `gamescope` to go back), run the built installer's functions over SSH and capture with `spectacle -b -n -f -o <file>`. Paint over the owner's other desktop icons before committing.
+
 `remote-screenshots.mjs` pairs a real browser (Playwright's Chromium from `devtools/decky-mock`, `npm ci` there once) with the Deck through the preview website (`SITE`, default `https://deckyhub.com/develop/`), so that site must be deployed with the page you want shot. It sends one install request and rejects it, then removes the pairing and puts Remote access back: nothing stays installed or paired.
 
 ## Prepare the Deck

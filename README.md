@@ -166,6 +166,9 @@ Optional plugins: after the overview, the installer shows a few hand-picked plug
 <td align="center"><img src="screenshots/installer-progress.jpg" width="260" alt="The installer's progress bar: Step 5 of 5, restarting Decky Loader"><br><sub><b>Progress</b></sub></td>
 <td align="center"><img src="screenshots/installer-done.jpg" width="260" alt="The installer's All done! message: what was installed and what to do next"><br><sub><b>All done</b></sub></td>
 </tr>
+<tr>
+<td align="center" colspan="3"><img src="screenshots/installer-loader.jpg" width="520" alt="The installer's Decky Loader choice: a table comparing official Decky Loader with David Beall's Rust fork, with a button for each"><br><sub><b>Choosing Decky Loader</b> (only when it isn't installed yet)</sub></td>
+</tr>
 </table>
 
 ### Option 2: Manual ZIP
