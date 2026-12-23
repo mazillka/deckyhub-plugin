@@ -162,6 +162,9 @@ DeckyHub можна встановити двома способами. Обер
 <td align="center"><img src="screenshots/installer-progress.jpg" width="260" alt="Індикатор виконання: крок 5 з 5, перезапуск Decky Loader"><br><sub><b>Виконання</b></sub></td>
 <td align="center"><img src="screenshots/installer-done.jpg" width="260" alt="Повідомлення «All done!» в кінці: що встановлено і що робити далі"><br><sub><b>Готово</b></sub></td>
 </tr>
+<tr>
+<td align="center" colspan="3"><img src="screenshots/installer-loader.jpg" width="520" alt="Вибір Decky Loader в інсталяторі: таблиця відмінностей офіційного Decky Loader і форка на Rust від Девіда Білла, з кнопкою для кожного"><br><sub><b>Вибір Decky Loader</b> (лише коли його ще не встановлено)</sub></td>
+</tr>
 </table>
 
 ### Варіант 2: ZIP вручну
