@@ -1,0 +1,125 @@
+name: Release the Desktop installer
+
+# An installer-only fix: push installer-vN on main and the installer is rebuilt from that tag
+# for the latest stable release and replaces its two files there. No new release entry, so no
+# user sees an update, "latest" doesn't move and downloaded .desktop files for it get the fix.
+on:
+  push:
+    tags: ["installer-v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: installer
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Check the tag is on main
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "$GITHUB_REF_NAME isn't on main" >&2; exit 1; }
+      - name: Test the installer
+        run: python3 -m unittest tests.test_installer
+      - name: Build it for the latest stable release
+        id: release
+        run: |
+          tag=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "DeckyHub-${tag}.zip"
+          sha=$(sha256sum "DeckyHub-${tag}.zip" | cut -d' ' -f1)
+          python3 installer/build_installer.py "$tag" "$sha" > install-deckyhub.sh
+          sed -e "s/@TAG@/${tag}/g" installer/Install-DeckyHub.desktop > Install-DeckyHub.desktop
+          if grep -n "@TAG@\|@SHA256@\|@STARTER_PLUGINS@\|@MESSAGES@\|@ICON@" install-deckyhub.sh Install-DeckyHub.desktop; then echo "placeholder left in the installer"; exit 1; fi
+          bash -n install-deckyhub.sh
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      # scan.yml reads this artifact name.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-zip
+          path: |
+            Install-DeckyHub.desktop
+            install-deckyhub.sh
+          if-no-files-found: error
+
+  scan:
+    needs: build
+    uses: ./.github/workflows/scan.yml
+    secrets: inherit
+    with:
+      clamav-files: Install-DeckyHub.desktop install-deckyhub.sh
+      file: install-deckyhub.sh
+      report: ClamAV-desktop-${{ needs.build.outputs.tag }}.txt
+      artifact: clamav-desktop-report
+      what: Desktop installer
+
+  # Unlike a release, this waits for the scans: the files replace ones people already download.
+  publish:
+    needs: [build, scan]
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-zip
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          name: clamav-desktop-report
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            Install-DeckyHub.desktop
+            install-deckyhub.sh
+      - name: Replace the release's installer and its line in the notes
+        run: |
+          files=(Install-DeckyHub.desktop install-deckyhub.sh)
+          report="ClamAV-desktop-${TAG}.txt"
+          link=""
+          if [[ -f "$report" ]]; then
+            files+=("$report")
+            link=" ([scan report](https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${report}))"
+          fi
+          gh release upload "$TAG" "${files[@]}" --repo "$GITHUB_REPOSITORY" --clobber
+          case "$RESULT" in
+            clean) scan="No threats found$link." ;;
+            infected) scan="Flagged: ${FOUND}$link." ;;
+            *) scan="Scan unavailable$link." ;;
+          esac
+          vt="${VT_RESULT:-unavailable}${VT_DETECTIONS:+ (${VT_DETECTIONS})}${VT_URL:+ — [report]($VT_URL)}"
+          md="${MD_RESULT:-unavailable}${MD_DETECTIONS:+ (${MD_DETECTIONS})}${MD_URL:+ — [report]($MD_URL)}"
+          # The same start as release.yml's line, which this replaces.
+          export LINE="- **Desktop installer (\`install-deckyhub.sh\` and its \`.desktop\` launcher):** updated by \`${GITHUB_REF_NAME}\`. ClamAV: $scan VirusTotal: $vt. MetaDefender: $md."
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json body --jq .body > notes.md
+          python3 - <<'PY'
+          import os, re
+          notes = open("notes.md", encoding="utf-8").read()
+          line = os.environ["LINE"]
+          new, count = re.subn(r"^- \*\*Desktop installer .*$", lambda _: line, notes, count=1, flags=re.M)
+          open("notes.md", "w", encoding="utf-8").write(new if count else notes.rstrip("\n") + "\n" + line + "\n")
+          PY
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes-file notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.build.outputs.tag }}
+          RESULT: ${{ needs.scan.outputs.result }}
+          FOUND: ${{ needs.scan.outputs.found }}
+          VT_RESULT: ${{ needs.scan.outputs.vt-result }}
+          VT_DETECTIONS: ${{ needs.scan.outputs.vt-detections }}
+          VT_URL: ${{ needs.scan.outputs.vt-url }}
+          MD_RESULT: ${{ needs.scan.outputs.md-result }}
+          MD_DETECTIONS: ${{ needs.scan.outputs.md-detections }}
+          MD_URL: ${{ needs.scan.outputs.md-url }}
