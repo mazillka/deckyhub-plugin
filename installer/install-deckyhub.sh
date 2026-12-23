@@ -87,12 +87,17 @@ WARRANTY="$(t warranty)"
 # Dialogs when zenity is there (SteamOS has it), plain text in the terminal otherwise. Texts
 # use \n for line breaks: zenity understands it, the terminal gets printf %b.
 has_zenity() { command -v zenity > /dev/null && [ -n "${DISPLAY}${WAYLAND_DISPLAY}" ]; }
+# The windows' icon is DeckyHub's logo, from a file. KDE shows a window's own icon only for X11 windows (a Wayland one
+# gets a generic "W"), so zenity is asked to use X11 first. build_installer.py bakes the logo in from promo/logo.svg.
+ICON_SVG='@ICON@'
+ICON=$(mktemp --suffix=.svg) && printf '%s\n' "$ICON_SVG" > "$ICON" && chmod 644 "$ICON"
+trap 'rm -f "$ICON"' EXIT
 # As root (after the password) the dialogs still run as the device's user: zenity as root crashes while it draws a dialog's icon
 # (GTK's sandboxed image loader fails), so the progress bar showed but the "All done!" message never did.
 zen() {
     local as=()
     [ "$EUID" = 0 ] && [ -n "$SUDO_USER" ] && [ -z "$DECKYHUB_USER_HOME" ] && as=(sudo -u "$SUDO_USER" -E)
-    "${as[@]}" zenity 2> >(grep -v 'Gtk' >&2) --window-icon=system-software-install "$@"
+    "${as[@]}" env GDK_BACKEND=x11,wayland zenity 2> >(grep -v 'Gtk' >&2) --window-icon="$ICON" "$@"
 }
 # Texts use Pango markup (bold, colors, sizes) in zenity; the terminal gets them without the tags.
 plain() { printf '%b\n' "$1" | sed -e 's/<a href="\([^"]*\)">[^<]*<\/a>/\1/g' -e 's/<[^>]*>//g'; }
@@ -357,7 +362,7 @@ if (( EUID != 0 )); then
         if has_zenity && zen --title="$TITLE" --width=480 --icon-name=dialog-password --question \
             --text="$(t password.tempQuestion password "$TEMP_PASSWORD" command "sudo passwd -d ${USER}")"; then
             yes "$TEMP_PASSWORD" | passwd "$USER" > /dev/null || fail "$(t password.setFailed)"
-            trap 'echo "$TEMP_PASSWORD" | sudo -S -k passwd -d "$USER" > /dev/null' EXIT
+            trap 'rm -f "$ICON"; echo "$TEMP_PASSWORD" | sudo -S -k passwd -d "$USER" > /dev/null' EXIT
             PASS="$TEMP_PASSWORD"
             export DECKYHUB_TEMP_PASSWORD=1
         else
@@ -384,7 +389,7 @@ USER_HOME="${DECKYHUB_USER_HOME:-$(getent passwd "${SUDO_USER:-deck}" | cut -d: 
 [ -n "$USER_HOME" ] && [ -d "$USER_HOME" ] || fail "$(t error.noHome)"
 HOMEBREW="${USER_HOME}/homebrew"
 WORK=$(mktemp -d)
-trap 'rm -rf "$WORK"' EXIT
+trap 'rm -rf "$WORK"; rm -f "$ICON"' EXIT
 STATUS_FILE="${WORK}/status"
 LOG="${WORK}/install.log"
 

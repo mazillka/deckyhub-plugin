@@ -186,6 +186,12 @@ echo "LOADER=$DECKY_LOADER"
         self.assertIn("LOADER=rust", run("Rust fork by David Beall (beallio)", 1)[0])
         self.assertNotIn("LOADER=", run("", 1)[0])  # Cancel quits
 
+    def test_the_windows_carry_deckyhubs_logo(self):
+        script = fill(SCRIPT.read_text(), TAG, self.sha256)
+        logo = (SCRIPT.parent.parent / "promo" / "logo.svg").read_text().strip()
+        self.assertIn(f"ICON_SVG='{logo}'", script)
+        self.assertIn('--window-icon="$ICON"', script)
+
     def run_channel_dialog(self, answer="", status=0, zenity=True):
         """choose_decky_channel() from the real script with a stand-in for zenity: returns
         (the process, zenity's arguments, one per line)."""
