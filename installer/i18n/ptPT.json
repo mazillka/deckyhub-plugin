@@ -61,6 +61,7 @@
   "cmp.9": "Interruptor de SSH no Decky|sim|não",
   "cmp.10": "Atualizações vêm de|Decky oficial|o fork",
   "cmp.11": "Memória · arranque (segundo o autor)|38,6 MB · 1,94 s|8,4 MB · 0,88 s",
+  "cmp.12": "Uso de IA (visto nos repos)|proibida em pull requests|registos de agentes de IA",
   "channel.questionFork": "Que versão do fork em Rust instalar? Em caso de dúvida, mantenha a estável.\n\nUm pré-lançamento é uma versão de teste: pode ser instável.\n\nO que muda em cada versão: {url}",
   "channel.question": "Que Decky Loader instalar? Em caso de dúvida, mantenha o Estável.\n\nUm pré-lançamento é uma versão de teste: pode ser instável ou funcionar apenas com a versão beta do Steam. Se não houver uma versão de teste mais recente, o instalador do Decky instala a estável.\n\nO que muda em cada versão: {url}",
   "channel.stable": "Estável (recomendado)",

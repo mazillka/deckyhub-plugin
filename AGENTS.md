@@ -62,6 +62,7 @@ The `branches` skill has the shared branch strategy; this repo adds:
 - The website is rebuilt daily by mazillka/deckyhub-site, and right after a release when the `SITE_DEPLOY_TOKEN` secret is set.
 - **Pre-release:** bump `version` in `package.json` to `X.Y.Z-rc.N` in a PR to `develop` (`chore: version X.Y.Z-rc.N`), then tag that commit on `develop` with `vX.Y.Z-rc.N`.
 - **Stable:** the `develop` → `main` PR is titled `release: X.Y.Z`; tag the squashed commit on `main` with `vX.Y.Z`. The back-merge is titled `chore: merge main back into develop (X.Y.Z)`.
+- **Installer only** (`installer/`): no version bump. Ship it to `main` with the steps above, then tag that commit `installer-vN` (the next number). `installer.yml` rebuilds the installer for the latest stable release and replaces its two files there. It takes the installer and its texts from the tag, so it must still work with that release's ZIP. People who downloaded an older release's `.desktop` keep that release's installer.
 - Changes users already depend on (settings, caches, asset names, tags) need the `compatibility` skill first.
 
 ## Release

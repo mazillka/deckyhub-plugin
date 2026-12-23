@@ -61,6 +61,7 @@
   "cmp.9": "SSH switch in Decky settings|yes|no",
   "cmp.10": "Updates come from|official Decky|the fork",
   "cmp.11": "Idle memory · start (author's figures)|38.6 MB · 1.94 s|8.4 MB · 0.88 s",
+  "cmp.12": "AI use (seen in each repo)|not allowed in pull requests|AI agent logs in the repo",
   "channel.questionFork": "Which version of the Rust fork should be installed? If you're not sure, keep Stable.\n\nA pre-release is a test version: it can be unstable.\n\nWhat each version changes: {url}",
   "channel.question": "Which Decky Loader should be installed? If you're not sure, keep Stable.\n\nA pre-release is a test version: it can be unstable, or work only with Steam's beta. If there's no newer test version, Decky's installer installs the stable one.\n\nWhat each version changes: {url}",
   "channel.stable": "Stable (recommended)",

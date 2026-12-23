@@ -61,6 +61,7 @@
   "cmp.9": "Přepínač SSH v Decky|ano|ne",
   "cmp.10": "Aktualizace přicházejí z|oficiálního Decky|forku",
   "cmp.11": "Paměť · start (údaje autora)|38,6 MB · 1,94 s|8,4 MB · 0,88 s",
+  "cmp.12": "AI (podle repozitářů)|v pull requestech zakázána|v repu jsou záznamy AI agentů",
   "channel.questionFork": "Kterou verzi forku v Rustu nainstalovat? Pokud si nejste jistí, ponechte stabilní.\n\nPředběžná verze je testovací: může být nestabilní.\n\nCo která verze mění: {url}",
   "channel.question": "Který Decky Loader nainstalovat? Pokud si nejste jistí, ponechte stabilní.\n\nPředběžné vydání je testovací verze: může být nestabilní nebo fungovat jen s betaverzí Steamu. Pokud není k dispozici novější testovací verze, instalátor Decky nainstaluje stabilní.\n\nCo která verze mění: {url}",
   "channel.stable": "Stabilní (doporučeno)",
