@@ -164,6 +164,28 @@ class InstallerTests(unittest.TestCase):
             )
         self.assertNotIn("decky-installer", (self.fixtures / "curl.log").read_text())
 
+    def test_the_loader_table_has_a_button_for_each_and_defaults_to_official(self):
+        def run(answer, status, lang="en_US"):
+            text = fill(SCRIPT.read_text(), TAG, self.sha256)
+            patterns = (r"^FORK_URL=[^\n]*$", r"^INSTALLER_LANG=.*?^TITLE=[^\n]*$", r"^choose_decky_loader\(\) \{\n.*?^\}")
+            parts = [re.search(p, text, re.MULTILINE | re.DOTALL).group(0) for p in patterns]
+            log, harness = self.dir / "loader.log", self.dir / "loader.sh"
+            harness.write_text("\n".join(parts) + f"""
+has_zenity() {{ return 0; }}
+zen() {{ printf '%s\\n' "$@" > "{log}"; echo "{answer}"; return {status}; }}
+choose_decky_loader
+echo "LOADER=$DECKY_LOADER"
+""")
+            result = subprocess.run(["bash", str(harness)], env={"PATH": "/usr/bin:/bin", "LANG": lang},
+                                    capture_output=True, text=True, timeout=60)
+            return result.stdout, log.read_text()
+
+        output, arguments = run("", 0)
+        self.assertIn("LOADER=official", output)
+        self.assertIn("Runs as\nadministrator (root)\nyour own account\n", arguments)
+        self.assertIn("LOADER=rust", run("Rust fork by David Beall (beallio)", 1)[0])
+        self.assertNotIn("LOADER=", run("", 1)[0])  # Cancel quits
+
     def run_channel_dialog(self, answer="", status=0, zenity=True):
         """choose_decky_channel() from the real script with a stand-in for zenity: returns
         (the process, zenity's arguments, one per line)."""

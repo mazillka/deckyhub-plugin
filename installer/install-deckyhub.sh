@@ -187,19 +187,31 @@ for arg in sys.argv[1:]:
 ' "${args[@]}" 2> /dev/null || true
 }
 
-# Sets DECKY_LOADER to "rust" (beallio's fork), or "official" (the default), asking the user. Cancel quits.
+# Sets DECKY_LOADER to "rust" (beallio's fork), or "official" (the default): the two side by side
+# in a table (the texts cmp.1, cmp.2, …: "what|official|fork"), with a button for each. Cancel quits.
 choose_decky_loader() {
     DECKY_LOADER=official
-    local question pick answer
+    local question pick answer what official fork i rows=()
     question="$(t loader.question url "${FORK_URL}#why-use-this-fork")"
+    for (( i = 1; ; i++ )); do
+        [ -n "${T[cmp.$i]}" ] || break
+        IFS='|' read -r what official fork <<< "${T[cmp.$i]}"
+        rows+=("$what" "$official" "$fork")
+    done
     if has_zenity; then
-        pick=$(zen --title="$TITLE" --width=600 --height=600 --list --radiolist --text="$question" \
-            --column="" --column=id --column="Decky Loader" --hide-column=2 --print-column=2 \
-            --cancel-label="$(t app.cancel)" \
-            TRUE official "$(t loader.official)" FALSE rust "$(t loader.fork)") || exit 0
-        [ "$pick" = rust ] && DECKY_LOADER=rust
+        # The fork's button is an extra one: zenity prints its label and returns 1, like Cancel without one.
+        if ! pick=$(zen --title="$TITLE" --width=980 --height=600 --list --text="$question" \
+            --column="$(t loader.column)" --column="$(t loader.official)" --column="$(t loader.fork)" \
+            --ok-label="$(t loader.official)" --extra-button="$(t loader.fork)" --cancel-label="$(t app.cancel)" \
+            "${rows[@]}"); then
+            [ "$pick" = "$(t loader.fork)" ] || exit 0
+            DECKY_LOADER=rust
+        fi
     elif [ -t 0 ]; then
         plain "$question"
+        for (( i = 0; i < ${#rows[@]}; i += 3 )); do
+            plain "\n${rows[i]}\n  $(t loader.official): ${rows[i + 1]}\n  $(t loader.fork): ${rows[i + 2]}"
+        done
         read -r -p "$(t loader.fork) [y/N] " answer
         [[ "$answer" =~ ^[Yy] ]] && DECKY_LOADER=rust
     fi
