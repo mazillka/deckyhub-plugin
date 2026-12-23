@@ -149,9 +149,10 @@ What it does: first it checks that Decky Loader is installed, and if it isn't, a
 | **SSH switch in Decky settings** | yes | no |
 | **Updates come from** | official Decky | the fork |
 | **Idle memory · start (author's figures)** | 38.6 MB · 1.94 s | 8.4 MB · 0.88 s |
+| **AI use (seen in each repo)** | [not allowed in pull requests](https://github.com/SteamDeckHomebrew/decky-loader/blob/main/.github/pull_request_template.md) | [AI agent logs in the repo](https://github.com/beallio/decky-loader/tree/main/docs/agent_conversations) |
 | Devices | See its repository | 64-bit x86 Linux with `systemd` |
 
-This sums up what the fork's author writes about both ([their comparison](https://github.com/beallio/decky-loader#why-use-this-fork)). DeckyHub hasn't verified it or reviewed either loader's code, and the two can change after this was written.
+Apart from the AI row, this sums up what the fork's author writes about both ([their comparison](https://github.com/beallio/decky-loader#why-use-this-fork)). DeckyHub hasn't verified it or reviewed either loader's code, and the two can change after this was written.
 
 Optional plugins: after the overview, the installer shows a few hand-picked plugins (frame generation, themes and more) **one at a time**. Each card has its version, notes (AI-assisted, runs as root, audit warnings), stars and downloads, and clickable links to its GitHub repository and its page on deckyhub.com with its security scans. **Skip** is the default button, so nothing is added unless you choose **Add this plugin**, and the installer says DeckyHub isn't responsible for what you install: you add plugins at your own risk. The installer doesn't install them: it saves your picks, and the first time you open DeckyHub it lists them again and installs them, with the usual confirmation, only if you agree. Skip it and nothing is saved.
 

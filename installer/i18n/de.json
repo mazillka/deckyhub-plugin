@@ -61,6 +61,7 @@
   "cmp.9": "SSH-Schalter in Decky|ja|nein",
   "cmp.10": "Updates kommen von|offiziellem Decky|dem Fork",
   "cmp.11": "Speicher · Start (laut Autor)|38,6 MB · 1,94 s|8,4 MB · 0,88 s",
+  "cmp.12": "KI-Einsatz (laut Repository)|in Pull Requests verboten|KI-Agenten-Protokolle im Repo",
   "channel.questionFork": "Welche Version des Rust-Forks soll installiert werden? Wenn du unsicher bist, bleib bei Stabil.\n\nEine Vorabversion ist eine Testversion: Sie kann instabil sein.\n\nWas sich in jeder Version ändert: {url}",
   "channel.question": "Welcher Decky Loader soll installiert werden? Wenn du unsicher bist, bleib bei Stabil.\n\nEine Vorabversion ist eine Testversion: Sie kann instabil sein oder nur mit der Steam-Beta funktionieren. Gibt es keine neuere Testversion, installiert Deckys Installer die stabile.\n\nWas sich in jeder Version ändert: {url}",
   "channel.stable": "Stabil (empfohlen)",
