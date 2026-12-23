@@ -1,7 +1,8 @@
 # Remote Install's libraries, bundled into the release ZIP by devtools/package-remote.py.
 # After changing a version, run devtools/hash-remote.py: it rewrites the hashes below.
-aioquic==1.9.3 \
-    --hash=sha256:c33f516ac387fef66e699a0e9583b2f03353d921abc7f011d4403148a3323da6
+aioquic==1.10.0 \
+    --hash=sha256:3a97a3e71662b101adb21f1c84ac7a26c007ebfd21e173e1ee4390c2509c570b \
+    --hash=sha256:ac87b152ca88cc6570b626e7cd95457c0955cb446373882c5b0f49e0255d6202
 attrs==26.1.0 \
     --hash=sha256:c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309
 certifi==2026.11.20 \
