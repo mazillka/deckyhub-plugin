@@ -35,7 +35,7 @@ function pairingLink(status: RemoteInstallStatus | null, ticket: { code: string;
     code: ticket.code,
   });
   if (status.deviceName) details.set("name", status.deviceName);
-  return `https://deckyhub.com/develop/remote-install/#${details}`;
+  return `https://deckyhub.com/remote-install/#${details}`;
 }
 
 // A pairing code that expires, the QR code for it, and approving or rejecting a browser that asks to pair.

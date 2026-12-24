@@ -74,6 +74,38 @@ class RemoteInstallMixinTests(unittest.TestCase):
             self.assertFalse(status["active"])
             self.assertEqual(status["error"], "QUIC failed")
 
+    def test_a_listener_that_keeps_failing_is_logged_once_per_reason(self):
+        self.plugin.settings["remoteInstall"] = True
+        errors = iter([OSError("port in use"), OSError("port in use"), OSError("no address")])
+        with (
+            patch(
+                "deckyhub.remote_install.start_transport",
+                side_effect=lambda service: (_ for _ in ()).throw(next(errors)),
+            ),
+            patch.object(sys.modules["decky"].logger, "warning") as warning,
+        ):
+            for _ in range(3):
+                run_coro(self.plugin._start_remote_transport())
+        self.assertEqual(warning.call_count, 2)
+
+    def test_the_address_watch_goes_on_after_an_unexpected_error(self):
+        checks = []
+
+        async def check():
+            checks.append(1)
+            if len(checks) < 3:
+                raise OSError("disk full")
+            raise asyncio.CancelledError
+
+        with (
+            patch("deckyhub.remote_install.ADDRESS_CHECK_SECONDS", 0),
+            patch.object(self.plugin, "_refresh_remote_address", check),
+            patch.object(sys.modules["decky"].logger, "warning") as warning,
+            self.assertRaises(asyncio.CancelledError),
+        ):
+            run_coro(self.plugin._watch_remote_address())
+        self.assertEqual((len(checks), warning.call_count), (3, 1))
+
     def test_invalid_enable_does_not_activate_listener(self):
         with self.assertRaises(ValueError):
             run_coro(self.plugin.set_remote_install_enabled("false"))

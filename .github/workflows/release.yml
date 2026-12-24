@@ -171,18 +171,16 @@ jobs:
             clean) vt="No engine flagged \`$zip\` (${VT_DETECTIONS}) — [VirusTotal report]($VT_URL)." ;;
             flagged) vt="${VT_DETECTIONS} engines flagged \`$zip\` — [VirusTotal report]($VT_URL). Single detections are often false positives; read the report before you install." ;;
             pending) vt="VirusTotal hadn't finished when this release was published — [see its report]($VT_URL)." ;;
-            *) vt="" ;;
+            *) vt="It didn't scan \`$zip\` for this release." ;;
           esac
-          vt_line=""
-          [[ -n "$vt" ]] && vt_line="- **VirusTotal:** $vt"$'\n'
+          vt_line="- **VirusTotal:** $vt"$'\n'
           case "$MD_RESULT" in
             clean) md="No engine flagged \`$zip\` (${MD_DETECTIONS}) — [MetaDefender report]($MD_URL)." ;;
             flagged) md="${MD_DETECTIONS} engines flagged \`$zip\` — [MetaDefender report]($MD_URL). Single detections are often false positives; read the report before you install." ;;
             pending) md="MetaDefender hadn't finished when this release was published — [see its report]($MD_URL)." ;;
-            *) md="" ;;
+            *) md="It didn't scan \`$zip\` for this release." ;;
           esac
-          md_line=""
-          [[ -n "$md" ]] && md_line="- **MetaDefender:** $md"$'\n'
+          md_line="- **MetaDefender:** $md"$'\n'
           # Kept as the last section when the notes are rewritten (AGENTS.md's Release section).
           notes="## Security checks"$'\n\n'"- **Virus scan:** $scan"$'\n'"$vt_line""$md_line""- **Desktop installer (\`install-deckyhub.sh\` and its \`.desktop\` launcher):** scans still running; this line is filled in a few minutes after the release."$'\n'"- **Code analysis:** GitHub [CodeQL](https://github.com/${GITHUB_REPOSITORY}/actions/workflows/codeql.yml) checks the Python and TypeScript code on every change."$'\n'"- **Build attestation:** GitHub signed a record that this workflow built these files from this tag. Check one with \`gh attestation verify $zip --repo ${GITHUB_REPOSITORY}\`. It says how the files were built, not what the code does."
           gh release create "$GITHUB_REF_NAME" "${files[@]}" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes --notes "$notes" "${prerelease[@]}"

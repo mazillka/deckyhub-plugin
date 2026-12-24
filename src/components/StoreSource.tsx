@@ -5,6 +5,7 @@ import type { App, RepoPreference } from "../types";
 import { colors, modalButtonStyle, surfaceStyle } from "../styles";
 import { chooseGithub, chooseStore, displayVersion } from "../version";
 import { saveRepoSettings } from "../api";
+import { showError } from "../notify";
 import { AppBadges } from "./AppBadges";
 import { keepInView } from "./KeepInView";
 import { WideConfirmModal } from "./WideModal";
@@ -69,7 +70,7 @@ export function StoreOffers({
   if (!offered.length) return null;
   const save = (app: App, next: RepoPreference) => {
     onPreferenceChange(app.repo, next);
-    void saveRepoSettings(app.repo, next);
+    saveRepoSettings(app.repo, next).catch(showError);
   };
   return (
     <Focusable

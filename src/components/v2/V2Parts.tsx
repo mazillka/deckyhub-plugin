@@ -17,6 +17,7 @@ import {
   InstalledRiskBadge,
   installedRiskShown,
   NewProjectBadge,
+  NoAuditNote,
   RustBadge,
   SelfUpdateBadge,
   StoreBadge,
@@ -58,7 +59,11 @@ const Dot = ({ color, label }: { color: string; label?: string }) => (
   />
 );
 
-const scanLabel = (scan: Scan, t: TFunc) => (scan === "none" ? t("scan.notScanned") : t(`appcard.scan.${scan}`));
+const scanLabel = (app: App, t: TFunc) => {
+  if (app.scanUnavailable) return t("scan.unavailable");
+  const scan = scanOf(app);
+  return scan === "none" ? t("scan.notScanned") : t(`appcard.scan.${scan}`);
+};
 
 // What the dots and the triangle mean, in the words the badges already use.
 export function Legend({ t }: { t: TFunc }) {
@@ -112,7 +117,9 @@ export function Row({ app, selected, onSelect, t }: { app: App; selected: boolea
       {(findings.length > 0 || installedRiskShown(app)) && (
         <FaExclamationTriangle aria-label={t("risk.title")} color={colors.caution} />
       )}
-      {!app.store && app.scan !== undefined && <Dot color={DOT[scanOf(app)]} label={scanLabel(scanOf(app), t)} />}
+      {!app.store && (app.scan !== undefined || app.scanUnavailable) && (
+        <Dot color={DOT[scanOf(app)]} label={scanLabel(app, t)} />
+      )}
     </Focusable>
   );
 }
@@ -164,17 +171,17 @@ const factRow = { display: "flex", gap: 8, alignItems: "baseline" } as const;
 function ScanFacts({ app, t }: { app: App; t: TFunc }) {
   // No dot: the dots are scan states (the legend), and DeckyHub scans none of a store-only plugin's releases.
   if (app.store) return <span>{t("release.inStore")}</span>;
-  const scan = scanOf(app);
   return (
     <>
       <UpdateWarningChanges app={app} t={t} />
       {/* Not looked up (the Updates page loads no scans): saying "Not scanned yet" would be a guess. */}
-      {app.scan !== undefined && (
+      {(app.scan !== undefined || app.scanUnavailable) && (
         <span style={factRow}>
-          <Dot color={DOT[scan]} />
-          <span>{app.scan?.unverifiedMatch ? t("scan.unverifiedMatch") : scanLabel(scan, t)}</span>
+          <Dot color={DOT[scanOf(app)]} />
+          <span>{app.scan?.unverifiedMatch ? t("scan.unverifiedMatch") : scanLabel(app, t)}</span>
         </span>
       )}
+      <NoAuditNote app={app} t={t} />
       {app.storeRule && <span>{storeRuleNote(t, app)}</span>}
       {findingsOf(app)
         .findings.filter(notTheScanState)

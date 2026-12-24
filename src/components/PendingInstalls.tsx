@@ -4,6 +4,8 @@ import { WideConfirmModal } from "./WideModal";
 import { clearPendingInstalls, getApps, getPendingInstalls } from "../api";
 import type { TFunc } from "../i18n/en";
 import { fetchPluginStats } from "../registryData";
+import { log } from "../log";
+import { sortPending } from "../pendingInstalls";
 import { displayVersion } from "../version";
 import type { App } from "../types";
 import { deckyNameOf, hydrate, installAction, PLUGIN_INSTALL_TYPE, updateDeckyPlugins } from "../utils";
@@ -16,16 +18,19 @@ import { colors } from "../styles";
 // release of each to Decky Loader, which asks once more before installing.
 let offered = false;
 
-async function pendingApps(): Promise<App[]> {
-  const repos = await getPendingInstalls().catch(() => [] as string[]);
-  if (!repos.length) return [];
-  const [{ apps }, stats] = await Promise.all([getApps(), fetchPluginStats(false).catch(() => ({}))]);
-  const wanted = repos
-    .map((repo) => apps.find((app) => app.repo.toLowerCase() === repo.toLowerCase()))
-    .filter((app): app is App => Boolean(app) && !app?.installedVersion)
-    .map((app) => ({ ...app, stats: (stats as Record<string, App["stats"]>)[app.repo.toLowerCase()] }));
+async function pendingApps() {
+  const repos = await getPendingInstalls();
+  if (!repos.length) return { offers: [], settled: false };
+  const [{ apps }, stats] = await Promise.all([getApps(), fetchPluginStats(false)]);
+  const { wanted, settled } = sortPending(repos, apps);
   // Each one's newest stable release, so the list says which version it would install.
-  return Promise.all(wanted.map((app) => hydrate(app, false).catch(() => app)));
+  const offers = await Promise.all(
+    wanted.map((app) => {
+      const listed: App = { ...app, stats: stats[app.repo.toLowerCase()] };
+      return hydrate(listed, false).catch(() => listed);
+    }),
+  );
+  return { offers, settled };
 }
 
 // Fetches each plugin's newest stable release and installs them in one batch.
@@ -58,9 +63,18 @@ export async function announcePendingInstalls(t: TFunc) {
 export async function offerPendingInstalls(t: TFunc) {
   if (offered) return;
   offered = true;
-  const apps = await pendingApps();
+  let apps: App[];
+  try {
+    const { offers, settled } = await pendingApps();
+    if (settled) await clearPendingInstalls();
+    apps = offers;
+  } catch (error: unknown) {
+    log(`Pending installs couldn't be read: ${error}`);
+    apps = [];
+  }
   if (!apps.length) {
-    await clearPendingInstalls().catch(() => undefined);
+    // Nothing to ask now. The picks stay saved, and the next opening looks again: the plugin list may load late.
+    offered = false;
     return;
   }
   showModal(

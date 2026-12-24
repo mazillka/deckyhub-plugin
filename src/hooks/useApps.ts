@@ -15,10 +15,10 @@ import {
   hydrate,
   log,
   notifyUpdates,
-  scanFor,
   notifyStoreOffers,
 } from "../utils";
 import { metaDefenderReportOf, virusTotalReportOf } from "../registryData";
+import { scanFacts } from "../scanMatch";
 import { installedRisk } from "../releases";
 import { notifyInstalledRisks } from "../notify";
 
@@ -54,14 +54,14 @@ async function hydrateOne(
   force: boolean,
   preference: RepoPreference | undefined,
   showBadges: boolean,
-  scans: Record<string, VirusScan>,
+  scans: Record<string, VirusScan> | null,
 ): Promise<App> {
   const fresh = await hydrate(tracked, force, preference);
   // Every view, Updates too: the installed version's own scan and warnings.
   const app = { ...fresh, installedRisk: await installedRisk(fresh, force).catch(() => undefined) };
   if (!showBadges) return app;
   // The report for the ZIP this card installs, once its release is known.
-  const withScan = { ...app, scan: scanFor(scans, app.assets[0]) };
+  const withScan = { ...app, ...scanFacts(scans, app.assets[0]) };
   if (!app.assets[0]) return withScan;
   const [virusTotal, metaDefender] = await Promise.all([
     virusTotalReportOf(app.assets[0]).catch(() => null),
@@ -86,7 +86,7 @@ async function hydrateAll(
   force: boolean,
   preferences: Record<string, RepoPreference>,
   showBadges: boolean,
-  scans: Record<string, VirusScan>,
+  scans: Record<string, VirusScan> | null,
   onChecked: (app: App) => boolean,
   storeNotices = true,
 ) {
@@ -143,7 +143,7 @@ const fetchAll = (showBadges: boolean, force: boolean) =>
     getApps(),
     getSettings(),
     fetchPluginStats(force),
-    showBadges ? fetchVirusScans(force) : Promise.resolve<Record<string, VirusScan>>({}),
+    showBadges ? fetchVirusScans(force) : Promise.resolve(null),
   ]);
 
 // Reloads every 15 minutes, when the registry changes and when Decky finishes an install.
@@ -246,6 +246,7 @@ export function useApps(view: View) {
       notifyInstalledRisks(hydrated);
     } catch (error) {
       log(`Loading apps failed: ${error}`);
+      if (run !== loadRun.current) return;
       setLoadError(String(error));
       setLoading(false);
     }

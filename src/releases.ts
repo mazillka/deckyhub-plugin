@@ -229,7 +229,7 @@ export async function installedRisk(app: App, force = false): Promise<App["insta
     virusTotalReportOf(asset).catch(() => null),
     metaDefenderReportOf(asset).catch(() => null),
   ]);
-  const scan = scanFor(scans, asset);
+  const scan = scans && scanFor(scans, asset);
   const threat =
     scan?.result === "infected" ||
     scan?.yara?.result === "infected" ||

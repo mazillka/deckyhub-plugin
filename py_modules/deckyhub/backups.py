@@ -144,7 +144,12 @@ def restore_backup(folder: str, file: str) -> dict:
         if target.exists() or target.is_symlink():
             old = target.with_name(f".deckyhub-old-{os.getpid()}-{time.monotonic_ns()}")
             os.replace(target, old)
-        os.replace(staging, target)
+        try:
+            os.replace(staging, target)
+        except OSError:
+            if old:
+                os.replace(old, target)  # The settings that were there stay in use.
+            raise
         if old:
             shutil.rmtree(old, ignore_errors=True)
         decky.logger.info("Restored the settings of %s from %s", folder, file)

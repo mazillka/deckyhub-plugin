@@ -11,6 +11,7 @@ import {
   listDeckyHubReleases,
   resolveDeckyHubInstallType,
   setRegistryChannel,
+  showError,
 } from "../utils";
 
 const PLUGIN_NAME = "DeckyHub";
@@ -58,7 +59,9 @@ export function useDeckyHubUpdate(o: {
     setChannel(next);
     o.onChannelChange(next);
     picker.setSelectedTag("");
-    void getSettings().then((settings) => saveSettings({ ...settings, updateChannel: next }));
+    getSettings()
+      .then((settings) => saveSettings({ ...settings, updateChannel: next }))
+      .catch(showError);
   };
 
   // Which branch of the official registry DeckyHub reads: main, or develop for changes
@@ -67,9 +70,10 @@ export function useDeckyHubUpdate(o: {
   // they then read the matching release index.
   const changeRegistryChannel = (next: UpdateChannel) => {
     setRegistryChannelState(next);
-    void getSettings()
+    getSettings()
       .then((settings) => saveSettings({ ...settings, registryChannel: next }))
-      .then((saved) => setRegistryChannel(saved.registryChannel));
+      .then((saved) => setRegistryChannel(saved.registryChannel))
+      .catch(showError);
   };
 
   // Every action but Check for Updates and Download ZIP closes this window;

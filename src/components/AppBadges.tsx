@@ -8,7 +8,7 @@ import { installedRiskReasons } from "../notify";
 import { independentAuditOf } from "../independentAudit";
 import { colors, tint } from "../styles";
 import { pillStyle } from "./badgeStyles";
-import { NotScannedBadge, ScanBadge, scanSummary, SCAN_COLORS } from "./ScanBadges";
+import { NotScannedBadge, ScanBadge, scanSummary, ScanUnavailableBadge, SCAN_COLORS } from "./ScanBadges";
 import { isStale, releasedAt } from "./AppStats";
 import { isNewProject } from "../sorting";
 
@@ -259,6 +259,10 @@ export const findingsOf = (app: App) =>
     stale: isStale(releasedAt(app)),
   });
 
+// No stats.json entry (a repository of the user's own, or the file couldn't be read): no warnings would read as none found.
+export const NoAuditNote = ({ app, t }: { app: App; t: TFunc }) =>
+  app.stats ? null : <small style={{ color: colors.caution }}>{t("restore.noAudit")}</small>;
+
 // Everything the audit, the scans and the registry say about the release, each fact with its
 // explanation (src/findings.ts). No verdict and no score: the user decides. One focus target, so
 // the D-pad scrolls to it like the scan report below it.
@@ -285,13 +289,15 @@ export function FindingsSummary({ app, t }: { app: App; t: TFunc }) {
           ))}
         </ul>
       ) : (
-        scanned === true && <small>{t("risk.none")}</small>
+        scanned === true && app.stats && <small>{t("risk.none")}</small>
       )}
       {app.stats?.selfUpdate && app.stats.selfUpdateSigns?.length ? (
         <small style={{ overflowWrap: "anywhere" }}>
           {t("appcard.selfUpdate.where", { where: app.stats.selfUpdateSigns.join(", ") })}
         </small>
       ) : null}
+      <NoAuditNote app={app} t={t} />
+      {app.scanUnavailable && <small style={{ color: colors.caution }}>{t("scan.unavailable")}</small>}
       {scanned === false && (
         <small style={{ color: colors.caution }}>
           {t(app.scan?.unverifiedMatch ? "scan.unverifiedMatch" : "scan.notScanned")}
@@ -327,6 +333,7 @@ export function AppBadges({ app, t }: { app: App; t: TFunc }) {
       {app.prereleaseOnly && <PrereleaseOnlyBadge t={t} />}
       {!app.description?.trim() && <NoDescriptionBadge t={t} />}
       <AuditWarnings app={app} t={t} />
+      <NoAuditNote app={app} t={t} />
       {app.scan &&
         (independentAuditOf(app.scan)?.source?.findings.length ?? 0) > 0 &&
         !installWarnings(app).includes("not-in-source") && <WarningBadge t={t} warning="not-in-source" />}
@@ -337,6 +344,7 @@ export function AppBadges({ app, t }: { app: App; t: TFunc }) {
           <ScanBadge t={t} {...scanSummary(app.scan, app.virusTotal, app.metaDefender)} />
         ))}
       {app.scan === null && <NotScannedBadge t={t} />}
+      {app.scanUnavailable && <ScanUnavailableBadge t={t} />}
       <UpdateWarningChanges app={app} t={t} />
       {isStale(released) && <StaleBadge t={t} released={released} />}
     </>

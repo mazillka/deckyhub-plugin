@@ -11,8 +11,9 @@ import { RootBadge, WarningBadge } from "./AppBadges";
 import { colors } from "../styles";
 import { displayVersion } from "../version";
 
-// What a confirmation is about to install, and the GitHub repository it comes from.
-export type InstallSource = { name: string; version: string; repo: string };
+// What a confirmation is about to install, the GitHub repository it comes from, and whether the registry's audit
+// covers this version: without it, showing no warnings would read as none found.
+export type InstallSource = { name: string; version: string; repo: string; audited: boolean };
 
 // Every install, update or reinstall of a third-party plugin first says
 // DeckyHub doesn't vouch for it; resolves true once the user accepts.
@@ -51,6 +52,12 @@ export function confirmPluginInstall(
             <strong>
               {t("install.source", { name: source.name, version: displayVersion(source.version), repo: source.repo })}
             </strong>
+            {!source.audited && (
+              <>
+                <br />
+                <span style={{ color: colors.warning }}>{t("restore.noAudit")}</span>
+              </>
+            )}
           </p>,
           `${source.repo} ${source.version}`,
         ),
@@ -107,9 +114,9 @@ export function startPluginInstall(
   tag: string,
   action: { name: string; type: 0 | 1 | 2 | 3 },
   label: string,
-  onStarted?: () => void,
-  warnings: string[] = [],
-  facts: { root?: boolean; prerelease?: boolean; note?: string } = {},
+  onStarted: (() => void) | undefined,
+  warnings: string[],
+  { audited, ...facts }: { audited: boolean; root?: boolean; prerelease?: boolean; note?: string },
 ): Promise<void> {
   if (!getDeckyBackend()) {
     toaster.toast({ title: "DeckyHub", body: t("settings.selfUpdateUnavailable") });
@@ -132,7 +139,7 @@ export function startPluginInstall(
     ]
       .filter(Boolean)
       .join("\n\n") || undefined;
-  const sources = [{ name: appName, version: tag, repo }];
+  const sources = [{ name: appName, version: tag, repo, audited }];
   return confirmPluginInstall(t, `${label}?`, label, { ...facts, note, asset, warnings, sources }).then((accepted) =>
     accepted ? start() : undefined,
   );
