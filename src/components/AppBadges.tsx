@@ -261,7 +261,7 @@ export const findingsOf = (app: App) =>
 
 // No stats.json entry (a repository of the user's own, or the file couldn't be read): no warnings would read as none found.
 export const NoAuditNote = ({ app, t }: { app: App; t: TFunc }) =>
-  app.stats ? null : <small style={{ color: colors.caution }}>{t("restore.noAudit")}</small>;
+  app.stats ? null : <small style={{ color: colors.caution, width: "100%" }}>{t("restore.noAudit")}</small>;
 
 // Everything the audit, the scans and the registry say about the release, each fact with its
 // explanation (src/findings.ts). No verdict and no score: the user decides. One focus target, so
@@ -308,7 +308,7 @@ export function FindingsSummary({ app, t }: { app: App; t: TFunc }) {
 }
 
 // Installed version flagged / Runs as root / Fork / AI / Pre-release only / No description / audit warnings / virus scan / No release in a year, shared by the card and its Manage window.
-export function AppBadges({ app, t }: { app: App; t: TFunc }) {
+export function AppBadges({ app, t, noteElsewhere }: { app: App; t: TFunc; noteElsewhere?: boolean }) {
   const released = releasedAt(app);
   // Installed from the Decky store, not GitHub: the other badges describe a GitHub release it doesn't offer.
   if (app.store)
@@ -333,7 +333,6 @@ export function AppBadges({ app, t }: { app: App; t: TFunc }) {
       {app.prereleaseOnly && <PrereleaseOnlyBadge t={t} />}
       {!app.description?.trim() && <NoDescriptionBadge t={t} />}
       <AuditWarnings app={app} t={t} />
-      <NoAuditNote app={app} t={t} />
       {app.scan &&
         (independentAuditOf(app.scan)?.source?.findings.length ?? 0) > 0 &&
         !installWarnings(app).includes("not-in-source") && <WarningBadge t={t} warning="not-in-source" />}
@@ -347,6 +346,7 @@ export function AppBadges({ app, t }: { app: App; t: TFunc }) {
       {app.scanUnavailable && <ScanUnavailableBadge t={t} />}
       <UpdateWarningChanges app={app} t={t} />
       {isStale(released) && <StaleBadge t={t} released={released} />}
+      {!noteElsewhere && <NoAuditNote app={app} t={t} />}
     </>
   );
 }
