@@ -49,6 +49,7 @@ class Plugin(
         # Start from the cached lists so startup never waits on the network,
         # then refresh from GitHub in the background (see _refresh_registry_in_background).
         self.apps = await asyncio.to_thread(self._load_registry, None, False)
+        self.former_repos = await asyncio.to_thread(self._load_former_repos, False)
         self.downloads: dict[str, dict] = {}
         self.cancelled: set[str] = set()
         self.download_queue: asyncio.Queue = asyncio.Queue()

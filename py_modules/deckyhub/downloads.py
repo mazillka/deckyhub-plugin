@@ -4,6 +4,7 @@ import asyncio
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import time
@@ -192,22 +193,21 @@ class DownloadsMixin:
 
     @staticmethod
     def _validate_download_asset(asset: dict, repo: str | None) -> str:
+        # GitHub ignores letter case in owner/name (ASCII only), and answers with its own spelling.
         prefix = (
-            f"https://github.com/{repo}/releases/download/"
-            if isinstance(repo, str) and REPOSITORY_NAME.fullmatch(repo)
-            else ""
+            re.match(rf"https://github\.com/(?ai:{re.escape(repo)})/releases/download/", asset["url"])
+            if isinstance(repo, str)
+            and REPOSITORY_NAME.fullmatch(repo)
+            and isinstance(asset, dict)
+            and isinstance(asset.get("url"), str)
+            else None
         )
-        if (
-            not isinstance(asset, dict)
-            or not prefix
-            or not isinstance(asset.get("url"), str)
-            or not asset["url"].startswith(prefix)
-        ):
+        if not prefix:
             raise ValueError("Only GitHub release assets for the selected repository can be downloaded")
         # No "." or ".." segments (or backslashes): the URL has to stay under the repository's releases. GitHub
         # reads %2e%2e as "..", so the check looks at the decoded path.
         if "\\" in unquote(asset["url"]) or any(
-            part in (".", "..") for part in unquote(asset["url"][len(prefix) :].split("?")[0]).split("/")
+            part in (".", "..") for part in unquote(asset["url"][prefix.end() :].split("?")[0]).split("/")
         ):
             raise ValueError("Only GitHub release assets for the selected repository can be downloaded")
         name = Path(asset.get("name", "download")).name
