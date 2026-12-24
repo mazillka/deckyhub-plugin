@@ -5,9 +5,11 @@ import json
 import logging
 import sys
 import tempfile
+import time
 import types
 import unittest
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from unittest.mock import patch
 
@@ -83,6 +85,23 @@ class ProvenanceTests(unittest.TestCase):
         # Changed code is: back to what the copy declares.
         self.install({"dist/index.js": "something else"})
         self.assertEqual(self.scanned_repo(), "old/owner")
+
+    def test_two_releases_staged_at_once_are_both_recorded(self):
+        archives = []
+        for name in ("One", "Two"):
+            archive = self.home / f"{name}.zip"
+            archive.write_bytes(release({**FILES, "plugin.json": json.dumps({"name": name})}))
+            archives.append(archive)
+        load = provenance.load
+
+        def slow_load():
+            records = load()
+            time.sleep(0.05)  # Long enough for the other thread to read the same, older file.
+            return records
+
+        with patch.object(provenance, "load", slow_load), ThreadPoolExecutor(2) as pool:
+            list(pool.map(lambda archive: provenance.remember(archive, "o/r"), archives))
+        self.assertEqual(sorted(provenance.load()), ["one", "two"])
 
     def test_a_declined_install_changes_nothing(self):
         self.install(FILES)

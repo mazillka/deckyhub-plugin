@@ -78,7 +78,7 @@ async function confirmRequest(request: RemoteInstallRequest, t: TFunc, unattende
       note,
       asset: release.assets[0],
       warnings: installWarnings(warningApp),
-      sources: [{ name: app.name, version: release.tag, repo: app.repo }],
+      sources: [{ name: app.name, version: release.tag, repo: app.repo, audited: Boolean(warningApp.stats) }],
     },
   );
 }

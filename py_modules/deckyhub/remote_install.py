@@ -11,6 +11,8 @@ from .remote_install_service import RemoteInstallService
 from .remote_install_store import RemoteInstallStore
 from .remote_install_transport import identity_rotated, lan_address, start_transport
 
+ADDRESS_CHECK_SECONDS = 10
+
 
 class RemoteInstallMixin:
     def _remote_apps(self) -> list:
@@ -64,10 +66,13 @@ class RemoteInstallMixin:
                 self.remote_install_address = None
                 self.remote_install_fingerprint = None
                 # A missing or mismatched bundled library is not something the user can fix from here.
-                self.remote_install_error = (
+                message = (
                     "Remote Install is not supported on this system" if isinstance(error, ImportError) else str(error)
                 )
-                decky.logger.warning("Remote install transport failed to start: %s", error)
+                # _watch_remote_address tries again every few seconds: say it once, not every time.
+                if message != self.remote_install_error:
+                    decky.logger.warning("Remote install transport failed to start: %s", error)
+                self.remote_install_error = message
 
     async def _stop_remote_transport(self):
         if not hasattr(self, "_remote_transport_lock"):
@@ -105,9 +110,16 @@ class RemoteInstallMixin:
             await self._start_remote_transport()
 
     async def _watch_remote_address(self):
+        problem = None
         while True:
-            await asyncio.sleep(10)
-            await self._refresh_remote_address()
+            await asyncio.sleep(ADDRESS_CHECK_SECONDS)
+            try:
+                await self._refresh_remote_address()
+                problem = None
+            except Exception as error:  # A full disk, say: the next check may work, so the watch must go on.
+                if str(error) != problem:
+                    decky.logger.warning("Checking the remote install address failed: %s", error)
+                problem = str(error)
 
     async def get_remote_install_status(self):
         enabled = bool(getattr(self, "settings", {}).get("remoteInstall", False))

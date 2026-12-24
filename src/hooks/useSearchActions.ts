@@ -6,8 +6,9 @@ import { showDownloadModal } from "../components/DownloadProgress";
 import { startPluginInstall } from "../components/InstallFlow";
 import { showReleaseInfo } from "../components/ReleaseInfo";
 import type { TFunc } from "../i18n/en";
+import { installWarnings, type App } from "../types";
 import { displayVersion, plainVersion } from "../version";
-import { hydrate, installAction, installTypeLabel, log, unverifiedInstallAction } from "../utils";
+import { fetchPluginStats, hydrate, installAction, installTypeLabel, log, unverifiedInstallAction } from "../utils";
 
 const showError = (error: unknown) => {
   log(`Search action failed: ${error}`);
@@ -18,18 +19,18 @@ const showError = (error: unknown) => {
 // that isn't listed gets the entry the backend makes for an added one (_custom_apps).
 async function latestRelease(t: TFunc, repo: string) {
   const listed = (await getApps()).apps.find((app) => app.repo.toLowerCase() === repo.toLowerCase());
-  const app = await hydrate(
-    listed ?? {
-      id: `custom-${repo.replace("/", "-")}`,
-      name: repo,
-      repo,
-      category: "Custom",
-      detect: { type: "decky-plugin" },
-      asset: { include: [], exclude: ["source"] },
-      assets: [],
-    },
-    false,
-  );
+  // Its audit warnings and root flag, which the install confirmation shows as it does for a Discover card.
+  const stats = (await fetchPluginStats(false))[repo.toLowerCase()];
+  const entry: App = listed ?? {
+    id: `custom-${repo.replace("/", "-")}`,
+    name: repo,
+    repo,
+    category: "Custom",
+    detect: { type: "decky-plugin" },
+    asset: { include: [], exclude: ["source"] },
+    assets: [],
+  };
+  const app = await hydrate({ ...entry, stats }, false);
   if (!app.latestVersion || !app.assets[0]) throw new Error(app.error ?? t("release.noMatch"));
   return app as typeof app & { latestVersion: string };
 }
@@ -103,8 +104,13 @@ export function useSearchActions(t: TFunc, track: (repo: string) => Promise<bool
           void track(repo).catch(showError);
           Navigation.NavigateBack();
         },
-        [],
-        { note },
+        installWarnings(app),
+        {
+          audited: Boolean(app.stats),
+          root: app.stats?.root === true,
+          prerelease: app.latestPrerelease === true,
+          note,
+        },
       );
     } finally {
       setInstalling(null);

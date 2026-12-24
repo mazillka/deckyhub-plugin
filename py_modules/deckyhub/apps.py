@@ -282,7 +282,7 @@ class AppsMixin:
             raise ValueError("Invalid repository export")
         try:
             payload = json.loads(source.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError) as error:
+        except (OSError, ValueError) as error:
             decky.logger.error("Can't import %s: %s", source, error)
             raise ValueError("Invalid repository export") from error
         repos = payload.get("repos", []) if isinstance(payload, dict) else payload

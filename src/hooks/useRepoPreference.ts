@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { saveRepoSettings } from "../api";
+import { showError } from "../notify";
 import type { App, RepoPreference } from "../types";
 import { chooseGithub, chooseStore } from "../version";
 
@@ -15,7 +16,7 @@ export function useRepoPreference(
   const change = (next: RepoPreference) => {
     setPreference(next);
     onPreferenceChange(next);
-    void saveRepoSettings(app.repo, next);
+    saveRepoSettings(app.repo, next).catch(showError);
   };
   // Skip this version: the card's newest release stops counting as an update (a plugin
   // whose release never changes its own version, say) until a newer one comes out.

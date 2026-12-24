@@ -4,6 +4,9 @@ import type { TFunc } from "./i18n/en";
 import { toaster } from "@decky/api";
 import { setRemoteUpdates } from "./api";
 
+// What went wrong, as a toast.
+export const showError = (error: unknown) => toaster.toast({ title: "DeckyHub", body: String(error) });
+
 // What flagged the installed version (installedRisk), for its card badge and the toast.
 export const installedRiskReasons = (t: TFunc, risk: NonNullable<App["installedRisk"]>) =>
   [

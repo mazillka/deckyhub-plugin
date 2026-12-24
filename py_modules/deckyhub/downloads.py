@@ -220,6 +220,8 @@ class DownloadsMixin:
             job_id, asset, target = await self.download_queue.get()
             try:
                 await asyncio.to_thread(self._download, job_id, asset, target)
+            except Exception as error:  # Its partial file couldn't be removed, say: the next download must still run.
+                decky.logger.error("Download of %s failed: %s", asset["url"], error)
             finally:
                 self.download_queue.task_done()
                 self._prune_downloads()

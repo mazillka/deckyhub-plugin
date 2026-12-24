@@ -3,9 +3,8 @@ import { useEffect, useState } from "react";
 import { decideRemotePairing, decideRemoteRequest, getRemoteInstallStatus, setRemoteInstallEnabled } from "../api";
 import { runRemoteRequest } from "../components/remoteRequests";
 import type { TFunc } from "../i18n/en";
+import { showError } from "../notify";
 import type { RemoteInstallRequest, RemoteInstallStatus } from "../types";
-
-const showError = (error: unknown) => toaster.toast({ title: "DeckyHub", body: String(error) });
 
 // Remote Install's status in Quick Access (refreshed every 3 seconds), the switch, and answers to
 // pairing and plugin requests.

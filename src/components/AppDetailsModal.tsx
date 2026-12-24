@@ -57,7 +57,10 @@ export function AppDetailsModal(props: Props) {
       asset && metaDefenderReportOf(asset).catch(() => null),
     ]).then(([stats, scan, virusTotal, metaDefender]) => {
       if (!active) return;
-      setFacts({ ...(stats && { stats }), ...(scan !== undefined && { scan, virusTotal, metaDefender }) });
+      setFacts({
+        ...(stats && { stats }),
+        ...(asset && { scan, scanUnavailable: scan === undefined, virusTotal, metaDefender }),
+      });
     });
     return () => {
       active = false;

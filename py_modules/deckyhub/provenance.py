@@ -10,6 +10,7 @@ that they are safe. Nothing here raises: without a record the declared repositor
 import hashlib
 import json
 import os
+import threading
 import zipfile
 from pathlib import Path, PurePosixPath
 
@@ -20,6 +21,8 @@ FILE = "installed-sources.json"
 KEEP = 5
 # Read from one ZIP at most; a release with more code than this isn't recorded.
 MAX_CODE_BYTES = 200 * 1024**2
+# Two releases can be staged at once, each in its own thread.
+_WRITING = threading.Lock()
 
 
 def _path() -> Path:
@@ -72,15 +75,16 @@ def remember(archive: Path, repo: str) -> None:
             )
             return
         name, files = found
-        records = load()
         entry = {"repo": repo, "files": files}
-        older = [item for item in records.get(name.casefold(), []) if item != entry]
-        records[name.casefold()] = [*older, entry][-KEEP:]
-        path = _path()
-        path.parent.mkdir(parents=True, exist_ok=True)
-        temp = path.with_name(path.name + ".part")
-        temp.write_text(json.dumps(records), encoding="utf-8")
-        os.replace(temp, path)
+        with _WRITING:
+            records = load()
+            older = [item for item in records.get(name.casefold(), []) if item != entry]
+            records[name.casefold()] = [*older, entry][-KEEP:]
+            path = _path()
+            path.parent.mkdir(parents=True, exist_ok=True)
+            temp = path.with_name(path.name + ".part")
+            temp.write_text(json.dumps(records), encoding="utf-8")
+            os.replace(temp, path)
     except Exception as error:  # A record that can't be made must never stop the install.
         decky.logger.warning("Could not record where %s came from: %s", archive.name, error)
 

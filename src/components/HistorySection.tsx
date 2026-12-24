@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { FaTrash } from "react-icons/fa";
 import { clearInstallHistory, getInstallHistory, type HistoryEntry } from "../api";
 import { useT } from "../i18n";
+import { showError } from "../notify";
 import { colors } from "../styles";
 import { displayVersion } from "../version";
 import { compactButtonStyle } from "../utils";
@@ -17,11 +18,21 @@ const SHOWN = 30;
 export function HistorySection() {
   const t = useT();
   const [entries, setEntries] = useState<HistoryEntry[]>([]);
+  // Why the list couldn't be read: an empty one would say nothing was installed.
+  const [problem, setProblem] = useState("");
   const refresh = () =>
     void getInstallHistory().then(
-      ({ entries: found }) => setEntries(found),
-      () => undefined,
+      ({ entries: found }) => {
+        setEntries(found);
+        setProblem("");
+      },
+      (error: unknown) => setProblem(String(error)),
     );
+  const clear = () =>
+    void clearInstallHistory().then(({ error }) => {
+      if (error) showError(error);
+      refresh();
+    }, showError);
   useEffect(refresh, []);
 
   return (
@@ -30,9 +41,9 @@ export function HistorySection() {
         <PanelSectionRow>
           <span style={{ color: colors.muted }}>{t("history.note")}</span>
         </PanelSectionRow>
-        {entries.length === 0 && (
+        {(problem || entries.length === 0) && (
           <PanelSectionRow>
-            <span style={{ color: colors.muted }}>{t("history.empty")}</span>
+            <span style={{ color: problem ? colors.warning : colors.muted }}>{problem || t("history.empty")}</span>
           </PanelSectionRow>
         )}
         {entries.slice(0, SHOWN).map((entry) => (
@@ -56,10 +67,7 @@ export function HistorySection() {
         ))}
         {entries.length > 0 && (
           <PanelSectionRow>
-            <Button
-              style={{ ...compactButtonStyle, marginBottom: 0 }}
-              onClick={() => void clearInstallHistory().then(refresh, () => undefined)}
-            >
+            <Button style={{ ...compactButtonStyle, marginBottom: 0 }} onClick={clear}>
               <FaTrash /> {t("history.clear")}
             </Button>
           </PanelSectionRow>
