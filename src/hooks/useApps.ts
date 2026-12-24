@@ -28,9 +28,11 @@ const RELEASE_CONCURRENCY = 8;
 
 type Stats = Record<string, PluginStats>;
 
-// The apps this page lists (installed ones only, outside Discover), with their stats.
-function trackedApps(local: App[], view: View, showBadges: boolean, stats: Stats): App[] {
-  return (view !== "discover" ? local.filter(inInstalledList) : local).map((app) => {
+// The apps this page lists (installed ones only, outside Discover), with their stats. Unreadable scan reports are
+// known now: said only after each release check, the badge would push a card's buttons away from a press.
+function trackedApps(local: App[], view: View, showBadges: boolean, stats: Stats, scanUnavailable: boolean): App[] {
+  return (view !== "discover" ? local.filter(inInstalledList) : local).map((listed) => {
+    const app = scanUnavailable ? { ...listed, scanUnavailable } : listed;
     const stat = stats[app.repo.toLowerCase()];
     // Updates keeps only the audit warnings: no downloads, root, fork or AI badges there.
     return stat
@@ -212,7 +214,7 @@ export function useApps(view: View) {
       const local = markSharedNames(await withForks(appData.apps, forkOf));
       if (run !== loadRun.current) return;
       const preferences = applySettings(loadedSettings, local);
-      const tracked = trackedApps(local, view, showBadges, stats);
+      const tracked = trackedApps(local, view, showBadges, stats, showBadges && scans === null);
       // A card keeps its last release check until this load's replaces it.
       setApps((current) => keepLastChecks(current, tracked));
       setLoadError(null);
