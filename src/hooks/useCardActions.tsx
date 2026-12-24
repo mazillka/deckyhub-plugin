@@ -42,6 +42,7 @@ function startQuickInstall(t: TFunc, app: App, install: Install, label: string) 
     () => Navigation.NavigateBack(),
     installWarnings(app),
     {
+      audited: Boolean(app.stats),
       root: app.stats?.root === true,
       prerelease: app.latestPrerelease === true,
       note: app.identityTrusted

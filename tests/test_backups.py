@@ -55,6 +55,21 @@ class BackupTests(unittest.TestCase):
         self.assertEqual(len(backups.list_backups()), 2)
         self.assertEqual([path.name for path in (self.home / "settings").iterdir() if path.name.startswith(".")], [])
 
+    def test_settings_go_back_when_the_backup_cannot_be_put_in_their_place(self):
+        made = backups.make_backup("Some Plugin")
+        (self.settings / "config.json").write_text('{"volume": 1}', encoding="utf-8")
+        replace = backups.os.replace
+
+        def failing(source, target):
+            if ".deckyhub-restore-" in str(source):
+                raise OSError("disk error")
+            replace(source, target)
+
+        with patch.object(backups.os, "replace", failing), self.assertRaisesRegex(OSError, "disk error"):
+            backups.restore_backup("Some Plugin", made["file"])
+        self.assertEqual((self.settings / "config.json").read_text(encoding="utf-8"), '{"volume": 1}')
+        self.assertEqual([path.name for path in (self.home / "settings").iterdir() if path.name.startswith(".")], [])
+
     def test_nothing_to_save_a_missing_folder_and_a_bad_name_are_not_errors_that_stop_anything(self):
         (self.settings / "config.json").unlink()
         self.assertEqual(backups.make_backup("Some Plugin"), {"skipped": True})

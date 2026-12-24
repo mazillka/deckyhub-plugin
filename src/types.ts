@@ -57,6 +57,8 @@ export type App = {
   stats?: PluginStats;
   // The virus scan report for the ZIP the card installs (Discover only; null: not scanned yet).
   scan?: VirusScan | null;
+  // The scan reports couldn't be loaded: unknown, so scan is left out and the card says so.
+  scanUnavailable?: boolean;
   virusTotal?: { state: string; flagged?: number; total?: number } | null;
   metaDefender?: { state: string; flagged?: number; total?: number } | null;
   error?: string | null;

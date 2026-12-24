@@ -978,6 +978,20 @@ class PluginStatusTests(unittest.TestCase):
             finally:
                 paths.DEFAULT_DOWNLOAD_DIR = original_download_dir
 
+    def test_import_of_a_file_that_is_not_utf8_says_it_is_not_an_export(self):
+        with (
+            tempfile.TemporaryDirectory() as home,
+            patch.object(paths, "DEFAULT_DOWNLOAD_DIR", str(Path(home) / "Downloads")),
+        ):
+            plugin = Plugin()
+            plugin.apps = []
+            plugin.settings = {"customRepos": []}
+            source = Path(home) / "Downloads" / "repos.json"
+            source.parent.mkdir()
+            source.write_bytes(b'["caf\xe9/repo"]')
+            with self.assertRaisesRegex(ValueError, "^Invalid repository export$"):
+                asyncio.run(plugin.import_custom_repos(str(source)))
+
     def test_import_rejects_non_json_file(self):
         with tempfile.TemporaryDirectory() as home:
             original_download_dir = paths.DEFAULT_DOWNLOAD_DIR
@@ -1046,6 +1060,28 @@ class PluginStatusTests(unittest.TestCase):
                 )
 
             self.assertEqual(plugin.downloads[result["jobId"]]["path"], str(target_dir / "passwd"))
+
+    def test_the_download_queue_goes_on_after_a_download_that_raises(self):
+        plugin, ran = Plugin(), []
+
+        def download(job_id, asset, target):
+            ran.append(job_id)
+            if job_id == "stuck":
+                raise OSError("can't remove the partial file")
+
+        async def scenario():
+            plugin.downloads, plugin.download_queue = {}, asyncio.Queue()
+            for job_id in ("stuck", "next"):
+                plugin.download_queue.put_nowait((job_id, {"url": "https://example.com/a.zip"}, Path("a.zip")))
+            worker = asyncio.create_task(plugin._run_download_queue())
+            try:
+                await asyncio.wait_for(plugin.download_queue.join(), 5)
+            finally:
+                worker.cancel()
+
+        with patch.object(plugin, "_download", download):
+            asyncio.run(scenario())
+        self.assertEqual(ran, ["stuck", "next"])
 
     def test_download_asset_avoids_overwrite_when_disabled(self):
         with tempfile.TemporaryDirectory() as home:

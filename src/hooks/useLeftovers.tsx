@@ -5,8 +5,7 @@ import { removeLeftovers, scanLeftovers, type Leftover } from "../api";
 import { WideConfirmModal } from "../components/WideModal";
 import { readableBytes } from "../format";
 import type { TFunc } from "../i18n/en";
-
-const showError = (error: unknown) => toaster.toast({ title: "DeckyHub", body: String(error) });
+import { showError } from "../notify";
 
 // Folders Decky keeps for plugins that are no longer installed: scanned for on request, picked one by one,
 // removed after a confirmation.

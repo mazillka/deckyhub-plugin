@@ -3,7 +3,8 @@ import { DropdownItem, PanelSectionRow, ToggleField, showModal } from "@decky/ui
 import { useEffect, useState } from "react";
 import { getApps, getSettings, type ImportedPack, type PackPlugin } from "../api";
 import type { TFunc } from "../i18n/en";
-import { fetchPluginStats, fetchVirusScans, metaDefenderReportOf, scanFor, virusTotalReportOf } from "../registryData";
+import { fetchPluginStats, fetchVirusScans, metaDefenderReportOf, virusTotalReportOf } from "../registryData";
+import { scanFacts } from "../scanMatch";
 import { colors } from "../styles";
 import type { App, AppReleaseOption, Settings } from "../types";
 import { deckyNameOf, hydrate, installAction, listAppReleases, needsFreshInstall, updateDeckyPlugins } from "../utils";
@@ -37,7 +38,7 @@ type Stats = Record<string, App["stats"]>;
 async function releaseView(app: App, releases: AppReleaseOption[], release: AppReleaseOption) {
   const asset = release.assets[0];
   const [scans, virusTotal, metaDefender] = await Promise.all([
-    fetchVirusScans(false).catch(() => ({})),
+    fetchVirusScans(false).catch(() => null),
     virusTotalReportOf(asset).catch(() => null),
     metaDefenderReportOf(asset).catch(() => null),
   ]);
@@ -50,7 +51,7 @@ async function releaseView(app: App, releases: AppReleaseOption[], release: AppR
     latestPrerelease: coverage ? coverage === "prerelease" : release.prerelease,
     publishedAt: release.publishedAt,
     stats: app.stats && !coverage ? { ...app.stats, warnings: [], prereleaseWarnings: [] } : app.stats,
-    scan: scanFor(scans, asset),
+    ...scanFacts(scans, asset),
     virusTotal,
     metaDefender,
     installedRisk: undefined,
@@ -153,7 +154,9 @@ function RestoreRow({ row, pick, onPick, t }: { row: Row; pick: Pick; onPick: (n
           <span style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
             <AppBadges app={choice.view} t={t} />
           </span>
-          {!choice.audited && <small style={{ color: colors.caution }}>{t("restore.noAudit")}</small>}
+          {!choice.audited && choice.view.stats && (
+            <small style={{ color: colors.caution }}>{t("restore.noAudit")}</small>
+          )}
           {row.choices.length > 1 && (
             <PanelSectionRow>
               <DropdownItem

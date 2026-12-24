@@ -60,7 +60,13 @@ export function useAppActions(
     const repos = new Set(batchUpdates.map((update) => update.repo));
     const batchApps = shown.filter((app) => repos.has(app.repo));
     const warnings = [...new Set(batchApps.flatMap((app) => installWarnings(app)))];
-    const sources = batchUpdates.map(({ name, version, repo }) => ({ name, version, repo }));
+    const audited = new Set(batchApps.filter((app) => app.stats).map((app) => app.repo));
+    const sources = batchUpdates.map(({ name, version, repo }) => ({
+      name,
+      version,
+      repo,
+      audited: audited.has(repo),
+    }));
     if (!(await confirmPluginInstall(t, `${label}?`, label, { warnings, sources }))) return;
     setUpdatingAll(true);
     void updateDeckyPlugins(batchUpdates)

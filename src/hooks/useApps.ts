@@ -15,10 +15,10 @@ import {
   hydrate,
   log,
   notifyUpdates,
-  scanFor,
   notifyStoreOffers,
 } from "../utils";
 import { metaDefenderReportOf, virusTotalReportOf } from "../registryData";
+import { scanFacts } from "../scanMatch";
 import { installedRisk } from "../releases";
 import { notifyInstalledRisks } from "../notify";
 
@@ -28,9 +28,11 @@ const RELEASE_CONCURRENCY = 8;
 
 type Stats = Record<string, PluginStats>;
 
-// The apps this page lists (installed ones only, outside Discover), with their stats.
-function trackedApps(local: App[], view: View, showBadges: boolean, stats: Stats): App[] {
-  return (view !== "discover" ? local.filter(inInstalledList) : local).map((app) => {
+// The apps this page lists (installed ones only, outside Discover), with their stats. Unreadable scan reports are
+// known now: said only after each release check, the badge would push a card's buttons away from a press.
+function trackedApps(local: App[], view: View, showBadges: boolean, stats: Stats, scanUnavailable: boolean): App[] {
+  return (view !== "discover" ? local.filter(inInstalledList) : local).map((listed) => {
+    const app = scanUnavailable ? { ...listed, scanUnavailable } : listed;
     const stat = stats[app.repo.toLowerCase()];
     // Updates keeps only the audit warnings: no downloads, root, fork or AI badges there.
     return stat
@@ -54,14 +56,14 @@ async function hydrateOne(
   force: boolean,
   preference: RepoPreference | undefined,
   showBadges: boolean,
-  scans: Record<string, VirusScan>,
+  scans: Record<string, VirusScan> | null,
 ): Promise<App> {
   const fresh = await hydrate(tracked, force, preference);
   // Every view, Updates too: the installed version's own scan and warnings.
   const app = { ...fresh, installedRisk: await installedRisk(fresh, force).catch(() => undefined) };
   if (!showBadges) return app;
   // The report for the ZIP this card installs, once its release is known.
-  const withScan = { ...app, scan: scanFor(scans, app.assets[0]) };
+  const withScan = { ...app, ...scanFacts(scans, app.assets[0]) };
   if (!app.assets[0]) return withScan;
   const [virusTotal, metaDefender] = await Promise.all([
     virusTotalReportOf(app.assets[0]).catch(() => null),
@@ -86,7 +88,7 @@ async function hydrateAll(
   force: boolean,
   preferences: Record<string, RepoPreference>,
   showBadges: boolean,
-  scans: Record<string, VirusScan>,
+  scans: Record<string, VirusScan> | null,
   onChecked: (app: App) => boolean,
   storeNotices = true,
 ) {
@@ -143,7 +145,7 @@ const fetchAll = (showBadges: boolean, force: boolean) =>
     getApps(),
     getSettings(),
     fetchPluginStats(force),
-    showBadges ? fetchVirusScans(force) : Promise.resolve<Record<string, VirusScan>>({}),
+    showBadges ? fetchVirusScans(force) : Promise.resolve(null),
   ]);
 
 // Reloads every 15 minutes, when the registry changes and when Decky finishes an install.
@@ -212,7 +214,7 @@ export function useApps(view: View) {
       const local = markSharedNames(await withForks(appData.apps, forkOf));
       if (run !== loadRun.current) return;
       const preferences = applySettings(loadedSettings, local);
-      const tracked = trackedApps(local, view, showBadges, stats);
+      const tracked = trackedApps(local, view, showBadges, stats, showBadges && scans === null);
       // A card keeps its last release check until this load's replaces it.
       setApps((current) => keepLastChecks(current, tracked));
       setLoadError(null);
@@ -246,6 +248,7 @@ export function useApps(view: View) {
       notifyInstalledRisks(hydrated);
     } catch (error) {
       log(`Loading apps failed: ${error}`);
+      if (run !== loadRun.current) return;
       setLoadError(String(error));
       setLoading(false);
     }

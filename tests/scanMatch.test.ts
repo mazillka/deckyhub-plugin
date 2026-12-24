@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { scanFor } from "../src/scanMatch.ts";
+import { scanFacts, scanFor } from "../src/scanMatch.ts";
 import type { Asset, VirusScan } from "../src/types.ts";
 
 const hash = "ab".repeat(32);
@@ -25,4 +25,9 @@ test("a match by name alone is kept but marked unverified", () => {
 test("no report, or no file, is no scan", () => {
   assert.equal(scanFor({}, asset), null);
   assert.equal(scanFor(report(hash), undefined), null);
+});
+
+test("reports that couldn't be read are unknown, never a ZIP without a report", () => {
+  assert.deepEqual(scanFacts(null, asset), { scan: undefined, scanUnavailable: true });
+  assert.deepEqual(scanFacts({}, asset), { scan: null, scanUnavailable: false });
 });

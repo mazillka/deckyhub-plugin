@@ -8,7 +8,7 @@ import { installedRiskReasons } from "../notify";
 import { independentAuditOf } from "../independentAudit";
 import { colors, tint } from "../styles";
 import { pillStyle } from "./badgeStyles";
-import { NotScannedBadge, ScanBadge, scanSummary, SCAN_COLORS } from "./ScanBadges";
+import { NotScannedBadge, ScanBadge, scanSummary, ScanUnavailableBadge, SCAN_COLORS } from "./ScanBadges";
 import { isStale, releasedAt } from "./AppStats";
 import { isNewProject } from "../sorting";
 
@@ -259,6 +259,10 @@ export const findingsOf = (app: App) =>
     stale: isStale(releasedAt(app)),
   });
 
+// No stats.json entry (a repository of the user's own, or the file couldn't be read): no warnings would read as none found.
+export const NoAuditNote = ({ app, t }: { app: App; t: TFunc }) =>
+  app.stats ? null : <small style={{ color: colors.caution, width: "100%" }}>{t("restore.noAudit")}</small>;
+
 // Everything the audit, the scans and the registry say about the release, each fact with its
 // explanation (src/findings.ts). No verdict and no score: the user decides. One focus target, so
 // the D-pad scrolls to it like the scan report below it.
@@ -285,13 +289,15 @@ export function FindingsSummary({ app, t }: { app: App; t: TFunc }) {
           ))}
         </ul>
       ) : (
-        scanned === true && <small>{t("risk.none")}</small>
+        scanned === true && app.stats && <small>{t("risk.none")}</small>
       )}
       {app.stats?.selfUpdate && app.stats.selfUpdateSigns?.length ? (
         <small style={{ overflowWrap: "anywhere" }}>
           {t("appcard.selfUpdate.where", { where: app.stats.selfUpdateSigns.join(", ") })}
         </small>
       ) : null}
+      <NoAuditNote app={app} t={t} />
+      {app.scanUnavailable && <small style={{ color: colors.caution }}>{t("scan.unavailable")}</small>}
       {scanned === false && (
         <small style={{ color: colors.caution }}>
           {t(app.scan?.unverifiedMatch ? "scan.unverifiedMatch" : "scan.notScanned")}
@@ -302,7 +308,7 @@ export function FindingsSummary({ app, t }: { app: App; t: TFunc }) {
 }
 
 // Installed version flagged / Runs as root / Fork / AI / Pre-release only / No description / audit warnings / virus scan / No release in a year, shared by the card and its Manage window.
-export function AppBadges({ app, t }: { app: App; t: TFunc }) {
+export function AppBadges({ app, t, noteElsewhere }: { app: App; t: TFunc; noteElsewhere?: boolean }) {
   const released = releasedAt(app);
   // Installed from the Decky store, not GitHub: the other badges describe a GitHub release it doesn't offer.
   if (app.store)
@@ -337,8 +343,10 @@ export function AppBadges({ app, t }: { app: App; t: TFunc }) {
           <ScanBadge t={t} {...scanSummary(app.scan, app.virusTotal, app.metaDefender)} />
         ))}
       {app.scan === null && <NotScannedBadge t={t} />}
+      {app.scanUnavailable && <ScanUnavailableBadge t={t} />}
       <UpdateWarningChanges app={app} t={t} />
       {isStale(released) && <StaleBadge t={t} released={released} />}
+      {!noteElsewhere && <NoAuditNote app={app} t={t} />}
     </>
   );
 }

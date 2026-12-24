@@ -182,7 +182,9 @@ class RemoteInstallService:
         # A random id the browser keeps for this device: pairing again from the same browser replaces its old entry.
         if browser_id is not None and not (isinstance(browser_id, str) and _SECRET.fullmatch(browser_id)):
             raise ValueError("invalid browser id")
-        if len(self.pairings) >= 16 or len(self.devices) >= 16:
+        # Its old entry doesn't count against it: approving this one removes it.
+        others = [d for d in self.devices.values() if browser_id is None or d.get("browser_id") != browser_id]
+        if len(self.pairings) >= 16 or len(others) >= 16:
             raise ValueError("pairing limit reached")
         if link is not None:
             del self.links[link]

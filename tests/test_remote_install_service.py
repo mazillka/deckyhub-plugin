@@ -122,6 +122,22 @@ class RemoteInstallServiceTests(unittest.TestCase):
             self.service.pair("000000", "Browser", secret, peer="10.0.0.9")
         self.assertNotIn("too many pairing attempts", str(other.exception))
 
+    def test_a_full_device_list_still_lets_a_listed_browser_pair_again(self):
+        def pair(browser_id):
+            result = self.service.pair(
+                self.service.begin_pairing()["code"], "Phone", self._secret(), browser_id=browser_id
+            )
+            self.service.decide_pairing(result["pairingId"], True)
+            self.now += 200  # Pairing attempts are limited per minute, and old ones expire.
+
+        browsers = [self._secret() for _ in range(16)]
+        for browser in browsers:
+            pair(browser)
+        pair(browsers[0])
+        self.assertEqual(len(self.service.list_devices()), 16)
+        with self.assertRaises(ValueError):
+            pair(self._secret())
+
     def test_pairing_code_expiry(self):
         p = self.service.begin_pairing()
         self.now += 121

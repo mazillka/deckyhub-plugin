@@ -3,7 +3,7 @@ import type { App } from "../types";
 import { cardDescriptionStyle, ellipsis, surfaceStyle } from "../utils";
 import { displayVersion } from "../version";
 import { ownerOf, titleOf } from "../author";
-import { AppBadges } from "./AppBadges";
+import { AppBadges, NoAuditNote } from "./AppBadges";
 import { AppMonogram } from "./AppIdentity";
 import { AppStats } from "./AppStats";
 import { DeclaredFork } from "./DeclaredFork";
@@ -121,10 +121,15 @@ function AppRow({ app, a }: { app: App; a: CardActions }) {
         }}
       >
         <StatusPills app={app} a={a} />
-        <AppBadges app={app} t={t} />
+        <AppBadges app={app} t={t} noteElsewhere />
       </div>
       <RowDescription app={app} a={a} />
       <DeclaredFork t={t} app={app} style={{ gridColumn: "2 / 5", gridRow: 4 }} />
+      {/* Not among the badges: they have two lines beside the name, and a third, once the scan badge comes, would move
+          the buttons away from a press. */}
+      <div style={{ gridColumn: "2 / 4", gridRow: 5 }}>
+        <NoAuditNote app={app} t={t} />
+      </div>
       <div style={{ gridColumn: 4, gridRow: "1 / 4" }}>
         <CardButtons a={a} row />
       </div>

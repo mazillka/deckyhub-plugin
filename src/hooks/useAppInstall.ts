@@ -25,7 +25,9 @@ export function useAppInstall(
     action: NonNullable<typeof install | typeof anyway>,
     label: string,
     options: { root?: boolean; prerelease: boolean; note?: string },
-  ) =>
+  ) => {
+    // The registry's audit describes the card's release, not another version picked here.
+    const cardRelease = chosen.assets[0]?.url === app.assets[0]?.url;
     // Decky's own confirm/progress dialog would otherwise open behind this
     // window; the Updates/Discover page behind it is left too.
     void startPluginInstall(
@@ -40,9 +42,10 @@ export function useAppInstall(
         closeModal?.();
         Navigation.NavigateBack();
       },
-      chosen.assets[0]?.url === app.assets[0]?.url ? installWarnings(app, chosen.prerelease) : [],
-      options,
+      cardRelease ? installWarnings(app, chosen.prerelease) : [],
+      { ...options, audited: cardRelease && Boolean(app.stats) },
     );
+  };
 
   const runInstall = (chosen: AppReleaseOption, action: NonNullable<typeof install>) =>
     start(chosen, action, installLabel, {

@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { getSettings, saveSettings } from "../api";
 import { setQuickAccessTab } from "../components/QuickAccessTab";
 import { LOCALE_CHANGED } from "../i18n";
+import { createSettingsDraft } from "../settingsDraft";
 import type { Settings } from "../types";
-import { DEFAULT_COLUMNS_PER_ROW, githubCoreQuota, setGithubToken } from "../utils";
+import { DEFAULT_COLUMNS_PER_ROW, githubCoreQuota, setGithubToken, showError } from "../utils";
 
 const DEFAULTS: Settings = {
   overwriteExisting: true,
@@ -37,34 +38,27 @@ export function useSettings() {
   const [quota, setQuota] = useState<Awaited<ReturnType<typeof githubCoreQuota>>>(null);
   const refreshQuota = () => void githubCoreQuota().then(setQuota, () => setQuota(null));
 
-  // The newest settings the page knows of, and which save is the newest: toggles pressed one after another
-  // each merge into the previous one, and a slower earlier save must not put its older copy back.
-  const latest = useRef(settings);
-  const saves = useRef(0);
+  // Toggles pressed one after another each merge into the previous one, and a slower earlier save must not put its
+  // older copy back.
+  const [draft] = useState(() => createSettingsDraft(DEFAULTS, getSettings, saveSettings));
 
   useEffect(() => {
-    void getSettings().then((loaded) => {
-      latest.current = loaded;
+    draft.load().then((loaded) => {
       setSettings(loaded);
       // Keep anything typed before this load resolved instead of clobbering it.
-      setTokenDraft((draft) => draft || loaded.githubToken);
+      setTokenDraft((typed) => typed || loaded.githubToken);
       // Prime the token here too so the quota reflects it, rather than racing
       // I18nProvider's own priming of the same value.
       setGithubToken(loaded.githubToken);
       refreshQuota();
-    });
+    }, showError);
   }, []);
 
   const update = (next: Partial<Settings>) => {
-    const merged = { ...latest.current, ...next };
-    latest.current = merged;
-    setSettings(merged);
-    const save = ++saves.current;
-    void saveSettings(merged).then((saved) => {
-      if (save === saves.current) {
-        latest.current = saved;
-        setSettings(saved);
-      }
+    const { shown, saved: saving } = draft.change(next);
+    setSettings(shown);
+    saving.then(({ values: saved, newest }) => {
+      if (newest) setSettings(saved);
       if ("githubToken" in next) {
         setTokenDraft(saved.githubToken);
         setGithubToken(saved.githubToken);
@@ -85,7 +79,7 @@ export function useSettings() {
         "hideRemoteWhenOff" in next
       )
         window.dispatchEvent(new Event(LOCALE_CHANGED));
-    });
+    }, showError);
   };
 
   return { settings, update, tokenDraft, setTokenDraft, quota };

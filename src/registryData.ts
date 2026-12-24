@@ -144,18 +144,16 @@ export function fetchTranslations(locale: string, kind: TranslationKind, force =
 // ClamAV's report for every plugin ZIP in both release indexes (DeckyHub's own too),
 // keyed by download URL: the registry's virus-scan workflow (scripts/virus_scan.py
 // there) publishes it on its own branch, the same for both Registry channels.
-const fetchVirusScansResult = cachedRawJson<Record<string, VirusScan> | null>(
+// null when it can't be read, which is not the same as a ZIP without a report.
+export const fetchVirusScans = cachedRawJson<Record<string, VirusScan> | null>(
   "scans.json",
   (scans) => (scans.files && typeof scans.files === "object" && !Array.isArray(scans.files) ? scans.files : null),
   null,
   (file) => [`${REGISTRY_RAW}virus-scans/${file}`],
 );
-export async function fetchVirusScans(force = false): Promise<Record<string, VirusScan>> {
-  return (await fetchVirusScansResult(force)) ?? {};
-}
 
 export async function virusScanOf(asset: Asset, force = false): Promise<VirusScan | null> {
-  const scans = await fetchVirusScansResult(force);
+  const scans = await fetchVirusScans(force);
   if (scans === null) throw new Error("Scan reports unavailable");
   return scanFor(scans, asset);
 }

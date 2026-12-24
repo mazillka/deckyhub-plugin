@@ -37,3 +37,10 @@ export const NotScannedBadge = ({ t }: { t: TFunc }) => (
     <FaShieldAlt /> {t("scan.pending")}
   </span>
 );
+
+// The reports couldn't be loaded: whether the ZIP was scanned isn't known.
+export const ScanUnavailableBadge = ({ t }: { t: TFunc }) => (
+  <span style={{ ...pillStyle, whiteSpace: "nowrap", ...tint(colors.caution) }}>
+    <FaShieldAlt /> {t("scan.unavailable")}
+  </span>
+);
