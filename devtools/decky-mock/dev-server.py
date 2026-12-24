@@ -121,6 +121,16 @@ def _fetch_official(url):
 
 
 registry.fetch_official_registry = _fetch_official
+_real_fetch_former = registry.fetch_former_repos
+
+
+def _fetch_former(url):
+    if _network_mode != "normal":
+        raise URLError("Simulated network outage")
+    return _real_fetch_former(url)
+
+
+registry.fetch_former_repos = _fetch_former
 
 # Remote Install without a network: the QUIC listener is a stand-in (its library isn't bundled here), so the real
 # pairing, approval and request code runs behind a UI that thinks the device is reachable. The transport itself is
