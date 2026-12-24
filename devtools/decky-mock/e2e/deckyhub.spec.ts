@@ -3650,6 +3650,59 @@ for (const scans of ["loaded", "unavailable"])
     expect(Math.abs((await top()) - before)).toBeLessThan(15);
   });
 
+for (const uiStyle of ["default", "experimental", "v2"] as const)
+  for (const outcome of ["Install", "nothing to install"])
+    test(`A press on Manage lands though the release check ends under it (${uiStyle}, ${outcome})`, async ({
+      page,
+      request,
+    }) => {
+      let answer = () => {};
+      const held = new Promise<void>((resolve) => (answer = resolve));
+      await page.route("https://api.github.com/**", async (route) => {
+        await held;
+        await route.fulfill({ json: outcome === "Install" ? [release] : [] });
+      });
+      const call = (route: string, ...args: unknown[]) =>
+        request.post(BRIDGE_URL, { data: { route, args }, headers: { Origin: "http://127.0.0.1:5183" } });
+      const settings = (await (await call("get_settings")).json()).result;
+      await call("save_settings", { ...settings, uiStyle });
+      try {
+        await page.goto("/?preview=/deckyhub/discover&bridge=http://127.0.0.1:8643");
+        const app = mock(page);
+        // The style is applied after the settings load, and switching it rebuilds the page: let it settle first.
+        const styled = { default: "", experimental: ".dh-exp-nav", v2: ".deckyhub-v2-tabs" }[uiStyle];
+        if (styled) await expect(app.locator(styled)).toBeVisible();
+        if (uiStyle === "default") await browseAll(page, "MAKO");
+        else {
+          // Their search is always on the page, with no Filters to open first.
+          if (uiStyle === "experimental") await app.getByRole("button", { name: /^All plugins/ }).click();
+          await app.getByRole("textbox", { name: "Search", exact: true }).fill("MAKO");
+        }
+        // V2 has one pair of buttons, in the selected plugin's pane; elsewhere each card has its own.
+        if (uiStyle === "v2") await app.locator(".deckyhub-v2-row").filter({ hasText: "MAKO Decky" }).click();
+        const card =
+          uiStyle === "v2"
+            ? app.locator(".deckyhub-v2-page")
+            : app.getByRole("heading", { name: "MAKO Decky" }).locator("xpath=ancestor::*[.//button][1]");
+        const manage = card.getByRole("button", { name: "Manage", exact: true });
+        await manage.scrollIntoViewIfNeeded();
+        const width = () => card.evaluate((element) => element.getBoundingClientRect().width);
+        const before = await width();
+        // Nothing the controller could be left on when the check ends without an Install.
+        await expect(card.locator('button[aria-disabled="true"]:not([tabindex="-1"])')).toHaveCount(0);
+        await manage.hover();
+        await page.mouse.down();
+        answer();
+        if (outcome === "Install") await expect(card.getByRole("button", { name: /^Install v/ })).toBeVisible();
+        await expect(card.getByRole("button", { name: "Checking…" })).toHaveCount(0);
+        await page.mouse.up();
+        await expect(app.locator(".steam-modal")).toBeVisible();
+        expect(await width()).toBeCloseTo(before, 0);
+      } finally {
+        await call("save_settings", settings);
+      }
+    });
+
 test("Release Page closes the Manage window before opening the page", async ({ page, context }) => {
   await context.route("https://github.com/**", (route) => route.fulfill({ body: "release page" }));
   const app = mock(page);

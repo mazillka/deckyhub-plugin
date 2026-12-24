@@ -1,5 +1,5 @@
 import { DialogButtonPrimary as Button, Focusable } from "@decky/ui";
-import { FaArrowUp, FaCog, FaPlus } from "react-icons/fa";
+import { FaCog } from "react-icons/fa";
 import type { TFunc } from "../i18n/en";
 import type { useCardActions } from "../hooks/useCardActions";
 import { colors, tint } from "../styles";
@@ -56,26 +56,21 @@ export function StatusPills({ app, a }: { app: App; a: CardActions }) {
 
 // Install/Update, with Manage as a gear beside it; Manage alone takes the full width.
 export function CardButtons({ a, row }: { a: CardActions; row: boolean }) {
-  const { t, install, quickAction, isUpdate, deckyInstalling, quickLabel, quickButtonProps, openManage } = a;
-  const quick = Boolean(install && quickAction);
+  const { t, quickAction: quick, isUpdate, QuickIcon, busyLabel, quickLabel, quickButtonProps, openManage } = a;
   return (
     <Focusable flow-children="right" style={{ display: "flex", gap: 8, ...(row ? {} : { ...fullRow, gridRow: 9 }) }}>
       {quick && (
         <div style={{ flex: 1, minWidth: 0 }}>
           <Button
             style={{ ...compactButtonStyle, marginBottom: 0 }}
-            {...(row && { "aria-label": deckyInstalling ? t("status.installing") : quickLabel })}
+            {...(row && { "aria-label": busyLabel ?? quickLabel })}
             {...quickButtonProps}
           >
             {/* A row's Latest line names the version, so its button can say just Update / Install
                 ("Update to v0.9.…" got cut short); its accessible name stays complete. */}
-            {isUpdate ? <FaArrowUp /> : <FaPlus />}{" "}
+            <QuickIcon />{" "}
             <span style={ellipsis}>
-              {deckyInstalling
-                ? t("status.installing")
-                : row
-                  ? t(isUpdate ? "appcard.update" : "appcard.install")
-                  : quickLabel}
+              {busyLabel ?? (row ? t(isUpdate ? "appcard.update" : "appcard.install") : quickLabel)}
             </span>
           </Button>
         </div>

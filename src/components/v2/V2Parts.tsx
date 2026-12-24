@@ -2,7 +2,7 @@ import { StatusPills, storeRuleNote } from "../AppCardParts";
 import { DeclaredFork } from "../DeclaredFork";
 import { AppStats } from "../AppStats";
 import { DialogButtonPrimary as Button, Focusable } from "@decky/ui";
-import { FaArrowUp, FaCog, FaExclamationTriangle, FaPlus } from "react-icons/fa";
+import { FaCog, FaExclamationTriangle } from "react-icons/fa";
 import type { TFunc } from "../../i18n/en";
 import type { App } from "../../types";
 import { isNewProject } from "../../sorting";
@@ -145,18 +145,17 @@ function DetailHeader({ app, t }: { app: App; t: TFunc }) {
 
 // Install / Update and Manage. The actions come first: on a Deck the pane is cut off below the facts.
 function DetailActions({ t, a }: { t: TFunc; a: ReturnType<typeof useCardActions> }) {
-  const { install, isUpdate, quickAction, quickLabel, deckyInstalling, quickButtonProps, openManage } = a;
+  const { quickAction, QuickIcon, busyLabel, quickLabel, quickButtonProps, openManage } = a;
   return (
     <Focusable flow-children="right" style={{ display: "flex", gap: 8 }}>
-      {install && quickAction && (
+      {quickAction && (
         <div style={{ flex: 1, minWidth: 0 }}>
-          <Button aria-label={quickLabel} {...quickButtonProps}>
-            {isUpdate ? <FaArrowUp /> : <FaPlus />}{" "}
-            <span style={ellipsis}>{deckyInstalling ? t("status.installing") : quickLabel}</span>
+          <Button aria-label={busyLabel ?? quickLabel} {...quickButtonProps}>
+            <QuickIcon /> <span style={ellipsis}>{busyLabel ?? quickLabel}</span>
           </Button>
         </div>
       )}
-      <div style={{ flex: install && quickAction ? "0 0 140px" : 1 }}>
+      <div style={{ flex: quickAction ? "0 0 140px" : 1 }}>
         <Button onClick={openManage}>
           <FaCog /> {t("appcard.manage")}
         </Button>
