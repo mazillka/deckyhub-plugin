@@ -3625,6 +3625,24 @@ test("The Manage window uninstalls an installed Decky plugin after confirming", 
   }
 });
 
+test("A card says the scan reports are unavailable before its release check ends, so its buttons stay put", async ({
+  page,
+}) => {
+  let answer = () => {};
+  const held = new Promise<void>((resolve) => (answer = resolve));
+  await page.route("https://api.github.com/**", async (route) => {
+    await held;
+    await route.fulfill({ json: [release] });
+  });
+  const app = mock(page);
+  await app.getByRole("button", { name: "/deckyhub/discover" }).click();
+  await browseAll(page, "MAKO");
+  const card = app.getByRole("heading", { name: "MAKO Decky" }).locator("..");
+  await expect(card.getByText("Report unavailable")).toBeVisible();
+  answer();
+  await expect(card.getByText("Report unavailable")).toHaveCount(1);
+});
+
 test("Release Page closes the Manage window before opening the page", async ({ page, context }) => {
   await context.route("https://github.com/**", (route) => route.fulfill({ body: "release page" }));
   const app = mock(page);
