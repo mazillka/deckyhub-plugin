@@ -34,11 +34,13 @@ export function Button({
   onOptionsActionDescription,
   onMenuButton,
   onMenuActionDescription,
+  focusable,
   "aria-label": ariaLabel,
   "aria-expanded": ariaExpanded,
 }: {
   onClick?: () => void;
   disabled?: boolean;
+  focusable?: boolean;
   children?: ReactNode;
   style?: CSSProperties;
   onSecondaryButton?: () => void;
@@ -58,6 +60,7 @@ export function Button({
     <button
       onClick={disabled ? undefined : onClick}
       aria-disabled={disabled || undefined}
+      tabIndex={focusable === false ? -1 : undefined}
       className={disabled ? "steam-button Disabled" : "steam-button"}
       style={style}
       aria-label={ariaLabel}

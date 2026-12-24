@@ -51,7 +51,14 @@ export function AppList({
       {layout === "list" ? (
         <Focusable flow-children="down" style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 12 }}>
           {shown.map((app) => (
-            <Focusable key={app.id} flow-children="right" onFocus={keepInView}>
+            // A one-column grid, not Steam's flex line: there a row is only as wide as its text, and its buttons move
+            // when the text changes.
+            <Focusable
+              key={app.id}
+              flow-children="right"
+              onFocus={keepInView}
+              style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)" }}
+            >
               {renderCard(app, "row")}
             </Focusable>
           ))}

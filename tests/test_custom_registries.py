@@ -107,6 +107,10 @@ class CustomRegistryTests(unittest.TestCase):
             self.assertEqual(plugin.registry_status, {"source": "unavailable", "updatedAt": None})
 
     def setUp(self):
+        # A refresh also asks for the plugins' old addresses (tests/test_renamed_repositories.py): not here.
+        patcher = patch.object(registry, "fetch_former_repos", side_effect=URLError("offline"))
+        patcher.start()
+        self.addCleanup(patcher.stop)
         # Never ask GitHub's API from a test: the newest pre-release is a fixed link.
         stub = patch.object(
             registry,

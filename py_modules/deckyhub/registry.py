@@ -30,6 +30,11 @@ PRERELEASE_REGISTRY_URL = (
 # branch files above stay the fallback, and all that older releases read, so the
 # registry keeps updating them.
 LATEST_REGISTRY_RELEASE_URL = "https://github.com/mazillka/deckyhub-registry/releases/latest/download/apps.json"
+# What the registry publishes about each listed plugin, rebuilt hourly; read here only for formerRepos. The
+# Pre-release channel tries develop's first, like the frontend (src/registryData.ts).
+STATS_URL = "https://raw.githubusercontent.com/mazillka/deckyhub-registry/release-index/stats.json"
+PRERELEASE_STATS_URL = "https://raw.githubusercontent.com/mazillka/deckyhub-registry/release-index-develop/stats.json"
+FORMER_REPOS_FILE = "former-repos.json"
 REGISTRY_RELEASES_API_URL = "https://api.github.com/repos/mazillka/deckyhub-registry/releases?per_page=10"
 # A cap so a broken or hostile registry can't exhaust memory. Releases up to 3.0.0 used
 # 512 KB and keep it, so the official registry still stays under that (its test_docs.py).
@@ -111,8 +116,32 @@ def store_source(app: dict) -> dict:
     return app
 
 
+def former_repos(plugins: object) -> dict[str, str]:
+    """{old owner/name: the listed one it is now}, casefolded, from stats.json's plugins. The registry checked with
+    GitHub that each old address leads to that repository; one that two entries claim proves nothing, so it's left out."""
+    if not isinstance(plugins, dict) or not plugins:
+        raise ValueError("Unsupported stats format")
+    claims: dict[str, set[str]] = {}
+    for repo, stats in plugins.items():
+        names = stats.get("formerRepos") if isinstance(stats, dict) else None
+        for name in names if isinstance(names, list) else []:
+            if isinstance(name, str) and REPOSITORY_NAME.fullmatch(name):
+                claims.setdefault(name.casefold(), set()).add(repo.casefold())
+    return {name: repos.pop() for name, repos in claims.items() if len(repos) == 1}
+
+
+def fetch_former_repos(url: str) -> dict[str, str]:
+    stats = json.loads(_fetch_text(url))
+    return former_repos(stats.get("plugins") if isinstance(stats, dict) else None)
+
+
 def fetch_remote_registry(url: str) -> tuple[list[dict], str]:
     """Download the registry over HTTPS. Returns (apps, raw_text); raises on any failure."""
+    text = _fetch_text(url)
+    return parse_registry(json.loads(text)), text
+
+
+def _fetch_text(url: str) -> str:
     if not url.startswith("https://"):
         raise ValueError("Registry URL must use HTTPS")
     request = Request(url, headers={"User-Agent": "DeckyHub"})
@@ -128,8 +157,7 @@ def fetch_remote_registry(url: str) -> tuple[list[dict], str]:
         raise ConnectionError(f"{type(error).__name__}: {error}") from error
     if len(raw) > MAX_REMOTE_REGISTRY_BYTES:
         raise ValueError("Remote registry is too large")
-    text = raw.decode("utf-8")
-    return parse_registry(json.loads(text)), text
+    return raw.decode("utf-8")
 
 
 def newest_registry_release(prerelease: bool) -> str | None:
@@ -190,12 +218,17 @@ class RegistryMixin:
     async def _refresh_registry_in_background(self):
         try:
             before = self.apps
+            former_before = getattr(self, "former_repos", {})
             source_before = getattr(self, "registry_status", {}).get("source")
             await self.refresh_registry()
             # Pages already open loaded the cached list; tell them to reload (index.tsx),
             # but only on a real change - the reload resets their page and every card.
             # Only the source counts: updatedAt moves on every successful download.
-            if self.apps != before or getattr(self, "registry_status", {}).get("source") != source_before:
+            if (
+                self.apps != before
+                or self.former_repos != former_before
+                or getattr(self, "registry_status", {}).get("source") != source_before
+            ):
                 await decky.emit("registry_updated")
         except Exception as error:
             decky.logger.error("Background registry refresh failed: %s", error)
@@ -286,6 +319,53 @@ class RegistryMixin:
                 self.registry_status = {"source": "unavailable", "updatedAt": None}
         return []
 
+    def _load_former_repos(self, network: bool = True) -> dict[str, str]:
+        """The listed plugins' old addresses (former_repos): downloaded, else the last ones kept."""
+        cache_path = Path(decky.DECKY_PLUGIN_SETTINGS_DIR) / FORMER_REPOS_FILE
+        prerelease = self.official_registry_url() == PRERELEASE_REGISTRY_URL
+        for url in ([PRERELEASE_STATS_URL] if prerelease else []) + [STATS_URL] if network else []:
+            try:
+                found = fetch_former_repos(url)
+            except (OSError, ValueError) as error:
+                decky.logger.warning("Former repository addresses unavailable from %s: %s", url, error)
+                continue
+            self._cache_registry(cache_path, json.dumps(found), url)
+            return found
+        try:
+            kept = json.loads(cache_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return {}
+        return {old: new for old, new in kept.items() if isinstance(new, str)} if isinstance(kept, dict) else {}
+
+    def _current_repository(self, repo: str | None) -> str | None:
+        """An installed copy's repository (casefolded), by its listed address when it names an old one. An address that
+        is listed itself stays what it is: someone can create a new repository under a name another one left."""
+        current = getattr(self, "former_repos", {}).get(repo)
+        if not current:
+            return repo
+        listed = {app["repo"].casefold() for app in [*self.apps, *self._custom_apps()]}
+        return current if current in listed and repo not in listed else repo
+
+    def _carry_repo_settings(self) -> None:
+        """What the user chose for a plugin (channel, pin, skip, trust, source) is saved under its address: copy it to
+        the one it is listed under now. The old key stays, for the other registry channel or an older DeckyHub."""
+        saved = self.settings.get("repoSettings", {})
+        listed = {app["repo"].casefold(): app["repo"] for app in [*self.apps, *self._custom_apps()]}
+        carried = {}
+        for repo, values in saved.items():
+            current = listed.get(self._current_repository(repo.casefold()))
+            if current and current not in saved:
+                carried[current] = dict(values)
+        if not carried:
+            return
+        saved.update(carried)
+        try:
+            self._save_settings()
+        except OSError as error:
+            decky.logger.warning("Could not save settings carried to %s: %s", list(carried), error)
+        else:
+            decky.logger.info("Carried the settings of renamed repositories to %s", list(carried))
+
     def _cache_registry(self, cache_path: Path, text: str, url: str) -> None:
         """Best-effort: a registry that won't cache still works this session."""
         try:
@@ -374,11 +454,14 @@ class RegistryMixin:
 
     async def refresh_registry(self):
         sources = list(self.settings.get("customRegistries", []))
-        apps = await asyncio.to_thread(self._load_registry)
+        apps, former = await asyncio.gather(
+            asyncio.to_thread(self._load_registry), asyncio.to_thread(self._load_former_repos)
+        )
         if sources != self.settings.get("customRegistries", []):
             # A registry was added or removed mid-download, so `apps` reflects the old
             # list. Rebuild from the caches, which already hold what was just fetched.
             apps = await asyncio.to_thread(self._load_registry, None, False)
-        self.apps = apps
+        self.apps, self.former_repos = apps, former
+        self._carry_repo_settings()
         decky.logger.info("Reloaded %d registry entries", len(self.apps))
         return {"apps": len(self.apps)}
