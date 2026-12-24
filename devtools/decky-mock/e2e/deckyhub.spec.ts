@@ -3625,23 +3625,30 @@ test("The Manage window uninstalls an installed Decky plugin after confirming", 
   }
 });
 
-test("A card says the scan reports are unavailable before its release check ends, so its buttons stay put", async ({
-  page,
-}) => {
-  let answer = () => {};
-  const held = new Promise<void>((resolve) => (answer = resolve));
-  await page.route("https://api.github.com/**", async (route) => {
-    await held;
-    await route.fulfill({ json: [release] });
+for (const scans of ["loaded", "unavailable"])
+  test(`A card's buttons stay put when its release check ends, with the scan reports ${scans}`, async ({ page }) => {
+    let answer = () => {};
+    const held = new Promise<void>((resolve) => (answer = resolve));
+    await page.route("https://api.github.com/**", async (route) => {
+      await held;
+      await route.fulfill({ json: [release] });
+    });
+    if (scans === "loaded") await mockVirusScans(page, {});
+    const app = mock(page);
+    await app.getByRole("button", { name: "/deckyhub/discover" }).click();
+    await browseAll(page, "MAKO");
+    const card = app.getByRole("heading", { name: "MAKO Decky" }).locator("..");
+    const manage = card.getByRole("button", { name: "Manage", exact: true });
+    const top = () => manage.evaluate((button) => button.getBoundingClientRect().top);
+    if (scans === "unavailable") await expect(card.getByText("Report unavailable")).toBeVisible();
+    await manage.scrollIntoViewIfNeeded();
+    const before = await top();
+    answer();
+    await expect(card.getByText("Install", { exact: true })).toBeVisible();
+    if (scans === "loaded") await expect(card.getByText("Not scanned yet")).toBeVisible();
+    // A badge may add a few pixels to its line, never another line.
+    expect(Math.abs((await top()) - before)).toBeLessThan(15);
   });
-  const app = mock(page);
-  await app.getByRole("button", { name: "/deckyhub/discover" }).click();
-  await browseAll(page, "MAKO");
-  const card = app.getByRole("heading", { name: "MAKO Decky" }).locator("..");
-  await expect(card.getByText("Report unavailable")).toBeVisible();
-  answer();
-  await expect(card.getByText("Report unavailable")).toHaveCount(1);
-});
 
 test("Release Page closes the Manage window before opening the page", async ({ page, context }) => {
   await context.route("https://github.com/**", (route) => route.fulfill({ body: "release page" }));
