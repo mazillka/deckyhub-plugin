@@ -1,5 +1,6 @@
 import { Navigation, showModal } from "@decky/ui";
 import { useState, useSyncExternalStore } from "react";
+import { FaArrowUp, FaPlus, FaSync } from "react-icons/fa";
 import { AppDetailsModal } from "../components/AppDetailsModal";
 import { startPluginInstall } from "../components/InstallFlow";
 import { plainNotes, showReleaseInfo } from "../components/ReleaseInfo";
@@ -85,11 +86,17 @@ export function useCardActions(props: AppCardProps) {
     !app.store && app.latestVersion ? installAction(app, { tag: app.latestVersion, assets: app.assets }) : null;
   // Only offer Update when the card's own status says one is available.
   const isUpdate = install?.type === PLUGIN_INSTALL_TYPE.UPDATE && app.updateAvailable === true;
-  const quickAction = Boolean(
-    install &&
-    (isUpdate || install.type === PLUGIN_INSTALL_TYPE.INSTALL) &&
-    !hiddenButtons.includes(isUpdate ? "update" : "install"),
-  );
+  // The release check (hydrate) sets the channel. Until then the quick button's place is held, disabled: appearing
+  // later it would push Manage aside, away from a press. Manage then stays there or widens around that spot.
+  const checking =
+    !app.store && app.channel === undefined && !hiddenButtons.includes(app.installedVersion ? "update" : "install");
+  const quickAction =
+    checking ||
+    Boolean(
+      install &&
+      (isUpdate || install.type === PLUGIN_INSTALL_TYPE.INSTALL) &&
+      !hiddenButtons.includes(isUpdate ? "update" : "install"),
+    );
   // Blocks a second tap from starting a second install while the first is handed over.
   const [installing, setInstalling] = useState(false);
   const latest = plainVersion(app.latestVersion);
@@ -99,7 +106,9 @@ export function useCardActions(props: AppCardProps) {
     Boolean(install && isInstalling(install.name)),
   );
   const quickButtonProps = {
-    disabled: installing || deckyInstalling,
+    disabled: checking || installing || deckyInstalling,
+    // Steam lets the D-pad land on a disabled button; this one may go away, and the focus with it.
+    focusable: !checking,
     onSecondaryButton: () => showReleaseInfo(t, `${app.name} v${latest}`, app.publishedAt, app.releaseNotes),
     onSecondaryActionDescription: t("appcard.releaseInfo"),
     // X downloads the same release's ZIP instead of installing it.
@@ -117,12 +126,16 @@ export function useCardActions(props: AppCardProps) {
       void startQuickInstall(t, app, install, quickLabel).finally(() => setInstalling(false));
     },
   };
+  // Why the quick button is disabled, shown in place of its label.
+  const busyLabel = deckyInstalling ? t("status.installing") : checking ? t("settings.checkingUpdate") : undefined;
   const openManage = (event: MouseEvent) => showManage(t, props, event);
   return {
     t,
     install,
     isUpdate,
     quickAction,
+    QuickIcon: checking ? FaSync : isUpdate ? FaArrowUp : FaPlus,
+    busyLabel,
     latest,
     quickLabel,
     notes: isUpdate ? plainNotes(app.releaseNotes).replace(/\s+/g, " ") : "",

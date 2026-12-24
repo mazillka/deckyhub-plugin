@@ -1,5 +1,5 @@
 import { DialogButtonPrimary as Button, Focusable } from "@decky/ui";
-import { FaArrowUp, FaCog, FaPlus } from "react-icons/fa";
+import { FaCog } from "react-icons/fa";
 import { cardDescriptionStyle, ellipsis, statusKey, visuallyHidden } from "../../utils";
 import { displayVersion } from "../../version";
 import { AppBadges } from "../AppBadges";
@@ -36,17 +36,14 @@ function Version({ app, a }: { app: App; a: CardActions }) {
 }
 
 function Buttons({ a }: { a: CardActions }) {
-  const { t, install, quickAction, isUpdate, deckyInstalling, quickLabel, quickButtonProps, openManage } = a;
-  const quick = Boolean(install && quickAction);
+  const { t, quickAction: quick, isUpdate, QuickIcon, busyLabel, quickLabel, quickButtonProps, openManage } = a;
   return (
     <Focusable flow-children="right" className="dh-exp-buttons">
       {quick && (
         <div className="dh-exp-primary" style={{ flex: 1, minWidth: 0 }}>
-          <Button aria-label={deckyInstalling ? t("status.installing") : quickLabel} {...quickButtonProps}>
-            {isUpdate ? <FaArrowUp /> : <FaPlus />}{" "}
-            <span style={ellipsis}>
-              {deckyInstalling ? t("status.installing") : t(isUpdate ? "appcard.update" : "appcard.install")}
-            </span>
+          <Button aria-label={busyLabel ?? quickLabel} {...quickButtonProps}>
+            <QuickIcon />{" "}
+            <span style={ellipsis}>{busyLabel ?? t(isUpdate ? "appcard.update" : "appcard.install")}</span>
           </Button>
         </div>
       )}
