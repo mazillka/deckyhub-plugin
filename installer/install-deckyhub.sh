@@ -292,12 +292,18 @@ choose_plugins() {
     PICKS=$(IFS=','; echo "${picks[*]}")
 }
 
+# Is there a loader in this homebrew folder? DeckyReloaded has no services/PluginLoader; its own mark is the link from
+# plugins to its folder. Decky's installer run over it would switch it off.
+has_loader() {
+    [ -f "$1/services/PluginLoader" ] || [ "$(readlink "$1/plugins")" = /home/.decky-reloaded/plugins ]
+}
+
 # Not root yet: say what's going to happen, check GitHub is reachable, then get the admin
 # password and run this script again as root.
 if (( EUID != 0 )); then
     HOMEBREW_CHECK="${DECKYHUB_USER_HOME:-$HOME}/homebrew"
     HAS_DECKY=0; HAS_DECKYHUB=0
-    [ -f "${HOMEBREW_CHECK}/services/PluginLoader" ] && HAS_DECKY=1
+    has_loader "$HOMEBREW_CHECK" && HAS_DECKY=1
     [ -d "${HOMEBREW_CHECK}/plugins/DeckyHub" ] && HAS_DECKYHUB=1
 
     # Install, Update (another version is there) or Reinstall (this very version is).
@@ -395,7 +401,7 @@ STATUS_FILE="${WORK}/status"
 LOG="${WORK}/install.log"
 
 NEED_DECKY=0
-[ ! -f "${HOMEBREW}/services/PluginLoader" ] && NEED_DECKY=1
+has_loader "$HOMEBREW" || NEED_DECKY=1
 # The password was step 1; then Decky Loader (checked, or installed if missing), and only
 # after that DeckyHub: download, install and restart.
 STEP=1; STEPS_TOTAL=5
