@@ -69,6 +69,8 @@ test("Pairing opens in a window; the panel only has the button", async ({ page }
   expect(qr[0]).toBe(qr[2]); // shown at its own size, not scaled
   expect(qr[0]).toBe(qr[1]);
   expect(qr[0]).toBeGreaterThanOrEqual(250);
+  // On grey paper: glare or a webcam's exposure blanks pure white.
+  await expect(modal.locator("img")).toHaveAttribute("src", /%23b4b4b4/);
   await expect(modal.getByText(/^\d{6}$/)).toBeVisible();
   // The bigger code still leaves the window's buttons on a 1280x800 screen.
   await expect(modal.getByRole("button", { name: "Close" })).toBeInViewport();
