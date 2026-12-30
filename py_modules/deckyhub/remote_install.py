@@ -1,6 +1,7 @@
 """Remote install management and RPC interface."""
 
 import asyncio
+import platform
 import re
 import socket
 from urllib.parse import urlsplit
@@ -67,7 +68,9 @@ class RemoteInstallMixin:
                 self.remote_install_fingerprint = None
                 # A missing or mismatched bundled library is not something the user can fix from here.
                 message = (
-                    "Remote Install is not supported on this system" if isinstance(error, ImportError) else str(error)
+                    f"Remote Install is not supported on this system ({platform.machine()})"
+                    if isinstance(error, ImportError)
+                    else str(error)
                 )
                 # _watch_remote_address tries again every few seconds: say it once, not every time.
                 if message != self.remote_install_error:
