@@ -98,6 +98,7 @@ export const nl: Record<MessageKey, string> = {
   "status.updateAvailable": "Update beschikbaar",
   "status.upToDate": "Up-to-date",
   "status.pinned": "Vastgezet",
+  "status.disabled": "Uitgeschakeld",
 
   "appcard.downloadComplete": "Download voltooid",
   "appcard.latest": "Nieuwste ({name})",

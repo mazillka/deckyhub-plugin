@@ -3655,6 +3655,59 @@ test("Display Settings can hide the Manage window's buttons", async ({ page }) =
   }
 });
 
+for (const uiStyle of ["default", "experimental", "v2"])
+  test(`The Installed page disables and enables a plugin through Decky Loader (${uiStyle})`, async ({ page }) => {
+    const pluginDir = new URL("../.dev-data/plugins/e2e-mako-switch/", import.meta.url);
+    const loaderSettings = new URL("../.dev-data/settings/loader.json", import.meta.url);
+    const name = "MAKO - Frame Generation";
+    // Decky Loader records the choice in its own settings; the mock's stand-in writes it where the backend reads it.
+    const setDisabled = (names: string[]) => writeFileSync(loaderSettings, JSON.stringify({ disabled_plugins: names }));
+    mkdirSync(pluginDir, { recursive: true });
+    writeFileSync(
+      new URL("plugin.json", pluginDir),
+      JSON.stringify({ name, version: "1.0.0", repository: "eugeniosegala/MAKO" }),
+    );
+    await page.addInitScript(() => {
+      const calls: unknown[][] = [];
+      Object.assign(window, {
+        __loaderCalls: calls,
+        DeckyBackend: {
+          call: async (...args: unknown[]) => void calls.push(args),
+          addEventListener() {},
+          removeEventListener() {},
+        },
+      });
+    });
+
+    try {
+      await bridgeCall(page, "save_settings", { uiStyle });
+      await page.goto("/?preview=/deckyhub/installed&bridge=http://127.0.0.1:8643");
+      const app = mock(page);
+      const button = (label: string) => app.getByRole("button", { name: label, exact: true }).first();
+      const frame = page.frames().find((candidate) => candidate !== page.mainFrame())!;
+      const calls = () => frame.evaluate(() => (window as unknown as { __loaderCalls: unknown[][] }).__loaderCalls);
+
+      await expect(button("Disable")).toBeVisible();
+      setDisabled([name]);
+      await button("Disable").click();
+      await expect(button("Enable")).toBeVisible();
+      await expect(app.getByText("Disabled", { exact: true }).first()).toBeVisible();
+      await expect(app.getByRole("button", { name: /^Update to v/ })).toHaveCount(0);
+
+      setDisabled([]);
+      await button("Enable").click();
+      await expect(button("Disable")).toBeVisible();
+      expect(await calls()).toEqual([
+        ["utilities/disable_plugin", name],
+        ["utilities/enable_plugin", name],
+      ]);
+    } finally {
+      await bridgeCall(page, "save_settings", { uiStyle: "default" });
+      rmSync(loaderSettings, { force: true });
+      rmSync(pluginDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+    }
+  });
+
 test("The Manage window uninstalls an installed Decky plugin after confirming", async ({ page }) => {
   const pluginDir = new URL("../.dev-data/plugins/e2e-mako-uninstall/", import.meta.url);
   mkdirSync(pluginDir, { recursive: true });

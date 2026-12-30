@@ -97,6 +97,7 @@ export const ja: Record<MessageKey, string> = {
   "status.updateAvailable": "更新あり",
   "status.upToDate": "最新",
   "status.pinned": "固定済み",
+  "status.disabled": "無効",
 
   "appcard.downloadComplete": "ダウンロード完了",
   "appcard.latest": "最新版（{name}）",

@@ -97,6 +97,7 @@ export const ru: Record<MessageKey, string> = {
   "status.updateAvailable": "Есть обновление",
   "status.upToDate": "Последняя версия",
   "status.pinned": "Закреплён",
+  "status.disabled": "Отключён",
 
   "appcard.downloadComplete": "Загрузка завершена",
   "appcard.latest": "Последняя версия ({name})",

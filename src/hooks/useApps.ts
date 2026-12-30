@@ -46,7 +46,7 @@ function keepLastChecks(current: App[], tracked: App[]): App[] {
   const previous = new Map(current.map((app) => [app.id, app]));
   return tracked.map((app) => {
     const kept = previous.get(app.id);
-    return kept ? { ...kept, stats: app.stats } : app;
+    return kept ? { ...kept, stats: app.stats, pluginDisabled: app.pluginDisabled } : app;
   });
 }
 

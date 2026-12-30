@@ -6,7 +6,7 @@ import { AppBadges } from "../AppBadges";
 import { DeclaredFork } from "../DeclaredFork";
 import { AppMonogram, categoryHue } from "../AppIdentity";
 import { AppStats } from "../AppStats";
-import { latestVersionText, storeRuleNote, type CardActions } from "../AppCardParts";
+import { latestVersionText, storeRuleNote, SwitchButton, type CardActions } from "../AppCardParts";
 import { ownerOf, titleOf } from "../../author";
 import { useCardActions, type AppCardProps } from "../../hooks/useCardActions";
 import type { App } from "../../types";
@@ -47,6 +47,7 @@ function Buttons({ a }: { a: CardActions }) {
           </Button>
         </div>
       )}
+      <SwitchButton a={a} />
       <div style={quick ? { flex: "0 0 48px" } : { flex: 1 }}>
         <Button onClick={openManage}>
           <FaCog /> <span style={quick ? visuallyHidden : undefined}>{t("appcard.manage")}</span>

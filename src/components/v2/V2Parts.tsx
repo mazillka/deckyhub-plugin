@@ -1,4 +1,4 @@
-import { StatusPills, storeRuleNote } from "../AppCardParts";
+import { StatusPills, storeRuleNote, SwitchButton } from "../AppCardParts";
 import { DeclaredFork } from "../DeclaredFork";
 import { AppStats } from "../AppStats";
 import { DialogButtonPrimary as Button, Focusable } from "@decky/ui";
@@ -155,6 +155,7 @@ function DetailActions({ t, a }: { t: TFunc; a: ReturnType<typeof useCardActions
           </Button>
         </div>
       )}
+      <SwitchButton a={a} />
       <div style={{ flex: quickAction ? "0 0 140px" : 1 }}>
         <Button onClick={openManage}>
           <FaCog /> {t("appcard.manage")}

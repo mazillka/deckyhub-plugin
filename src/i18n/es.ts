@@ -98,6 +98,7 @@ export const es: Record<MessageKey, string> = {
   "status.updateAvailable": "Actualización disponible",
   "status.upToDate": "Actualizado",
   "status.pinned": "Fijado",
+  "status.disabled": "Desactivado",
 
   "appcard.downloadComplete": "Descarga completa",
   "appcard.latest": "Última versión ({name})",

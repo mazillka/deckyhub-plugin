@@ -1,5 +1,6 @@
 import { DialogButtonPrimary as Button, Focusable } from "@decky/ui";
-import { FaCog } from "react-icons/fa";
+import type { CSSProperties } from "react";
+import { FaCog, FaPowerOff } from "react-icons/fa";
 import type { TFunc } from "../i18n/en";
 import type { useCardActions } from "../hooks/useCardActions";
 import { colors, tint } from "../styles";
@@ -54,6 +55,19 @@ export function StatusPills({ app, a }: { app: App; a: CardActions }) {
   );
 }
 
+// Enable / Disable on the Installed page: only its icon when Update needs the room.
+export function SwitchButton({ a, style }: { a: CardActions; style?: CSSProperties }) {
+  if (!a.pluginSwitch) return null;
+  const { label, ...button } = a.pluginSwitch;
+  return (
+    <div style={a.quickAction ? { flex: "0 0 44px" } : { flex: 1, minWidth: 0 }}>
+      <Button style={{ ...style, ...(a.quickAction && { padding: 0 }) }} {...button}>
+        <FaPowerOff /> <span style={a.quickAction ? visuallyHidden : ellipsis}>{a.t(label)}</span>
+      </Button>
+    </div>
+  );
+}
+
 // Install/Update, with Manage as a gear beside it; Manage alone takes the full width.
 export function CardButtons({ a, row }: { a: CardActions; row: boolean }) {
   const { t, quickAction: quick, isUpdate, QuickIcon, busyLabel, quickLabel, quickButtonProps, openManage } = a;
@@ -75,6 +89,7 @@ export function CardButtons({ a, row }: { a: CardActions; row: boolean }) {
           </Button>
         </div>
       )}
+      <SwitchButton a={a} style={{ ...compactButtonStyle, marginBottom: 0 }} />
       <div style={quick ? { flex: "0 0 44px" } : { flex: 1 }}>
         <Button style={{ ...compactButtonStyle, marginBottom: 0, ...(quick && { padding: 0 }) }} onClick={openManage}>
           {/* The label stays as hidden text, so the gear keeps its name for screen readers and tests. */}

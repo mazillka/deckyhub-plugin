@@ -95,6 +95,7 @@ export const zh: Record<MessageKey, string> = {
   "status.updateAvailable": "有更新",
   "status.upToDate": "已是最新",
   "status.pinned": "已固定",
+  "status.disabled": "已停用",
 
   "appcard.downloadComplete": "下载完成",
   "appcard.latest": "最新版本（{name}）",
