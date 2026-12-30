@@ -64,6 +64,15 @@ class RemoteInstallMixinTests(unittest.TestCase):
             self.assertFalse(status_off["active"])
             mock_server.close.assert_called_once()
 
+    def test_missing_library_error_names_the_cpu(self):
+        with (
+            patch("deckyhub.remote_install.start_transport", side_effect=ImportError("aioquic")),
+            patch("deckyhub.remote_install.platform.machine", return_value="aarch64"),
+        ):
+            status = run_coro(self.plugin.set_remote_install_enabled(True))
+            self.assertFalse(status["active"])
+            self.assertEqual(status["error"], "Remote Install is not supported on this system (aarch64)")
+
     def test_start_transport_failure_records_error_without_crashing(self):
         async def fake_fail(service):
             raise RuntimeError("QUIC failed")

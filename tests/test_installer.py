@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 import zipfile
 from pathlib import Path
@@ -57,6 +58,19 @@ touch "$DECKYHUB_USER_HOME/homebrew/services/PluginLoader"
 echo "$*" > "$DECKYHUB_USER_HOME/homebrew/services/.loader.version"
 """
 SYSTEMCTL = '#!/bin/bash\necho "$*" >> "$FIXTURES/systemctl.log"\n'
+# Stands in for a loader under the real systemd: like the real ones it needs port 1337, so a second one exits.
+LOADER = """#!/usr/bin/python3
+import socket, time
+s = socket.socket()
+s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+s.bind(("127.0.0.1", 1337))
+s.listen()
+time.sleep(600)
+"""
+
+
+# These start and stop a plugin_loader service for real, so only where asked: CI, or a VM.
+SYSTEMD_TEST = unittest.skipUnless(os.environ.get("DECKYHUB_SYSTEMD_TESTS"), "only with DECKYHUB_SYSTEMD_TESTS=1")
 
 
 def can_be_root() -> bool:
@@ -88,9 +102,14 @@ class InstallerTests(unittest.TestCase):
             archive.writestr("DeckyHub/dist/index.js", "// new")
         self.sha256 = hashlib.sha256((self.fixtures / "DeckyHub.zip").read_bytes()).hexdigest()
 
-    def run_installer(self, sha256=None, extra_args=(), picks=None, locale=None, channel=None, loader=None):
+    def run_installer(
+        self, sha256=None, extra_args=(), picks=None, locale=None, channel=None, loader=None, reloaded_plugins=None
+    ):
         script = self.dir / "install-deckyhub.sh"
-        script.write_text(fill(SCRIPT.read_text(), TAG, sha256 or self.sha256))
+        text = fill(SCRIPT.read_text(), TAG, sha256 or self.sha256)
+        if reloaded_plugins:
+            text = text.replace("/home/.decky-reloaded/plugins", str(reloaded_plugins))
+        script.write_text(text)
         env = {
             "PATH": f"{self.bin}:/usr/bin:/bin",
             "FIXTURES": str(self.fixtures),
@@ -267,6 +286,36 @@ echo "CHANNEL=$DECKY_CHANNEL"
         self.assertNotIn("decky-installer", (self.fixtures / "curl.log").read_text())
         self.assertEqual(self.plugin("dist/index.js").read_text(), "// new")
         self.assertFalse(self.plugin("stale.txt").exists())
+
+    def has_loader(self):
+        """What the check made before the password, and again as root, says about the home folder."""
+        check = re.search(r"^has_loader\(\) \{\n.*?^\}", SCRIPT.read_text(), re.MULTILINE | re.DOTALL).group(0)
+        command = ["bash", "-c", f'{check}\nhas_loader "$1"', "_", str(self.home / "homebrew")]
+        return subprocess.run(command, capture_output=True).returncode == 0
+
+    def test_decky_reloaded_counts_as_a_loader_and_a_moved_plugins_folder_does_not(self):
+        self.assertFalse(self.has_loader())
+        (self.home / "homebrew").mkdir()
+        plugins = self.home / "homebrew" / "plugins"
+        plugins.symlink_to("/run/media/sdcard/plugins")
+        self.assertFalse(self.has_loader())
+        plugins.unlink()
+        plugins.symlink_to("/home/.decky-reloaded/plugins")
+        self.assertTrue(self.has_loader())
+
+    def test_decky_loader_is_not_installed_over_decky_reloaded(self):
+        # DeckyReloaded's folder, moved into the test's own: nothing here may write to the real /home.
+        real = self.dir / "decky-reloaded" / "plugins"
+        real.mkdir(parents=True)
+        (self.home / "homebrew").mkdir()
+        (self.home / "homebrew" / "plugins").symlink_to(real)
+        result = self.run_installer(reloaded_plugins=real)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("✓ Decky Loader was already installed", result.stdout)
+        self.assertNotIn("decky-installer", (self.fixtures / "curl.log").read_text())
+        self.assertTrue((self.home / "homebrew" / "plugins").is_symlink())
+        self.assertEqual((real / "DeckyHub" / "dist" / "index.js").read_text(), "// new")
+        self.assertIn("restart plugin_loader", (self.fixtures / "systemctl.log").read_text())
 
     def test_success_message_includes_release_tag(self):
         result = self.run_installer()
@@ -512,6 +561,69 @@ echo "PICKS=$PICKS"
 
     def test_a_stopped_user_service_is_not_started_beside_the_system_service(self):
         self.assertEqual(self.restarts_with(user_service_running=False), ["restart plugin_loader"])
+
+    def restart_under_systemd(self, running):
+        """Installs with both of Decky Loader's services on the real systemd and only `running` ("system" or "user")
+        started. Returns each service's (main process, state) before and after."""
+        uid = os.getuid()
+        user_env = {**os.environ, "XDG_RUNTIME_DIR": f"/run/user/{uid}"}
+        services = {
+            "system": (["sudo", "-n", "systemctl"], "/run/systemd/system"),
+            "user": (["systemctl", "--user"], f"/run/user/{uid}/systemd/user"),
+        }
+
+        def ctl(which, *args, check=True):
+            command = [*services[which][0], *args]
+            return subprocess.run(command, env=user_env, capture_output=True, text=True, check=check).stdout
+
+        def state(which):
+            shown = ctl(which, "show", "plugin_loader", "-p", "MainPID", "-p", "ActiveState")
+            values = dict(line.split("=", 1) for line in shown.splitlines())
+            return int(values["MainPID"]), values["ActiveState"]
+
+        def remove(which, unit):
+            ctl(which, "stop", "plugin_loader", check=False)
+            subprocess.run(["sudo", "-n", "rm", "-f", unit], check=True)
+            ctl(which, "reset-failed", "plugin_loader", check=False)
+            ctl(which, "daemon-reload")
+
+        for which in services:
+            loaded = ctl(which, "show", "plugin_loader", "-p", "LoadState").strip()
+            self.assertEqual(loaded, "LoadState=not-found", f"this device has its own {which} Decky Loader")
+        loader = self.home / "homebrew/services/PluginLoader"
+        loader.parent.mkdir(parents=True)
+        loader.write_text(LOADER)
+        loader.chmod(0o755)
+        (self.bin / "systemctl").unlink()
+        for which, (_, folder) in services.items():
+            unit = f"{folder}/plugin_loader.service"
+            subprocess.run(["sudo", "-n", "mkdir", "-p", folder], check=True)
+            self.addCleanup(remove, which, unit)
+            text = f"[Service]\nExecStart={loader}\nRestart=always\n"
+            subprocess.run(["sudo", "-n", "tee", unit], input=text, text=True, stdout=subprocess.DEVNULL, check=True)
+            ctl(which, "daemon-reload")
+        ctl(running, "start", "plugin_loader")
+        time.sleep(1)
+        before = {which: state(which) for which in services}
+        result = self.run_installer()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("✓ Decky Loader restarted", result.stdout)
+        time.sleep(2)  # a second loader would have started, failed and used up its retries by now
+        return before, {which: state(which) for which in services}
+
+    def assert_only_restarts(self, running, other):
+        before, after = self.restart_under_systemd(running)
+        self.assertEqual((before[running][1], after[running][1]), ("active", "active"))
+        self.assertNotEqual(after[running][0], before[running][0], "the running loader was not restarted")
+        self.assertEqual(after[other], (0, "inactive"), "a second loader was started")
+
+    @SYSTEMD_TEST
+    def test_under_real_systemd_a_running_user_service_is_the_only_one_restarted(self):
+        self.assert_only_restarts("user", other="system")
+
+    @SYSTEMD_TEST
+    def test_under_real_systemd_a_running_system_service_is_the_only_one_restarted(self):
+        self.assert_only_restarts("system", other="user")
 
     def test_errors_show_real_line_breaks_in_a_terminal(self):
         result = self.run_installer(sha256="0" * 64)

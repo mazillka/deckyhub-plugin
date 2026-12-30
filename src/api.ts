@@ -13,7 +13,7 @@ export const downloadAsset = callable<[asset: Asset, repo?: string], { jobId?: s
 );
 export const stageInstall = callable<
   [asset: Asset, repo: string, jobId: string],
-  { path?: string; url?: string; error?: string }
+  { path?: string; url?: string; source?: string; error?: string }
 >("stage_install");
 export const getDownload = callable<[jobId: string], Download>("get_download");
 export const cancelDownload = callable<[jobId: string], { ok: boolean }>("cancel_download");
