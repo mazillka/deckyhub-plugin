@@ -27,7 +27,9 @@ jobs:
       - name: Check the tag is on main
         run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "$GITHUB_REF_NAME isn't on main" >&2; exit 1; }
       - name: Test the installer
-        run: python3 -m unittest tests.test_installer
+        run: |
+          sudo loginctl enable-linger "$USER"
+          DECKYHUB_SYSTEMD_TESTS=1 python3 -m unittest tests.test_installer
       - name: Build it for the latest stable release
         id: release
         run: |

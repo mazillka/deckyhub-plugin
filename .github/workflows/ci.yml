@@ -70,6 +70,10 @@ jobs:
         run: pnpm run test:frontend
       - name: Backend tests
         run: '"$RUNNER_TEMP/venv/bin/python" -m unittest discover -s tests'
+      - name: Installer under real systemd
+        run: |
+          sudo loginctl enable-linger "$USER"
+          DECKYHUB_SYSTEMD_TESTS=1 python3 -m unittest -v tests.test_installer -k real_systemd
 
   e2e:
     needs: changes
