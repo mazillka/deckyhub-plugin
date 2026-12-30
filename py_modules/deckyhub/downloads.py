@@ -27,11 +27,17 @@ MAX_UNKNOWN_SIZE = 2 * 1024**3
 # --speed-limit/--speed-time do. urllib's timeout only covers each wait for data, so a trickle never trips it.
 MIN_BYTES_PER_SECOND = 1024
 SLOW_SECONDS = 60
+# The registry as DeckyReloaded names it among its own sources. It compares the text, so this isn't
+# registry.REMOTE_REGISTRY_URL, which spells the same file's address differently.
+DECKY_RELOADED_SOURCE = "https://raw.githubusercontent.com/mazillka/deckyhub-registry/main/registry/apps.json"
 
 
 def _needs_download_url(archive: Path) -> bool:
-    """beallio's Rust fork of Decky Loader (versions like v3.3.1-rust.1) refuses to install a root plugin
+    """DeckyReloaded learns a plugin's author from the address it installs from: a file:// is "not from a source".
+    beallio's Rust fork of Decky Loader (versions like v3.3.1-rust.1) refuses to install a root plugin
     from file://, only from https://."""
+    if paths.on_decky_reloaded():
+        return True
     if "-rust." not in str(getattr(decky, "DECKY_VERSION", "")):
         return False
     try:
@@ -181,7 +187,7 @@ class DownloadsMixin:
                 await asyncio.to_thread(provenance.remember, target, repo)
             if await asyncio.to_thread(_needs_download_url, target):
                 target.unlink(missing_ok=True)
-                return {"url": asset["url"]}
+                return {"url": asset["url"], **self._decky_reloaded_source(repo)}
             return {"path": str(target)}
         except (OSError, ValueError) as error:
             if registered:
@@ -190,6 +196,13 @@ class DownloadsMixin:
                 "Can't stage %s for install: %s", asset.get("url") if isinstance(asset, dict) else asset, error
             )
             return {"error": str(error)}
+
+    def _decky_reloaded_source(self, repo: str) -> dict:
+        """The list to name to DeckyReloaded as the plugin's source: only for a plugin the official registry has."""
+        if not paths.on_decky_reloaded():
+            return {}
+        listed = any(app.get("official") and app["repo"].casefold() == repo.casefold() for app in self.apps)
+        return {"source": DECKY_RELOADED_SOURCE} if listed else {}
 
     @staticmethod
     def _validate_download_asset(asset: dict, repo: str | None) -> str:
