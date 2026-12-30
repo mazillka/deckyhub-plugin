@@ -227,10 +227,10 @@ Decky Loader має бути вже встановлений. Пароль ад�
 2. Вимкніть Decky Loader. `sudo` запитає ваш пароль; якщо ви його не встановлювали, спершу виконайте `passwd`.
 
    ```bash
-   sudo systemctl disable --now plugin_loader
+   sudo systemctl stop plugin_loader
    ```
 
-   Для Rust-форку від beallio використайте `systemctl --user disable --now plugin_loader`.
+   Для Rust-форку від beallio використайте `systemctl --user stop plugin_loader`. Після перезавантаження пристрою Decky Loader запуститься знову, тож тоді повторіть цей крок.
 3. Збережіть журнали, перш ніж продовжувати, бо нові запуски можуть їх перезаписати:
 
    ```bash
@@ -245,7 +245,7 @@ Decky Loader має бути вже встановлений. Пароль ад�
    sudo rm -rf ~/homebrew/plugins/DeckyHub
    ```
 
-5. Увімкніть Decky Loader командою з кроку 2, замінивши `disable` на `enable`, і поверніться до ігрового режиму. Якщо перезапуски тривають, знову вимкніть Decky Loader: причина не в плагіні DeckyHub.
+5. Увімкніть Decky Loader командою з кроку 2, замінивши `stop` на `start`, і поверніться до ігрового режиму. Якщо перезапуски тривають, знову вимкніть Decky Loader: причина не в плагіні DeckyHub.
 
 У будь-якому разі [відкрийте issue](https://github.com/mazillka/deckyhub-plugin/issues) та додайте обидва файли журналів і список плагінів. Спершу перевірте, чи немає в журналах приватних даних.
 
