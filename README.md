@@ -222,6 +222,36 @@ Files DeckyHub saved to Downloads aren't removed: release ZIPs in `~/Downloads/d
 
 Downloads only ever happen over HTTPS.
 
+### Gaming Mode keeps restarting
+
+If the screen goes black and Steam starts again over and over, Steam's interface may be crashing while plugins load. A plugin can cause it, and so can two Decky Loaders running at once. Turning Decky Loader off stops all plugins from loading and deletes nothing:
+
+1. Get to a terminal: choose **Switch to Desktop** in Steam's power menu if it stays up long enough and open Konsole, or connect over SSH if you had turned it on.
+2. Turn Decky Loader off. `sudo` asks for your password; if you never set one, run `passwd` first.
+
+   ```bash
+   sudo systemctl disable --now plugin_loader
+   ```
+
+   For beallio's Rust fork, use `systemctl --user disable --now plugin_loader`.
+3. Save the logs before going on, since new starts can overwrite them:
+
+   ```bash
+   cp ~/.local/share/Steam/logs/cef_log.txt ~/Downloads/
+   journalctl -b -u plugin_loader > ~/Downloads/plugin_loader.txt
+   ```
+
+   For the Rust fork, use `journalctl --user -b -u plugin_loader`. If you have restarted the device since it happened, use `-b -1` for the start before this one.
+4. To try without DeckyHub, remove its folder. Your other plugins stay:
+
+   ```bash
+   sudo rm -rf ~/homebrew/plugins/DeckyHub
+   ```
+
+5. Turn Decky Loader back on with the command from step 2, with `enable` instead of `disable`, and return to Gaming Mode. If it still restarts, turn Decky Loader off again: DeckyHub's plugin isn't what causes it.
+
+Please [open an issue](https://github.com/mazillka/deckyhub-plugin/issues) either way, with both log files and a list of your plugins. Check the logs for anything private first.
+
 ## Performance
 
 Measured on a real Steam Deck: opening a page costs one slow frame and an idle DeckyHub causes no long tasks. The numbers and how to measure on yours are on the website: **[Performance](https://deckyhub.com/about.html#performance)**.
