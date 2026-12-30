@@ -230,10 +230,10 @@ If the screen goes black and Steam starts again over and over, Steam's interface
 2. Turn Decky Loader off. `sudo` asks for your password; if you never set one, run `passwd` first.
 
    ```bash
-   sudo systemctl disable --now plugin_loader
+   sudo systemctl stop plugin_loader
    ```
 
-   For beallio's Rust fork, use `systemctl --user disable --now plugin_loader`.
+   For beallio's Rust fork, use `systemctl --user stop plugin_loader`. Decky Loader starts again when the device restarts, so repeat this step if you restart it.
 3. Save the logs before going on, since new starts can overwrite them:
 
    ```bash
@@ -248,7 +248,7 @@ If the screen goes black and Steam starts again over and over, Steam's interface
    sudo rm -rf ~/homebrew/plugins/DeckyHub
    ```
 
-5. Turn Decky Loader back on with the command from step 2, with `enable` instead of `disable`, and return to Gaming Mode. If it still restarts, turn Decky Loader off again: DeckyHub's plugin isn't what causes it.
+5. Turn Decky Loader back on with the command from step 2, with `start` instead of `stop`, and return to Gaming Mode. If it still restarts, turn Decky Loader off again: DeckyHub's plugin isn't what causes it.
 
 Please [open an issue](https://github.com/mazillka/deckyhub-plugin/issues) either way, with both log files and a list of your plugins. Check the logs for anything private first.
 
