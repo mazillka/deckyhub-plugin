@@ -493,6 +493,26 @@ echo "PICKS=$PICKS"
         self.assertIn("--user restart plugin_loader", (self.fixtures / "systemctl.log").read_text())
         self.assertIn("-u root XDG_RUNTIME_DIR=/run/user/0", (self.fixtures / "sudo.log").read_text())
 
+    def restarts_with(self, user_service_running):
+        """The restarts asked for on a device with a system service and a user service for Decky Loader."""
+        (self.bin / "systemctl").write_text(
+            '#!/bin/bash\necho "$*" >> "$FIXTURES/systemctl.log"\n'
+            f'[ "$1 $2" != "--user is-active" ] || exit {0 if user_service_running else 3}\n'
+        )
+        # Stands in for `sudo -u <user> NAME=value command`.
+        (self.bin / "sudo").write_text('#!/bin/bash\nshift 2\nexec env "$@"\n')
+        (self.bin / "sudo").chmod(0o755)
+        result = self.run_installer(locale={"SUDO_USER": "root"})
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("✓ Decky Loader restarted", result.stdout)
+        return [line for line in (self.fixtures / "systemctl.log").read_text().splitlines() if "restart" in line]
+
+    def test_an_old_system_service_is_not_started_beside_a_running_user_service(self):
+        self.assertEqual(self.restarts_with(user_service_running=True), ["--user restart plugin_loader"])
+
+    def test_a_stopped_user_service_is_not_started_beside_the_system_service(self):
+        self.assertEqual(self.restarts_with(user_service_running=False), ["restart plugin_loader"])
+
     def test_errors_show_real_line_breaks_in_a_terminal(self):
         result = self.run_installer(sha256="0" * 64)
         self.assertNotIn("\\n", result.stderr)

@@ -402,10 +402,18 @@ STEP=1; STEPS_TOTAL=5
 step() { STEP=$((STEP + 1)); echo "$1"; echo "# $(t progress.step n "$STEP" total "$STEPS_TOTAL" text "$2")"; }
 
 # Decky Loader is a system service. beallio's Rust fork runs it as the user's own service instead.
-restart_decky() {
-    systemctl restart plugin_loader && return
+user_systemctl() {
     [ -n "$SUDO_USER" ] &&
-        sudo -u "$SUDO_USER" XDG_RUNTIME_DIR="/run/user/$(id -u "$SUDO_USER")" systemctl --user restart plugin_loader
+        sudo -u "$SUDO_USER" XDG_RUNTIME_DIR="/run/user/$(id -u "$SUDO_USER")" systemctl --user "$@"
+}
+# A running user service goes first: "restart" also starts a stopped service, so an old system service left
+# beside the fork would become a second loader, and two loaders keep restarting Steam's UI.
+restart_decky() {
+    if user_systemctl is-active -q plugin_loader; then
+        user_systemctl restart plugin_loader
+        return
+    fi
+    systemctl restart plugin_loader || user_systemctl restart plugin_loader
 }
 
 # Official Decky's script runs as root and picks the channel from its own file name, so it's saved under that name.
