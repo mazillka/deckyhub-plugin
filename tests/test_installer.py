@@ -88,9 +88,14 @@ class InstallerTests(unittest.TestCase):
             archive.writestr("DeckyHub/dist/index.js", "// new")
         self.sha256 = hashlib.sha256((self.fixtures / "DeckyHub.zip").read_bytes()).hexdigest()
 
-    def run_installer(self, sha256=None, extra_args=(), picks=None, locale=None, channel=None, loader=None):
+    def run_installer(
+        self, sha256=None, extra_args=(), picks=None, locale=None, channel=None, loader=None, reloaded_plugins=None
+    ):
         script = self.dir / "install-deckyhub.sh"
-        script.write_text(fill(SCRIPT.read_text(), TAG, sha256 or self.sha256))
+        text = fill(SCRIPT.read_text(), TAG, sha256 or self.sha256)
+        if reloaded_plugins:
+            text = text.replace("/home/.decky-reloaded/plugins", str(reloaded_plugins))
+        script.write_text(text)
         env = {
             "PATH": f"{self.bin}:/usr/bin:/bin",
             "FIXTURES": str(self.fixtures),
@@ -267,6 +272,36 @@ echo "CHANNEL=$DECKY_CHANNEL"
         self.assertNotIn("decky-installer", (self.fixtures / "curl.log").read_text())
         self.assertEqual(self.plugin("dist/index.js").read_text(), "// new")
         self.assertFalse(self.plugin("stale.txt").exists())
+
+    def has_loader(self):
+        """What the check made before the password, and again as root, says about the home folder."""
+        check = re.search(r"^has_loader\(\) \{\n.*?^\}", SCRIPT.read_text(), re.MULTILINE | re.DOTALL).group(0)
+        command = ["bash", "-c", f'{check}\nhas_loader "$1"', "_", str(self.home / "homebrew")]
+        return subprocess.run(command, capture_output=True).returncode == 0
+
+    def test_decky_reloaded_counts_as_a_loader_and_a_moved_plugins_folder_does_not(self):
+        self.assertFalse(self.has_loader())
+        (self.home / "homebrew").mkdir()
+        plugins = self.home / "homebrew" / "plugins"
+        plugins.symlink_to("/run/media/sdcard/plugins")
+        self.assertFalse(self.has_loader())
+        plugins.unlink()
+        plugins.symlink_to("/home/.decky-reloaded/plugins")
+        self.assertTrue(self.has_loader())
+
+    def test_decky_loader_is_not_installed_over_decky_reloaded(self):
+        # DeckyReloaded's folder, moved into the test's own: nothing here may write to the real /home.
+        real = self.dir / "decky-reloaded" / "plugins"
+        real.mkdir(parents=True)
+        (self.home / "homebrew").mkdir()
+        (self.home / "homebrew" / "plugins").symlink_to(real)
+        result = self.run_installer(reloaded_plugins=real)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("✓ Decky Loader was already installed", result.stdout)
+        self.assertNotIn("decky-installer", (self.fixtures / "curl.log").read_text())
+        self.assertTrue((self.home / "homebrew" / "plugins").is_symlink())
+        self.assertEqual((real / "DeckyHub" / "dist" / "index.js").read_text(), "// new")
+        self.assertIn("restart plugin_loader", (self.fixtures / "systemctl.log").read_text())
 
     def test_success_message_includes_release_tag(self):
         result = self.run_installer()
