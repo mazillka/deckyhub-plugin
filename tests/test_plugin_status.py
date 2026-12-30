@@ -36,6 +36,26 @@ class PluginStatusTests(unittest.TestCase):
         self.assertIsNone(app["pluginName"])
         self.assertEqual(app["installedVersion"], "1.2.3")
 
+    def test_a_plugin_switched_off_in_decky_is_marked_so_its_updates_are_not_tracked(self):
+        plugin = Plugin()
+        plugin.settings = {"customRepos": []}
+        plugin.apps = [
+            {"repo": f"owner/{name}", "detect": {"type": "decky-plugin", "names": [name]}}
+            for name in ("on", "off", "x")
+        ]
+        # "x" can't be verified (another repository), so it's known by its uninstallName.
+        installed = [
+            ({"name": "on"}, {}, "owner/on"),
+            ({"name": "off"}, {}, "owner/off"),
+            ({"name": "x"}, {}, "someone/else"),
+        ]
+        with (
+            patch.object(plugin, "_scan_installed_plugins", return_value=installed),
+            patch.object(plugin, "_disabled_plugins", return_value={"off", "x"}),
+        ):
+            apps = asyncio.run(plugin.get_apps())["apps"]
+        self.assertEqual([app["pluginDisabled"] for app in apps], [False, True, True])
+
     def test_an_unverified_plugin_can_be_removed_by_its_own_name_only_when_that_name_is_unique(self):
         plugin = Plugin()
         plugin.settings = {"customRepos": []}

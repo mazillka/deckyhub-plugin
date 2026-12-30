@@ -267,10 +267,12 @@ export async function hydrate(app: App, force: boolean, preference?: RepoPrefere
   if (app.identityUnverified && app.uninstallName && preference?.trustedIdentity === app.uninstallName)
     app = { ...app, identityUnverified: false, identityTrusted: true, pluginName: app.uninstallName };
   const [{ items, error }, ruled] = await Promise.all([listAppReleases(app, force), withStoreRule(app, preference)]);
-  const rule = ruled.storeRule;
-  const offered = app.identityUnverified
-    ? undefined
-    : githubOffer(rule, app.installedVersion, items, preference?.channel ?? "stable");
+  // A plugin switched off in Decky has no updates, from GitHub or the store, until it's switched on again.
+  const rule = app.pluginDisabled && ruled.storeRule ? { ...ruled.storeRule, newer: false } : ruled.storeRule;
+  const offered =
+    app.identityUnverified || app.pluginDisabled
+      ? undefined
+      : githubOffer(rule, app.installedVersion, items, preference?.channel ?? "stable");
   const offer = offered && {
     tag: offered.tag,
     version: releaseVersion(offered),
@@ -312,7 +314,7 @@ export async function hydrate(app: App, force: boolean, preference?: RepoPrefere
     // A skipped release counts as up to date until a newer one comes out; a pinned plugin never has an update.
     // The store's own copy has no update here: Decky Loader's Store offers it.
     updateAvailable:
-      rule?.blocked || app.identityUnverified || cmp === null
+      rule?.blocked || app.identityUnverified || app.pluginDisabled || cmp === null
         ? null
         : cmp > 0 && preference?.skipVersion !== release.tag && !preference?.pinVersion,
   };
