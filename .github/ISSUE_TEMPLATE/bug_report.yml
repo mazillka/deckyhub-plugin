@@ -6,11 +6,13 @@ body:
     attributes:
       value: |
         Thanks for reporting! A problem with a plugin in DeckyHub's list (wrong version, missing release, broken link) may belong in [mazillka/deckyhub-registry](https://github.com/mazillka/deckyhub-registry/issues/new); a bug in the plugin itself goes to that plugin's repository.
+
+        **Gaming Mode keeps restarting?** [These steps](https://github.com/mazillka/deckyhub-plugin#gaming-mode-keeps-restarting) turn Decky Loader off and save the logs.
   - type: input
     id: deckyhub-version
     attributes:
       label: DeckyHub version
-      description: Shown as "DeckyHub vX.Y.Z" in DeckyHub's Quick Access Menu tab.
+      description: Shown as "DeckyHub vX.Y.Z" in DeckyHub's Quick Access Menu tab. If you can't open it, the version you installed, or "latest" and the date.
       placeholder: "3.1.0"
     validations:
       required: true
@@ -18,7 +20,7 @@ body:
     id: decky-version
     attributes:
       label: Decky Loader version
-      description: Decky → Settings (gear) → General.
+      description: Decky → Settings (gear) → General. If you can't open it, run `cat ~/homebrew/services/.loader.version` in a terminal, or write "unknown". Say if it isn't the official one.
       placeholder: "3.1.10"
     validations:
       required: true
@@ -51,4 +53,7 @@ body:
     id: logs
     attributes:
       label: Logs
-      description: In DeckyHub, open Settings → Logs and tap Export Logs, then drag the ZIP from ~/Downloads into this box. It lists repository names, file paths and versions; your GitHub token is never logged.
+      description: |
+        In DeckyHub, open Settings → Logs and tap Export Logs, then drag the ZIP from ~/Downloads into this box. It lists repository names, file paths and versions; your GitHub token is never logged.
+
+        If you can't open DeckyHub, attach `cef_log.txt` and `plugin_loader.txt` from [these steps](https://github.com/mazillka/deckyhub-plugin#gaming-mode-keeps-restarting) and list your other plugins. Steam and other plugins write to these two files as well, so check them for anything private first.
