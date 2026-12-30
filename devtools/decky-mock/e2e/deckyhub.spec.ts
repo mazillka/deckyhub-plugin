@@ -2942,9 +2942,11 @@ test("Search installs a plugin straight from its GitHub release", async ({ page 
   await app.getByLabel("Search GitHub").fill("mako");
   await app.getByRole("button", { name: "Search", exact: true }).click();
   // Already in DeckyHub's list: its badge says so and Add is gone; Install still works.
-  await expect(app.getByText("In DeckyHub", { exact: true })).toBeVisible();
-  await expect(app.getByRole("button", { name: "Add", exact: true })).toHaveCount(0);
-  await app.getByRole("button", { name: "Install", exact: true }).click();
+  // Its own card: the live registry can list other plugins with "mako" in their name.
+  const card = app.getByRole("heading", { name: "eugeniosegala/MAKO" }).locator("..");
+  await expect(card.getByText("In DeckyHub", { exact: true })).toBeVisible();
+  await expect(card.getByRole("button", { name: "Add", exact: true })).toHaveCount(0);
+  await card.getByRole("button", { name: "Install", exact: true }).click();
   await acceptDisclaimer(page, "Install v1.2.3");
 
   await expect
@@ -3058,7 +3060,9 @@ test("Y and X on a search result's Install show the release notes and download t
   const app = mock(page);
   await app.getByLabel("Search GitHub").fill("mako");
   await app.getByRole("button", { name: "Search", exact: true }).click();
-  const install = app.getByRole("button", { name: "Install", exact: true });
+  // Its own card: the live registry can list other plugins with "mako" in their name.
+  const card = app.getByRole("heading", { name: "eugeniosegala/MAKO" }).locator("..");
+  const install = card.getByRole("button", { name: "Install", exact: true });
   await install.focus();
   await expect(app.locator(".steam-legend")).toContainText("Ⓨ Release Info");
   await expect(app.locator(".steam-legend")).toContainText("Ⓧ Download ZIP");
