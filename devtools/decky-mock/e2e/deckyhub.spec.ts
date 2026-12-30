@@ -3507,6 +3507,80 @@ test("Update All sends every outdated Decky plugin to Decky's installer in one r
   }
 });
 
+test("DeckyReloaded gets each plugin's address and source, for one update and for several", async ({ page }) => {
+  const source = "https://raw.githubusercontent.com/mazillka/deckyhub-registry/main/registry/apps.json";
+  const addressOf = (repo: string, tag: string, file: string) =>
+    `https://github.com/${repo}/releases/download/${tag}/${file}`;
+  const mako = addressOf("eugeniosegala/MAKO", "plugin-v1.2.3", "mako-decky.zip");
+  const toasts = addressOf("K1tsune12/decky-trophy-toasts", "v0.2.0", "decky-trophy-toasts.zip");
+  const dirs = (
+    [
+      ["mako", "MAKO - Frame Generation", "eugeniosegala/MAKO"],
+      ["toasts", "Decky Trophy Toasts", "K1tsune12/decky-trophy-toasts"],
+    ] as const
+  ).map(([id, name, repository]) => {
+    const dir = new URL(`../.dev-data/plugins/e2e-reloaded-${id}/`, import.meta.url);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(new URL("plugin.json", dir), JSON.stringify({ name, version: "0.1.0", repository }));
+    return dir;
+  });
+  await mockMakoReleases(page, [makoRelease("plugin-v1.2.3", "c".repeat(64))]);
+  await page.route("https://api.github.com/repos/K1tsune12/decky-trophy-toasts/releases**", (route) =>
+    route.fulfill({
+      json: [
+        {
+          tag_name: "v0.2.0",
+          draft: false,
+          prerelease: false,
+          published_at: "2026-01-01T00:00:00Z",
+          html_url: "https://github.com/K1tsune12/decky-trophy-toasts/releases/tag/v0.2.0",
+          assets: [{ name: "decky-trophy-toasts.zip", browser_download_url: toasts, size: 1 }],
+        },
+      ],
+    }),
+  );
+  await recordInstalls(page);
+  // What stage_install answers on DeckyReloaded (tests/test_plugin_status.py).
+  await page.route(BRIDGE_URL, (route) => {
+    const body = route.request().method() === "POST" ? route.request().postDataJSON() : undefined;
+    if (body?.route !== "stage_install") return route.continue();
+    return route.fulfill({
+      json: { ok: true, result: { url: body.args[0].url, source } },
+      headers: { "Access-Control-Allow-Origin": "*" },
+    });
+  });
+  const installCalls = () =>
+    page
+      .frames()
+      .find((candidate) => candidate !== page.mainFrame())!
+      .evaluate(() => (window as unknown as { __installCalls: unknown[][] }).__installCalls);
+
+  try {
+    await page.goto("/?preview=/deckyhub/updates&bridge=http://127.0.0.1:8643");
+    const makoCard = mock(page).getByRole("heading", { name: "MAKO Decky" }).locator("..");
+    await makoCard.getByRole("button", { name: "Update to v1.2.3", exact: true }).click();
+    await acceptDisclaimer(page, "Update to v1.2.3");
+    await expect
+      .poll(installCalls)
+      .toEqual([["utilities/install_plugin", mako, "MAKO - Frame Generation", "1.2.3", "c".repeat(64), 2, source]]);
+
+    await page.goto("/?preview=/deckyhub/updates&bridge=http://127.0.0.1:8643");
+    await mock(page).getByRole("button", { name: "Update All (2)", exact: true }).click();
+    await acceptDisclaimer(page, "Update All (2)");
+    await expect.poll(installCalls).toHaveLength(1);
+    const [[route, requests]] = (await installCalls()) as [string, { artifact: string; source?: string }[]][];
+    expect(route).toBe("utilities/install_plugins");
+    expect(requests.map((request) => [request.artifact, request.source]).sort()).toEqual(
+      [
+        [mako, source],
+        [toasts, source],
+      ].sort(),
+    );
+  } finally {
+    for (const dir of dirs) rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+  }
+});
+
 test("Display Settings can hide the Manage window's buttons", async ({ page }) => {
   await mockMakoReleases(page, [makoRelease("plugin-v1.2.3", "e".repeat(64))]);
   const app = mock(page);

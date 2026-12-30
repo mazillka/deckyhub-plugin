@@ -69,18 +69,18 @@ async function noteChange(action: HistoryAction, name: string, repo: string, to:
 // Decky reads it as file://.
 // Its progress window stays open, spinning once the ZIP is in, until `handedOver`
 // settles (Decky's dialog is up, or it failed); without one, until it's staged.
-export async function localZip(asset: Asset, repo: string, handedOver?: Promise<void>) {
+async function stageArtifact(asset: Asset, repo: string, handedOver?: Promise<void>) {
   const jobId = `install-${Date.now()}-${Math.random().toString(36).slice(2)}`;
   const staged = stageInstall(asset, repo, jobId);
   showInstallDownloadModal(tr, jobId, asset.name, asset.size, handedOver ?? staged);
-  const { path, url, error } = await staged;
-  // A root plugin on a Decky Loader that only takes those over https:// (stage_install).
-  if (url) return url;
+  const { path, url, source, error } = await staged;
+  // A loader that needs the https:// address (stage_install); `source` only for DeckyReloaded.
+  if (url) return { artifact: url, source };
   if (!path) throw new Error(error);
-  return `file://${path}`;
+  return { artifact: `file://${path}` };
 }
 
-// A promise and the function that settles it, for localZip's handedOver.
+// A promise and the function that settles it, for stageArtifact's handedOver.
 function handOff() {
   let done = () => {};
   const handedOver = new Promise<void>((resolve) => (done = resolve));
@@ -104,7 +104,7 @@ export async function installDeckyPlugin(
   let stopConfirming = () => {};
   try {
     // Before any uninstall, so a failed download leaves the plugin as it was.
-    const artifact = await localZip(asset, repo, handedOver);
+    const { artifact, source } = await stageArtifact(asset, repo, handedOver);
     if (installType !== PLUGIN_INSTALL_TYPE.INSTALL) await backUpFirst(pluginName);
     await noteChange(HISTORY_ACTIONS[installType], pluginName, repo, version);
     if (needsFreshInstall(pluginName, installType)) {
@@ -124,6 +124,8 @@ export async function installDeckyPlugin(
       loaderVersion,
       asset.sha256 ?? "",
       installType,
+      // Decky Loader's own route takes no sixth argument and would fail on one.
+      ...(source ? [source] : []),
     );
     log(`Decky Loader install_plugin ${pluginName} accepted, waiting for confirm/progress`);
     return result;
@@ -145,9 +147,9 @@ export async function updateDeckyPlugins(
   // stays up until Decky's dialog is.
   const { handedOver, done } = handOff();
   try {
-    const artifacts: string[] = [];
+    const staged: Awaited<ReturnType<typeof stageArtifact>>[] = [];
     for (const [index, { asset, repo }] of updates.entries())
-      artifacts.push(await localZip(asset, repo, index === updates.length - 1 ? handedOver : undefined));
+      staged.push(await stageArtifact(asset, repo, index === updates.length - 1 ? handedOver : undefined));
     const changed = updates.filter((update) => (update.installType ?? installType) !== PLUGIN_INSTALL_TYPE.INSTALL);
     await backUpFirst(...changed.map(({ name }) => name));
     for (const { name, repo, version, installType: own } of updates)
@@ -156,7 +158,7 @@ export async function updateDeckyPlugins(
     return await callDeckyLoader(
       "utilities/install_plugins",
       updates.map(({ asset, name, version, installType: own }, index) => ({
-        artifact: artifacts[index],
+        ...staged[index],
         name,
         version: normalizeVersion(displayVersion(version)),
         hash: asset.sha256 ?? "",

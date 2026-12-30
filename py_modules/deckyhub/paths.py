@@ -15,6 +15,12 @@ DEFAULT_DOWNLOAD_DIR = str(Path(getattr(decky, "DECKY_USER_HOME", "/home/deck"))
 PLUGIN_DOWNLOAD_DIR = f"{DEFAULT_DOWNLOAD_DIR}/deckyhub"
 
 
+def on_decky_reloaded() -> bool:
+    """Whether DeckyReloaded runs DeckyHub. It reports Decky Loader's version, so only where it keeps the plugins
+    (/home/.decky-reloaded/plugins, or under /var/home where /home is a link) tells."""
+    return Path(PLUGIN_DIR).parts[-3:-1] == (".decky-reloaded", "plugins")
+
+
 def user_home() -> Path:
     """The Decky user's home folder: the only place a file the user picked may be read from."""
     return Path(DEFAULT_DOWNLOAD_DIR).parent.resolve()

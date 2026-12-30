@@ -1228,6 +1228,35 @@ class PluginStatusTests(unittest.TestCase):
                 else:
                     self.assertTrue(Path(result["path"]).is_file())
 
+    def test_stage_install_gives_decky_reloaded_the_address_and_the_list_it_knows(self):
+        url = "https://github.com/owner/repo/releases/download/v1/a.zip"
+        source = "https://raw.githubusercontent.com/mazillka/deckyhub-registry/main/registry/apps.json"
+        listed, custom = {"repo": "Owner/Repo", "official": True}, {"repo": "owner/repo"}
+        for folder, app, expected in (
+            ("/home/.decky-reloaded/plugins/DeckyHub", listed, {"url": url, "source": source}),
+            ("/var/home/.decky-reloaded/plugins/DeckyHub", listed, {"url": url, "source": source}),
+            # From a custom registry: DeckyReloaded wouldn't find it in DeckyHub's list.
+            ("/home/.decky-reloaded/plugins/DeckyHub", custom, {"url": url}),
+            ("/home/deck/homebrew/plugins/DeckyHub", listed, None),
+        ):
+            with (
+                self.subTest(folder=folder, app=app),
+                tempfile.TemporaryDirectory() as home,
+                patch.object(sys.modules["decky"], "DECKY_PLUGIN_RUNTIME_DIR", home, create=True),
+                patch.object(paths, "PLUGIN_DIR", folder),
+            ):
+                plugin = Plugin()
+                plugin.downloads, plugin.cancelled, plugin.apps = {}, set(), [app]
+                asset = {"name": "a.zip", "url": url, "sha256": hashlib.sha256(b"data").hexdigest()}
+                with patch.object(
+                    plugin, "_download_with_urllib", side_effect=lambda job, item, temp: temp.write_bytes(b"data")
+                ):
+                    result = asyncio.run(plugin.stage_install(asset, "owner/repo"))
+                if expected:
+                    self.assertEqual(result, expected)
+                else:
+                    self.assertEqual(list(result), ["path"])
+
     def test_stage_install_survives_finished_jobs_being_pruned_mid_download(self):
         with (
             tempfile.TemporaryDirectory() as home,
