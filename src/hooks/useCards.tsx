@@ -46,6 +46,7 @@ export function useCards(o: {
     onDownload: (asset: Asset) => actions.startDownload(asset, app.repo),
     onPreferenceChange: actions.changeAppPreference,
     onUninstalled: o.reload,
+    onSwitched: view === "installed" ? o.reload : undefined,
   });
   const renderCard = (app: App, layout?: CardLayout): ReactNode => (
     <Card {...cardProps(app)} layout={layout} moreFromAuthor={moreFromAuthor(app)} />

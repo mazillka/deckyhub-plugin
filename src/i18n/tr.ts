@@ -97,6 +97,7 @@ export const tr: Record<MessageKey, string> = {
   "status.updateAvailable": "Güncelleme var",
   "status.upToDate": "Güncel",
   "status.pinned": "Sabitlendi",
+  "status.disabled": "Devre dışı",
 
   "appcard.downloadComplete": "İndirme tamamlandı",
   "appcard.latest": "En son ({name})",

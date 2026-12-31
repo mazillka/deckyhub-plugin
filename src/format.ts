@@ -8,18 +8,20 @@ export const readableBytes = (bytes = 0) =>
 export const statusKey = (app: App): MessageKey =>
   !app.installedVersion
     ? "filter.notInstalled"
-    : app.pinned
-      ? "status.pinned"
-      : app.updateAvailable
-        ? "status.updateAvailable"
-        : app.updateAvailable === false
-          ? "status.upToDate"
-          : "filter.installed";
+    : app.pluginDisabled
+      ? "status.disabled"
+      : app.pinned
+        ? "status.pinned"
+        : app.updateAvailable
+          ? "status.updateAvailable"
+          : app.updateAvailable === false
+            ? "status.upToDate"
+            : "filter.installed";
 
 export const statusColor = (app: App) =>
   app.error
     ? colors.danger
-    : !app.installedVersion
+    : !app.installedVersion || app.pluginDisabled
       ? "#8b929a"
       : app.pinned
         ? colors.accent

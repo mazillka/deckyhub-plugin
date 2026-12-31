@@ -1,6 +1,7 @@
 import { Navigation, showModal } from "@decky/ui";
 import { useState, useSyncExternalStore } from "react";
 import { FaArrowUp, FaPlus, FaSync } from "react-icons/fa";
+import { uninstallNameOf } from "../components/AppDetailsFooter";
 import { AppDetailsModal } from "../components/AppDetailsModal";
 import { startPluginInstall } from "../components/InstallFlow";
 import { plainNotes, showReleaseInfo } from "../components/ReleaseInfo";
@@ -9,7 +10,15 @@ import { useT } from "../i18n";
 import type { TFunc } from "../i18n/en";
 import { colors } from "../styles";
 import { installWarnings, type App, type Asset, type HideableButton, type RepoPreference } from "../types";
-import { installAction, isInstalling, PLUGIN_INSTALL_TYPE, statusColor, subscribeInstalling } from "../utils";
+import {
+  installAction,
+  isInstalling,
+  PLUGIN_INSTALL_TYPE,
+  setDeckyPluginEnabled,
+  showError,
+  statusColor,
+  subscribeInstalling,
+} from "../utils";
 import { plainVersion } from "../version";
 
 // "row": one line of a list.
@@ -23,6 +32,8 @@ export type AppCardProps = {
   onDownload: (asset: Asset) => Promise<void>;
   onPreferenceChange: (repo: string, preference: RepoPreference) => void;
   onUninstalled: () => void;
+  // Installed only: offers Enable / Disable, and is called once Decky has switched the plugin.
+  onSwitched?: () => void;
   layout?: CardLayout;
   // Discover only: narrows the list to this plugin's author (count: how many plugins that is).
   moreFromAuthor?: { count: number; show: () => void };
@@ -73,6 +84,23 @@ function showManage(t: TFunc, props: AppCardProps, event: MouseEvent) {
       moreFromAuthor={props.moreFromAuthor}
     />,
   );
+}
+
+// Decky Loader's own switch for an installed plugin (never DeckyHub itself); undefined when there's none to offer.
+function useSwitch({ app, onSwitched }: AppCardProps) {
+  const [switching, setSwitching] = useState(false);
+  const name = uninstallNameOf(app);
+  if (!onSwitched || !name || name === "DeckyHub") return undefined;
+  return {
+    label: app.pluginDisabled ? ("remote.enable" as const) : ("remote.disable" as const),
+    disabled: switching,
+    onClick: () => {
+      setSwitching(true);
+      void setDeckyPluginEnabled(name, Boolean(app.pluginDisabled))
+        .then(onSwitched, showError)
+        .finally(() => setSwitching(false));
+    },
+  };
 }
 
 // What a card can do, shared by the Default card and the Experimental one (ExpAppCard):
@@ -128,6 +156,7 @@ export function useCardActions(props: AppCardProps) {
   };
   // Why the quick button is disabled, shown in place of its label.
   const busyLabel = deckyInstalling ? t("status.installing") : checking ? t("settings.checkingUpdate") : undefined;
+  const pluginSwitch = useSwitch(props);
   const openManage = (event: MouseEvent) => showManage(t, props, event);
   return {
     t,
@@ -142,6 +171,7 @@ export function useCardActions(props: AppCardProps) {
     deckyInstalling,
     accent: deckyInstalling ? colors.blue : (statusColor(app) ?? colors.accent),
     quickButtonProps,
+    pluginSwitch,
     openManage,
   };
 }

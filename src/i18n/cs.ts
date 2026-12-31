@@ -97,6 +97,7 @@ export const cs: Record<MessageKey, string> = {
   "status.updateAvailable": "K dispozici aktualizace",
   "status.upToDate": "Aktuální",
   "status.pinned": "Připnuto",
+  "status.disabled": "Vypnuto",
 
   "appcard.downloadComplete": "Stahování dokončeno",
   "appcard.latest": "Nejnovější ({name})",

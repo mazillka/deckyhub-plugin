@@ -97,6 +97,7 @@ export const ko: Record<MessageKey, string> = {
   "status.updateAvailable": "업데이트 있음",
   "status.upToDate": "최신 상태",
   "status.pinned": "고정됨",
+  "status.disabled": "꺼짐",
 
   "appcard.downloadComplete": "다운로드 완료",
   "appcard.latest": "최신 ({name})",

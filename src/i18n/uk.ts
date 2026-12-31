@@ -98,6 +98,7 @@ export const uk: Record<MessageKey, string> = {
   "status.updateAvailable": "Є оновлення",
   "status.upToDate": "Останньої версії",
   "status.pinned": "Закріплено",
+  "status.disabled": "Вимкнено",
 
   "appcard.downloadComplete": "Завантаження завершено",
   "appcard.latest": "Остання версія ({name})",

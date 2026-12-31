@@ -97,6 +97,7 @@ export const en = {
   "status.updateAvailable": "Update Available",
   "status.upToDate": "Up To Date",
   "status.pinned": "Pinned",
+  "status.disabled": "Disabled",
 
   "appcard.downloadComplete": "Download Complete",
   "appcard.latest": "Latest ({name})",
