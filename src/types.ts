@@ -29,6 +29,8 @@ export type App = {
   pluginName?: string | null;
   // Set when identityUnverified: the one name Decky Loader can remove it by (see apps.py).
   uninstallName?: string | null;
+  // Switched off in Decky Loader: hydrate offers no updates for it.
+  pluginDisabled?: boolean;
   // The user chose to trust an unverified plugin (RepoPreference.trustedIdentity): hydrate treats it as verified.
   identityTrusted?: boolean;
   identityUnverified?: boolean;
