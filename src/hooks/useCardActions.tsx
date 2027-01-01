@@ -1,4 +1,5 @@
 import { Menu, MenuItem, Navigation, showContextMenu, showModal } from "@decky/ui";
+import { Feedback } from "../components/WideModal";
 import { useState, useSyncExternalStore } from "react";
 import { FaArrowUp, FaSync } from "react-icons/fa";
 import { confirmUninstall, uninstallNameOf } from "../components/AppDetailsFooter";
@@ -127,42 +128,44 @@ function showCardMenu(
   };
   showContextMenu(
     <Menu label={app.name}>
-      {installItem && (
-        <MenuItem disabled={installItem.disabled} onSelected={installItem.onSelected}>
-          {installItem.label}
-        </MenuItem>
-      )}
-      <MenuItem onSelected={() => showManage(t, props, opener)}>{t("appcard.manage")}</MenuItem>
-      {pluginSwitch && (
-        <MenuItem disabled={pluginSwitch.disabled} onSelected={pluginSwitch.onClick}>
-          {t(pluginSwitch.label)}
-        </MenuItem>
-      )}
-      {!app.store && app.assets[0] && !hiddenButtons.includes("downloadZip") && (
-        <MenuItem disabled={props.downloadDisabled} onSelected={() => void props.onDownload(app.assets[0])}>
-          {t("settings.downloadUpdate")}
-        </MenuItem>
-      )}
-      {!app.store && app.latestVersion && !hiddenButtons.includes("releasePage") && (
-        <MenuItem
-          onSelected={() =>
-            open(`https://github.com/${app.repo}/releases/tag/${encodeURIComponent(app.latestVersion!)}`)
-          }
-        >
-          {t("appcard.releasePage")}
-        </MenuItem>
-      )}
-      {canSkip && (
-        <MenuItem onSelected={() => save(skipToggled())}>
-          {t(skipped ? "appcard.unskipVersion" : "appcard.skipVersion", { version: displayVersion(latest!) })}
-        </MenuItem>
-      )}
-      <MenuItem onSelected={() => open(`https://github.com/${app.repo}`)}>{t("appcard.repository")}</MenuItem>
-      {name && name !== "DeckyHub" && (
-        <MenuItem tone="destructive" onSelected={() => confirmUninstall(t, app, undefined, onUninstalled)}>
-          {t("appcard.uninstall")}
-        </MenuItem>
-      )}
+      <Feedback>
+        {installItem && (
+          <MenuItem disabled={installItem.disabled} onSelected={installItem.onSelected}>
+            {installItem.label}
+          </MenuItem>
+        )}
+        <MenuItem onSelected={() => showManage(t, props, opener)}>{t("appcard.manage")}</MenuItem>
+        {pluginSwitch && (
+          <MenuItem disabled={pluginSwitch.disabled} onSelected={pluginSwitch.onClick}>
+            {t(pluginSwitch.label)}
+          </MenuItem>
+        )}
+        {!app.store && app.assets[0] && !hiddenButtons.includes("downloadZip") && (
+          <MenuItem disabled={props.downloadDisabled} onSelected={() => void props.onDownload(app.assets[0])}>
+            {t("settings.downloadUpdate")}
+          </MenuItem>
+        )}
+        {!app.store && app.latestVersion && !hiddenButtons.includes("releasePage") && (
+          <MenuItem
+            onSelected={() =>
+              open(`https://github.com/${app.repo}/releases/tag/${encodeURIComponent(app.latestVersion!)}`)
+            }
+          >
+            {t("appcard.releasePage")}
+          </MenuItem>
+        )}
+        {canSkip && (
+          <MenuItem onSelected={() => save(skipToggled())}>
+            {t(skipped ? "appcard.unskipVersion" : "appcard.skipVersion", { version: displayVersion(latest!) })}
+          </MenuItem>
+        )}
+        <MenuItem onSelected={() => open(`https://github.com/${app.repo}`)}>{t("appcard.repository")}</MenuItem>
+        {name && name !== "DeckyHub" && (
+          <MenuItem tone="destructive" onSelected={() => confirmUninstall(t, app, undefined, onUninstalled)}>
+            {t("appcard.uninstall")}
+          </MenuItem>
+        )}
+      </Feedback>
     </Menu>,
     opener ?? window,
   );

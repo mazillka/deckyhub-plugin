@@ -1,12 +1,11 @@
 import { DialogButtonPrimary as Button, Focusable } from "@decky/ui";
-import { useUiStyle } from "../uiStyle";
 import type { ReactElement, ReactNode } from "react";
 import { FaArrowCircleUp, FaArrowLeft, FaArrowUp, FaCompass, FaPlug, FaExternalLinkAlt, FaSync } from "react-icons/fa";
 import { openExternalWeb } from "../external";
 import { useT } from "../i18n";
 import type { TFunc } from "../i18n/en";
 import type { View } from "../types";
-import { compactButtonStyle, infoNoticeStyle } from "../utils";
+import { compactButtonStyle, disclaimerStyle, infoNoticeStyle } from "../utils";
 import {
   AiBadge,
   RustBadge,
@@ -224,27 +223,33 @@ export const badgeLegend = (t: TFunc): ReactElement[] => [
 // The install disclaimer and the badge notice under a page's title, in both UI styles.
 export function HeaderNotices() {
   const t = useT();
-  // Experimental: the two side by side, so the plugins start higher up.
-  const experimental = useUiStyle() === "experimental";
-  const notices = (
-    <>
+  // The two side by side, so the plugins start higher up.
+  return (
+    <Focusable
+      flow-children="right"
+      className="deckyhub-notices"
+      style={{
+        display: "grid",
+        gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)",
+        gap: 10,
+        marginBottom: "var(--dh-card-gap, 14px)",
+      }}
+    >
       {/* One line each, so plugins show above the fold. The badges get their own notice:
           their tooltips never show on a Deck (no hover), and they aren't part of the warning. */}
-      <Notice className="deckyhub-disclaimer" text={t("install.disclaimer")} />
+      <Notice
+        className="deckyhub-disclaimer"
+        style={{ ...disclaimerStyle, marginBottom: 0 }}
+        openStyle={{ gridColumn: "1 / -1" }}
+        text={t("install.disclaimer")}
+      />
       <Notice
         className="deckyhub-badge-notice"
-        style={infoNoticeStyle}
+        style={{ ...infoNoticeStyle, marginBottom: 0 }}
         openStyle={{ gridColumn: "1 / -1" }}
         text={t("appcard.badgesNotice")}
         more={<>{badgeLegend(t)}</>}
       />
-    </>
-  );
-  return experimental ? (
-    <Focusable flow-children="right" className="dh-exp-notices">
-      {notices}
     </Focusable>
-  ) : (
-    notices
   );
 }
