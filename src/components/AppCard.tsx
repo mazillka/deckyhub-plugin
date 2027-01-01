@@ -44,14 +44,14 @@ function RowDescription({ app, a }: { app: App; a: CardActions }) {
   return !app.error && notes ? (
     <small
       className="deckyhub-card-notes deckyhub-row-description"
-      style={{ ...cardDescriptionStyle, gridColumn: 2, gridRow: 3, color: "#d8e6f0" }}
+      style={{ ...cardDescriptionStyle, gridColumn: 2, gridRow: 3, minHeight: 0, color: "#d8e6f0" }}
     >
       <strong style={{ color: colors.warning }}>{t("details.whatsNew", { version: `v${latest}` })}:</strong> {notes}
     </small>
   ) : (
     <small
       className="deckyhub-row-description"
-      style={{ ...cardDescriptionStyle, gridColumn: 2, gridRow: 3, color: colors.muted }}
+      style={{ ...cardDescriptionStyle, gridColumn: 2, gridRow: 3, minHeight: 0, color: colors.muted }}
     >
       {app.store
         ? t("release.inStore")
