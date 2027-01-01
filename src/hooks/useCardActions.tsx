@@ -32,7 +32,7 @@ export type AppCardProps = {
   onDownload: (asset: Asset) => Promise<void>;
   onPreferenceChange: (repo: string, preference: RepoPreference) => void;
   onUninstalled: () => void;
-  // Installed only: offers Enable / Disable, and is called once Decky has switched the plugin.
+  // Offers Enable / Disable in the card's menu, and is called once Decky has switched the plugin.
   onSwitched?: () => void;
   layout?: CardLayout;
   // Discover only: narrows the list to this plugin's author (count: how many plugins that is).
