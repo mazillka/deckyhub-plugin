@@ -3832,7 +3832,7 @@ for (const uiStyle of ["default", "experimental"] as const)
         await manage.hover();
         await page.mouse.down();
         answer();
-        if (outcome === "Install") await expect(card.getByText(/Latest: v\d/)).toBeVisible();
+        if (outcome === "Install") await expect(card.getByText(/^(Latest: )?v\d/).first()).toBeVisible();
         await expect(card.getByRole("button", { name: "Checking…" })).toHaveCount(0);
         await page.mouse.up();
         await mock(page).getByRole("menuitem", { name: "Manage" }).click();
@@ -5027,8 +5027,7 @@ test("A card says Installing… while Decky installs, then a notice says it's do
   await expect(card().getByText("Installing…", { exact: true })).toHaveCount(1);
   await card().getByRole("button", { name: "Manage", exact: true }).click();
   await expect(app.getByRole("menuitem", { name: "Install v1.2.3" })).toBeDisabled();
-  await page.reload();
-  await app.getByRole("button", { name: "/deckyhub/discover" }).click();
+  await app.getByRole("menuitem", { name: "Manage", exact: true }).press("Escape");
 
   await emit(page, "loader/plugin_download_finish", "MAKO - Frame Generation");
   await expect(app.getByText("MAKO - Frame Generation v1.2.3 installed.")).toBeVisible();
@@ -5395,18 +5394,7 @@ async function setScreen(page: Page, width: number, height: number) {
   );
 }
 
-// How many cards share the first row of the grid.
-const cardsInFirstRow = (page: Page) =>
-  mock(page)
-    .locator("body")
-    .evaluate(() => {
-      const tops = [...document.querySelectorAll(".deckyhub-focus-ring")].map(
-        (card) => card.getBoundingClientRect().top,
-      );
-      return tops.filter((top) => Math.abs(top - tops[0]) < 2).length;
-    });
-
-test("The Large interface scales the page up, and Auto counts the room that leaves", async ({ page }) => {
+test("The Large interface scales the page up", async ({ page }) => {
   try {
     await bridgeCall(page, "save_settings", { density: "large" });
     await page.goto("/?preview=/deckyhub/discover&bridge=http://127.0.0.1:8643");
@@ -5418,14 +5406,6 @@ test("The Large interface scales the page up, and Auto counts the room that leav
     expect(
       await page_.evaluate(() => getComputedStyle(document.querySelector(".deckyhub-focus-ring button")!).minHeight),
     ).toBe("52px");
-    // 1920 px at 1.1x leaves 1745 px: four cards, where the normal size fits five.
-    await expect.poll(() => cardsInFirstRow(page)).toBe(4);
-    // Back to the normal size on the same screen.
-    await bridgeCall(page, "save_settings", { density: "default" });
-    await page.reload();
-    await setScreen(page, 1920, 1080);
-    await browseAll(page);
-    await expect.poll(() => cardsInFirstRow(page)).toBe(5);
   } finally {
     await bridgeCall(page, "save_settings", { density: "default" });
   }

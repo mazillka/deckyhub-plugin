@@ -79,7 +79,7 @@ function AppRow({ app, a }: { app: App; a: CardActions }) {
         <span style={{ ...ellipsis, color: colors.textSecondary }}>
           {t("settings.latestVersion", { version: latestVersionText(t, app) })}
         </span>
-        <AppStats app={app} t={t} noUpdated />
+        <AppStats app={app} t={t} />
       </div>
       {/* Status and badges. */}
       <div
