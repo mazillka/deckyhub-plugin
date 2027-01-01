@@ -2,12 +2,12 @@ import { StatusPills, storeRuleNote, SwitchButton } from "../AppCardParts";
 import { DeclaredFork } from "../DeclaredFork";
 import { AppStats } from "../AppStats";
 import { DialogButtonPrimary as Button, Focusable } from "@decky/ui";
-import { FaCog, FaExclamationTriangle } from "react-icons/fa";
+import { FaEllipsisH, FaExclamationTriangle } from "react-icons/fa";
 import type { TFunc } from "../../i18n/en";
 import type { App } from "../../types";
 import { isNewProject } from "../../sorting";
 import { colors } from "../../styles";
-import { ellipsis, surfaceStyle } from "../../utils";
+import { ellipsis, surfaceStyle, visuallyHidden } from "../../utils";
 import { displayVersion } from "../../version";
 import {
   AiBadge,
@@ -156,9 +156,9 @@ function DetailActions({ t, a }: { t: TFunc; a: ReturnType<typeof useCardActions
         </div>
       )}
       <SwitchButton a={a} />
-      <div style={{ flex: quickAction ? "0 0 140px" : 1 }}>
-        <Button onClick={openManage}>
-          <FaCog /> {t("appcard.manage")}
+      <div style={{ flex: "0 0 44px", marginLeft: "auto" }}>
+        <Button style={{ padding: 0 }} onClick={openManage}>
+          <FaEllipsisH /> <span style={visuallyHidden}>{t("appcard.manage")}</span>
         </Button>
       </div>
     </Focusable>

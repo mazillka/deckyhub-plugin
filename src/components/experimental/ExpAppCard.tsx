@@ -1,5 +1,5 @@
 import { DialogButtonPrimary as Button, Focusable } from "@decky/ui";
-import { FaCog } from "react-icons/fa";
+import { FaEllipsisH } from "react-icons/fa";
 import { cardDescriptionStyle, ellipsis, statusKey, visuallyHidden } from "../../utils";
 import { displayVersion } from "../../version";
 import { AppBadges } from "../AppBadges";
@@ -48,9 +48,9 @@ function Buttons({ a }: { a: CardActions }) {
         </div>
       )}
       <SwitchButton a={a} />
-      <div style={quick ? { flex: "0 0 48px" } : { flex: 1 }}>
-        <Button onClick={openManage}>
-          <FaCog /> <span style={quick ? visuallyHidden : undefined}>{t("appcard.manage")}</span>
+      <div style={{ flex: "0 0 48px", marginLeft: "auto" }}>
+        <Button style={{ padding: 0 }} onClick={openManage}>
+          <FaEllipsisH /> <span style={visuallyHidden}>{t("appcard.manage")}</span>
         </Button>
       </div>
     </Focusable>
