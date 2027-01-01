@@ -2,7 +2,6 @@ import { Tabs } from "@decky/ui";
 import { useState } from "react";
 import { FaCog } from "react-icons/fa";
 import { PageHeader } from "../components/Card";
-import { V2Settings } from "../components/v2/V2Settings";
 import { ExpSettings } from "../components/experimental/ExpSettings";
 import { useUiStyle } from "../uiStyle";
 import { useLayout } from "../components/LayoutToggle";
@@ -26,8 +25,6 @@ export function SettingsPage({ initialTab }: { initialTab?: SettingsTab }) {
     listOnly: style !== "default",
   });
 
-  // Experimental V2: a section list and a pane under V2's own tab bar (its frame), so no header or Steam tabs.
-  if (style === "v2") return <V2Settings tabs={tabs} active={tab} onSelect={setTab} />;
   if (style === "experimental") return <ExpSettings tabs={tabs} active={tab} onSelect={setTab} />;
 
   return (

@@ -457,10 +457,9 @@ export const cs: Record<MessageKey, string> = {
   "settings.quickAccessTabHint": "Když je vypnuto, otevírejte DeckyHub ze seznamu pluginů Decky.",
   "settings.uiStyle": "Styl rozhraní",
   "settings.uiStyleHint":
-    "Styly Karty a Rozdělený jsou stále ve vývoji. Mohou být rozbité a nejsou určené pro každodenní použití. Pokud něco nefunguje, zvolte Klasický.",
+    "Styl Karty je stále ve vývoji. Může být rozbitý a není určený pro každodenní použití. Pokud něco nefunguje, zvolte Klasický.",
   "settings.uiStyleDefault": "Klasický",
   "settings.uiStyleExperimental": "Karty",
-  "settings.uiStyleSplit": "Rozdělený",
   "search.noData": "Žádná data auditu ani skenů: tento plugin není v registru.",
   "search.inRegistry": "V registru: výsledky auditu a skenů jsou na jeho kartě v Discover.",
   "install.prerelease": "Je to předběžné vydání, takže může být nedokončené nebo chybné.",

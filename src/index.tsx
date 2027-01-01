@@ -12,7 +12,6 @@ import { SearchPage } from "./pages/SearchPage";
 import { SettingsPage } from "./pages/SettingsPage";
 import { MotionStyle } from "./motion";
 import { ExpPageFrame } from "./components/experimental/ExpNavBar";
-import { V2Frame, V2_TABS } from "./components/v2/V2Frame";
 import { useUiStyle } from "./uiStyle";
 import { markUnloaded, navFeedback, pageStyle, tr, WIDE_PAGE_MAX } from "./utils";
 
@@ -61,13 +60,6 @@ function PageFrame({ path }: { path: string }) {
   const initial = page === "repositories" ? "settings" : page;
   const style = useUiStyle();
   const render = (tab: string) => (tab === initial ? ROUTES[path]() : ROUTES[`/deckyhub/${tab}`]());
-  // Experimental V2: the library pages and Settings share one tab bar, switched in place.
-  if (style === "v2" && (V2_TABS as readonly string[]).includes(initial))
-    return (
-      <CappedWidth>
-        <V2Frame initial={initial} render={render} />
-      </CappedWidth>
-    );
   if (style !== "experimental") return <>{ROUTES[path]()}</>;
   return (
     <CappedWidth>
@@ -76,7 +68,7 @@ function PageFrame({ path }: { path: string }) {
   );
 }
 
-// Experimental and V2 lay out rows and panes that stretch with the window: on a TV they stop at a readable width.
+// Experimental lays out rows that stretch with the window: on a TV they stop at a readable width.
 function CappedWidth({ children }: { children: ReactNode }) {
   return (
     <div className="deckyhub-page-cap" style={{ maxWidth: WIDE_PAGE_MAX, margin: "0 auto" }}>

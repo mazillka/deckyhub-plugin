@@ -27,7 +27,7 @@ export function Content({ fullPage }: { fullPage?: View }) {
   useEffect(() => {
     if (!fullPage) void offerPendingInstalls(t);
   }, [fullPage]);
-  const browse = useBrowseState(view, fullPage, uiStyle);
+  const browse = useBrowseState(view, fullPage);
   const [chosenLayout, setLayout] = useLayout();
   // The Experimental style has no grid: its cards are always rows.
   const layout = experimental ? "list" : chosenLayout;
@@ -75,5 +75,5 @@ export function Content({ fullPage }: { fullPage?: View }) {
     setLayout,
     swapRef,
   };
-  return <ContentFrame ctx={ctx} v2={uiStyle === "v2"} pageRef={pageRef} />;
+  return <ContentFrame ctx={ctx} pageRef={pageRef} />;
 }

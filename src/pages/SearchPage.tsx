@@ -24,7 +24,7 @@ export function SearchPage() {
   // Experimental: its own search banner and result tiles.
   const style = useUiStyle();
   const experimental = style === "experimental";
-  // Both Experimental styles list results; only the Default style offers the grid.
+  // Experimental lists results; only the Default style offers the grid.
   const listOnly = style !== "default";
   const Results = experimental ? ExpSearchResults : SearchResults;
   const found = useRepoSearch();

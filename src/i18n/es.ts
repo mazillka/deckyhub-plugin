@@ -469,10 +469,9 @@ export const es: Record<MessageKey, string> = {
   "settings.quickAccessTabHint": "Si está desactivada, abre DeckyHub desde la lista de plugins de Decky.",
   "settings.uiStyle": "Estilo de interfaz",
   "settings.uiStyleHint":
-    "Tarjetas y Dividido aún están en desarrollo. Pueden fallar y no están pensados para el uso diario. Elige Clásico si algo sale mal.",
+    "Tarjetas aún está en desarrollo. Puede fallar y no está pensado para el uso diario. Elige Clásico si algo sale mal.",
   "settings.uiStyleDefault": "Clásico",
   "settings.uiStyleExperimental": "Tarjetas",
-  "settings.uiStyleSplit": "Dividido",
   "search.noData": "Sin datos de auditoría ni análisis: este plugin no está en el registro.",
   "search.inRegistry": "En el registro: sus resultados de auditoría y análisis están en su tarjeta de Discover.",
   "install.prerelease": "Es una versión preliminar, así que puede estar sin terminar o tener errores.",

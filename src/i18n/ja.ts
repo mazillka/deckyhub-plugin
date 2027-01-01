@@ -463,10 +463,9 @@ export const ja: Record<MessageKey, string> = {
   "settings.quickAccessTabHint": "オフの場合は、Decky のプラグイン一覧から DeckyHub を開きます。",
   "settings.uiStyle": "UI スタイル",
   "settings.uiStyleHint":
-    "カードと分割は開発中です。正しく動作しないことがあり、日常的な使用には向いていません。問題が起きたらクラシックを選んでください。",
+    "カードは開発中です。正しく動作しないことがあり、日常的な使用には向いていません。問題が起きたらクラシックを選んでください。",
   "settings.uiStyleDefault": "クラシック",
   "settings.uiStyleExperimental": "カード",
-  "settings.uiStyleSplit": "分割",
   "search.noData": "監査・スキャンのデータなし：このプラグインはレジストリにありません。",
   "search.inRegistry": "レジストリにあります：監査とスキャンの結果は Discover のカードにあります。",
   "install.prerelease": "プレリリースなので、未完成または不具合がある可能性があります。",

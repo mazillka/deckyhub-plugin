@@ -459,10 +459,9 @@ export const tr: Record<MessageKey, string> = {
   "settings.quickAccessTabHint": "Kapalıyken DeckyHub'ı Decky'nin eklenti listesinden aç.",
   "settings.uiStyle": "Arayüz stili",
   "settings.uiStyleHint":
-    "Kartlar ve Bölünmüş hâlâ geliştirme aşamasında. Bozuk olabilirler ve günlük kullanım için tasarlanmadılar. Bir şey ters giderse Klasik'i seçin.",
+    "Kartlar hâlâ geliştirme aşamasında. Bozuk olabilir ve günlük kullanım için tasarlanmadı. Bir şey ters giderse Klasik'i seçin.",
   "settings.uiStyleDefault": "Klasik",
   "settings.uiStyleExperimental": "Kartlar",
-  "settings.uiStyleSplit": "Bölünmüş",
   "search.noData": "Denetim veya tarama verisi yok: bu eklenti kayıt defterinde değil.",
   "search.inRegistry": "Kayıt defterinde: denetim ve tarama sonuçları Discover kartında.",
   "install.prerelease": "Bu bir ön sürüm; bitmemiş veya hatalı olabilir.",

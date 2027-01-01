@@ -15,7 +15,6 @@ import { ExpDiscoverFilters } from "./experimental/ExpDiscoverFilters";
 import { ExpHeader } from "./experimental/ExpHeader";
 import type { Layout } from "./LayoutToggle";
 import { RateLimitBanner } from "./RateLimitBanner";
-import { V2Library } from "./v2/V2Library";
 import { Welcome } from "./Welcome";
 import { StoreOffers } from "./StoreSource";
 import { refreshRegistry } from "../api";
@@ -52,37 +51,6 @@ function UpdateOffers({ view, data, actions }: ContentContext) {
       apps={data.apps}
       preferences={data.repoPreferences}
       onPreferenceChange={actions.changeAppPreference}
-    />
-  );
-}
-
-// Experimental V2: the two-pane list and detail instead of cards.
-export function V2Page(ctx: ContentContext) {
-  const { view, info, data, browse, discover, actions, cards } = ctx;
-  return (
-    <V2Library
-      offers={<UpdateOffers {...ctx} />}
-      view={view}
-      apps={discover.shown}
-      allApps={data.apps}
-      loading={data.loading}
-      loadError={data.loadError}
-      checked={data.checked}
-      updateAllCount={discover.batchUpdates.length}
-      updatingAll={actions.updatingAll}
-      onUpdateAll={() => void actions.updateAll(discover.batchUpdates, discover.shown)}
-      query={browse.query}
-      onQuery={browse.setQuery}
-      sortOrder={browse.sortOrder}
-      onSortOrder={browse.setSortOrder}
-      onRefresh={() => refreshCatalog(data)}
-      category={discover.activeCategory}
-      onCategory={browse.setCategoryFilter}
-      categories={discover.categories}
-      cardProps={cards.cardProps}
-      updateCount={discover.updateCount}
-      installedCount={data.installedCount}
-      emptyTitle={info.empty}
     />
   );
 }
@@ -188,15 +156,7 @@ export function ContentPage(ctx: ContentContext) {
 }
 
 // The page's frame: the rate-limit note above whichever page the UI style picks.
-export function ContentFrame({
-  ctx,
-  v2,
-  pageRef,
-}: {
-  ctx: ContentContext;
-  v2: boolean;
-  pageRef: RefObject<HTMLDivElement | null>;
-}) {
+export function ContentFrame({ ctx, pageRef }: { ctx: ContentContext; pageRef: RefObject<HTMLDivElement | null> }) {
   const t = useT();
   const status = ctx.data.registryStatus;
   const updated =
@@ -210,7 +170,7 @@ export function ContentFrame({
           {updated && ` ${t("registry.lastUpdated", { when: updated })}`}
         </div>
       )}
-      {v2 ? <V2Page {...ctx} /> : <ContentPage {...ctx} />}
+      <ContentPage {...ctx} />
     </div>
   );
 }

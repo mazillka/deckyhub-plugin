@@ -66,10 +66,10 @@ def coerce_settings(settings: dict) -> dict:
         # Quick Access sections the owner chose not to see; Remote Control only while remote access is off.
         "hideSupport": bool(settings.get("hideSupport", False)),
         "hideRemoteWhenOff": bool(settings.get("hideRemoteWhenOff", False)),
-        # Quick Access' UI Style: the classic look ("default"), or one of the unfinished redesigns ("experimental",
-        # src/components/experimental/, and "v2", src/components/v2/), which may be broken and are only for people
-        # who pick them. Everybody starts on Default, new installs included; any other value falls back to it.
-        "uiStyle": settings.get("uiStyle") if settings.get("uiStyle") in ("experimental", "v2") else "default",
+        # Quick Access' UI Style: the classic look ("default"), or the unfinished redesign ("experimental",
+        # src/components/experimental/), which may be broken and is only for people
+        # who pick it. A removed style ("v2") falls back too. Everybody starts on Default, new installs included; any other value falls back to it.
+        "uiStyle": settings.get("uiStyle") if settings.get("uiStyle") == "experimental" else "default",
         # Manage-window buttons the user chose to hide (Display Settings).
         "hiddenButtons": [
             name
