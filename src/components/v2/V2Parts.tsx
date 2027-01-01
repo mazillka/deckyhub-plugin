@@ -7,7 +7,7 @@ import type { TFunc } from "../../i18n/en";
 import type { App } from "../../types";
 import { isNewProject } from "../../sorting";
 import { colors } from "../../styles";
-import { ellipsis, surfaceStyle, visuallyHidden } from "../../utils";
+import { compactButtonStyle, ellipsis, surfaceStyle, visuallyHidden } from "../../utils";
 import { displayVersion } from "../../version";
 import {
   AiBadge,
@@ -156,7 +156,7 @@ function DetailActions({ t, a }: { t: TFunc; a: ReturnType<typeof useCardActions
         </div>
       )}
       <div style={{ flex: "0 0 44px", marginLeft: "auto" }}>
-        <Button style={{ padding: 0 }} onClick={openMenu}>
+        <Button style={{ ...compactButtonStyle, marginBottom: 0, padding: 0 }} onClick={openMenu}>
           <FaEllipsisH /> <span style={visuallyHidden}>{t("appcard.manage")}</span>
         </Button>
       </div>
