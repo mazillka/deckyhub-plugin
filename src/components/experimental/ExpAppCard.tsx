@@ -36,14 +36,13 @@ function Version({ app, a }: { app: App; a: CardActions }) {
 }
 
 function Buttons({ a }: { a: CardActions }) {
-  const { t, quickAction: quick, isUpdate, QuickIcon, busyLabel, quickLabel, quickButtonProps, openMenu } = a;
+  const { t, quickAction: quick, QuickIcon, busyLabel, quickLabel, quickButtonProps, openMenu } = a;
   return (
     <Focusable flow-children="right" className="dh-exp-buttons">
       {quick && (
         <div className="dh-exp-primary" style={{ flex: 1, minWidth: 0 }}>
           <Button aria-label={busyLabel ?? quickLabel} {...quickButtonProps}>
-            <QuickIcon />{" "}
-            <span style={ellipsis}>{busyLabel ?? t(isUpdate ? "appcard.update" : "appcard.install")}</span>
+            <QuickIcon /> <span style={ellipsis}>{busyLabel ?? t("appcard.update")}</span>
           </Button>
         </div>
       )}

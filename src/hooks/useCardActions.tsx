@@ -1,6 +1,6 @@
 import { Menu, MenuItem, Navigation, showContextMenu, showModal } from "@decky/ui";
 import { useState, useSyncExternalStore } from "react";
-import { FaArrowUp, FaPlus, FaSync } from "react-icons/fa";
+import { FaArrowUp, FaSync } from "react-icons/fa";
 import { confirmUninstall, uninstallNameOf } from "../components/AppDetailsFooter";
 import { AppDetailsModal } from "../components/AppDetailsModal";
 import { startPluginInstall } from "../components/InstallFlow";
@@ -104,13 +104,24 @@ function useSwitch({ app, onSwitched }: AppCardProps) {
 }
 
 // The card's "..." menu, like the one in Decky Loader's plugin list.
-function showCardMenu(t: TFunc, props: AppCardProps, pluginSwitch: ReturnType<typeof useSwitch>, event: MouseEvent) {
+function showCardMenu(
+  t: TFunc,
+  props: AppCardProps,
+  pluginSwitch: ReturnType<typeof useSwitch>,
+  installItem: { label: string; disabled: boolean; onSelected: () => void } | undefined,
+  event: MouseEvent,
+) {
   const { app, onUninstalled } = props;
   // The card's button: by the time an item is picked, the event's target is the menu.
   const opener = event.currentTarget;
   const name = uninstallNameOf(app);
   showContextMenu(
     <Menu label={app.name}>
+      {installItem && (
+        <MenuItem disabled={installItem.disabled} onSelected={installItem.onSelected}>
+          {installItem.label}
+        </MenuItem>
+      )}
       <MenuItem onSelected={() => showManage(t, props, opener)}>{t("appcard.manage")}</MenuItem>
       {pluginSwitch && (
         <MenuItem disabled={pluginSwitch.disabled} onSelected={pluginSwitch.onClick}>
@@ -146,17 +157,13 @@ export function useCardActions(props: AppCardProps) {
     !app.store && app.latestVersion ? installAction(app, { tag: app.latestVersion, assets: app.assets }) : null;
   // Only offer Update when the card's own status says one is available.
   const isUpdate = install?.type === PLUGIN_INSTALL_TYPE.UPDATE && app.updateAvailable === true;
-  // The release check (hydrate) sets the channel. Until then the quick button's place is held, disabled: appearing
-  // later it would push Manage aside, away from a press. Manage then stays there or widens around that spot.
+  // Only Update has a button on the card; Install is in the "..." menu.
+  // The release check (hydrate) sets the channel. Until then an installed plugin's Update button has its place held,
+  // disabled, so "..." doesn't gain a neighbour under a press.
   const checking =
-    !app.store && app.channel === undefined && !hiddenButtons.includes(app.installedVersion ? "update" : "install");
-  const quickAction =
-    checking ||
-    Boolean(
-      install &&
-      (isUpdate || install.type === PLUGIN_INSTALL_TYPE.INSTALL) &&
-      !hiddenButtons.includes(isUpdate ? "update" : "install"),
-    );
+    !app.store && app.channel === undefined && Boolean(app.installedVersion) && !hiddenButtons.includes("update");
+  const quickAction = checking || (isUpdate && !hiddenButtons.includes("update"));
+  const canInstall = install?.type === PLUGIN_INSTALL_TYPE.INSTALL && !hiddenButtons.includes("install");
   // Blocks a second tap from starting a second install while the first is handed over.
   const [installing, setInstalling] = useState(false);
   const latest = plainVersion(app.latestVersion);
@@ -165,6 +172,11 @@ export function useCardActions(props: AppCardProps) {
   const deckyInstalling = useSyncExternalStore(subscribeInstalling, () =>
     Boolean(install && isInstalling(install.name)),
   );
+  const startInstall = () => {
+    if (!install) return;
+    setInstalling(true);
+    void startQuickInstall(t, app, install, quickLabel).finally(() => setInstalling(false));
+  };
   const quickButtonProps = {
     disabled: checking || installing || deckyInstalling,
     // Steam lets the D-pad land on a disabled button; this one may go away, and the focus with it.
@@ -180,22 +192,21 @@ export function useCardActions(props: AppCardProps) {
     // Menu opens the plugin's GitHub page, to read about it before installing.
     onMenuButton: () => openExternalWeb(`https://github.com/${app.repo}`),
     onMenuActionDescription: t("appcard.repository"),
-    onClick: () => {
-      if (!install) return;
-      setInstalling(true);
-      void startQuickInstall(t, app, install, quickLabel).finally(() => setInstalling(false));
-    },
+    onClick: () => startInstall(),
   };
   // Why the quick button is disabled, shown in place of its label.
   const busyLabel = deckyInstalling ? t("status.installing") : checking ? t("settings.checkingUpdate") : undefined;
   const pluginSwitch = useSwitch(props);
-  const openMenu = (event: MouseEvent) => showCardMenu(t, props, pluginSwitch, event);
+  const installItem = canInstall
+    ? { label: quickLabel, disabled: installing || deckyInstalling, onSelected: startInstall }
+    : undefined;
+  const openMenu = (event: MouseEvent) => showCardMenu(t, props, pluginSwitch, installItem, event);
   return {
     t,
     install,
     isUpdate,
     quickAction,
-    QuickIcon: checking ? FaSync : isUpdate ? FaArrowUp : FaPlus,
+    QuickIcon: checking ? FaSync : FaArrowUp,
     busyLabel,
     latest,
     quickLabel,

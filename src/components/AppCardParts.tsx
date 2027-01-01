@@ -54,9 +54,9 @@ export function StatusPills({ app, a }: { app: App; a: CardActions }) {
   );
 }
 
-// Install/Update, with the "..." menu button beside it, like Decky Loader's plugin list.
+// Update, with the "..." menu button beside it, like Decky Loader's plugin list.
 export function CardButtons({ a, row }: { a: CardActions; row: boolean }) {
-  const { t, quickAction: quick, isUpdate, QuickIcon, busyLabel, quickLabel, quickButtonProps, openMenu } = a;
+  const { t, quickAction: quick, QuickIcon, busyLabel, quickLabel, quickButtonProps, openMenu } = a;
   return (
     <Focusable flow-children="right" style={{ display: "flex", gap: 8, ...(row ? {} : { ...fullRow, gridRow: 9 }) }}>
       {quick && (
@@ -66,12 +66,9 @@ export function CardButtons({ a, row }: { a: CardActions; row: boolean }) {
             {...(row && { "aria-label": busyLabel ?? quickLabel })}
             {...quickButtonProps}
           >
-            {/* A row's Latest line names the version, so its button can say just Update / Install
+            {/* A row's Latest line names the version, so its button can say just Update
                 ("Update to v0.9.…" got cut short); its accessible name stays complete. */}
-            <QuickIcon />{" "}
-            <span style={ellipsis}>
-              {busyLabel ?? (row ? t(isUpdate ? "appcard.update" : "appcard.install") : quickLabel)}
-            </span>
+            <QuickIcon /> <span style={ellipsis}>{busyLabel ?? (row ? t("appcard.update") : quickLabel)}</span>
           </Button>
         </div>
       )}
