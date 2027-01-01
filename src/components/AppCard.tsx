@@ -44,14 +44,14 @@ function RowDescription({ app, a }: { app: App; a: CardActions }) {
   return !app.error && notes ? (
     <small
       className="deckyhub-card-notes deckyhub-row-description"
-      style={{ ...cardDescriptionStyle, gridColumn: "2 / 4", gridRow: 3, color: "#d8e6f0" }}
+      style={{ ...cardDescriptionStyle, gridColumn: 2, gridRow: 3, color: "#d8e6f0" }}
     >
       <strong style={{ color: colors.warning }}>{t("details.whatsNew", { version: `v${latest}` })}:</strong> {notes}
     </small>
   ) : (
     <small
       className="deckyhub-row-description"
-      style={{ ...cardDescriptionStyle, gridColumn: "2 / 4", gridRow: 3, color: colors.muted }}
+      style={{ ...cardDescriptionStyle, gridColumn: 2, gridRow: 3, color: colors.muted }}
     >
       {app.store
         ? t("release.inStore")
@@ -66,9 +66,7 @@ function RowDescription({ app, a }: { app: App; a: CardActions }) {
 }
 
 // One line of a list. The name is a direct child here too, so a row's buttons are found from its heading.
-// Name and its release / stats on the left, badges beside them, and under both the
-// description on up to two lines: one line beside the name showed ~35 characters on a
-// Deck, too little to tell what a plugin does without opening it.
+// Name, its release / stats, the description on up to two lines, then the status and badges across the row.
 function AppRow({ app, a }: { app: App; a: CardActions }) {
   const { t } = a;
   return (
@@ -77,22 +75,21 @@ function AppRow({ app, a }: { app: App; a: CardActions }) {
       style={{
         ...surfaceStyle,
         display: "grid",
-        gridTemplateColumns: "40px minmax(0, 1.2fr) minmax(0, 2fr) 170px",
-        gridTemplateRows: "auto auto auto",
+        gridTemplateColumns: "40px minmax(0, 1fr) 170px",
+        gridTemplateRows: "auto auto auto auto",
         alignItems: "center",
         columnGap: 12,
         rowGap: 2,
         padding: "8px 12px",
       }}
     >
-      <AppMonogram app={app} style={{ gridRow: "1 / 4", width: 40, height: 40, fontSize: "0.85em" }} />
-      <h3 style={{ ...cardTitleStyle, gridColumn: 2, gridRow: 1, alignSelf: "end" }}>{titleOf(app, a.t)}</h3>
+      <AppMonogram app={app} style={{ gridRow: "1 / 5", width: 40, height: 40, fontSize: "0.85em" }} />
+      <h3 style={{ ...cardTitleStyle, gridColumn: 2, gridRow: 1 }}>{titleOf(app, a.t)}</h3>
       {/* The release an Install / Update gives, then the stats. */}
       <div
         style={{
           gridColumn: 2,
           gridRow: 2,
-          alignSelf: "start",
           display: "flex",
           gap: 10,
           minWidth: 0,
@@ -111,12 +108,11 @@ function AppRow({ app, a }: { app: App; a: CardActions }) {
       {/* Status and badges. */}
       <div
         style={{
-          gridColumn: 3,
-          gridRow: "1 / 3",
+          gridColumn: 2,
+          gridRow: 4,
           display: "flex",
           flexWrap: "wrap",
           alignItems: "center",
-          alignContent: "center",
           gap: "2px 10px",
         }}
       >
@@ -124,12 +120,11 @@ function AppRow({ app, a }: { app: App; a: CardActions }) {
         <AppBadges app={app} t={t} noteElsewhere />
       </div>
       <RowDescription app={app} a={a} />
-      {/* Not among the badges: they have two lines beside the name, and a third, once the scan badge comes, would move
-          the buttons away from a press. */}
-      <div style={{ gridColumn: "2 / 4", gridRow: 5 }}>
+      <div style={{ gridColumn: 2, gridRow: 5 }}>
         <NoAuditNote app={app} t={t} />
       </div>
-      <div style={{ gridColumn: 4, gridRow: "1 / 4" }}>
+      {/* At the top, so a badge or note arriving later can't move the button away from a press. */}
+      <div style={{ gridColumn: 3, gridRow: "1 / 6", alignSelf: "start" }}>
         <CardButtons a={a} row />
       </div>
     </div>
@@ -199,13 +194,13 @@ function AppTile({ app, a }: { app: App; a: CardActions }) {
       <small style={{ ...categoryStyle, gridColumn: 2, gridRow: 2 }}>
         {app.category} · {t("appcard.byAuthor", { author: ownerOf(app) })}
       </small>
-      <div style={{ ...fullRow, gridRow: 3 }}>
+      <small style={{ ...cardDescriptionStyle, ...fullRow, gridRow: 3, display: "-webkit-box", color: colors.muted }}>
+        <ShownDescription app={app} t={t} fallback=" " />
+      </small>
+      <div style={{ ...fullRow, gridRow: 4 }}>
         <StatusPills app={app} a={a} />
         <AppBadges app={app} t={t} />
       </div>
-      <small style={{ ...cardDescriptionStyle, ...fullRow, gridRow: 4, display: "-webkit-box", color: colors.muted }}>
-        <ShownDescription app={app} t={t} fallback=" " />
-      </small>
       <CardVersions app={app} a={a} />
       <CardProblem app={app} a={a} />
       {/* What an update brings, so you can decide on the card; Y (Release Info) reads it all. */}
