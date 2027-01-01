@@ -3108,6 +3108,8 @@ test("Release checks read the registry's release index instead of the GitHub API
 });
 
 test("A newer release without the plugin's ZIP is skipped for the last one that has it", async ({ page }) => {
+  // The fixture releases are dated early 2026; without this the card gains "No release in a year".
+  await page.clock.setFixedTime(new Date("2026-03-01T00:00:00Z"));
   await mockMakoReleases(page, [
     {
       tag_name: "windows-v9.0.0",
