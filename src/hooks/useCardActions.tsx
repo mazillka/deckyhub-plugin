@@ -15,7 +15,6 @@ import { installWarnings, type App, type Asset, type HideableButton, type RepoPr
 import {
   installAction,
   isInstalling,
-  listAppReleases,
   PLUGIN_INSTALL_TYPE,
   setDeckyPluginEnabled,
   showError,
@@ -119,7 +118,7 @@ function showCardMenu(
   const opener = event.currentTarget;
   const name = uninstallNameOf(app);
   const { preference, hiddenButtons, onPreferenceChange } = props;
-  const { latest, skipped, canSkip, pinned, skipToggled, pinToggled } = versionChoices(app, preference);
+  const { latest, skipped, canSkip, skipToggled } = versionChoices(app, preference);
   const save = (next: RepoPreference) => {
     onPreferenceChange(app.repo, next);
     saveRepoSettings(app.repo, next).catch(showError);
@@ -128,11 +127,6 @@ function showCardMenu(
     rememberOpener(opener);
     openExternalWeb(url);
   };
-  // Refreshes the release list, then has the card read it again.
-  const check = () =>
-    void listAppReleases(app, true).then(({ error }) =>
-      error ? showError(error) : onPreferenceChange(app.repo, preference),
-    );
   showContextMenu(
     <Menu label={app.name}>
       {installItem && (
@@ -160,17 +154,9 @@ function showCardMenu(
           {t("appcard.releasePage")}
         </MenuItem>
       )}
-      {!app.store && <MenuItem onSelected={check}>{t("settings.checkUpdate")}</MenuItem>}
       {canSkip && (
         <MenuItem onSelected={() => save(skipToggled())}>
           {t(skipped ? "appcard.unskipVersion" : "appcard.skipVersion", { version: displayVersion(latest!) })}
-        </MenuItem>
-      )}
-      {app.installedVersion && !app.store && (
-        <MenuItem onSelected={() => save(pinToggled())}>
-          {t(pinned ? "appcard.unpinVersion" : "appcard.pinVersion", {
-            version: displayVersion(pinned ? preference.pinVersion! : app.installedVersion),
-          })}
         </MenuItem>
       )}
       <MenuItem onSelected={() => open(`https://github.com/${app.repo}`)}>{t("appcard.repository")}</MenuItem>
