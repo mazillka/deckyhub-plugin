@@ -2917,7 +2917,7 @@ test("The Manage window says so when the fork can't be checked", async ({ page }
   }
 });
 
-test("The Manage window offers to track the fork an unmatched installed copy comes from", async ({ page }) => {
+test("An installed copy of a confirmed fork gets a normal card that updates from the fork", async ({ page }) => {
   const pluginDir = new URL("../.dev-data/plugins/e2e-declared-fork/", import.meta.url);
   mkdirSync(pluginDir, { recursive: true });
   writeFileSync(
@@ -2934,20 +2934,12 @@ test("The Manage window offers to track the fork an unmatched installed copy com
   try {
     await page.goto("/?preview=/deckyhub/installed&bridge=http://127.0.0.1:8643");
     const app = mock(page);
-    // The fork has its own card, with the offer on it, and the original no longer counts the copy as installed.
-    await expect(app.getByRole("heading", { name: "example/MAKO" })).toBeVisible();
-    await expect(app.getByRole("button", { name: "Track this fork" })).toBeVisible();
-    await app.getByRole("button", { name: "Manage", exact: true }).click();
-    await mock(page).getByRole("menuitem", { name: "Manage" }).click();
-    const modal = app.locator(".steam-modal");
-    await expect(modal.getByText(/says it comes from example\/MAKO, a fork of eugeniosegala\/MAKO/)).toBeVisible();
-    await modal.getByRole("button", { name: "Track this fork" }).click();
-    await app.locator(".steam-modal").last().getByRole("button", { name: "Track this fork", exact: true }).click();
-    // The installed copy is now listed as the fork's, and only once.
-    await expect(app.getByRole("heading", { name: "example/MAKO" })).toBeVisible();
+    // No Track step: the fork's card is named like the original and offers its update straight away.
+    await expect(app.getByRole("heading", { name: "MAKO Decky by example" })).toBeVisible();
+    await expect(app.getByRole("button", { name: "Update to v1.2.3", exact: true })).toBeVisible();
+    await expect(app.getByRole("button", { name: "Track this fork" })).toHaveCount(0);
     await expect(app.getByRole("button", { name: "Manage", exact: true })).toHaveCount(1);
   } finally {
-    await bridgeCall(page, "remove_custom_repo", "example/MAKO");
     rmSync(pluginDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
   }
 });
