@@ -6,6 +6,8 @@ import { AppDetailsModal } from "../components/AppDetailsModal";
 import { startPluginInstall } from "../components/InstallFlow";
 import { plainNotes, showReleaseInfo } from "../components/ReleaseInfo";
 import { openExternalWeb, rememberOpener } from "../external";
+import { saveRepoSettings } from "../api";
+import { versionChoices } from "./useRepoPreference";
 import { useT } from "../i18n";
 import type { TFunc } from "../i18n/en";
 import { colors } from "../styles";
@@ -13,13 +15,14 @@ import { installWarnings, type App, type Asset, type HideableButton, type RepoPr
 import {
   installAction,
   isInstalling,
+  listAppReleases,
   PLUGIN_INSTALL_TYPE,
   setDeckyPluginEnabled,
   showError,
   statusColor,
   subscribeInstalling,
 } from "../utils";
-import { plainVersion } from "../version";
+import { displayVersion, plainVersion } from "../version";
 
 // "row": one line of a list.
 export type CardLayout = "card" | "row";
@@ -115,6 +118,21 @@ function showCardMenu(
   // The card's button: by the time an item is picked, the event's target is the menu.
   const opener = event.currentTarget;
   const name = uninstallNameOf(app);
+  const { preference, hiddenButtons, onPreferenceChange } = props;
+  const { latest, skipped, canSkip, pinned, skipToggled, pinToggled } = versionChoices(app, preference);
+  const save = (next: RepoPreference) => {
+    onPreferenceChange(app.repo, next);
+    saveRepoSettings(app.repo, next).catch(showError);
+  };
+  const open = (url: string) => {
+    rememberOpener(opener);
+    openExternalWeb(url);
+  };
+  // Refreshes the release list, then has the card read it again.
+  const check = () =>
+    void listAppReleases(app, true).then(({ error }) =>
+      error ? showError(error) : onPreferenceChange(app.repo, preference),
+    );
   showContextMenu(
     <Menu label={app.name}>
       {installItem && (
@@ -128,14 +146,34 @@ function showCardMenu(
           {t(pluginSwitch.label)}
         </MenuItem>
       )}
-      <MenuItem
-        onSelected={() => {
-          rememberOpener(opener);
-          openExternalWeb(`https://github.com/${app.repo}`);
-        }}
-      >
-        {t("appcard.repository")}
-      </MenuItem>
+      {!app.store && app.assets[0] && !hiddenButtons.includes("downloadZip") && (
+        <MenuItem disabled={props.downloadDisabled} onSelected={() => void props.onDownload(app.assets[0])}>
+          {t("settings.downloadUpdate")}
+        </MenuItem>
+      )}
+      {!app.store && app.latestVersion && !hiddenButtons.includes("releasePage") && (
+        <MenuItem
+          onSelected={() =>
+            open(`https://github.com/${app.repo}/releases/tag/${encodeURIComponent(app.latestVersion!)}`)
+          }
+        >
+          {t("appcard.releasePage")}
+        </MenuItem>
+      )}
+      {!app.store && <MenuItem onSelected={check}>{t("settings.checkUpdate")}</MenuItem>}
+      {canSkip && (
+        <MenuItem onSelected={() => save(skipToggled())}>
+          {t(skipped ? "appcard.unskipVersion" : "appcard.skipVersion", { version: displayVersion(latest!) })}
+        </MenuItem>
+      )}
+      {app.installedVersion && !app.store && (
+        <MenuItem onSelected={() => save(pinToggled())}>
+          {t(pinned ? "appcard.unpinVersion" : "appcard.pinVersion", {
+            version: displayVersion(pinned ? preference.pinVersion! : app.installedVersion),
+          })}
+        </MenuItem>
+      )}
+      <MenuItem onSelected={() => open(`https://github.com/${app.repo}`)}>{t("appcard.repository")}</MenuItem>
       {name && name !== "DeckyHub" && (
         <MenuItem tone="destructive" onSelected={() => confirmUninstall(t, app, undefined, onUninstalled)}>
           {t("appcard.uninstall")}
