@@ -97,7 +97,7 @@ function AppRow({ app, a }: { app: App; a: CardActions }) {
         <AppBadges app={app} t={t} noteElsewhere />
       </div>
       <RowDescription app={app} a={a} />
-      <div style={{ gridColumn: 2, gridRow: 5 }}>
+      <div style={{ ...fullRow, gridRow: 5 }}>
         <NoAuditNote app={app} t={t} />
       </div>
       {/* At the top, so a badge or note arriving later can't move the button away from a press. */}
