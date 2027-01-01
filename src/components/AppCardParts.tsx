@@ -1,6 +1,6 @@
 import { DialogButtonPrimary as Button, Focusable } from "@decky/ui";
 import type { CSSProperties } from "react";
-import { FaCog, FaPowerOff } from "react-icons/fa";
+import { FaEllipsisH, FaPowerOff } from "react-icons/fa";
 import type { TFunc } from "../i18n/en";
 import type { useCardActions } from "../hooks/useCardActions";
 import { colors, tint } from "../styles";
@@ -68,7 +68,7 @@ export function SwitchButton({ a, style }: { a: CardActions; style?: CSSProperti
   );
 }
 
-// Install/Update, with Manage as a gear beside it; Manage alone takes the full width.
+// Install/Update, with Manage as a "..." button beside it, like Decky Loader's plugin list.
 export function CardButtons({ a, row }: { a: CardActions; row: boolean }) {
   const { t, quickAction: quick, isUpdate, QuickIcon, busyLabel, quickLabel, quickButtonProps, openManage } = a;
   return (
@@ -90,10 +90,10 @@ export function CardButtons({ a, row }: { a: CardActions; row: boolean }) {
         </div>
       )}
       <SwitchButton a={a} style={{ ...compactButtonStyle, marginBottom: 0 }} />
-      <div style={quick ? { flex: "0 0 44px" } : { flex: 1 }}>
-        <Button style={{ ...compactButtonStyle, marginBottom: 0, ...(quick && { padding: 0 }) }} onClick={openManage}>
-          {/* The label stays as hidden text, so the gear keeps its name for screen readers and tests. */}
-          <FaCog /> <span style={quick ? visuallyHidden : undefined}>{t("appcard.manage")}</span>
+      <div style={{ flex: "0 0 44px", marginLeft: "auto" }}>
+        <Button style={{ ...compactButtonStyle, marginBottom: 0, padding: 0 }} onClick={openManage}>
+          {/* The label stays as hidden text, so the dots keep its name for screen readers and tests. */}
+          <FaEllipsisH /> <span style={visuallyHidden}>{t("appcard.manage")}</span>
         </Button>
       </div>
     </Focusable>
