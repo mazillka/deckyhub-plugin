@@ -47,9 +47,7 @@ const local = (key, value) =>
 const startPath = await shared.eval("location.pathname.slice('/routes'.length)");
 const original = await backend("get_settings");
 const originalLocal = JSON.parse(
-  await shared.eval(
-    `JSON.stringify({ layout: localStorage.getItem("deckyhub-layout"), welcome: localStorage.getItem("deckyhub-welcome") })`,
-  ),
+  await shared.eval(`JSON.stringify({ welcome: localStorage.getItem("deckyhub-welcome") })`),
 );
 
 // Experimental V2 has no grid, All plugins or category chips, and its Settings is a section list.
@@ -216,22 +214,9 @@ const SCENARIOS = {
     }
     await settings({ language: original.language });
   },
-  async grid() {
-    if (v2) return console.log("  skipped: V2 has no grid");
-    for (const columnsPerRow of [1, 4]) {
-      await local("deckyhub-layout", "grid");
-      await settings({ columnsPerRow });
-      await auditPages(`grid, ${columnsPerRow} per row`, ["discover", "updates", "search"]);
-      await auditAllPlugins(`grid, ${columnsPerRow} per row`);
-    }
-    await local("deckyhub-layout", originalLocal.layout);
-    await settings({ columnsPerRow: original.columnsPerRow });
-  },
   async list() {
-    if (v2) return console.log("  skipped: V2 has no All plugins view or grid/list switch");
-    await local("deckyhub-layout", "list");
+    if (v2) return console.log("  skipped: V2 has no All plugins view");
     await auditAllPlugins("list");
-    await local("deckyhub-layout", originalLocal.layout);
   },
   async compact() {
     await settings({ density: "compact" });
@@ -270,7 +255,6 @@ try {
 } finally {
   // Everything back as it was.
   await backend("save_settings", original).catch((error) => console.error("Couldn't restore settings:", error));
-  await local("deckyhub-layout", originalLocal.layout).catch(() => {});
   await local("deckyhub-welcome", originalLocal.welcome).catch(() => {});
   await shared.eval(`window.dispatchEvent(new Event("deckyhub-locale-changed")); true`).catch(() => {});
   await resetFocus(shared, startPath || "/library/home").catch(() => {});

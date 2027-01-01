@@ -55,25 +55,25 @@ export function StatusPills({ app, a }: { app: App; a: CardActions }) {
 }
 
 // Update, with the "..." menu button beside it, like Decky Loader's plugin list.
-export function CardButtons({ a, row }: { a: CardActions; row: boolean }) {
-  const { t, quickAction: quick, QuickIcon, busyLabel, quickLabel, quickButtonProps, openMenu } = a;
+export function CardButtons({ a }: { a: CardActions }) {
+  const { t, quickAction: quick, QuickIcon, busyLabel, quickButtonProps, quickLabel, menuShortcuts, openMenu } = a;
   return (
-    <Focusable flow-children="right" style={{ display: "flex", gap: 8, ...(row ? {} : { ...fullRow, gridRow: 9 }) }}>
+    <Focusable flow-children="right" style={{ display: "flex", gap: 8 }}>
       {quick && (
         <div style={{ flex: 1, minWidth: 0 }}>
           <Button
             style={{ ...compactButtonStyle, marginBottom: 0 }}
-            {...(row && { "aria-label": busyLabel ?? quickLabel })}
+            aria-label={busyLabel ?? quickLabel}
             {...quickButtonProps}
           >
-            {/* A row's Latest line names the version, so its button can say just Update
+            {/* The card's Latest line names the version, so its button can say just Update
                 ("Update to v0.9.…" got cut short); its accessible name stays complete. */}
-            <QuickIcon /> <span style={ellipsis}>{busyLabel ?? (row ? t("appcard.update") : quickLabel)}</span>
+            <QuickIcon /> <span style={ellipsis}>{busyLabel ?? t("appcard.update")}</span>
           </Button>
         </div>
       )}
       <div style={{ flex: "0 0 44px", marginLeft: "auto" }}>
-        <Button style={{ ...compactButtonStyle, marginBottom: 0, padding: 0 }} onClick={openMenu}>
+        <Button style={{ ...compactButtonStyle, marginBottom: 0, padding: 0 }} onClick={openMenu} {...menuShortcuts}>
           {/* The label stays as hidden text, so the dots keep its name for screen readers and tests. */}
           <FaEllipsisH /> <span style={visuallyHidden}>{t("appcard.manage")}</span>
         </Button>

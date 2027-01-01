@@ -24,7 +24,6 @@ import {
 import { displayVersion, plainVersion } from "../version";
 
 // "row": one line of a list.
-export type CardLayout = "card" | "row";
 
 export type AppCardProps = {
   app: App;
@@ -36,7 +35,6 @@ export type AppCardProps = {
   onUninstalled: () => void;
   // Offers Enable / Disable in the card's menu, and is called once Decky has switched the plugin.
   onSwitched?: () => void;
-  layout?: CardLayout;
   // Discover only: narrows the list to this plugin's author (count: how many plugins that is).
   moreFromAuthor?: { count: number; show: () => void };
 };
@@ -201,10 +199,8 @@ export function useCardActions(props: AppCardProps) {
     setInstalling(true);
     void startQuickInstall(t, app, install, quickLabel).finally(() => setInstalling(false));
   };
-  const quickButtonProps = {
-    disabled: checking || installing || deckyInstalling,
-    // Steam lets the D-pad land on a disabled button; this one may go away, and the focus with it.
-    focusable: !checking,
+  // Y, X and Menu work on Update and on "...", so a plugin with nothing to update keeps them.
+  const shortcuts = {
     onSecondaryButton: () => showReleaseInfo(t, `${app.name} v${latest}`, app.publishedAt, app.releaseNotes),
     onSecondaryActionDescription: t("appcard.releaseInfo"),
     // X downloads the same release's ZIP instead of installing it.
@@ -216,8 +212,16 @@ export function useCardActions(props: AppCardProps) {
     // Menu opens the plugin's GitHub page, to read about it before installing.
     onMenuButton: () => openExternalWeb(`https://github.com/${app.repo}`),
     onMenuActionDescription: t("appcard.repository"),
+  };
+  const quickButtonProps = {
+    ...shortcuts,
+    disabled: checking || installing || deckyInstalling,
+    // Steam lets the D-pad land on a disabled button; this one may go away, and the focus with it.
+    focusable: !checking,
     onClick: () => startInstall(),
   };
+  // A store plugin or one with no release has no notes or ZIP to show.
+  const menuShortcuts = !app.store && app.latestVersion ? shortcuts : undefined;
   // Why the quick button is disabled, shown in place of its label.
   const busyLabel = deckyInstalling ? t("status.installing") : checking ? t("settings.checkingUpdate") : undefined;
   const pluginSwitch = useSwitch(props);
@@ -238,6 +242,7 @@ export function useCardActions(props: AppCardProps) {
     deckyInstalling,
     accent: deckyInstalling ? colors.blue : (statusColor(app) ?? colors.accent),
     quickButtonProps,
+    menuShortcuts,
     openMenu,
   };
 }

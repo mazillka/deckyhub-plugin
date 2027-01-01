@@ -4,7 +4,6 @@ import { FaCog } from "react-icons/fa";
 import { PageHeader } from "../components/Card";
 import { ExpSettings } from "../components/experimental/ExpSettings";
 import { useUiStyle } from "../uiStyle";
-import { useLayout } from "../components/LayoutToggle";
 import { useT } from "../i18n";
 import { settingsTabs, type SettingsTab } from "../components/settingsTabs";
 import { useSettings } from "../hooks/useSettings";
@@ -14,16 +13,11 @@ export function SettingsPage({ initialTab }: { initialTab?: SettingsTab }) {
   const t = useT();
   // Experimental swaps Steam's tab bar for a side menu (ExpSettings).
   const style = useUiStyle();
-  const [layout, setLayout] = useLayout();
   const [tab, setTab] = useState<SettingsTab>(() => {
     const opening = takeNextTab();
     return initialTab ?? opening;
   });
-  const tabs = settingsTabs(t, useSettings(), {
-    value: layout,
-    onChange: setLayout,
-    listOnly: style !== "default",
-  });
+  const tabs = settingsTabs(t, useSettings());
 
   if (style === "experimental") return <ExpSettings tabs={tabs} active={tab} onSelect={setTab} />;
 

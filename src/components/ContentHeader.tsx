@@ -26,7 +26,6 @@ import {
 import { NotScannedBadge, SCAN_BADGES, ScanBadge } from "./ScanBadges";
 import { PageHeader } from "./Card";
 import { KeepInView } from "./KeepInView";
-import { LayoutToggle, type Layout } from "./LayoutToggle";
 import { Notice } from "./Notice";
 
 const buttonStyle = { ...compactButtonStyle, marginBottom: 0 };
@@ -35,7 +34,7 @@ const buttonStyle = { ...compactButtonStyle, marginBottom: 0 };
 const AUDIT_URL = "https://decky-extended-plugins.beallio.com/audit";
 
 // Updates' and Discover's header: title, badge, description and actions (Back while
-// browsing, Grid / List, Refresh, Update all), then the install disclaimer, cut to
+// browsing, Refresh, Update all), then the install disclaimer, cut to
 // a line with More, and a notice explaining the badges.
 export function ContentHeader({
   view,
@@ -43,8 +42,6 @@ export function ContentHeader({
   badge,
   description,
   onBack,
-  layout,
-  onLayout,
   onRefresh,
   updateAllCount,
   updatingAll,
@@ -56,9 +53,6 @@ export function ContentHeader({
   description?: string;
   // Set while browsing Discover's list: goes back to its shelves.
   onBack?: () => void;
-  // Set when the page offers the Grid / List switch.
-  layout?: Layout;
-  onLayout: (layout: Layout) => void;
   onRefresh: () => void;
   updateAllCount: number;
   updatingAll: boolean;
@@ -79,11 +73,6 @@ export function ContentHeader({
                 <Button style={buttonStyle} onClick={onBack}>
                   <FaArrowLeft /> {t("nav.discover")}
                 </Button>
-              </div>
-            )}
-            {layout && (
-              <div style={{ flex: "0 0 120px" }}>
-                <LayoutToggle layout={layout} onChange={onLayout} />
               </div>
             )}
             <div style={{ flex: "0 0 180px" }}>

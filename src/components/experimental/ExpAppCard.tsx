@@ -3,7 +3,7 @@ import { FaEllipsisH } from "react-icons/fa";
 import { cardDescriptionStyle, ellipsis, statusKey, visuallyHidden } from "../../utils";
 import { displayVersion } from "../../version";
 import { AppBadges } from "../AppBadges";
-import { AppMonogram, categoryHue } from "../AppIdentity";
+import { AppMonogram } from "../AppIdentity";
 import { AppStats } from "../AppStats";
 import { latestVersionText, storeRuleNote, type CardActions } from "../AppCardParts";
 import { ownerOf, titleOf } from "../../author";
@@ -35,7 +35,7 @@ function Version({ app, a }: { app: App; a: CardActions }) {
 }
 
 function Buttons({ a }: { a: CardActions }) {
-  const { t, quickAction: quick, QuickIcon, busyLabel, quickLabel, quickButtonProps, openMenu } = a;
+  const { t, quickAction: quick, QuickIcon, busyLabel, quickLabel, quickButtonProps, menuShortcuts, openMenu } = a;
   return (
     <Focusable flow-children="right" className="dh-exp-buttons">
       {quick && (
@@ -46,7 +46,7 @@ function Buttons({ a }: { a: CardActions }) {
         </div>
       )}
       <div style={{ flex: "0 0 48px", marginLeft: "auto" }}>
-        <Button style={{ padding: 0 }} onClick={openMenu}>
+        <Button style={{ padding: 0 }} onClick={openMenu} {...menuShortcuts}>
           <FaEllipsisH /> <span style={visuallyHidden}>{t("appcard.manage")}</span>
         </Button>
       </div>
@@ -102,54 +102,10 @@ function Row({ app, a }: { app: App; a: CardActions }) {
   );
 }
 
-function Tile({ app, a }: { app: App; a: CardActions }) {
-  const hue = categoryHue(app.category);
-  return (
-    <div className="dh-exp-card deckyhub-focus-ring">
-      <div
-        className="dh-exp-cover"
-        style={{ background: `linear-gradient(135deg, hsl(${hue} 60% 38%), hsl(${(hue + 50) % 360} 55% 22%))` }}
-      >
-        <AppMonogram
-          app={app}
-          style={{
-            width: 48,
-            height: 48,
-            borderRadius: 14,
-            marginBottom: -30,
-            border: "3px solid #121826",
-            boxShadow: "0 6px 16px rgba(0,0,0,.35)",
-          }}
-        />
-        <Status app={app} a={a} />
-      </div>
-      {/* The name stays a direct child of the card: tests and screen readers find its buttons from it. */}
-      <h3 style={{ padding: "26px 14px 0" }}>{titleOf(app, a.t)}</h3>
-      <div className="dh-exp-body">
-        <div className="dh-exp-meta">
-          <span style={{ textTransform: "uppercase", letterSpacing: "0.04em" }}>{app.category}</span>
-          <AppStats app={app} t={a.t} />
-        </div>
-        <small style={{ ...cardDescriptionStyle, color: app.error ? "#ff6b6b" : "#c7d4e0", overflowWrap: "anywhere" }}>
-          {textOf(app, a)}
-        </small>
-        <div>
-          <Version app={app} a={a} />
-        </div>
-        <div>
-          <AppBadges app={app} t={a.t} />
-        </div>
-        <div className="dh-exp-spacer" />
-        <Buttons a={a} />
-      </div>
-    </div>
-  );
-}
-
 // Experimental: a plugin as a tile with a colored cover (its category's hue), a version
 // chip (installed → latest) and one gradient button. Same actions as the Default card
 // (useCardActions): Install / Update with Y / X / Menu on it, and Manage.
 export function ExpAppCard(props: AppCardProps) {
   const a = useCardActions(props);
-  return props.layout === "row" ? <Row app={props.app} a={a} /> : <Tile app={props.app} a={a} />;
+  return <Row app={props.app} a={a} />;
 }

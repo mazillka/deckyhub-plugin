@@ -13,7 +13,6 @@ import { DiscoverBody } from "./DiscoverBody";
 import { DiscoverFilters } from "./DiscoverFilters";
 import { ExpDiscoverFilters } from "./experimental/ExpDiscoverFilters";
 import { ExpHeader } from "./experimental/ExpHeader";
-import type { Layout } from "./LayoutToggle";
 import { RateLimitBanner } from "./RateLimitBanner";
 import { Welcome } from "./Welcome";
 import { StoreOffers } from "./StoreSource";
@@ -36,8 +35,6 @@ export type ContentContext = {
   discover: ReturnType<typeof useDiscoverView>;
   actions: ReturnType<typeof useAppActions>;
   cards: ReturnType<typeof useCards>;
-  layout: Layout;
-  setLayout: (layout: Layout) => void;
   swapRef: RefObject<HTMLDivElement | null>;
 };
 
@@ -55,8 +52,8 @@ function UpdateOffers({ view, data, actions }: ContentContext) {
   );
 }
 
-// The title row: name (or the open category), its badges, layout toggle, Refresh and Update all.
-function PageHeader({ view, experimental, info, data, browse, discover, actions, layout, setLayout }: ContentContext) {
+// The title row: name (or the open category), its badges, Refresh and Update all.
+function PageHeader({ view, experimental, info, data, browse, discover, actions }: ContentContext) {
   const t = useT();
   const Header = experimental ? ExpHeader : ContentHeader;
   return (
@@ -73,8 +70,6 @@ function PageHeader({ view, experimental, info, data, browse, discover, actions,
       }
       description={browse.browsing ? t("discover.pluginCount", { count: discover.shown.length }) : info.description}
       onBack={browse.browsing ? () => browse.setBrowsing(false) : undefined}
-      layout={layout}
-      onLayout={setLayout}
       onRefresh={() => refreshCatalog(data)}
       updateAllCount={discover.batchUpdates.length}
       updatingAll={actions.updatingAll}
@@ -84,7 +79,7 @@ function PageHeader({ view, experimental, info, data, browse, discover, actions,
 }
 
 function PageBody(ctx: ContentContext) {
-  const { view, experimental, info, data, browse, discover, cards, layout, swapRef } = ctx;
+  const { view, experimental, info, data, browse, discover, cards, swapRef } = ctx;
   const Filters = experimental ? ExpDiscoverFilters : DiscoverFilters;
   const { query, installedFilter } = browse;
   const filtering = Boolean(query || installedFilter !== "All" || discover.activeCategory);
@@ -106,10 +101,7 @@ function PageBody(ctx: ContentContext) {
       categoryCounts={discover.categoryCounts}
       shelf={cards.shelf}
       onBrowse={browse.openBrowse}
-      layout={layout}
-      columns={data.columnsPerRow}
       renderCard={cards.renderCard}
-      renderGrid={cards.renderGrid}
       filters={
         filtered && (
           <Filters

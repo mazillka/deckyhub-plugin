@@ -5,14 +5,12 @@ import { pillStyle } from "./badgeStyles";
 import { useT } from "../i18n";
 import type { App, SearchRepo } from "../types";
 import { compactButtonStyle, ellipsis, surfaceStyle } from "../utils";
-import { FocusableGrid } from "./FocusableGrid";
 import { keepInView } from "./KeepInView";
-import type { Layout } from "./LayoutToggle";
 import { colors, tint } from "../styles";
 
 const buttonStyle = { ...compactButtonStyle, marginBottom: 0 };
 
-// Search's results as a two-column grid or a list of rows: the plugin's name and
+// Search's results as a list of rows: the plugin's name and
 // owner, then Install (Y: release notes, X: download the ZIP, Menu: the repository)
 // and, until it's in DeckyHub, Add.
 // Search lists what GitHub returns, with none of the registry's audit or scans: say so for each result.
@@ -27,7 +25,6 @@ export function SearchDataNote({ inRegistry }: { inRegistry: boolean }) {
 
 export function SearchResults({
   results,
-  layout,
   isAdded,
   isInstalled,
   inRegistry,
@@ -41,7 +38,6 @@ export function SearchResults({
   onDownloadZip,
 }: {
   results: SearchRepo[];
-  layout: Layout;
   isAdded: (repo: string) => boolean;
   isInstalled: (repo: string) => boolean;
   inRegistry: (repo: string) => boolean;
@@ -125,7 +121,7 @@ export function SearchResults({
   };
 
   if (!results.length) return null;
-  return layout === "list" ? (
+  return (
     <Focusable flow-children="down" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
       {results.map((repo) => (
         // The name is a direct child, so a row's buttons are found from its heading;
@@ -160,25 +156,5 @@ export function SearchResults({
         </Focusable>
       ))}
     </Focusable>
-  ) : (
-    <FocusableGrid items={results} columns={2} keyFor={(repo) => repo.full_name}>
-      {(repo) => (
-        <div
-          className="deckyhub-focus-ring"
-          style={{ ...surfaceStyle, height: "100%", padding: "var(--dh-card-padding, 4px 14px)" }}
-        >
-          {/* The heading sits beside the buttons, so they're found from it. */}
-          <div style={{ display: "grid", gap: 6, padding: "10px 0" }}>
-            {title(repo)}
-            <small style={{ color: colors.muted }}>
-              {repo.description || t("repos.noDescription")}
-              {repo.stargazers_count != null && ` · ★ ${repo.stargazers_count}`}
-            </small>
-            <SearchDataNote inRegistry={inRegistry(repo.full_name)} />
-            {actions(repo)}
-          </div>
-        </div>
-      )}
-    </FocusableGrid>
   );
 }

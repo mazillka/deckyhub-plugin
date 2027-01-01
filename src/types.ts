@@ -226,8 +226,6 @@ export type Settings = {
   updateChannel: UpdateChannel;
   registryChannel: UpdateChannel;
   language: string;
-  // 0: Auto, as many as the window's width fits (src/columns.ts).
-  columnsPerRow: 0 | 1 | 2 | 3 | 4;
   githubToken: string;
   density: "default" | "compact" | "large";
   showPluginIcons: boolean;

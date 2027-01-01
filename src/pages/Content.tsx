@@ -4,7 +4,6 @@ import type { View } from "../types";
 import { ContentFrame } from "../components/ContentPages";
 import { QuickAccessPanel } from "../components/QuickAccessPanel";
 import { useSwapAnimation } from "../components/Card";
-import { useLayout } from "../components/LayoutToggle";
 import { useApps } from "../hooks/useApps";
 import { useAppActions } from "../hooks/useAppActions";
 import { useBrowseFocus, useBrowseState, usePageScroll } from "../hooks/useBrowseState";
@@ -28,13 +27,10 @@ export function Content({ fullPage }: { fullPage?: View }) {
     if (!fullPage) void offerPendingInstalls(t);
   }, [fullPage]);
   const browse = useBrowseState(view, fullPage);
-  const [chosenLayout, setLayout] = useLayout();
-  // The Experimental style has no grid: its cards are always rows.
-  const layout = experimental ? "list" : chosenLayout;
   const pageRef = useRef<HTMLDivElement>(null);
-  // Slides the shelves, category, page, layout, filter or sort in when it changes.
+  // Slides the shelves, category, page, filter or sort in when it changes.
   const { browsing, categoryFilter, installedFilter, sortOrder, thenBy } = browse;
-  const swapRef = useSwapAnimation([browsing, layout, categoryFilter, installedFilter, sortOrder, thenBy]);
+  const swapRef = useSwapAnimation([browsing, categoryFilter, installedFilter, sortOrder, thenBy]);
   usePageScroll(pageRef, view, fullPage, data.loading, browse.restored?.scroll);
   useBrowseFocus(pageRef, browsing);
   const actions = useAppActions(t, data.apps, data.setApps, data.setRepoPreferences);
@@ -43,11 +39,9 @@ export function Content({ fullPage }: { fullPage?: View }) {
     view,
     fullPage,
     experimental,
-    layout,
     apps: data.apps,
     repoPreferences: data.repoPreferences,
     hiddenButtons: data.hiddenButtons,
-    columns: data.columnsPerRow,
     browse,
     actions,
     reload: () => void data.load(),
@@ -71,8 +65,6 @@ export function Content({ fullPage }: { fullPage?: View }) {
     discover,
     actions,
     cards,
-    layout,
-    setLayout,
     swapRef,
   };
   return <ContentFrame ctx={ctx} pageRef={pageRef} />;

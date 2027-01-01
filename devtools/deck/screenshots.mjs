@@ -50,16 +50,14 @@ const page = async (name) => {
   await sleep(3000);
 };
 
-const layout = await main.eval(`localStorage.getItem("deckyhub-layout")`);
 try {
-  // Also the grid layout and default density, as a first-time user sees them (list + compact come back at the end).
+  // Also the default density, as a first-time user sees it (yours comes back at the end).
   await callPlugin("save_settings", {
     ...original,
     registryChannel: "stable",
     updateChannel: "stable",
     density: "default",
   });
-  await main.eval(`localStorage.setItem("deckyhub-layout", "grid"); true`);
   await sleep(15000); // the stable list loads in the background
   await page("discover");
   await shot("discover");
@@ -130,11 +128,6 @@ try {
   quickAccess.close();
 } finally {
   await callPlugin("save_settings", original).catch(() => {});
-  await main
-    .eval(
-      `${layout === null ? 'localStorage.removeItem("deckyhub-layout")' : `localStorage.setItem("deckyhub-layout", ${quote(layout)})`}; true`,
-    )
-    .catch(() => {});
   await resetFocus(shared, startPath || "/library/home").catch(() => {});
   shared.close();
   main.close();

@@ -4,11 +4,9 @@ import { useT } from "../i18n";
 import type { SortOrder } from "../sorting";
 import type { App, View } from "../types";
 import { AppList } from "./AppList";
-import type { CardLayout } from "../hooks/useCardActions";
 import { DiscoverHome } from "./DiscoverHome";
 import { EmptyState } from "./EmptyState";
 import { ExpDiscoverHome } from "./experimental/ExpDiscoverHome";
-import type { Layout } from "./LayoutToggle";
 import { saveBrowse } from "../browseState";
 
 // What a page lists under its header: Discover's shelves, or the list (with Discover's
@@ -24,10 +22,7 @@ export function DiscoverBody({
   categoryCounts,
   shelf,
   onBrowse,
-  layout,
-  columns,
   renderCard,
-  renderGrid,
   filters,
   shown,
   restoredCount,
@@ -45,10 +40,7 @@ export function DiscoverBody({
   categoryCounts: (readonly [string, number])[];
   shelf: (order: SortOrder, size?: number) => App[];
   onBrowse: (category: string, sort?: SortOrder) => void;
-  layout: Layout;
-  columns: number;
-  renderCard: (app: App, layout?: CardLayout) => ReactNode;
-  renderGrid: (items: App[]) => ReactNode;
+  renderCard: (app: App) => ReactNode;
   filters: ReactNode;
   shown: App[];
   restoredCount?: number;
@@ -75,13 +67,7 @@ export function DiscoverBody({
             categories={categoryCounts}
             shelf={shelf}
             onBrowse={onBrowse}
-            renderGrid={(items) =>
-              layout === "list" ? (
-                <AppList apps={items} layout="list" columns={1} renderCard={renderCard} />
-              ) : (
-                renderGrid(items)
-              )
-            }
+            renderGrid={(items) => <AppList apps={items} renderCard={renderCard} />}
           />
         ) : (
           // B goes back to the shelves while browsing; elsewhere it leaves the page as usual.
@@ -93,8 +79,6 @@ export function DiscoverBody({
             {filters}
             <AppList
               apps={shown}
-              layout={layout}
-              columns={columns}
               renderCard={renderCard}
               initialCount={restoredCount}
               onCount={(count) => saveBrowse(view, { count })}
