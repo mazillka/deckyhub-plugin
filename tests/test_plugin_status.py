@@ -428,7 +428,6 @@ class PluginStatusTests(unittest.TestCase):
             plugin = Plugin()
             plugin.settings_path = Path(home) / "settings.json"
 
-
     def test_registry_icons_default_on_and_respect_opt_out(self) -> None:
         with tempfile.TemporaryDirectory() as home:
             plugin = Plugin()
