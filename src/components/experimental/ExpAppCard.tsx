@@ -6,7 +6,7 @@ import { AppBadges } from "../AppBadges";
 import { DeclaredFork } from "../DeclaredFork";
 import { AppMonogram, categoryHue } from "../AppIdentity";
 import { AppStats } from "../AppStats";
-import { latestVersionText, storeRuleNote, SwitchButton, type CardActions } from "../AppCardParts";
+import { latestVersionText, storeRuleNote, type CardActions } from "../AppCardParts";
 import { ownerOf, titleOf } from "../../author";
 import { useCardActions, type AppCardProps } from "../../hooks/useCardActions";
 import type { App } from "../../types";
@@ -36,7 +36,7 @@ function Version({ app, a }: { app: App; a: CardActions }) {
 }
 
 function Buttons({ a }: { a: CardActions }) {
-  const { t, quickAction: quick, isUpdate, QuickIcon, busyLabel, quickLabel, quickButtonProps, openManage } = a;
+  const { t, quickAction: quick, isUpdate, QuickIcon, busyLabel, quickLabel, quickButtonProps, openMenu } = a;
   return (
     <Focusable flow-children="right" className="dh-exp-buttons">
       {quick && (
@@ -47,9 +47,8 @@ function Buttons({ a }: { a: CardActions }) {
           </Button>
         </div>
       )}
-      <SwitchButton a={a} />
       <div style={{ flex: "0 0 48px", marginLeft: "auto" }}>
-        <Button style={{ padding: 0 }} onClick={openManage}>
+        <Button style={{ padding: 0 }} onClick={openMenu}>
           <FaEllipsisH /> <span style={visuallyHidden}>{t("appcard.manage")}</span>
         </Button>
       </div>

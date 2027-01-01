@@ -1,6 +1,5 @@
 import { DialogButtonPrimary as Button, Focusable } from "@decky/ui";
-import type { CSSProperties } from "react";
-import { FaEllipsisH, FaPowerOff } from "react-icons/fa";
+import { FaEllipsisH } from "react-icons/fa";
 import type { TFunc } from "../i18n/en";
 import type { useCardActions } from "../hooks/useCardActions";
 import { colors, tint } from "../styles";
@@ -55,22 +54,9 @@ export function StatusPills({ app, a }: { app: App; a: CardActions }) {
   );
 }
 
-// Enable / Disable on the Installed page: only its icon when Update needs the room.
-export function SwitchButton({ a, style }: { a: CardActions; style?: CSSProperties }) {
-  if (!a.pluginSwitch) return null;
-  const { label, ...button } = a.pluginSwitch;
-  return (
-    <div style={a.quickAction ? { flex: "0 0 44px" } : { flex: 1, minWidth: 0 }}>
-      <Button style={{ ...style, ...(a.quickAction && { padding: 0 }) }} {...button}>
-        <FaPowerOff /> <span style={a.quickAction ? visuallyHidden : ellipsis}>{a.t(label)}</span>
-      </Button>
-    </div>
-  );
-}
-
-// Install/Update, with Manage as a "..." button beside it, like Decky Loader's plugin list.
+// Install/Update, with the "..." menu button beside it, like Decky Loader's plugin list.
 export function CardButtons({ a, row }: { a: CardActions; row: boolean }) {
-  const { t, quickAction: quick, isUpdate, QuickIcon, busyLabel, quickLabel, quickButtonProps, openManage } = a;
+  const { t, quickAction: quick, isUpdate, QuickIcon, busyLabel, quickLabel, quickButtonProps, openMenu } = a;
   return (
     <Focusable flow-children="right" style={{ display: "flex", gap: 8, ...(row ? {} : { ...fullRow, gridRow: 9 }) }}>
       {quick && (
@@ -89,9 +75,8 @@ export function CardButtons({ a, row }: { a: CardActions; row: boolean }) {
           </Button>
         </div>
       )}
-      <SwitchButton a={a} style={{ ...compactButtonStyle, marginBottom: 0 }} />
       <div style={{ flex: "0 0 44px", marginLeft: "auto" }}>
-        <Button style={{ ...compactButtonStyle, marginBottom: 0, padding: 0 }} onClick={openManage}>
+        <Button style={{ ...compactButtonStyle, marginBottom: 0, padding: 0 }} onClick={openMenu}>
           {/* The label stays as hidden text, so the dots keep its name for screen readers and tests. */}
           <FaEllipsisH /> <span style={visuallyHidden}>{t("appcard.manage")}</span>
         </Button>

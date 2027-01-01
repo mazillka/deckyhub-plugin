@@ -1,7 +1,7 @@
-import { Navigation, showModal } from "@decky/ui";
+import { Menu, MenuItem, Navigation, showContextMenu, showModal } from "@decky/ui";
 import { useState, useSyncExternalStore } from "react";
 import { FaArrowUp, FaPlus, FaSync } from "react-icons/fa";
-import { uninstallNameOf } from "../components/AppDetailsFooter";
+import { confirmUninstall, uninstallNameOf } from "../components/AppDetailsFooter";
 import { AppDetailsModal } from "../components/AppDetailsModal";
 import { startPluginInstall } from "../components/InstallFlow";
 import { plainNotes, showReleaseInfo } from "../components/ReleaseInfo";
@@ -68,9 +68,9 @@ function startQuickInstall(t: TFunc, app: App, install: Install, label: string) 
 }
 
 // The Manage window. Its Repository button closes it from code, which doesn't give focus back to the card.
-function showManage(t: TFunc, props: AppCardProps, event: MouseEvent) {
+function showManage(t: TFunc, props: AppCardProps, opener: EventTarget | null) {
   const { app, onPreferenceChange } = props;
-  rememberOpener(event.currentTarget);
+  rememberOpener(opener);
   showModal(
     <AppDetailsModal
       t={t}
@@ -103,8 +103,40 @@ function useSwitch({ app, onSwitched }: AppCardProps) {
   };
 }
 
+// The card's "..." menu, like the one in Decky Loader's plugin list.
+function showCardMenu(t: TFunc, props: AppCardProps, pluginSwitch: ReturnType<typeof useSwitch>, event: MouseEvent) {
+  const { app, onUninstalled } = props;
+  // The card's button: by the time an item is picked, the event's target is the menu.
+  const opener = event.currentTarget;
+  const name = uninstallNameOf(app);
+  showContextMenu(
+    <Menu label={app.name}>
+      <MenuItem onSelected={() => showManage(t, props, opener)}>{t("appcard.manage")}</MenuItem>
+      {pluginSwitch && (
+        <MenuItem disabled={pluginSwitch.disabled} onSelected={pluginSwitch.onClick}>
+          {t(pluginSwitch.label)}
+        </MenuItem>
+      )}
+      <MenuItem
+        onSelected={() => {
+          rememberOpener(opener);
+          openExternalWeb(`https://github.com/${app.repo}`);
+        }}
+      >
+        {t("appcard.repository")}
+      </MenuItem>
+      {name && name !== "DeckyHub" && (
+        <MenuItem tone="destructive" onSelected={() => confirmUninstall(t, app, undefined, onUninstalled)}>
+          {t("appcard.uninstall")}
+        </MenuItem>
+      )}
+    </Menu>,
+    opener ?? window,
+  );
+}
+
 // What a card can do, shared by the Default card and the Experimental one (ExpAppCard):
-// the quick Install / Update (with Y / X / Menu on it) and the Manage window.
+// the quick Install / Update (with Y / X / Menu on it) and the "..." menu.
 export function useCardActions(props: AppCardProps) {
   const { app, downloadDisabled, hiddenButtons, onDownload } = props;
   const t = useT();
@@ -157,7 +189,7 @@ export function useCardActions(props: AppCardProps) {
   // Why the quick button is disabled, shown in place of its label.
   const busyLabel = deckyInstalling ? t("status.installing") : checking ? t("settings.checkingUpdate") : undefined;
   const pluginSwitch = useSwitch(props);
-  const openManage = (event: MouseEvent) => showManage(t, props, event);
+  const openMenu = (event: MouseEvent) => showCardMenu(t, props, pluginSwitch, event);
   return {
     t,
     install,
@@ -171,7 +203,6 @@ export function useCardActions(props: AppCardProps) {
     deckyInstalling,
     accent: deckyInstalling ? colors.blue : (statusColor(app) ?? colors.accent),
     quickButtonProps,
-    pluginSwitch,
-    openManage,
+    openMenu,
   };
 }

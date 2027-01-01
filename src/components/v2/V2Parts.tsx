@@ -1,4 +1,4 @@
-import { StatusPills, storeRuleNote, SwitchButton } from "../AppCardParts";
+import { StatusPills, storeRuleNote } from "../AppCardParts";
 import { DeclaredFork } from "../DeclaredFork";
 import { AppStats } from "../AppStats";
 import { DialogButtonPrimary as Button, Focusable } from "@decky/ui";
@@ -145,7 +145,7 @@ function DetailHeader({ app, t }: { app: App; t: TFunc }) {
 
 // Install / Update and Manage. The actions come first: on a Deck the pane is cut off below the facts.
 function DetailActions({ t, a }: { t: TFunc; a: ReturnType<typeof useCardActions> }) {
-  const { quickAction, QuickIcon, busyLabel, quickLabel, quickButtonProps, openManage } = a;
+  const { quickAction, QuickIcon, busyLabel, quickLabel, quickButtonProps, openMenu } = a;
   return (
     <Focusable flow-children="right" style={{ display: "flex", gap: 8 }}>
       {quickAction && (
@@ -155,9 +155,8 @@ function DetailActions({ t, a }: { t: TFunc; a: ReturnType<typeof useCardActions
           </Button>
         </div>
       )}
-      <SwitchButton a={a} />
       <div style={{ flex: "0 0 44px", marginLeft: "auto" }}>
-        <Button style={{ padding: 0 }} onClick={openManage}>
+        <Button style={{ padding: 0 }} onClick={openMenu}>
           <FaEllipsisH /> <span style={visuallyHidden}>{t("appcard.manage")}</span>
         </Button>
       </div>
