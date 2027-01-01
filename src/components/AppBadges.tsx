@@ -40,6 +40,10 @@ export const WarningBadge = ({ t, warning, prerelease }: { t: TFunc; warning: Au
   );
 };
 
+// Red warnings lead, so the colours sit in blocks and the worst is read first.
+const isRed = (key: string) => key === "blocked" || key === "not-in-source";
+const redFirst = (a: string, b: string) => Number(isRed(b)) - Number(isRed(a));
+
 // Show warnings for the card asset when hydration identifies it; otherwise preserve both known sets.
 function AuditWarnings({ app, t }: { app: App; t: TFunc }) {
   if (app.latestPrerelease === true) {
@@ -47,6 +51,7 @@ function AuditWarnings({ app, t }: { app: App; t: TFunc }) {
       <>
         {installWarnings(app)
           .filter(isAuditWarning)
+          .sort(redFirst)
           .map((key) => (
             <WarningBadge key={key} t={t} warning={key} prerelease />
           ))}
@@ -58,6 +63,7 @@ function AuditWarnings({ app, t }: { app: App; t: TFunc }) {
       <>
         {installWarnings(app)
           .filter(isAuditWarning)
+          .sort(redFirst)
           .map((key) => (
             <WarningBadge key={key} t={t} warning={key} />
           ))}
@@ -69,12 +75,18 @@ function AuditWarnings({ app, t }: { app: App; t: TFunc }) {
     app.channel === "prerelease" ? (app.stats?.prereleaseWarnings ?? []).filter((key) => !stable.includes(key)) : [];
   return (
     <>
-      {stable.filter(isAuditWarning).map((key) => (
-        <WarningBadge key={key} t={t} warning={key} />
-      ))}
-      {prerelease.filter(isAuditWarning).map((key) => (
-        <WarningBadge key={key} t={t} warning={key} prerelease />
-      ))}
+      {stable
+        .filter(isAuditWarning)
+        .sort(redFirst)
+        .map((key) => (
+          <WarningBadge key={key} t={t} warning={key} />
+        ))}
+      {prerelease
+        .filter(isAuditWarning)
+        .sort(redFirst)
+        .map((key) => (
+          <WarningBadge key={key} t={t} warning={key} prerelease />
+        ))}
     </>
   );
 }
@@ -322,6 +334,7 @@ export function AppBadges({ app, t, noteElsewhere }: { app: App; t: TFunc; noteE
     <>
       {/* Installed the card's own release: its badges already describe it. */}
       {installedRiskShown(app) && <InstalledRiskBadge t={t} risk={app.installedRisk!} />}
+      <AuditWarnings app={app} t={t} />
       {app.stats?.root && <RootBadge t={t} />}
       <SelfUpdateBadge t={t} method={app.stats?.selfUpdate} root={app.stats?.root} />
       <DeprecatedBadge t={t} source={app.stats?.deprecated} />
@@ -332,7 +345,6 @@ export function AppBadges({ app, t, noteElsewhere }: { app: App; t: TFunc; noteE
       {app.stats?.rust && <RustBadge t={t} />}
       {app.prereleaseOnly && <PrereleaseOnlyBadge t={t} />}
       {!app.description?.trim() && <NoDescriptionBadge t={t} />}
-      <AuditWarnings app={app} t={t} />
       {app.scan &&
         (independentAuditOf(app.scan)?.source?.findings.length ?? 0) > 0 &&
         !installWarnings(app).includes("not-in-source") && <WarningBadge t={t} warning="not-in-source" />}

@@ -113,7 +113,8 @@ function AppRow({ app, a }: { app: App; a: CardActions }) {
           display: "flex",
           flexWrap: "wrap",
           alignItems: "center",
-          gap: "2px 10px",
+          // Each pill has its own right margin.
+          gap: "4px 0",
         }}
       >
         <StatusPills app={app} a={a} />
