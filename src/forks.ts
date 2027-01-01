@@ -1,8 +1,9 @@
 import type { App } from "./types";
 
-// An installed fork is a plugin of its own: it gets its own card, and the entry it was taken for by name no longer
-// counts it as installed. Nothing is offered from it until the user tracks it, since the copy names its repository
-// itself. `isFork` is GitHub's answer; if it fails, the list stays as it was and the Manage window says why.
+// An installed fork is a plugin of its own: once GitHub confirms it is a fork of the listed one, it gets a normal card,
+// and the entry it was taken for by name no longer counts it as installed. The copy names its repository itself, so
+// updates come from there; every install is still confirmed. `isFork` is GitHub's answer; if it fails, the list stays
+// as it was and the Manage window says why.
 export async function withForks(apps: App[], isFork: (declared: string, parent: string) => Promise<string | null>) {
   const listed = [...apps];
   const added = new Set<string>();
@@ -13,19 +14,22 @@ export async function withForks(apps: App[], isFork: (declared: string, parent: 
     listed[index] = { ...app, installedElsewhere: true, declaredRepo: null };
     if (added.has(fork.toLowerCase())) continue;
     added.add(fork.toLowerCase());
+    // Only what describes the plugin is taken from the original: its scans and audit are about other files.
     listed.push({
       id: `fork-${fork}`,
-      name: fork,
+      name: app.name,
+      description: app.description,
       repo: fork,
-      category: "Custom",
+      category: app.category,
       detect: { type: "decky-plugin" },
-      asset: { include: [], exclude: ["source"] },
+      asset: app.asset,
       assets: [],
       installedVersion: app.installedVersion,
-      identityUnverified: true,
+      // Without a name Decky can address it by alone, it can't be updated.
+      identityUnverified: !app.uninstallName,
+      pluginName: app.uninstallName,
       uninstallName: app.uninstallName,
-      declaredRepo: fork,
-      untrackedForkOf: app.repo,
+      pluginDisabled: app.pluginDisabled,
     } as App);
   }
   return listed;

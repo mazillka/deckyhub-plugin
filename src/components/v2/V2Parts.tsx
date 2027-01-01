@@ -1,5 +1,4 @@
 import { StatusPills, storeRuleNote } from "../AppCardParts";
-import { DeclaredFork } from "../DeclaredFork";
 import { AppStats } from "../AppStats";
 import { DialogButtonPrimary as Button, Focusable } from "@decky/ui";
 import { FaEllipsisH, FaExclamationTriangle } from "react-icons/fa";
@@ -237,7 +236,6 @@ export function Detail({
       {/* One grid row for both, so the facts below stay the row that stretches. */}
       <div style={{ display: "grid", gap: 8 }}>
         <DetailActions t={t} a={a} />
-        <DeclaredFork t={t} app={app} />
       </div>
       {moreFromAuthor && (
         <Button onClick={moreFromAuthor.onShow}>
