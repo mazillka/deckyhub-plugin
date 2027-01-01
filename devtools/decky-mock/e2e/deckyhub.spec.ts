@@ -1957,7 +1957,6 @@ test("store-only plugins show Decky Store guidance and never expose old GitHub r
 for (const [uiStyle, layout] of [
   ["default", "list"],
   ["default", "grid"],
-  ["v2", "list"],
   ["experimental", "list"],
 ] as const) {
   test(`Search shows readable store guidance (${uiStyle}, ${layout})`, async ({ page, request }) => {
@@ -2043,7 +2042,6 @@ for (const [uiStyle, layout] of [
       await page.goto("/?preview=/deckyhub/search&bridge=http://127.0.0.1:8643");
       const app = mock(page);
       if (uiStyle === "experimental") await expect(app.locator(".dh-exp-nav")).toBeVisible();
-      if (uiStyle === "v2") await expect(app.locator(".deckyhub-v2-tabs")).toBeVisible();
       const field = app.getByLabel("Search GitHub");
       await field.fill("junk");
       await field.press("Enter");
@@ -3684,7 +3682,7 @@ test("Display Settings can hide the Manage window's buttons", async ({ page }) =
   }
 });
 
-for (const uiStyle of ["default", "experimental", "v2"])
+for (const uiStyle of ["default", "experimental"])
   test(`The Installed page disables and enables a plugin through Decky Loader (${uiStyle})`, async ({ page }) => {
     const pluginDir = new URL("../.dev-data/plugins/e2e-mako-switch/", import.meta.url);
     const loaderSettings = new URL("../.dev-data/settings/loader.json", import.meta.url);
@@ -3815,7 +3813,7 @@ for (const scans of ["loaded", "unavailable"])
     expect(Math.abs((await top()) - before)).toBeLessThan(15);
   });
 
-for (const uiStyle of ["default", "experimental", "v2"] as const)
+for (const uiStyle of ["default", "experimental"] as const)
   for (const outcome of ["Install", "nothing to install"])
     test(`A press on Manage lands though the release check ends under it (${uiStyle}, ${outcome})`, async ({
       page,
@@ -3835,7 +3833,7 @@ for (const uiStyle of ["default", "experimental", "v2"] as const)
         await page.goto("/?preview=/deckyhub/discover&bridge=http://127.0.0.1:8643");
         const app = mock(page);
         // The style is applied after the settings load, and switching it rebuilds the page: let it settle first.
-        const styled = { default: "", experimental: ".dh-exp-nav", v2: ".deckyhub-v2-tabs" }[uiStyle];
+        const styled = { default: "", experimental: ".dh-exp-nav" }[uiStyle];
         if (styled) await expect(app.locator(styled)).toBeVisible();
         if (uiStyle === "default") await browseAll(page, "MAKO");
         else {
@@ -3843,12 +3841,7 @@ for (const uiStyle of ["default", "experimental", "v2"] as const)
           if (uiStyle === "experimental") await app.getByRole("button", { name: /^All plugins/ }).click();
           await app.getByRole("textbox", { name: "Search", exact: true }).fill("MAKO");
         }
-        // V2 has one pair of buttons, in the selected plugin's pane; elsewhere each card has its own.
-        if (uiStyle === "v2") await app.locator(".deckyhub-v2-row").filter({ hasText: "MAKO Decky" }).click();
-        const card =
-          uiStyle === "v2"
-            ? app.locator(".deckyhub-v2-page")
-            : app.getByRole("heading", { name: "MAKO Decky" }).locator("xpath=ancestor::*[.//button][1]");
+        const card = app.getByRole("heading", { name: "MAKO Decky" }).locator("xpath=ancestor::*[.//button][1]");
         const manage = card.getByRole("button", { name: "Manage", exact: true });
         await manage.scrollIntoViewIfNeeded();
         const width = () => card.evaluate((element) => element.getBoundingClientRect().width);
@@ -4986,75 +4979,6 @@ test("The Updates page offers Discover when everything is up to date", async ({ 
   await expect(app.getByRole("heading", { name: "Discover", exact: true })).toBeVisible();
 });
 
-test("Experimental V2 lists plugins beside the focused one's facts, under one tab bar", async ({ page, request }) => {
-  const headers = { Origin: "http://127.0.0.1:5183" };
-  const settings = async () =>
-    (await (await request.post(BRIDGE_URL, { data: { route: "get_settings", args: [] }, headers })).json()).result;
-  const setStyle = async (uiStyle: string) =>
-    request.post(BRIDGE_URL, { data: { route: "save_settings", args: [{ ...(await settings()), uiStyle }] }, headers });
-  await setStyle("v2");
-  try {
-    await page.goto("/?preview=/deckyhub/discover&bridge=http://127.0.0.1:8643");
-    const app = mock(page);
-    // The tab bar, the search field and the list with its detail pane.
-    for (const tab of ["Discover", "Updates", "Installed", "Search"])
-      await expect(app.getByRole("button", { name: tab }).first()).toBeVisible({ timeout: 60_000 });
-    await app.getByLabel("Search", { exact: true }).fill("MAKO");
-    const row = app.locator(".deckyhub-v2-row").filter({ hasText: "MAKO Decky" });
-    await expect(row).toHaveCount(1, { timeout: 30_000 });
-    // The focused plugin's facts and actions sit beside the list: its scan, and Manage.
-    const facts = app.locator(".deckyhub-v2-facts");
-    await expect(facts).toBeVisible();
-    await expect(app.getByRole("button", { name: "Manage", exact: true })).toBeVisible();
-    // Nothing installed has an update, so Updates says so and points back to Discover.
-    await app.getByRole("button", { name: "Updates", exact: true }).click();
-    await expect(app.getByRole("heading", { name: "DeckyHub has no updates to offer." })).toBeVisible({
-      timeout: 30_000,
-    });
-    await app.getByRole("button", { name: "Discover", exact: true }).last().click();
-    await expect(app.locator(".deckyhub-v2-row").first()).toBeVisible({ timeout: 30_000 });
-  } finally {
-    await setStyle("default");
-  }
-});
-
-test("Experimental V2 keeps its details pane in view, follows the selected row, loads more rows as focus nears the end and handles no results", async ({
-  page,
-  request,
-}) => {
-  const headers = { Origin: "http://127.0.0.1:5183" };
-  const settings = async () =>
-    (await (await request.post(BRIDGE_URL, { data: { route: "get_settings", args: [] }, headers })).json()).result;
-  const setStyle = async (uiStyle: string) =>
-    request.post(BRIDGE_URL, { data: { route: "save_settings", args: [{ ...(await settings()), uiStyle }] }, headers });
-  await setStyle("v2");
-  try {
-    await page.goto("/?preview=/deckyhub/discover&bridge=http://127.0.0.1:8643");
-    const app = mock(page);
-    const rows = app.locator(".deckyhub-v2-row");
-    await expect(rows.first()).toBeVisible({ timeout: 60_000 });
-    // The pane stays beside the list while it scrolls (it used to stay at the top with the first rows).
-    const pane = app.locator(".deckyhub-v2-facts").locator("xpath=..");
-    await expect(pane).toHaveCSS("position", "sticky");
-    // Selecting another row moves the pane to that plugin.
-    const second = rows.nth(1);
-    const name = (await second.locator("strong").innerText()).trim();
-    await second.focus();
-    await expect(pane.locator("strong").first()).toHaveText(name);
-    // The next batch (30 at a time) loads by itself as focus nears the end of the loaded rows.
-    if ((await rows.count()) === 30) {
-      await rows.nth(26).focus();
-      await expect(rows).toHaveCount(60);
-    }
-    // No results: the list and the pane both give way to the empty state.
-    await app.getByLabel("Search", { exact: true }).fill("zzzz-no-such-plugin-zzzz");
-    await expect(rows).toHaveCount(0);
-    await expect(app.locator(".deckyhub-v2-facts")).toHaveCount(0);
-  } finally {
-    await setStyle("default");
-  }
-});
-
 for (const style of ["default", "experimental"]) {
   test(`${style}: cards name the author and Manage offers more from them`, async ({ page, request }) => {
     const headers = { Origin: "http://127.0.0.1:5183" };
@@ -5097,97 +5021,6 @@ for (const style of ["default", "experimental"]) {
     }
   });
 }
-
-test("Experimental V2 shows each plugin's author and lists more from the same author", async ({ page, request }) => {
-  const headers = { Origin: "http://127.0.0.1:5183" };
-  const settings = async () =>
-    (await (await request.post(BRIDGE_URL, { data: { route: "get_settings", args: [] }, headers })).json()).result;
-  const setStyle = async (uiStyle: string) =>
-    request.post(BRIDGE_URL, { data: { route: "save_settings", args: [{ ...(await settings()), uiStyle }] }, headers });
-  await setStyle("v2");
-  try {
-    await page.goto("/?preview=/deckyhub/discover&bridge=http://127.0.0.1:8643");
-    const app = mock(page);
-    const rows = app.locator(".deckyhub-v2-row");
-    await expect(rows.first()).toBeVisible({ timeout: 60_000 });
-    // Every row says who made the plugin.
-    await expect(rows.first().locator("small")).toContainText(/^by \S+ · /);
-    // The first author with several plugins offers More from them.
-    const more = app.getByRole("button", { name: /^More from .+ \(\d+\)$/ });
-    for (let i = 0; i < 40 && !(await more.count()); i++) await rows.nth(i).focus();
-    await expect(more).toBeVisible();
-    const label = (await more.innerText()).trim();
-    const author = label.replace(/^More from /, "").replace(/ \(\d+\)$/, "");
-    const count = Number(label.match(/\((\d+)\)$/)![1]);
-    await more.click();
-    // The search is now that author, and every row left is theirs.
-    await expect(app.getByLabel("Search", { exact: true })).toHaveValue(`${author}/`);
-    await expect(rows).toHaveCount(count);
-    for (const small of await rows.locator("small").allInnerTexts()) expect(small).toContain(`by ${author} · `);
-  } finally {
-    await setStyle("default");
-  }
-});
-
-test("Experimental V2 shows the disclaimer and the badge notice side by side on its pages, with no info button", async ({
-  page,
-  request,
-}) => {
-  const headers = { Origin: "http://127.0.0.1:5183" };
-  const settings = async () =>
-    (await (await request.post(BRIDGE_URL, { data: { route: "get_settings", args: [] }, headers })).json()).result;
-  const setStyle = async (uiStyle: string) =>
-    request.post(BRIDGE_URL, { data: { route: "save_settings", args: [{ ...(await settings()), uiStyle }] }, headers });
-  await setStyle("v2");
-  try {
-    await page.goto("/?preview=/deckyhub/discover&bridge=http://127.0.0.1:8643");
-    const app = mock(page);
-    const disclaimer = app.locator(".deckyhub-disclaimer");
-    const badges = app.locator(".deckyhub-badge-notice");
-    await expect(disclaimer).toBeVisible({ timeout: 60_000 });
-    await expect(badges).toBeVisible();
-    // Side by side: the same row.
-    const [left, right] = await Promise.all([disclaimer.boundingBox(), badges.boundingBox()]);
-    expect(Math.abs(left!.y - right!.y)).toBeLessThan(40);
-    expect(right!.x).toBeGreaterThan(left!.x);
-    // The tab bar has no info button: the notices are on the page.
-    await expect(app.locator(".deckyhub-v2-tabs").getByRole("button", { name: /badges/ })).toHaveCount(0);
-    // More opens the legend inside the page, without breaking the list below.
-    await badges.getByRole("button", { name: "More", exact: true }).click();
-    await expect(badges.getByText("Runs as root", { exact: false }).first()).toBeVisible();
-    await expect(app.locator(".deckyhub-v2-row").first()).toBeVisible();
-  } finally {
-    await setStyle("default");
-  }
-});
-
-test("Experimental V2 shows Settings as a section list and a pane under its tab bar", async ({ page, request }) => {
-  const headers = { Origin: "http://127.0.0.1:5183" };
-  const settings = async () =>
-    (await (await request.post(BRIDGE_URL, { data: { route: "get_settings", args: [] }, headers })).json()).result;
-  const setStyle = async (uiStyle: string) =>
-    request.post(BRIDGE_URL, { data: { route: "save_settings", args: [{ ...(await settings()), uiStyle }] }, headers });
-  await setStyle("v2");
-  try {
-    await page.goto("/?preview=/deckyhub/settings&bridge=http://127.0.0.1:8643");
-    const app = mock(page);
-    // Settings is the fifth tab, active, with the sections listed and the first one's controls beside them.
-    for (const tab of ["Discover", "Updates", "Installed", "Search", "Settings"])
-      await expect(app.getByRole("button", { name: tab }).first()).toBeVisible({ timeout: 60_000 });
-    const sections = app.locator(".deckyhub-v2-section");
-    await expect(sections).toHaveCount(6);
-    await expect(app.locator(".deckyhub-settings-general")).toBeVisible();
-    // Choosing a section swaps the pane's content.
-    await sections.last().click();
-    await expect(app.locator(".deckyhub-settings-about")).toBeVisible();
-    await expect(app.locator(".deckyhub-settings-general")).toHaveCount(0);
-    // The other tabs still work from here.
-    await app.getByRole("button", { name: "Discover", exact: true }).first().click();
-    await expect(app.locator(".deckyhub-v2-row").first()).toBeVisible({ timeout: 30_000 });
-  } finally {
-    await setStyle("default");
-  }
-});
 
 test("In the Experimental style the Updates tab's Discover button switches to the Discover tab", async ({
   page,
@@ -5726,7 +5559,7 @@ const capBox = (page: Page) =>
       return { x, width, window: innerWidth };
     });
 
-for (const style of ["experimental", "v2"] as const) {
+for (const style of ["experimental"] as const) {
   test(`${style}: a 3840 px screen keeps the page to a readable width, centered`, async ({ page }) => {
     try {
       await bridgeCall(page, "save_settings", { uiStyle: style, columnsPerRow: 0, density: "default" });
@@ -5743,50 +5576,6 @@ for (const style of ["experimental", "v2"] as const) {
     }
   });
 }
-
-test("V2's pane counts Decky store downloads and gives a store-only plugin no scan dot", async ({ page }) => {
-  const storeApp = {
-    id: "junkstore",
-    name: "Junk-Store",
-    repo: "ebenbruyns/junkstore",
-    category: "Game Libraries",
-    detect: { type: "decky-plugin", names: ["Junk-Store"] },
-    asset: { include: [".zip"], exclude: ["source"] },
-    assets: [],
-    installedVersion: null,
-    store: true,
-  };
-  await page.route(BRIDGE_URL, (route) => {
-    const request = route.request();
-    if (request.method() === "POST" && request.postDataJSON()?.route === "get_apps")
-      return route.fulfill({
-        json: { ok: true, result: { apps: [storeApp] } },
-        headers: { "Access-Control-Allow-Origin": "*" },
-      });
-    return route.continue();
-  });
-  const stats = (route: Route) =>
-    route.fulfill({
-      json: {
-        generatedAt: new Date().toISOString(),
-        plugins: { "ebenbruyns/junkstore": { downloads: 10, store: { downloads: 90 } } },
-      },
-    });
-  await page.route(PLUGIN_STATS_URL, stats);
-  await page.route(PRERELEASE_STATS_URL, stats);
-  const { result: before } = await bridgeCall(page, "get_settings");
-  try {
-    await bridgeCall(page, "save_settings", { ...before, uiStyle: "v2" });
-    await page.goto("/?preview=/deckyhub/discover&bridge=http://127.0.0.1:8643");
-    const app = mock(page);
-    await expect(app.getByText("↓ 100", { exact: false })).toBeVisible();
-    const line = app.getByText("Install this plugin from Decky Loader's Store.", { exact: true });
-    await expect(line).toBeVisible();
-    await expect(line.locator("span")).toHaveCount(0);
-  } finally {
-    await bridgeCall(page, "save_settings", before);
-  }
-});
 
 test("A plugin the Decky store lists updates from the store until the user chooses GitHub for it", async ({ page }) => {
   const plugin = (name: string, installedVersion: string | null) => ({
