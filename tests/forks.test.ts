@@ -18,9 +18,10 @@ test("an installed fork gets a card of its own", async () => {
   assert.equal(before.installedElsewhere, true);
   assert.equal(fork.repo, "beallio/SDH-CssLoader");
   assert.equal(fork.installedVersion, "2.1.4-rust.3");
-  assert.equal(fork.untrackedForkOf, "DeckThemes/SDH-CssLoader");
-  // Nothing is installed from it before the user tracks it.
-  assert.equal(fork.identityUnverified, true);
+  // A normal card: named like the original, and updatable by the name Decky knows the copy by.
+  assert.equal(fork.name, "CSS Loader");
+  assert.equal(fork.identityUnverified, false);
+  assert.equal(fork.pluginName, "CSS Loader");
 });
 
 test("a repository that is no fork, or can't be checked, changes nothing", async () => {

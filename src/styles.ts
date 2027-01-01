@@ -1,6 +1,3 @@
-// Auto (see src/columns.ts).
-export const DEFAULT_COLUMNS_PER_ROW = 0;
-
 // The colors components share; a shade used once stays where it's used.
 export const colors = {
   danger: "#ff6b6b",

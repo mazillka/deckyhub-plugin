@@ -134,8 +134,6 @@ const EXP_CSS = `
   .dh-exp-segmented button small { opacity: 0.85; margin-left: 4px; }
   .dh-exp-segmented .is-active button { background: linear-gradient(90deg, var(--exp-accent), var(--exp-accent-2)) !important; color: #0b1020 !important; font-weight: 700; }
   .dh-exp-search-hero { display: grid; gap: 0; }
-  .dh-exp-notices { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-bottom: 14px; }
-  .dh-exp-notices > * { margin-bottom: 0 !important; min-width: 0; }
   @media (prefers-reduced-motion: no-preference) {
     @keyframes dh-exp-glow { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
     .dh-exp-gradient-text { background-size: 200% 100%; animation: dh-exp-glow 6s ease-in-out infinite alternate; }

@@ -7,7 +7,6 @@ import type { MessageKey } from "../i18n/en";
 import type { HideableButton, Settings } from "../types";
 import { compactButtonStyle, sectionDividerStyle } from "../utils";
 import { Card, IconNote } from "./Card";
-import type { Layout } from "./LayoutToggle";
 import { colors } from "../styles";
 
 // The Settings page's sections. The page owns the settings and saves changes
@@ -82,40 +81,14 @@ export function LanguageSection({ settings, update }: { settings: Settings; upda
   );
 }
 
-// Layout (shared with the Grid / List switches), density, items per row, haptics, sound,
+// Density, haptics, sound,
 // DeckyHub's Quick Access tab,
 // and the Manage-window buttons to hide.
-export function DisplaySection({
-  settings,
-  update,
-  layout,
-  onLayout,
-  listOnly,
-}: {
-  settings: Settings;
-  update: Update;
-  layout: Layout;
-  onLayout: (layout: Layout) => void;
-  // The Experimental style is always a list: no layout or items-per-row choice.
-  listOnly?: boolean;
-}) {
+export function DisplaySection({ settings, update }: { settings: Settings; update: Update }) {
   const t = useT();
   return (
     <Card>
       <PanelSection title={t("settings.displaySettings")}>
-        {!listOnly && (
-          <PanelSectionRow>
-            <DropdownItem
-              label={t("settings.layout")}
-              rgOptions={[
-                { label: t("discover.grid"), data: "grid" },
-                { label: t("discover.list"), data: "list" },
-              ]}
-              selectedOption={layout}
-              onChange={({ data }) => onLayout(data)}
-            />
-          </PanelSectionRow>
-        )}
         <PanelSectionRow>
           <DropdownItem
             label={t("settings.density")}
@@ -128,19 +101,6 @@ export function DisplaySection({
             onChange={({ data }) => update({ density: data })}
           />
         </PanelSectionRow>
-        {!listOnly && (
-          <PanelSectionRow>
-            <DropdownItem
-              label={t("settings.itemsPerRow")}
-              rgOptions={[0, 1, 2, 3, 4].map((count) => ({
-                label: count ? String(count) : t("settings.itemsPerRowAuto"),
-                data: count,
-              }))}
-              selectedOption={settings.columnsPerRow}
-              onChange={({ data }) => update({ columnsPerRow: data })}
-            />
-          </PanelSectionRow>
-        )}
         <PanelSectionRow>
           <ToggleField
             label={t("settings.showPluginIcons")}

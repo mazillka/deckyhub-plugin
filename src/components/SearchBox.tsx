@@ -3,29 +3,23 @@ import { FaSearch } from "react-icons/fa";
 import { useT } from "../i18n";
 import { compactButtonStyle } from "../utils";
 import { Card } from "./Card";
-import { LayoutToggle, type Layout } from "./LayoutToggle";
 
 // No bottom margin, so the buttons line up with the search field beside them.
 const rowButtonStyle = { ...compactButtonStyle, marginBottom: 0 };
 
-// The Default style's search card: the field, the Search button and (Default only) the Grid / List toggle.
+// The Default style's search card: the field and the Search button.
 export function SearchBox({
   query,
   onQuery,
   searching,
   onSearch,
   error,
-  layout,
-  onLayout,
 }: {
   query: string;
   onQuery: (query: string) => void;
   searching: boolean;
   onSearch: () => void;
   error: string | null;
-  // Absent: the style lists results only, so no toggle.
-  layout?: Layout;
-  onLayout: (layout: Layout) => void;
 }) {
   const t = useT();
   return (
@@ -53,11 +47,6 @@ export function SearchBox({
                 <FaSearch /> {searching ? t("repos.searching") : t("filter.search")}
               </Button>
             </div>
-            {layout && (
-              <div style={{ flex: "0 0 120px" }}>
-                <LayoutToggle layout={layout} onChange={onLayout} />
-              </div>
-            )}
           </Focusable>
         </PanelSectionRow>
         {error && <PanelSectionRow>{error}</PanelSectionRow>}

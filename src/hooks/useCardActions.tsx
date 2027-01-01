@@ -1,11 +1,14 @@
-import { Navigation, showModal } from "@decky/ui";
+import { Menu, MenuItem, Navigation, showContextMenu, showModal } from "@decky/ui";
+import { Feedback } from "../components/WideModal";
 import { useState, useSyncExternalStore } from "react";
-import { FaArrowUp, FaPlus, FaSync } from "react-icons/fa";
-import { uninstallNameOf } from "../components/AppDetailsFooter";
+import { FaArrowUp, FaSync } from "react-icons/fa";
+import { confirmUninstall, uninstallNameOf } from "../components/AppDetailsFooter";
 import { AppDetailsModal } from "../components/AppDetailsModal";
 import { startPluginInstall } from "../components/InstallFlow";
 import { plainNotes, showReleaseInfo } from "../components/ReleaseInfo";
 import { openExternalWeb, rememberOpener } from "../external";
+import { saveRepoSettings } from "../api";
+import { versionChoices } from "./useRepoPreference";
 import { useT } from "../i18n";
 import type { TFunc } from "../i18n/en";
 import { colors } from "../styles";
@@ -19,10 +22,9 @@ import {
   statusColor,
   subscribeInstalling,
 } from "../utils";
-import { plainVersion } from "../version";
+import { displayVersion, plainVersion } from "../version";
 
 // "row": one line of a list.
-export type CardLayout = "card" | "row";
 
 export type AppCardProps = {
   app: App;
@@ -32,9 +34,8 @@ export type AppCardProps = {
   onDownload: (asset: Asset) => Promise<void>;
   onPreferenceChange: (repo: string, preference: RepoPreference) => void;
   onUninstalled: () => void;
-  // Installed only: offers Enable / Disable, and is called once Decky has switched the plugin.
+  // Offers Enable / Disable in the card's menu, and is called once Decky has switched the plugin.
   onSwitched?: () => void;
-  layout?: CardLayout;
   // Discover only: narrows the list to this plugin's author (count: how many plugins that is).
   moreFromAuthor?: { count: number; show: () => void };
 };
@@ -68,9 +69,9 @@ function startQuickInstall(t: TFunc, app: App, install: Install, label: string) 
 }
 
 // The Manage window. Its Repository button closes it from code, which doesn't give focus back to the card.
-function showManage(t: TFunc, props: AppCardProps, event: MouseEvent) {
+function showManage(t: TFunc, props: AppCardProps, opener: EventTarget | null) {
   const { app, onPreferenceChange } = props;
-  rememberOpener(event.currentTarget);
+  rememberOpener(opener);
   showModal(
     <AppDetailsModal
       t={t}
@@ -103,8 +104,75 @@ function useSwitch({ app, onSwitched }: AppCardProps) {
   };
 }
 
+// The card's "..." menu, like the one in Decky Loader's plugin list.
+function showCardMenu(
+  t: TFunc,
+  props: AppCardProps,
+  pluginSwitch: ReturnType<typeof useSwitch>,
+  installItem: { label: string; disabled: boolean; onSelected: () => void } | undefined,
+  event: MouseEvent,
+) {
+  const { app, onUninstalled } = props;
+  // The card's button: by the time an item is picked, the event's target is the menu.
+  const opener = event.currentTarget;
+  const name = uninstallNameOf(app);
+  const { preference, hiddenButtons, onPreferenceChange } = props;
+  const { latest, skipped, canSkip, skipToggled } = versionChoices(app, preference);
+  const save = (next: RepoPreference) => {
+    onPreferenceChange(app.repo, next);
+    saveRepoSettings(app.repo, next).catch(showError);
+  };
+  const open = (url: string) => {
+    rememberOpener(opener);
+    openExternalWeb(url);
+  };
+  showContextMenu(
+    <Menu label={app.name}>
+      <Feedback>
+        {installItem && (
+          <MenuItem disabled={installItem.disabled} onSelected={installItem.onSelected}>
+            {installItem.label}
+          </MenuItem>
+        )}
+        <MenuItem onSelected={() => showManage(t, props, opener)}>{t("appcard.manage")}</MenuItem>
+        {pluginSwitch && (
+          <MenuItem disabled={pluginSwitch.disabled} onSelected={pluginSwitch.onClick}>
+            {t(pluginSwitch.label)}
+          </MenuItem>
+        )}
+        {!app.store && app.assets[0] && !hiddenButtons.includes("downloadZip") && (
+          <MenuItem disabled={props.downloadDisabled} onSelected={() => void props.onDownload(app.assets[0])}>
+            {t("settings.downloadUpdate")}
+          </MenuItem>
+        )}
+        {!app.store && app.latestVersion && !hiddenButtons.includes("releasePage") && (
+          <MenuItem
+            onSelected={() =>
+              open(`https://github.com/${app.repo}/releases/tag/${encodeURIComponent(app.latestVersion!)}`)
+            }
+          >
+            {t("appcard.releasePage")}
+          </MenuItem>
+        )}
+        {canSkip && (
+          <MenuItem onSelected={() => save(skipToggled())}>
+            {t(skipped ? "appcard.unskipVersion" : "appcard.skipVersion", { version: displayVersion(latest!) })}
+          </MenuItem>
+        )}
+        <MenuItem onSelected={() => open(`https://github.com/${app.repo}`)}>{t("appcard.repository")}</MenuItem>
+        {name && name !== "DeckyHub" && (
+          <MenuItem tone="destructive" onSelected={() => confirmUninstall(t, app, undefined, onUninstalled)}>
+            {t("appcard.uninstall")}
+          </MenuItem>
+        )}
+      </Feedback>
+    </Menu>,
+    opener ?? window,
+  );
+}
+
 // What a card can do, shared by the Default card and the Experimental one (ExpAppCard):
-// the quick Install / Update (with Y / X / Menu on it) and the Manage window.
+// the quick Install / Update (with Y / X / Menu on it) and the "..." menu.
 export function useCardActions(props: AppCardProps) {
   const { app, downloadDisabled, hiddenButtons, onDownload } = props;
   const t = useT();
@@ -114,17 +182,13 @@ export function useCardActions(props: AppCardProps) {
     !app.store && app.latestVersion ? installAction(app, { tag: app.latestVersion, assets: app.assets }) : null;
   // Only offer Update when the card's own status says one is available.
   const isUpdate = install?.type === PLUGIN_INSTALL_TYPE.UPDATE && app.updateAvailable === true;
-  // The release check (hydrate) sets the channel. Until then the quick button's place is held, disabled: appearing
-  // later it would push Manage aside, away from a press. Manage then stays there or widens around that spot.
+  // Only Update has a button on the card; Install is in the "..." menu.
+  // The release check (hydrate) sets the channel. Until then an installed plugin's Update button has its place held,
+  // disabled, so "..." doesn't gain a neighbour under a press.
   const checking =
-    !app.store && app.channel === undefined && !hiddenButtons.includes(app.installedVersion ? "update" : "install");
-  const quickAction =
-    checking ||
-    Boolean(
-      install &&
-      (isUpdate || install.type === PLUGIN_INSTALL_TYPE.INSTALL) &&
-      !hiddenButtons.includes(isUpdate ? "update" : "install"),
-    );
+    !app.store && app.channel === undefined && Boolean(app.installedVersion) && !hiddenButtons.includes("update");
+  const quickAction = checking || (isUpdate && !hiddenButtons.includes("update"));
+  const canInstall = install?.type === PLUGIN_INSTALL_TYPE.INSTALL && !hiddenButtons.includes("install");
   // Blocks a second tap from starting a second install while the first is handed over.
   const [installing, setInstalling] = useState(false);
   const latest = plainVersion(app.latestVersion);
@@ -133,10 +197,13 @@ export function useCardActions(props: AppCardProps) {
   const deckyInstalling = useSyncExternalStore(subscribeInstalling, () =>
     Boolean(install && isInstalling(install.name)),
   );
-  const quickButtonProps = {
-    disabled: checking || installing || deckyInstalling,
-    // Steam lets the D-pad land on a disabled button; this one may go away, and the focus with it.
-    focusable: !checking,
+  const startInstall = () => {
+    if (!install) return;
+    setInstalling(true);
+    void startQuickInstall(t, app, install, quickLabel).finally(() => setInstalling(false));
+  };
+  // Y, X and Menu work on Update and on "...", so a plugin with nothing to update keeps them.
+  const shortcuts = {
     onSecondaryButton: () => showReleaseInfo(t, `${app.name} v${latest}`, app.publishedAt, app.releaseNotes),
     onSecondaryActionDescription: t("appcard.releaseInfo"),
     // X downloads the same release's ZIP instead of installing it.
@@ -148,22 +215,29 @@ export function useCardActions(props: AppCardProps) {
     // Menu opens the plugin's GitHub page, to read about it before installing.
     onMenuButton: () => openExternalWeb(`https://github.com/${app.repo}`),
     onMenuActionDescription: t("appcard.repository"),
-    onClick: () => {
-      if (!install) return;
-      setInstalling(true);
-      void startQuickInstall(t, app, install, quickLabel).finally(() => setInstalling(false));
-    },
   };
+  const quickButtonProps = {
+    ...shortcuts,
+    disabled: checking || installing || deckyInstalling,
+    // Steam lets the D-pad land on a disabled button; this one may go away, and the focus with it.
+    focusable: !checking,
+    onClick: () => startInstall(),
+  };
+  // A store plugin or one with no release has no notes or ZIP to show.
+  const menuShortcuts = !app.store && app.latestVersion ? shortcuts : undefined;
   // Why the quick button is disabled, shown in place of its label.
   const busyLabel = deckyInstalling ? t("status.installing") : checking ? t("settings.checkingUpdate") : undefined;
   const pluginSwitch = useSwitch(props);
-  const openManage = (event: MouseEvent) => showManage(t, props, event);
+  const installItem = canInstall
+    ? { label: quickLabel, disabled: installing || deckyInstalling, onSelected: startInstall }
+    : undefined;
+  const openMenu = (event: MouseEvent) => showCardMenu(t, props, pluginSwitch, installItem, event);
   return {
     t,
     install,
     isUpdate,
     quickAction,
-    QuickIcon: checking ? FaSync : isUpdate ? FaArrowUp : FaPlus,
+    QuickIcon: checking ? FaSync : FaArrowUp,
     busyLabel,
     latest,
     quickLabel,
@@ -171,7 +245,7 @@ export function useCardActions(props: AppCardProps) {
     deckyInstalling,
     accent: deckyInstalling ? colors.blue : (statusColor(app) ?? colors.accent),
     quickButtonProps,
-    pluginSwitch,
-    openManage,
+    menuShortcuts,
+    openMenu,
   };
 }

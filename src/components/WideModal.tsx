@@ -8,9 +8,9 @@ import { navFeedback } from "../haptics";
 const WIDE_MODAL = "deckyhub-wide-modal";
 const WideModalStyle = () => <style>{`.${WIDE_MODAL} .GenericDialogBase { width: 100% !important; }`}</style>;
 
-// Windows open outside DeckyHub's pages, so each gives its own navigation feedback.
-// React bubbles focus through the window's portal to this box, which has no layout.
-const Feedback = ({ children }: { children: ReactNode }) => (
+// Windows and menus open outside DeckyHub's pages, so each gives its own navigation feedback.
+// React bubbles focus through their portals to this box, which has no layout.
+export const Feedback = ({ children }: { children: ReactNode }) => (
   <div style={{ display: "contents" }} onFocus={navFeedback}>
     {children}
   </div>

@@ -22,7 +22,6 @@ export function UiStyleSection() {
             rgOptions={[
               { label: t("settings.uiStyleDefault"), data: "default" },
               { label: t("settings.uiStyleExperimental"), data: "experimental" },
-              { label: t("settings.uiStyleSplit"), data: "v2" },
             ]}
             selectedOption={style}
             onChange={({ data }) => {

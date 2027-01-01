@@ -38,7 +38,7 @@ const halfButtonStyle = { ...modalButtonStyle, width: "auto", flex: "1 1 auto" }
 // An unverified one is removed by the name Decky knows it by, when that name is unique (uninstallName).
 export const uninstallNameOf = (app: App) => app.pluginName ?? app.uninstallName;
 
-function confirmUninstall(t: TFunc, app: App, closeModal: Close, onUninstalled: () => void) {
+export function confirmUninstall(t: TFunc, app: App, closeModal: Close, onUninstalled: () => void) {
   const name = uninstallNameOf(app)!;
   // Paths outside Decky's folders named in the scanned release's code: Decky Loader removes only its own folders.
   const outside = independentAuditOf(app.scan ?? null)?.outside?.map((item) => item.target) ?? [];

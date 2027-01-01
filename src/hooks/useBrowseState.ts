@@ -1,20 +1,18 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { restoreBrowse, returned, saveBrowse } from "../browseState";
 import type { SortOrder } from "../sorting";
-import type { UiStyle, View } from "../types";
+import type { View } from "../types";
 
 // A page's search, filters, sort and Discover's shelves-or-list choice. Back from Steam's
 // browser the page is mounted again: it picks up where it was (saveBrowse / restoreBrowse).
-export function useBrowseState(view: View, fullPage: View | undefined, uiStyle: UiStyle) {
+export function useBrowseState(view: View, fullPage: View | undefined) {
   const [restored] = useState(() => (fullPage ? restoreBrowse(view) : undefined));
   useEffect(returned, []);
   const [query, setQuery] = useState(restored?.query ?? "");
   const [installedFilter, setInstalledFilter] = useState(restored?.installedFilter ?? "All");
   // "" means every category.
   const [categoryFilter, setCategoryFilter] = useState(restored?.categoryFilter ?? "");
-  const [sortOrder, setSortOrder] = useState<SortOrder>(
-    (restored?.sortOrder as SortOrder) ?? (uiStyle === "v2" ? "downloads" : "az"),
-  );
+  const [sortOrder, setSortOrder] = useState<SortOrder>((restored?.sortOrder as SortOrder) ?? "az");
   // Breaks Sort's ties (many plugins share 0 stars or downloads); A to Z breaks any left.
   const [thenBy, setThenBy] = useState<SortOrder>((restored?.thenBy as SortOrder) ?? "az");
   // Discover opens on its shelves; a category chip or See all browses the whole list, a page at a time.

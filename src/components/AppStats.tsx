@@ -7,21 +7,10 @@ import { compactNumber, timeAgo } from "../utils";
 export const releasedAt = (app: App) => Date.parse(app.stats?.updated || app.publishedAt || "");
 export const isStale = (released: number) => Date.now() - released > 365 * 24 * 60 * 60 * 1000;
 
-// Updated / downloads / stars, shared by the card and its Manage window. A list row
-// leaves out Updated (noUpdated): beside the latest version it cut the counts short.
+// Updated / downloads / stars, shared by the card and its Manage window.
 // `detailed` (the details window, where a tooltip can't be read with a controller) says where the downloads
 // came from: GitHub and the Decky store.
-export function AppStats({
-  app,
-  t,
-  noUpdated,
-  detailed,
-}: {
-  app: App;
-  t: TFunc;
-  noUpdated?: boolean;
-  detailed?: boolean;
-}) {
+export function AppStats({ app, t, detailed }: { app: App; t: TFunc; detailed?: boolean }) {
   const released = releasedAt(app);
   const { stars } = app.stats ?? {};
   const downloads = totalDownloads(app.stats);
@@ -32,7 +21,7 @@ export function AppStats({
   const week = downloadsWeekOf(app.stats);
   return (
     <>
-      {!noUpdated && released > 0 && !isStale(released) && (
+      {released > 0 && !isStale(released) && (
         <span title={new Date(released).toLocaleDateString()}>{t("appcard.updated", { when: timeAgo(released) })}</span>
       )}
       {downloads !== undefined && (

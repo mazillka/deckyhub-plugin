@@ -5,10 +5,8 @@ import { markSharedNames } from "../author";
 import { inInstalledList } from "../discover";
 import { withForks } from "../forks";
 import { forkOf } from "../components/DeclaredFork";
-import { useColumns } from "./useColumns";
 import type { App, HideableButton, PluginStats, RepoPreference, UpdateChannel, View, VirusScan } from "../types";
 import {
-  DEFAULT_COLUMNS_PER_ROW,
   fetchPluginStats,
   fetchVirusScans,
   getDeckyBackend,
@@ -107,7 +105,6 @@ async function hydrateAll(
 
 // The settings the page is shown with, taken from each load.
 function useLoadedSettings() {
-  const [columnsPerRow, setColumnsPerRow] = useState(DEFAULT_COLUMNS_PER_ROW);
   const [repoPreferences, setRepoPreferences] = useState<Record<string, RepoPreference>>({});
   const [hiddenButtons, setHiddenButtons] = useState<HideableButton[]>([]);
   // Settings' Registry channel, for the header's Pre-release registry badge.
@@ -121,13 +118,11 @@ function useLoadedSettings() {
     setInstalledCount(listed.filter(inInstalledList).length);
     const preferences = settings.repoSettings || {};
     setRepoPreferences(preferences);
-    setColumnsPerRow(settings.columnsPerRow);
     setHiddenButtons(settings.hiddenButtons ?? []);
     setRegistryChannel(settings.registryChannel === "prerelease" ? "prerelease" : "stable");
     return preferences;
   };
   return {
-    columnsPerRow,
     repoPreferences,
     setRepoPreferences,
     hiddenButtons,
@@ -191,7 +186,6 @@ export function useApps(view: View) {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [registryStatus, setRegistryStatus] = useState<RegistryStatus | undefined>();
   const { apply: applySettings, ...settings } = useLoadedSettings();
-  const columnsPerRow = useColumns(settings.columnsPerRow);
   // Release checks finished out of the current load, shown while Updates waits on them.
   const [checked, setChecked] = useState(0);
 
@@ -264,7 +258,6 @@ export function useApps(view: View) {
     registryStatus,
     checked,
     ...settings,
-    columnsPerRow,
     load,
   };
 }
