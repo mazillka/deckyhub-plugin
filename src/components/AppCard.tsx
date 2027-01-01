@@ -77,7 +77,7 @@ function AppRow({ app, a }: { app: App; a: CardActions }) {
       style={{
         ...surfaceStyle,
         display: "grid",
-        gridTemplateColumns: "40px minmax(0, 1fr) minmax(0, 2fr) 170px",
+        gridTemplateColumns: "40px minmax(0, 1.2fr) minmax(0, 2fr) 170px",
         gridTemplateRows: "auto auto auto",
         alignItems: "center",
         columnGap: 12,
@@ -86,12 +86,13 @@ function AppRow({ app, a }: { app: App; a: CardActions }) {
       }}
     >
       <AppMonogram app={app} style={{ gridRow: "1 / 4", width: 40, height: 40, fontSize: "0.85em" }} />
-      <h3 style={{ ...cardTitleStyle, gridColumn: 2, gridRow: 1 }}>{titleOf(app, a.t)}</h3>
+      <h3 style={{ ...cardTitleStyle, gridColumn: 2, gridRow: 1, alignSelf: "end" }}>{titleOf(app, a.t)}</h3>
       {/* The release an Install / Update gives, then the stats. */}
       <div
         style={{
           gridColumn: 2,
           gridRow: 2,
+          alignSelf: "start",
           display: "flex",
           gap: 10,
           minWidth: 0,
