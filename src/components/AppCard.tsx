@@ -77,7 +77,7 @@ function AppRow({ app, a }: { app: App; a: CardActions }) {
       style={{
         ...surfaceStyle,
         display: "grid",
-        gridTemplateColumns: "40px minmax(0, 1.5fr) minmax(0, 1.5fr) 230px",
+        gridTemplateColumns: "40px minmax(0, 1fr) minmax(0, 2fr) 170px",
         gridTemplateRows: "auto auto auto",
         alignItems: "center",
         columnGap: 12,
