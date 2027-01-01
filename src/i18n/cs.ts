@@ -79,7 +79,6 @@ export const cs: Record<MessageKey, string> = {
   "sort.rising": "Tento týden na vzestupu",
   "sort.stars": "Nejvíce hvězdiček",
   "sort.updated": "Nedávno aktualizované",
-  "view.totalDownloads": "Stažení: {count}",
   "view.prereleaseRegistry": "Předběžný registr",
 
   "content.loading": "Načítání…",

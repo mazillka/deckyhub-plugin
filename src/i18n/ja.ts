@@ -79,7 +79,6 @@ export const ja: Record<MessageKey, string> = {
   "sort.rising": "今週の注目上昇",
   "sort.stars": "スター数順",
   "sort.updated": "最近の更新順",
-  "view.totalDownloads": "{count} ダウンロード",
   "view.prereleaseRegistry": "プレリリースのレジストリ",
 
   "content.loading": "読み込み中…",

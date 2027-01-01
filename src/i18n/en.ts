@@ -79,7 +79,6 @@ export const en = {
   "sort.rising": "Rising this week",
   "sort.stars": "Most stars",
   "sort.updated": "Recently updated",
-  "view.totalDownloads": "{count} downloads",
   "view.prereleaseRegistry": "Pre-release registry",
 
   "content.loading": "Loading…",

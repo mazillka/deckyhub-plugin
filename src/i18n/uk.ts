@@ -80,7 +80,6 @@ export const uk: Record<MessageKey, string> = {
   "sort.rising": "Набирають популярність цього тижня",
   "sort.stars": "Найбільше зірок",
   "sort.updated": "Нещодавно оновлені",
-  "view.totalDownloads": "{count} завантажень",
   "view.prereleaseRegistry": "Пре-реліз реєстру",
 
   "content.loading": "Завантаження…",

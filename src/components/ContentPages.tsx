@@ -17,7 +17,6 @@ import { RateLimitBanner } from "./RateLimitBanner";
 import { Welcome } from "./Welcome";
 import { StoreOffers } from "./StoreSource";
 import { refreshRegistry } from "../api";
-import { totalDownloads } from "../sorting";
 
 // A deliberate refresh retries the catalog as well as the release checks.
 const refreshCatalog = (data: ReturnType<typeof useApps>) =>
@@ -60,14 +59,7 @@ function PageHeader({ view, experimental, info, data, browse, discover, actions 
     <Header
       view={view}
       title={browse.browsing ? discover.activeCategory || t("discover.allPlugins") : info.title}
-      badge={
-        <ContentBadge
-          view={view}
-          updateCount={discover.updateCount}
-          totalDownloads={data.apps.reduce((sum, app) => sum + (totalDownloads(app.stats) ?? 0), 0)}
-          registryChannel={data.registryChannel}
-        />
-      }
+      badge={<ContentBadge view={view} updateCount={discover.updateCount} registryChannel={data.registryChannel} />}
       description={browse.browsing ? t("discover.pluginCount", { count: discover.shown.length }) : info.description}
       onBack={browse.browsing ? () => browse.setBrowsing(false) : undefined}
       onRefresh={() => refreshCatalog(data)}

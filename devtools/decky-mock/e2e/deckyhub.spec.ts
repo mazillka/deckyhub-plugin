@@ -1148,7 +1148,6 @@ test("Discover shows each plugin's stats, sorts by them and counts every filter 
   await expect(app.locator(".deckyhub-root-legend")).toHaveCount(0);
   await app.locator(".deckyhub-badge-notice").getByRole("button", { name: "More", exact: true }).click();
   await expect(app.locator(".deckyhub-root-legend")).toHaveText(/Runs as root.*full access to the system/);
-  await expect(app.locator(".deckyhub-total-downloads")).toHaveText("184.5K downloads");
 
   const order = async () => {
     const names = await app.getByRole("heading").allTextContents();

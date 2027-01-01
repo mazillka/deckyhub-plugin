@@ -80,7 +80,6 @@ export const es: Record<MessageKey, string> = {
   "sort.rising": "En alza esta semana",
   "sort.stars": "Más estrellas",
   "sort.updated": "Actualizados recientemente",
-  "view.totalDownloads": "{count} descargas",
   "view.prereleaseRegistry": "Registro preliminar",
 
   "content.loading": "Cargando…",

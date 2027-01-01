@@ -80,7 +80,6 @@ export const nl: Record<MessageKey, string> = {
   "sort.rising": "Deze week in opkomst",
   "sort.stars": "Meeste sterren",
   "sort.updated": "Recent bijgewerkt",
-  "view.totalDownloads": "{count} downloads",
   "view.prereleaseRegistry": "Pre-release-register",
 
   "content.loading": "Laden…",

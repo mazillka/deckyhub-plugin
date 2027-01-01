@@ -81,7 +81,6 @@ export const ptPT: Record<MessageKey, string> = {
   "sort.rising": "Em alta esta semana",
   "sort.stars": "Mais estrelas",
   "sort.updated": "Atualizados recentemente",
-  "view.totalDownloads": "{count} transferências",
   "view.prereleaseRegistry": "Registo de pré-lançamento",
 
   "content.loading": "A carregar…",

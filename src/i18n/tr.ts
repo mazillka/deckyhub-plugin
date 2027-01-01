@@ -79,7 +79,6 @@ export const tr: Record<MessageKey, string> = {
   "sort.rising": "Bu hafta yükselenler",
   "sort.stars": "En çok yıldız",
   "sort.updated": "Son güncellenenler",
-  "view.totalDownloads": "{count} indirme",
   "view.prereleaseRegistry": "Ön sürüm kayıt defteri",
 
   "content.loading": "Yükleniyor…",

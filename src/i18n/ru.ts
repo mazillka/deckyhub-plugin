@@ -79,7 +79,6 @@ export const ru: Record<MessageKey, string> = {
   "sort.rising": "Набирают популярность на этой неделе",
   "sort.stars": "Больше звёзд",
   "sort.updated": "Недавно обновлённые",
-  "view.totalDownloads": "{count} загрузок",
   "view.prereleaseRegistry": "Пре-релиз реестра",
 
   "content.loading": "Загрузка…",
