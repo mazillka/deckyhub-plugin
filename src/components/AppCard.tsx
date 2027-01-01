@@ -66,7 +66,7 @@ function RowDescription({ app, a }: { app: App; a: CardActions }) {
 }
 
 // One line of a list. The name is a direct child here too, so a row's buttons are found from its heading.
-// Name, its release / stats, the description on up to two lines, then the status and badges across the row.
+// Name, its release / stats, the description on up to two lines, then the status and badges across the whole card.
 function AppRow({ app, a }: { app: App; a: CardActions }) {
   const { t } = a;
   return (
@@ -83,7 +83,7 @@ function AppRow({ app, a }: { app: App; a: CardActions }) {
         padding: "8px 12px",
       }}
     >
-      <AppMonogram app={app} style={{ gridRow: "1 / 5", width: 40, height: 40, fontSize: "0.85em" }} />
+      <AppMonogram app={app} style={{ gridRow: "1 / 4", width: 40, height: 40, fontSize: "0.85em" }} />
       <h3 style={{ ...cardTitleStyle, gridColumn: 2, gridRow: 1 }}>{titleOf(app, a.t)}</h3>
       {/* The release an Install / Update gives, then the stats. */}
       <div
@@ -108,7 +108,7 @@ function AppRow({ app, a }: { app: App; a: CardActions }) {
       {/* Status and badges. */}
       <div
         style={{
-          gridColumn: 2,
+          ...fullRow,
           gridRow: 4,
           display: "flex",
           flexWrap: "wrap",
@@ -124,7 +124,7 @@ function AppRow({ app, a }: { app: App; a: CardActions }) {
         <NoAuditNote app={app} t={t} />
       </div>
       {/* At the top, so a badge or note arriving later can't move the button away from a press. */}
-      <div style={{ gridColumn: 3, gridRow: "1 / 6", alignSelf: "start" }}>
+      <div style={{ gridColumn: 3, gridRow: "1 / 4", alignSelf: "start" }}>
         <CardButtons a={a} row />
       </div>
     </div>
