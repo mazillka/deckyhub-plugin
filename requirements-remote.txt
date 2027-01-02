@@ -1,9 +1,9 @@
 # Remote Install's libraries, bundled into the release ZIP by devtools/package-remote.py.
 # After changing a version, run devtools/hash-remote.py: it rewrites the hashes below.
-aioquic==1.10.0 \
-    --hash=sha256:ac87b152ca88cc6570b626e7cd95457c0955cb446373882c5b0f49e0255d6202
-attrs==26.1.0 \
-    --hash=sha256:c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309
+aioquic==1.11.0 \
+    --hash=sha256:0baef3cb517301879d01898764be73889b3fe8e60f12aba2491b920dccacd241
+attrs==26.2.0 \
+    --hash=sha256:8ce5fc34601b12750c76ec11f80e940ae90a292b2f881d7f20a2a5a7a6a5f410
 certifi==2026.11.20 \
     --hash=sha256:7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f
 cffi==2.1.1 \
@@ -30,8 +30,8 @@ cryptography==51.0.1 \
     --hash=sha256:d22a62b50dd47cdc029f83a577a3323c93b68a7f739cc2dce48802e39b86f55c \
     --hash=sha256:d5de04ef28dd58d97305f2f654da669357e47c60c8f2e4fdb2c5f7dd810e8f91 \
     --hash=sha256:da039a0be9bf0d9f45d9993dc73335791f254049fb0acedf83b8af86d6dd99d4
-pycparser==3.12 \
-    --hash=sha256:a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e
+pycparser==3.13 \
+    --hash=sha256:45f3f62c019d9db141bffdf06f487b8c9407ba655e03e2718ef4e7f9b53b71d0
 pylsqpack==1.2.1 \
     --hash=sha256:9c8f7bc92ab9729131733c00695ba3627721243d867bc8890ce06558446c9054 \
     --hash=sha256:ccc70b7e5e4d187a44cfe32600089532d564df1240434ace2d4cdd4ff3a5db33 \
