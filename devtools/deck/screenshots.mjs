@@ -79,6 +79,11 @@ try {
   await main.eval(
     `(() => { const h = [...document.querySelectorAll(".deckyhub-motion h3")].find((x) => new RegExp(${quote(SCAN_NAME)}, "i").test(x.textContent)); let card = h; const isM = (b) => b.textContent.trim() === "Manage" || b.getAttribute("aria-label") === "Manage"; while (card && ![...card.querySelectorAll("button, .DialogButton")].some(isM)) card = card.parentElement; [...card.querySelectorAll("button, .DialogButton")].find(isM).click(); return true; })()`,
   );
+  // The card's button opens its menu; Manage is an item in it.
+  await sleep(800);
+  await main.eval(
+    `(() => { const item = [...document.querySelectorAll('[role="menuitem"], [class*="contextMenuItem"]')].find((x) => x.textContent.trim() === "Manage"); item.click(); return true; })()`,
+  );
   await waitFor(
     main,
     `!!document.querySelector(".deckyhub-details") && !!document.querySelector(".deckyhub-virus-scan .deckyhub-scan-clamav")`,
