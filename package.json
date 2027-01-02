@@ -1,6 +1,6 @@
 {
   "name": "deckyhub",
-  "version": "3.6.7",
+  "version": "3.7.0",
   "description": "Discover, track, and safely download GitHub releases for Decky plugins from Gaming Mode.",
   "author": "Andrii Shevchuk-Yuhanets",
   "license": "GPL-3.0-or-later",
@@ -27,7 +27,7 @@
     "typecheck": "tsc --noEmit --noUnusedLocals",
     "test:backend": "python -m unittest discover -s tests",
     "test:frontend": "node --import ./tests/resolve-ts.mjs --test \"tests/*.test.ts\"",
-    "lint": "prettier --check \"src/**/*.{ts,tsx}\" \"tests/**/*.ts\" \"devtools/**/*.{ts,tsx,mjs}\" \"*.mjs\" && ruff format --check && ruff check",
+    "lint": "prettier --check \"src/**/*.{ts,tsx}\" \"tests/**/*.ts\" \"devtools/**/*.{ts,tsx,mjs}\" \"*.mjs\" && oxlint --type-aware src && ruff format --check && ruff check",
     "format": "prettier --write \"src/**/*.{ts,tsx}\" \"tests/**/*.ts\" \"devtools/**/*.{ts,tsx,mjs}\" \"*.mjs\" && ruff format && ruff check --fix"
   },
   "dependencies": {
@@ -40,6 +40,8 @@
     "@decky/ui": "^5.0.4",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "oxlint": "^1.100.0",
+    "oxlint-tsgolint": "^7.1.2000",
     "prettier": "^3.10.3",
     "rollup": "^5.2.1",
     "typescript": "^7.1.2"

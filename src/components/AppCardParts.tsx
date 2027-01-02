@@ -1,5 +1,5 @@
 import { DialogButtonPrimary as Button, Focusable } from "@decky/ui";
-import { FaCog } from "react-icons/fa";
+import { FaEllipsisH } from "react-icons/fa";
 import type { TFunc } from "../i18n/en";
 import type { useCardActions } from "../hooks/useCardActions";
 import { colors, tint } from "../styles";
@@ -54,31 +54,28 @@ export function StatusPills({ app, a }: { app: App; a: CardActions }) {
   );
 }
 
-// Install/Update, with Manage as a gear beside it; Manage alone takes the full width.
-export function CardButtons({ a, row }: { a: CardActions; row: boolean }) {
-  const { t, quickAction: quick, isUpdate, QuickIcon, busyLabel, quickLabel, quickButtonProps, openManage } = a;
+// Update, with the "..." menu button beside it, like Decky Loader's plugin list.
+export function CardButtons({ a }: { a: CardActions }) {
+  const { t, quickAction: quick, QuickIcon, busyLabel, quickButtonProps, quickLabel, menuShortcuts, openMenu } = a;
   return (
-    <Focusable flow-children="right" style={{ display: "flex", gap: 8, ...(row ? {} : { ...fullRow, gridRow: 9 }) }}>
+    <Focusable flow-children="right" style={{ display: "flex", gap: 8 }}>
       {quick && (
         <div style={{ flex: 1, minWidth: 0 }}>
           <Button
             style={{ ...compactButtonStyle, marginBottom: 0 }}
-            {...(row && { "aria-label": busyLabel ?? quickLabel })}
+            aria-label={busyLabel ?? quickLabel}
             {...quickButtonProps}
           >
-            {/* A row's Latest line names the version, so its button can say just Update / Install
+            {/* The card's Latest line names the version, so its button can say just Update
                 ("Update to v0.9.…" got cut short); its accessible name stays complete. */}
-            <QuickIcon />{" "}
-            <span style={ellipsis}>
-              {busyLabel ?? (row ? t(isUpdate ? "appcard.update" : "appcard.install") : quickLabel)}
-            </span>
+            <QuickIcon /> <span style={ellipsis}>{busyLabel ?? t("appcard.update")}</span>
           </Button>
         </div>
       )}
-      <div style={quick ? { flex: "0 0 44px" } : { flex: 1 }}>
-        <Button style={{ ...compactButtonStyle, marginBottom: 0, ...(quick && { padding: 0 }) }} onClick={openManage}>
-          {/* The label stays as hidden text, so the gear keeps its name for screen readers and tests. */}
-          <FaCog /> <span style={quick ? visuallyHidden : undefined}>{t("appcard.manage")}</span>
+      <div style={{ flex: "0 0 44px", marginLeft: "auto" }}>
+        <Button style={{ ...compactButtonStyle, marginBottom: 0, padding: 0 }} onClick={openMenu} {...menuShortcuts}>
+          {/* The label stays as hidden text, so the dots keep its name for screen readers and tests. */}
+          <FaEllipsisH /> <span style={visuallyHidden}>{t("appcard.manage")}</span>
         </Button>
       </div>
     </Focusable>

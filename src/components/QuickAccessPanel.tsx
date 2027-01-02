@@ -1,3 +1,4 @@
+import { navFeedback } from "../haptics";
 import { useEffect, useRef, useState } from "react";
 import { getSettings } from "../api";
 import { LOCALE_CHANGED } from "../i18n";
@@ -36,7 +37,7 @@ export function QuickAccessPanel({
   }, []);
   const updates = apps.filter((app) => app.updateAvailable);
   return (
-    <div ref={ref} className="deckyhub-qam">
+    <div ref={ref} className="deckyhub-qam" onFocus={navFeedback}>
       <RateLimitBanner stacked />
       {experimental ? (
         <ExpQuickAccess updates={updates} listedCount={listedCount} installedCount={installedCount} />

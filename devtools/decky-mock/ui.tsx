@@ -449,6 +449,68 @@ export function showModal(node: React.ReactElement) {
   root.render(createElement(node.type, { ...(node.props as object), closeModal: close }));
 }
 
+// Steam's context menu: a list over the page; picking an item or Escape closes it.
+let closeContextMenu = () => {};
+
+export function showContextMenu(menu: ReactNode, _parent?: EventTarget) {
+  closeContextMenu();
+  const host = document.body.appendChild(document.createElement("div"));
+  const root = createRoot(host);
+  closeContextMenu = () => {
+    root.unmount();
+    host.remove();
+    closeContextMenu = () => {};
+  };
+  root.render(menu);
+}
+
+export function Menu({ label, children }: { label: string; children?: ReactNode }) {
+  return (
+    <div
+      role="menu"
+      aria-label={label}
+      onKeyDown={(event) => event.key === "Escape" && closeContextMenu()}
+      style={{
+        position: "fixed",
+        inset: 0,
+        zIndex: 1000,
+        display: "grid",
+        placeContent: "center",
+        gap: 4,
+        background: "#000a",
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
+export function MenuItem({
+  children,
+  onSelected,
+  disabled,
+}: {
+  children?: ReactNode;
+  onSelected?: () => void;
+  disabled?: boolean;
+  tone?: string;
+}) {
+  return (
+    <button
+      role="menuitem"
+      className="steam-button"
+      disabled={disabled}
+      style={{ minWidth: 260 }}
+      onClick={() => {
+        closeContextMenu();
+        onSelected?.();
+      }}
+    >
+      {children}
+    </button>
+  );
+}
+
 export const Navigation = {
   Navigate: (path: string) => window.dispatchEvent(new CustomEvent("decky-mock-navigate", { detail: path })),
   // ponytail: no history; "back" always lands on the Quick Access widget.

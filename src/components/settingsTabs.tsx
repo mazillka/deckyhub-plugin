@@ -9,7 +9,6 @@ import { HistorySection } from "./HistorySection";
 import { GitHubAccessSection } from "./GitHubAccessSection";
 import { HealthSection } from "./HealthSection";
 import { LeftoversSection } from "./LeftoversSection";
-import type { Layout } from "./LayoutToggle";
 import { DisplaySection, DownloadsSection, LanguageSection, TroubleshootingSection } from "./SettingsSections";
 
 export type SettingsTab = "general" | "github" | "downloads" | "repositories" | "troubleshoot" | "about";
@@ -29,11 +28,7 @@ const stack = (...sections: ReactNode[]) => (
 );
 
 // The six tabs. Each tab's content says which tab it is, for tests on a Deck (Steam's own classes are minified).
-export function settingsTabs(
-  t: TFunc,
-  s: ReturnType<typeof useSettings>,
-  layout: { value: Layout; onChange: (layout: Layout) => void; listOnly: boolean },
-) {
+export function settingsTabs(t: TFunc, s: ReturnType<typeof useSettings>) {
   const { settings, update } = s;
   return (
     [
@@ -42,14 +37,7 @@ export function settingsTabs(
         title: t("settings.tabGeneral"),
         content: stack(
           <LanguageSection key="language" settings={settings} update={update} />,
-          <DisplaySection
-            key="display"
-            settings={settings}
-            update={update}
-            layout={layout.value}
-            onLayout={layout.onChange}
-            listOnly={layout.listOnly}
-          />,
+          <DisplaySection key="display" settings={settings} update={update} />,
         ),
       },
       {

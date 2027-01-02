@@ -14,6 +14,16 @@ Code must be readable by people and easy to maintain: for the lines themselves (
 
 No duplicated code and no hardcoded values or magic numbers: the [no-duplication skill](.agents/skills/no-duplication/SKILL.md) says where each kind of fact lives and how to remove copies; use it whenever you add a number, string, color, URL or block that might already exist.
 
+## Working on a change
+
+- Before finishing any change to the UI, badges, wording, settings or registry data, use the [regression-guard skill](.agents/skills/regression-guard/SKILL.md) to check it reaches every place it must.
+- A change to what a plugin card, row, details pane or window says must stay equally informative in all three UI styles: the [ui-style-parity skill](.agents/skills/ui-style-parity/SKILL.md).
+- Remote Install (the device-side listener and the Paired devices page): the [remote-install skill](.agents/skills/remote-install/SKILL.md).
+- Retaking screenshots, promo images or the GIF: the [refresh-screenshots skill](.agents/skills/refresh-screenshots/SKILL.md).
+- Before bulk edits, committing or pushing: the [safe-edits skill](.agents/skills/safe-edits/SKILL.md).
+- Splitting planning from implementation: the [plan-then-implement skill](.agents/skills/plan-then-implement/SKILL.md).
+- Keeping context and output small: the [token-efficiency skill](.agents/skills/token-efficiency/SKILL.md).
+
 ## Backward compatibility
 
 DeckyHub is in production: an update must keep existing users' settings, caches, self-update path and registry data working, and new behavior is opt-in. Follow the `compatibility` skill before changing any of them.

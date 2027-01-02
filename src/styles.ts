@@ -1,6 +1,3 @@
-// Auto (see src/columns.ts).
-export const DEFAULT_COLUMNS_PER_ROW = 0;
-
 // The colors components share; a shade used once stays where it's used.
 export const colors = {
   danger: "#ff6b6b",
@@ -43,7 +40,7 @@ export const pageStyle = {
 export const iconRow = { display: "flex", alignItems: "center", justifyContent: "center", gap: 8 } as const;
 
 // minWidth 0: Steam's DialogButton has a minimum width of its own, which pushed a
-// narrow button (the Manage gear) over its neighbour in side-by-side rows on a Deck.
+// narrow button (the Manage dots) over its neighbour in side-by-side rows on a Deck.
 export const compactButtonStyle = {
   ...iconRow,
   width: "100%",

@@ -102,6 +102,7 @@ class AppsMixin:
         # be offered to track it (the frontend only offers a fork of this entry's).
         declared_repos = [None] * len(apps)
         trusted = self.settings.get("repoSettings", {})
+        disabled = self._disabled_plugins()
         for index, app in enumerate(apps):
             if app.get("detect", {}).get("type") == "decky-plugin":
                 rule = {**app["detect"], "repo": app["repo"]}
@@ -139,6 +140,8 @@ class AppsMixin:
                     "pluginName": name,
                     "identityUnverified": uncertain,
                     "uninstallName": uninstall_name,
+                    # Switched off in Decky Loader: its updates are not tracked (hydrate in releases.ts).
+                    "pluginDisabled": (name or uninstall_name) in disabled,
                     "installedElsewhere": other,
                     "declaredRepo": declared,
                     "latestVersion": None,
@@ -155,7 +158,7 @@ class AppsMixin:
         }
 
     def _disabled_plugins(self) -> set[str]:
-        """The names Decky Loader has switched off (its own settings/loader.json), for the remote plugin list."""
+        """The names Decky Loader has switched off (its own settings/loader.json)."""
         try:
             names = json.loads((Path(decky.DECKY_HOME) / "settings" / "loader.json").read_text(encoding="utf-8"))
             return {n for n in names.get("disabled_plugins", []) if isinstance(n, str)}

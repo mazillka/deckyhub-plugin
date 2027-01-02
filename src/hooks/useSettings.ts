@@ -4,7 +4,7 @@ import { setQuickAccessTab } from "../components/QuickAccessTab";
 import { LOCALE_CHANGED } from "../i18n";
 import { createSettingsDraft } from "../settingsDraft";
 import type { Settings } from "../types";
-import { DEFAULT_COLUMNS_PER_ROW, githubCoreQuota, setGithubToken, showError } from "../utils";
+import { githubCoreQuota, setGithubToken, showError } from "../utils";
 
 const DEFAULTS: Settings = {
   overwriteExisting: true,
@@ -12,7 +12,6 @@ const DEFAULTS: Settings = {
   updateChannel: "stable",
   registryChannel: "stable",
   language: "auto",
-  columnsPerRow: DEFAULT_COLUMNS_PER_ROW,
   githubToken: "",
   density: "default",
   showPluginIcons: true,

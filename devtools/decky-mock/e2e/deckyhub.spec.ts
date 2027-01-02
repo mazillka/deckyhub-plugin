@@ -1,4 +1,4 @@
-import { expect, test, type Page, type Route } from "@playwright/test";
+import { expect, test, type Page, type Route, type Locator } from "@playwright/test";
 import { fileURLToPath } from "node:url";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
@@ -220,6 +220,15 @@ test.beforeEach(async ({ page }) => {
   );
   await page.goto("/?bridge=http://127.0.0.1:8643");
 });
+
+// Install is in a card's "..." menu, which lists it once the release check has answered.
+async function installFromCard(page: Page, card: Locator, version: string) {
+  await expect(card.getByText(`Latest: v${version}`)).toBeVisible();
+  await card.getByRole("button", { name: "Manage", exact: true }).click();
+  await mock(page)
+    .getByRole("menuitem", { name: `Install v${version}` })
+    .click();
+}
 
 test("registry icons default on, respect opt-out and keep initials until a square image loads", async ({ page }) => {
   const app = mock(page);
@@ -500,7 +509,6 @@ test("Switching the language loads that language's chunk, and English comes back
       overwriteExisting: true,
       updateChannel: "stable",
       language,
-      columnsPerRow: 3,
       githubToken: "",
     });
   try {
@@ -1124,8 +1132,6 @@ test("Discover shows each plugin's stats, sorts by them and counts every filter 
   const app = mock(page);
   await app.getByRole("button", { name: "/deckyhub/discover" }).click();
   await browseAll(page);
-  // Cards show every stat (a list row leaves out Updated).
-  await app.getByRole("button", { name: "Grid", exact: true }).click();
   // The two plugins with stats lead when sorting by them, so both are on page 1.
   await app.getByLabel("Sort").selectOption("downloads");
   const mako = app.getByRole("heading", { name: "MAKO Decky" }).locator("..");
@@ -1142,7 +1148,6 @@ test("Discover shows each plugin's stats, sorts by them and counts every filter 
   await expect(app.locator(".deckyhub-root-legend")).toHaveCount(0);
   await app.locator(".deckyhub-badge-notice").getByRole("button", { name: "More", exact: true }).click();
   await expect(app.locator(".deckyhub-root-legend")).toHaveText(/Runs as root.*full access to the system/);
-  await expect(app.locator(".deckyhub-total-downloads")).toHaveText("184.5K downloads");
 
   const order = async () => {
     const names = await app.getByRole("heading").allTextContents();
@@ -1273,6 +1278,7 @@ test("Installed shows Discover's stats and security badges", async ({ page }) =>
     for (const text of ["↓ 74K", "★ 680", "Runs as root", "Threat found · 1/4"])
       await expect(card.getByText(text, { exact: true })).toBeVisible();
     await card.getByRole("button", { name: "Manage", exact: true }).click();
+    await mock(page).getByRole("menuitem", { name: "Manage" }).click();
     await expect(app.locator(".steam-modal .deckyhub-scan-yara")).toContainText(
       "Threat found: ELASTIC_Linux_Trojan_Test",
     );
@@ -1299,6 +1305,7 @@ test("MetaDefender reports are used only for the selected ZIP hash", async ({ pa
   const card = app.getByRole("heading", { name: "MAKO Decky" }).locator("..");
   await expect(card.getByText("Not fully scanned · 2/4", { exact: true })).toBeVisible();
   await card.getByRole("button", { name: "Manage", exact: true }).click();
+  await mock(page).getByRole("menuitem", { name: "Manage" }).click();
   await expect(app.locator(".steam-modal").getByText(/MetaDefender: \d+ of/)).toHaveCount(0);
   await expect(app.locator(".steam-modal").getByText("MetaDefender: Not scanned yet").first()).toBeVisible();
 });
@@ -1318,6 +1325,7 @@ test("The Manage window leads with the checks and the actions, and keeps the rep
     .locator("..")
     .getByRole("button", { name: "Manage", exact: true })
     .click();
+  await mock(page).getByRole("menuitem", { name: "Manage" }).click();
   const details = app.locator(".steam-modal .deckyhub-details");
   // What the checks found and the main action are on the first screen; the rest is folded.
   await expect(details.getByText("What the checks found")).toBeVisible();
@@ -1362,6 +1370,7 @@ test("The Manage window shows the plugin's description, details and a Repository
     .locator("..")
     .getByRole("button", { name: "Manage", exact: true })
     .click();
+  await mock(page).getByRole("menuitem", { name: "Manage" }).click();
   await expect(app.locator(".steam-modal .deckyhub-details-description")).toHaveText(
     "Boosts frame rates with Lossless Scaling frame generation.",
   );
@@ -1386,6 +1395,7 @@ test("Discover comes back as it was after a page opens in Steam's browser", asyn
     .locator("..")
     .getByRole("button", { name: "Manage", exact: true })
     .click();
+  await mock(page).getByRole("menuitem", { name: "Manage" }).click();
   await app.locator(".steam-modal").getByRole("button", { name: "Repository" }).click();
   await page
     .frames()
@@ -1414,6 +1424,7 @@ test("Plugin details offers focus stops through long release notes", async ({ pa
     .locator("..")
     .getByRole("button", { name: "Manage", exact: true })
     .click();
+  await mock(page).getByRole("menuitem", { name: "Manage" }).click();
   const details = app.locator(".steam-modal .deckyhub-details");
   await expect(details.locator(".deckyhub-details-description [tabindex='0']")).toHaveCount(1);
   const notes = details.locator(".deckyhub-details-notes [tabindex='0']");
@@ -1455,6 +1466,7 @@ test("The Manage window shows the selected ZIP's ClamAV and YARA reports, and th
     .locator("..")
     .getByRole("button", { name: "Manage", exact: true })
     .click();
+  await mock(page).getByRole("menuitem", { name: "Manage" }).click();
   const scan = app.locator(".steam-modal .deckyhub-virus-scan");
   await expect(scan.locator(".deckyhub-scan-clamav")).toContainText("ClamAV: No threats found");
   await expect(scan.locator(".deckyhub-scan-clamav")).toContainText("today");
@@ -1489,6 +1501,7 @@ test("YARA's verdict counts too, and a report from before YARA says it hasn't sc
   const mako = app.getByRole("heading", { name: "MAKO Decky" }).locator("..");
   await expect(mako.getByText("Threat found · 1/4", { exact: true })).toBeVisible();
   await mako.getByRole("button", { name: "Manage", exact: true }).click();
+  await mock(page).getByRole("menuitem", { name: "Manage" }).click();
   const scan = app.locator(".steam-modal .deckyhub-virus-scan");
   await expect(scan.locator(".deckyhub-scan-yara")).toContainText("YARA: Threat found: ELASTIC_Linux_Trojan_Test");
   await expect(scan.getByText(/decide for yourself/)).toBeVisible();
@@ -1500,6 +1513,7 @@ test("YARA's verdict counts too, and a report from before YARA says it hasn't sc
   await browseAll(page, "MAKO");
   await expect(mako.getByText("Not fully scanned · 1/4", { exact: true })).toBeVisible();
   await mako.getByRole("button", { name: "Manage", exact: true }).click();
+  await mock(page).getByRole("menuitem", { name: "Manage" }).click();
   await expect(scan.locator(".deckyhub-scan-clamav")).toContainText("ClamAV: No threats found");
   await expect(scan.locator(".deckyhub-scan-yara")).toContainText("YARA: Not scanned yet");
 });
@@ -1516,6 +1530,7 @@ test("Plugin Details keeps an unscanned ZIP inside DeckyHub", async ({ page }) =
     .locator("..")
     .getByRole("button", { name: "Manage", exact: true })
     .click();
+  await mock(page).getByRole("menuitem", { name: "Manage" }).click();
   const scan = app.locator(".steam-modal .deckyhub-virus-scan");
   await expect(scan.getByText(/^Not scanned yet. New releases/)).toBeVisible();
   await expect(scan.getByRole("button", { name: "VirusTotal", exact: true })).toHaveCount(0);
@@ -1545,6 +1560,7 @@ test("Plugin Details lets users review ClamAV and YARA reports", async ({ page }
     .locator("..")
     .getByRole("button", { name: "Manage", exact: true });
   await manage.click();
+  await mock(page).getByRole("menuitem", { name: "Manage" }).click();
   const scan = app.locator(".steam-modal .deckyhub-virus-scan");
   await scan.getByRole("button", { name: "Scan report", exact: true }).click();
   const report = app.locator(".steam-modal").last();
@@ -1575,6 +1591,7 @@ test("The Manage window says when ClamAV found something, and never calls an uns
     .locator("..")
     .getByRole("button", { name: "Manage", exact: true });
   await manage.click();
+  await mock(page).getByRole("menuitem", { name: "Manage" }).click();
   await expect(
     app.locator(".steam-modal .deckyhub-virus-scan").getByText("ClamAV: Threat found: Unix.Trojan.Test-1"),
   ).toBeVisible();
@@ -1588,6 +1605,7 @@ test("The Manage window says when ClamAV found something, and never calls an uns
   await app.getByRole("button", { name: "/deckyhub/discover" }).click();
   await browseAll(page, "MAKO");
   await manage.click();
+  await mock(page).getByRole("menuitem", { name: "Manage" }).click();
   const scan = app.locator(".steam-modal .deckyhub-virus-scan");
   await expect(scan.getByText(/^Not scanned yet. New releases/)).toBeVisible();
   await expect(scan.getByText("No threats found", { exact: false })).toHaveCount(0);
@@ -1607,6 +1625,7 @@ test("An unverified scan does not present a clean verdict as belonging to the se
     .locator("..")
     .getByRole("button", { name: "Manage", exact: true })
     .click();
+  await mock(page).getByRole("menuitem", { name: "Manage" }).click();
   const scan = app.locator(".steam-modal .deckyhub-virus-scan");
   await expect(scan.getByText("This report may describe a different ZIP; the match is unverified.")).toBeVisible();
   await expect(scan.getByText("No threats found", { exact: false })).toHaveCount(0);
@@ -1652,6 +1671,7 @@ test("A delayed VirusTotal response follows the selected release", async ({ page
       .locator("..")
       .getByRole("button", { name: "Manage", exact: true })
       .click();
+    await mock(page).getByRole("menuitem", { name: "Manage" }).click();
     await started;
     const modal = app.locator(".steam-modal .deckyhub-details");
     await modal.getByLabel("Version").selectOption("plugin-v1.0.0");
@@ -1688,6 +1708,7 @@ test("VirusTotal pending and error reports are shown separately", async ({ page 
     .locator("..")
     .getByRole("button", { name: "Manage", exact: true })
     .click();
+  await mock(page).getByRole("menuitem", { name: "Manage" }).click();
   const modal = app.locator(".steam-modal .deckyhub-details");
   await expect(modal.getByText("VirusTotal: Scan pending")).toBeVisible();
   await modal.getByLabel("Version").selectOption("plugin-v1.0.0");
@@ -1715,6 +1736,7 @@ test("A ZIP the registry has no report for says Not scanned yet, not pending", a
     .locator("..")
     .getByRole("button", { name: "Manage", exact: true })
     .click();
+  await mock(page).getByRole("menuitem", { name: "Manage" }).click();
   const modal = app.locator(".steam-modal .deckyhub-details");
   await expect(modal.getByText("VirusTotal: Scan pending")).toBeVisible();
   await expect(modal.getByText("MetaDefender: Scan pending")).toBeVisible();
@@ -1739,6 +1761,7 @@ test("Unavailable scan data and unsupported VirusTotal ZIPs are distinct", async
     .locator("..")
     .getByRole("button", { name: "Manage", exact: true })
     .click();
+  await mock(page).getByRole("menuitem", { name: "Manage" }).click();
   const scan = app.locator(".steam-modal .deckyhub-virus-scan");
   await expect(scan.getByText("Report unavailable", { exact: true })).toBeVisible();
   await expect(scan.getByText("VirusTotal: ZIP is too large for VirusTotal")).toBeVisible();
@@ -1763,6 +1786,7 @@ test("A failed scan shows why, and Install stays the user's choice", async ({ pa
     .locator("..")
     .getByRole("button", { name: "Manage", exact: true })
     .click();
+  await mock(page).getByRole("menuitem", { name: "Manage" }).click();
   const scan = app.locator(".steam-modal .deckyhub-virus-scan");
   await expect(scan.getByText("ClamAV: Couldn't be scanned")).toBeVisible();
   await expect(scan.getByText("Couldn't download it: HTTP Error 404")).toBeVisible();
@@ -1814,7 +1838,6 @@ test("Discover cards show the ClamAV verdict for the release they install, and t
   const app = mock(page);
   await app.getByRole("button", { name: "/deckyhub/discover" }).click();
   await browseAll(page);
-  await app.getByRole("button", { name: "Grid", exact: true }).click();
   await app.getByLabel("Search").fill("MAKO");
   const mako = app.getByRole("heading", { name: "MAKO Decky" }).locator("..");
   await expect(mako.getByText("Threat found · 0/4", { exact: true })).toBeVisible();
@@ -1907,6 +1930,7 @@ test("store-only plugins show Decky Store guidance and never expose old GitHub r
   for (const badge of ["Runs as root", "Very high risk: Download includes code that is not in GitHub", "Threat found"])
     await expect(card.getByText(badge, { exact: true })).toHaveCount(0);
   await card.getByRole("button", { name: "Manage", exact: true }).click();
+  await mock(page).getByRole("menuitem", { name: "Manage" }).click();
   const modal = app.locator(".steam-modal");
   await expect(
     modal.getByText("Open Decky Loader's Quick Access menu (plug icon) and choose Store.", { exact: true }),
@@ -1936,8 +1960,6 @@ test("store-only plugins show Decky Store guidance and never expose old GitHub r
 
 for (const [uiStyle, layout] of [
   ["default", "list"],
-  ["default", "grid"],
-  ["v2", "list"],
   ["experimental", "list"],
 ] as const) {
   test(`Search shows readable store guidance (${uiStyle}, ${layout})`, async ({ page, request }) => {
@@ -2014,16 +2036,11 @@ for (const [uiStyle, layout] of [
     await page.route("https://api.github.com/search/repositories**", (route) =>
       route.fulfill({ json: { items: apps.map(({ repo }) => ({ full_name: repo.toUpperCase() })) } }),
     );
-    await page.addInitScript((chosenLayout) => {
-      localStorage.setItem("deckyhub-layout-list-default", "1");
-      localStorage.setItem("deckyhub-layout", chosenLayout);
-    }, layout);
     try {
       await saveSettings({ ...settings, uiStyle });
       await page.goto("/?preview=/deckyhub/search&bridge=http://127.0.0.1:8643");
       const app = mock(page);
       if (uiStyle === "experimental") await expect(app.locator(".dh-exp-nav")).toBeVisible();
-      if (uiStyle === "v2") await expect(app.locator(".deckyhub-v2-tabs")).toBeVisible();
       const field = app.getByLabel("Search GitHub");
       await field.fill("junk");
       await field.press("Enter");
@@ -2118,7 +2135,6 @@ test("Discover shows the registry's audit warnings next to Runs as root and expl
   const app = mock(page);
   await app.getByRole("button", { name: "/deckyhub/discover" }).click();
   await browseAll(page);
-  await app.getByRole("button", { name: "Grid", exact: true }).click();
   await app.getByLabel("Sort").selectOption("downloads");
   const mako = app.getByRole("heading", { name: "MAKO Decky" }).locator("..");
   const unifideck = app.getByRole("heading", { name: "Unifideck" }).locator("..");
@@ -2164,6 +2180,7 @@ test("Discover shows the registry's audit warnings next to Runs as root and expl
 
   // The Manage window shows them too.
   await mako.getByRole("button", { name: "Manage", exact: true }).click();
+  await mock(page).getByRole("menuitem", { name: "Manage" }).click();
   const meta = app.locator(".steam-modal .deckyhub-details-meta");
   for (const text of ["Reads private data", "Very high risk: Download includes code that is not in GitHub"])
     await expect(meta.getByText(text, { exact: true })).toBeVisible();
@@ -2179,10 +2196,6 @@ test("Experimental's list rows show the plugin's badges", async ({ page }) => {
     });
   await page.route(PLUGIN_STATS_URL, stats);
   await page.route(PRERELEASE_STATS_URL, stats);
-  await page.addInitScript(() => {
-    localStorage.setItem("deckyhub-layout-list-default", "1");
-    localStorage.setItem("deckyhub-layout", "list");
-  });
   const { result: before } = await bridgeCall(page, "get_settings");
   try {
     await bridgeCall(page, "save_settings", { ...before, uiStyle: "experimental" });
@@ -2217,7 +2230,6 @@ test("A repository under 30 days old gets the New project badge, explained in th
   const app = mock(page);
   await app.getByRole("button", { name: "/deckyhub/discover" }).click();
   await browseAll(page);
-  await app.getByRole("button", { name: "Grid", exact: true }).click();
   await app.getByLabel("Sort").selectOption("downloads");
   const card = (name: string) => app.getByRole("heading", { name }).locator("..");
   await expect(card("MAKO Decky").getByText("New project", { exact: true })).toBeVisible();
@@ -2243,7 +2255,6 @@ test("A plugin whose code updates itself gets the Self-update signs badge, expla
   const app = mock(page);
   await app.getByRole("button", { name: "/deckyhub/discover" }).click();
   await browseAll(page);
-  await app.getByRole("button", { name: "Grid", exact: true }).click();
   await app.getByLabel("Sort").selectOption("downloads");
   const card = (name: string) => app.getByRole("heading", { name }).locator("..");
   await expect(card("MAKO Decky").getByText("Self-update signs", { exact: true })).toBeVisible();
@@ -2251,6 +2262,7 @@ test("A plugin whose code updates itself gets the Self-update signs badge, expla
   await app.locator(".deckyhub-badge-notice").getByRole("button", { name: "More", exact: true }).click();
   await expect(app.locator(".deckyhub-self-update-legend")).toContainText("No badge doesn't mean it can't");
   await card("MAKO Decky").getByRole("button", { name: "Manage", exact: true }).click();
+  await mock(page).getByRole("menuitem", { name: "Manage" }).click();
   await expect(app.locator(".steam-modal .deckyhub-findings")).toContainText("asks to run as root");
   await expect(app.locator(".steam-modal .deckyhub-findings")).toContainText("main.py:42");
 });
@@ -2277,7 +2289,6 @@ test("A deprecated plugin gets the badge, with why, where to read it and the rep
   const app = mock(page);
   await app.getByRole("button", { name: "/deckyhub/discover" }).click();
   await browseAll(page);
-  await app.getByRole("button", { name: "Grid", exact: true }).click();
   await app.getByLabel("Sort").selectOption("downloads");
   const card = (name: string) => app.getByRole("heading", { name }).locator("..");
   await expect(card("MAKO Decky").getByText("Deprecated", { exact: true })).toBeVisible();
@@ -2285,6 +2296,7 @@ test("A deprecated plugin gets the badge, with why, where to read it and the rep
   await app.locator(".deckyhub-badge-notice").getByRole("button", { name: "More", exact: true }).click();
   await expect(app.locator(".deckyhub-deprecated-legend")).toContainText("no badge doesn't mean");
   await card("MAKO Decky").getByRole("button", { name: "Manage", exact: true }).click();
+  await mock(page).getByRole("menuitem", { name: "Manage" }).click();
   const note = app.locator(".steam-modal .deckyhub-deprecated-note");
   await expect(note).toContainText("isn't a statement by its author");
   await expect(note).toContainText("https://example.test/why");
@@ -2535,7 +2547,6 @@ test("The rate-limit message suggests adding a GitHub token only when none is co
       overwriteExisting: true,
       updateChannel: "stable",
       language: "auto",
-      columnsPerRow: 3,
       githubToken: "ghp_already_set",
     });
     await app.getByRole("button", { name: "/deckyhub/settings" }).click();
@@ -2550,7 +2561,6 @@ test("The rate-limit message suggests adding a GitHub token only when none is co
       overwriteExisting: true,
       updateChannel: "stable",
       language: "auto",
-      columnsPerRow: 3,
       githubToken: "",
     });
   }
@@ -2570,7 +2580,6 @@ test("With a token set, an empty release list is asked again without the token",
       overwriteExisting: true,
       updateChannel: "stable",
       language: "auto",
-      columnsPerRow: 3,
       githubToken: "ghp_already_set",
     });
     await page.goto("/?preview=/deckyhub/discover&bridge=http://127.0.0.1:8643");
@@ -2582,7 +2591,6 @@ test("With a token set, an empty release list is asked again without the token",
       overwriteExisting: true,
       updateChannel: "stable",
       language: "auto",
-      columnsPerRow: 3,
       githubToken: "",
     });
   }
@@ -2720,7 +2728,7 @@ async function acceptDisclaimer(page: Page, label: string) {
   await confirm.getByRole("button", { name: label, exact: true }).click();
 }
 
-test("Menu on an Install button opens the plugin's GitHub page", async ({ page, context }) => {
+test("Menu on a card's menu button opens the plugin's GitHub page", async ({ page, context }) => {
   await context.route("https://github.com/**", (route) => route.fulfill({ body: "repo page" }));
   await mockMakoReleases(page, [makoRelease("plugin-v1.2.3", "e".repeat(64))]);
   await recordInstalls(page);
@@ -2729,11 +2737,12 @@ test("Menu on an Install button opens the plugin's GitHub page", async ({ page, 
   const card = app.getByRole("heading", { name: "MAKO Decky" }).locator("..");
 
   // On the card.
-  const install = card.getByRole("button", { name: "Install v1.2.3", exact: true });
-  await install.focus();
+  await expect(card.getByText("Latest: v1.2.3")).toBeVisible();
+  const dots = card.getByRole("button", { name: "Manage", exact: true });
+  await dots.focus();
   await expect(app.locator(".steam-legend")).toContainText("☰ Repository");
   let popupPromise = page.waitForEvent("popup");
-  await install.press("m");
+  await dots.press("m");
   let popup = await popupPromise;
   expect(popup.url()).toBe("https://github.com/eugeniosegala/MAKO");
   await popup.close();
@@ -2741,6 +2750,7 @@ test("Menu on an Install button opens the plugin's GitHub page", async ({ page, 
   // In the Manage window, which closes first so the page isn't opened underneath it.
   await browseAll(page, "MAKO");
   await card.getByRole("button", { name: "Manage", exact: true }).click();
+  await mock(page).getByRole("menuitem", { name: "Manage" }).click();
   const modalInstall = app
     .locator(".steam-modal")
     .getByRole("button", { name: /^Install/ })
@@ -2756,18 +2766,17 @@ test("Menu on an Install button opens the plugin's GitHub page", async ({ page, 
   expect(await frame.evaluate(() => (window as unknown as { __installCalls: unknown[][] }).__installCalls)).toEqual([]);
 });
 
-test("Y on a card's Install button shows the release notes and the bottom bar names it", async ({ page }) => {
+test("Y on a card's menu button shows the release notes and the bottom bar names it", async ({ page }) => {
   await mockMakoReleases(page, [{ ...makoRelease("plugin-v1.2.3", "e".repeat(64)), body: "Faster frame pacing." }]);
   await recordInstalls(page);
   await page.goto("/?preview=/deckyhub/discover&bridge=http://127.0.0.1:8643");
   const app = mock(page);
-  const install = app
-    .getByRole("heading", { name: "MAKO Decky" })
-    .locator("..")
-    .getByRole("button", { name: "Install v1.2.3", exact: true });
-  await install.focus();
+  const card = app.getByRole("heading", { name: "MAKO Decky" }).locator("..");
+  await expect(card.getByText("Latest: v1.2.3")).toBeVisible();
+  const dots = card.getByRole("button", { name: "Manage", exact: true });
+  await dots.focus();
   await expect(app.locator(".steam-legend")).toContainText("Ⓨ Release Info");
-  await install.press("y");
+  await dots.press("y");
 
   const info = app.locator(".steam-modal", { hasText: "MAKO Decky v1.2.3" });
   await expect(info.getByText("Faster frame pacing.")).toBeVisible();
@@ -2781,11 +2790,7 @@ test("Nothing is installed until the disclaimer is accepted", async ({ page }) =
   await recordInstalls(page);
   await page.goto("/?preview=/deckyhub/discover&bridge=http://127.0.0.1:8643");
   const app = mock(page);
-  await app
-    .getByRole("heading", { name: "MAKO Decky" })
-    .locator("..")
-    .getByRole("button", { name: "Install v1.2.3", exact: true })
-    .click();
+  await installFromCard(page, app.getByRole("heading", { name: "MAKO Decky" }).locator(".."), "1.2.3");
   const confirm = app.locator(".steam-modal", { hasText: "isn't responsible for anything" });
   await confirm.getByRole("button", { name: "Cancel", exact: true }).click();
 
@@ -2803,6 +2808,7 @@ test("The Manage window offers Install for a Decky plugin that isn't installed y
   const app = mock(page);
   const makoCard = app.getByRole("heading", { name: "MAKO Decky" }).locator("..");
   await makoCard.getByRole("button", { name: "Manage", exact: true }).click();
+  await mock(page).getByRole("menuitem", { name: "Manage" }).click();
   const modal = app.locator(".steam-modal");
   // Every version shows as v*.*.*, whatever the tag's prefix.
   await expect(modal.getByLabel("Version").locator("option")).toHaveText(["v1.2.3 (latest)"]);
@@ -2885,13 +2891,14 @@ test("The Manage window says so when the fork can't be checked", async ({ page }
     await page.goto("/?preview=/deckyhub/installed&bridge=http://127.0.0.1:8643");
     const app = mock(page);
     await app.getByRole("button", { name: "Manage", exact: true }).click();
+    await mock(page).getByRole("menuitem", { name: "Manage" }).click();
     await expect(app.locator(".steam-modal").getByText(/Couldn't check whether example\/mako/)).toBeVisible();
   } finally {
     rmSync(pluginDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
   }
 });
 
-test("The Manage window offers to track the fork an unmatched installed copy comes from", async ({ page }) => {
+test("An installed copy of a confirmed fork gets a normal card that updates from the fork", async ({ page }) => {
   const pluginDir = new URL("../.dev-data/plugins/e2e-declared-fork/", import.meta.url);
   mkdirSync(pluginDir, { recursive: true });
   writeFileSync(
@@ -2908,19 +2915,12 @@ test("The Manage window offers to track the fork an unmatched installed copy com
   try {
     await page.goto("/?preview=/deckyhub/installed&bridge=http://127.0.0.1:8643");
     const app = mock(page);
-    // The fork has its own card, with the offer on it, and the original no longer counts the copy as installed.
-    await expect(app.getByRole("heading", { name: "example/MAKO" })).toBeVisible();
-    await expect(app.getByRole("button", { name: "Track this fork" })).toBeVisible();
-    await app.getByRole("button", { name: "Manage", exact: true }).click();
-    const modal = app.locator(".steam-modal");
-    await expect(modal.getByText(/says it comes from example\/MAKO, a fork of eugeniosegala\/MAKO/)).toBeVisible();
-    await modal.getByRole("button", { name: "Track this fork" }).click();
-    await app.locator(".steam-modal").last().getByRole("button", { name: "Track this fork", exact: true }).click();
-    // The installed copy is now listed as the fork's, and only once.
-    await expect(app.getByRole("heading", { name: "example/MAKO" })).toBeVisible();
+    // No Track step: the fork's card is named like the original and offers its update straight away.
+    await expect(app.getByRole("heading", { name: "MAKO Decky by example" })).toBeVisible();
+    await expect(app.getByRole("button", { name: "Update to v1.2.3", exact: true })).toBeVisible();
+    await expect(app.getByRole("button", { name: "Track this fork" })).toHaveCount(0);
     await expect(app.getByRole("button", { name: "Manage", exact: true })).toHaveCount(1);
   } finally {
-    await bridgeCall(page, "remove_custom_repo", "example/MAKO");
     rmSync(pluginDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
   }
 });
@@ -3099,7 +3099,7 @@ test("Release checks read the registry's release index instead of the GitHub API
   );
   await page.goto("/?preview=/deckyhub/discover&bridge=http://127.0.0.1:8643");
   const makoCard = mock(page).getByRole("heading", { name: "MAKO Decky" }).locator("..");
-  await expect(makoCard.getByRole("button", { name: "Install v7.7.7", exact: true })).toBeVisible();
+  await expect(makoCard.getByText("Latest: v7.7.7")).toBeVisible();
   expect(apiCalls).toBe(0);
   // Index answers aren't copied into localStorage (they'd fill most of its quota).
   expect(
@@ -3108,6 +3108,8 @@ test("Release checks read the registry's release index instead of the GitHub API
 });
 
 test("A newer release without the plugin's ZIP is skipped for the last one that has it", async ({ page }) => {
+  // The fixture releases are dated early 2026; without this the card gains "No release in a year".
+  await page.clock.setFixedTime(new Date("2026-03-01T00:00:00Z"));
   await mockMakoReleases(page, [
     {
       tag_name: "windows-v9.0.0",
@@ -3129,7 +3131,7 @@ test("A newer release without the plugin's ZIP is skipped for the last one that 
   await page.goto("/?preview=/deckyhub/discover&bridge=http://127.0.0.1:8643");
   await browseAll(page, "MAKO");
   const makoCard = mock(page).getByRole("heading", { name: "MAKO Decky" }).locator("..");
-  await expect(makoCard.getByRole("button", { name: "Install v1.2.3", exact: true })).toBeVisible();
+  await expect(makoCard.getByText("Latest: v1.2.3")).toBeVisible();
   await expect(makoCard.getByText(/No release|windows/i)).toHaveCount(0);
 });
 
@@ -3145,7 +3147,7 @@ test("A stale release index is ignored in favour of the GitHub API", async ({ pa
   );
   await page.goto("/?preview=/deckyhub/discover&bridge=http://127.0.0.1:8643");
   const makoCard = mock(page).getByRole("heading", { name: "MAKO Decky" }).locator("..");
-  await expect(makoCard.getByRole("button", { name: "Install v1.0.0", exact: true })).toBeVisible();
+  await expect(makoCard.getByText("Latest: v1.0.0")).toBeVisible();
 });
 
 test("The download window spins until Decky's own install dialog is up", async ({ page }) => {
@@ -3157,7 +3159,7 @@ test("The download window spins until Decky's own install dialog is up", async (
   });
   await page.goto("/?preview=/deckyhub/discover&bridge=http://127.0.0.1:8643");
   const makoCard = mock(page).getByRole("heading", { name: "MAKO Decky" }).locator("..");
-  await makoCard.getByRole("button", { name: "Install v1.2.3", exact: true }).click();
+  await installFromCard(page, makoCard, "1.2.3");
   await acceptDisclaimer(page, "Install v1.2.3");
 
   const preparing = mock(page).getByText("Preparing install…");
@@ -3173,7 +3175,7 @@ test("Discover's card installs the latest release of a Decky plugin that isn't i
   await recordInstalls(page);
   await page.goto("/?preview=/deckyhub/discover&bridge=http://127.0.0.1:8643");
   const makoCard = mock(page).getByRole("heading", { name: "MAKO Decky" }).locator("..");
-  await makoCard.getByRole("button", { name: "Install v1.2.3", exact: true }).click();
+  await installFromCard(page, makoCard, "1.2.3");
   await acceptDisclaimer(page, "Install v1.2.3");
   // Decky's own dialog takes over, so the page is left.
   await expect(mock(page).locator(".qam-content")).toBeVisible();
@@ -3191,7 +3193,7 @@ test("A release without a GitHub checksum installs with an empty hash", async ({
   await recordInstalls(page);
   await page.goto("/?preview=/deckyhub/discover&bridge=http://127.0.0.1:8643");
   const makoCard = mock(page).getByRole("heading", { name: "MAKO Decky" }).locator("..");
-  await makoCard.getByRole("button", { name: "Install v1.2.3", exact: true }).click();
+  await installFromCard(page, makoCard, "1.2.3");
   await acceptDisclaimer(page, "Install v1.2.3");
 
   // Decky Loader skips its SHA-256 check when the hash is empty.
@@ -3224,6 +3226,7 @@ test("The Manage window reinstalls or downgrades an installed Decky plugin to th
     // Up to date, so the card offers no Update either.
     await expect(makoCard.getByRole("button", { name: /^Update to v/ })).toHaveCount(0);
     await makoCard.getByRole("button", { name: "Manage", exact: true }).click();
+    await mock(page).getByRole("menuitem", { name: "Manage" }).click();
     const modal = app.locator(".steam-modal");
     await expect(modal.getByRole("button", { name: "Reinstall v1.2.3", exact: true })).toBeVisible();
 
@@ -3325,6 +3328,7 @@ test("A release whose ZIP calls itself the installed version isn't an update, wh
     await expect(makoCard.getByText("Latest: v1.3.0", { exact: true })).toBeVisible();
     await expect(makoCard.getByRole("button", { name: /^Update to v/ })).toHaveCount(0);
     await makoCard.getByRole("button", { name: "Manage", exact: true }).click();
+    await mock(page).getByRole("menuitem", { name: "Manage" }).click();
     const modal = app.locator(".steam-modal");
     await expect(modal.getByRole("button", { name: "Reinstall v1.3.0", exact: true })).toBeVisible();
     await expect(modal.getByLabel("Version")).toContainText("v1.3.0 (installed)");
@@ -3348,6 +3352,7 @@ test("Skip this version hides one release's update until the user stops skipping
     const makoCard = app.getByRole("heading", { name: "MAKO Decky" }).locator("..");
     await expect(makoCard.getByRole("button", { name: "Update to v1.3.0", exact: true })).toBeVisible();
     await makoCard.getByRole("button", { name: "Manage", exact: true }).click();
+    await mock(page).getByRole("menuitem", { name: "Manage" }).click();
     const modal = app.locator(".steam-modal");
     await modal.getByRole("button", { name: "Skip v1.3.0", exact: true }).click();
     await expect(modal.getByRole("button", { name: "Stop skipping v1.3.0", exact: true })).toBeVisible();
@@ -3359,6 +3364,7 @@ test("Skip this version hides one release's update until the user stops skipping
     await expect(makoCard.getByText("Up To Date", { exact: true })).toBeVisible();
 
     await makoCard.getByRole("button", { name: "Manage", exact: true }).click();
+    await mock(page).getByRole("menuitem", { name: "Manage" }).click();
     await modal.getByRole("button", { name: "Stop skipping v1.3.0", exact: true }).click();
     await modal.getByRole("button", { name: "Close", exact: true }).click();
     await expect(makoCard.getByRole("button", { name: "Update to v1.3.0", exact: true })).toBeVisible();
@@ -3383,6 +3389,7 @@ test("Pin freezes a plugin: no update is offered until it is unpinned", async ({
     const makoCard = app.getByRole("heading", { name: "MAKO Decky" }).locator("..");
     await expect(makoCard.getByRole("button", { name: "Update to v1.3.0", exact: true })).toBeVisible();
     await makoCard.getByRole("button", { name: "Manage", exact: true }).click();
+    await mock(page).getByRole("menuitem", { name: "Manage" }).click();
     const modal = app.locator(".steam-modal");
     await modal.getByRole("button", { name: "Pin at v1.0.0", exact: true }).click();
     await expect(modal.getByRole("button", { name: "Unpin v1.0.0", exact: true })).toBeVisible();
@@ -3394,6 +3401,7 @@ test("Pin freezes a plugin: no update is offered until it is unpinned", async ({
     await expect(makoCard.getByText("Pinned", { exact: true })).toBeVisible();
 
     await makoCard.getByRole("button", { name: "Manage", exact: true }).click();
+    await mock(page).getByRole("menuitem", { name: "Manage" }).click();
     await modal.getByRole("button", { name: "Unpin v1.0.0", exact: true }).click();
     await modal.getByRole("button", { name: "Close", exact: true }).click();
     await expect(makoCard.getByRole("button", { name: "Update to v1.3.0", exact: true })).toBeVisible();
@@ -3436,6 +3444,7 @@ test("A plugin's known issues from the registry are listed in its Manage window,
       .locator("..")
       .getByRole("button", { name: "Manage", exact: true })
       .click();
+    await mock(page).getByRole("menuitem", { name: "Manage" }).click();
     const modal = app.locator(".steam-modal");
     await expect(modal.getByText("Known issues with this plugin", { exact: true })).toBeVisible();
     await expect(modal.getByRole("button", { name: "Update can stall at 95%", exact: true })).toBeVisible();
@@ -3595,6 +3604,7 @@ test("Display Settings can hide the Manage window's buttons", async ({ page }) =
       .locator("..")
       .getByRole("button", { name: "Manage", exact: true })
       .click();
+    await mock(page).getByRole("menuitem", { name: "Manage" }).click();
     return app.locator(".steam-modal");
   };
 
@@ -3604,7 +3614,6 @@ test("Display Settings can hide the Manage window's buttons", async ({ page }) =
       overwriteExisting: true,
       updateChannel: "stable",
       language: "auto",
-      columnsPerRow: 3,
       githubToken: "",
     });
     let modal = await openManage();
@@ -3649,11 +3658,67 @@ test("Display Settings can hide the Manage window's buttons", async ({ page }) =
       overwriteExisting: true,
       updateChannel: "stable",
       language: "auto",
-      columnsPerRow: 3,
       githubToken: "",
     });
   }
 });
+
+for (const uiStyle of ["default", "experimental"])
+  test(`The Installed page disables and enables a plugin through Decky Loader (${uiStyle})`, async ({ page }) => {
+    const pluginDir = new URL("../.dev-data/plugins/e2e-mako-switch/", import.meta.url);
+    const loaderSettings = new URL("../.dev-data/settings/loader.json", import.meta.url);
+    const name = "MAKO - Frame Generation";
+    // Decky Loader records the choice in its own settings; the mock's stand-in writes it where the backend reads it.
+    const setDisabled = (names: string[]) => writeFileSync(loaderSettings, JSON.stringify({ disabled_plugins: names }));
+    mkdirSync(pluginDir, { recursive: true });
+    writeFileSync(
+      new URL("plugin.json", pluginDir),
+      JSON.stringify({ name, version: "1.0.0", repository: "eugeniosegala/MAKO" }),
+    );
+    await page.addInitScript(() => {
+      const calls: unknown[][] = [];
+      Object.assign(window, {
+        __loaderCalls: calls,
+        DeckyBackend: {
+          call: async (...args: unknown[]) => void calls.push(args),
+          addEventListener() {},
+          removeEventListener() {},
+        },
+      });
+    });
+
+    try {
+      await bridgeCall(page, "save_settings", { uiStyle });
+      await page.goto("/?preview=/deckyhub/installed&bridge=http://127.0.0.1:8643");
+      const app = mock(page);
+      const button = (label: string) => app.getByRole("button", { name: label, exact: true }).first();
+      const frame = page.frames().find((candidate) => candidate !== page.mainFrame())!;
+      const calls = () => frame.evaluate(() => (window as unknown as { __loaderCalls: unknown[][] }).__loaderCalls);
+
+      // Both are in the card's "..." menu.
+      const item = (label: string) => app.getByRole("menuitem", { name: label, exact: true });
+      await button("Manage").click();
+      setDisabled([name]);
+      await item("Disable").click();
+      await expect(app.getByText("Disabled", { exact: true }).first()).toBeVisible();
+      await expect(app.getByRole("button", { name: /^Update to v/ })).toHaveCount(0);
+
+      setDisabled([]);
+      await button("Manage").click();
+      await item("Enable").click();
+      await expect(app.getByText("Disabled", { exact: true })).toHaveCount(0);
+      await button("Manage").click();
+      await expect(item("Disable")).toBeVisible();
+      expect(await calls()).toEqual([
+        ["utilities/disable_plugin", name],
+        ["utilities/enable_plugin", name],
+      ]);
+    } finally {
+      await bridgeCall(page, "save_settings", { uiStyle: "default" });
+      rmSync(loaderSettings, { force: true });
+      rmSync(pluginDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+    }
+  });
 
 test("The Manage window uninstalls an installed Decky plugin after confirming", async ({ page }) => {
   const pluginDir = new URL("../.dev-data/plugins/e2e-mako-uninstall/", import.meta.url);
@@ -3684,6 +3749,7 @@ test("The Manage window uninstalls an installed Decky plugin after confirming", 
       .locator("..")
       .getByRole("button", { name: "Manage", exact: true })
       .click();
+    await mock(page).getByRole("menuitem", { name: "Manage" }).click();
     await app.locator(".steam-modal").getByRole("button", { name: "Uninstall", exact: true }).click();
 
     // Decky Loader deletes without asking, so DeckyHub confirms first.
@@ -3722,13 +3788,13 @@ for (const scans of ["loaded", "unavailable"])
     await manage.scrollIntoViewIfNeeded();
     const before = await top();
     answer();
-    await expect(card.getByText("Install", { exact: true })).toBeVisible();
+    await expect(card.getByText(/Latest: v\d/)).toBeVisible();
     if (scans === "loaded") await expect(card.getByText("Not scanned yet")).toBeVisible();
     // A badge may add a few pixels to its line, never another line.
     expect(Math.abs((await top()) - before)).toBeLessThan(15);
   });
 
-for (const uiStyle of ["default", "experimental", "v2"] as const)
+for (const uiStyle of ["default", "experimental"] as const)
   for (const outcome of ["Install", "nothing to install"])
     test(`A press on Manage lands though the release check ends under it (${uiStyle}, ${outcome})`, async ({
       page,
@@ -3748,7 +3814,7 @@ for (const uiStyle of ["default", "experimental", "v2"] as const)
         await page.goto("/?preview=/deckyhub/discover&bridge=http://127.0.0.1:8643");
         const app = mock(page);
         // The style is applied after the settings load, and switching it rebuilds the page: let it settle first.
-        const styled = { default: "", experimental: ".dh-exp-nav", v2: ".deckyhub-v2-tabs" }[uiStyle];
+        const styled = { default: "", experimental: ".dh-exp-nav" }[uiStyle];
         if (styled) await expect(app.locator(styled)).toBeVisible();
         if (uiStyle === "default") await browseAll(page, "MAKO");
         else {
@@ -3756,12 +3822,7 @@ for (const uiStyle of ["default", "experimental", "v2"] as const)
           if (uiStyle === "experimental") await app.getByRole("button", { name: /^All plugins/ }).click();
           await app.getByRole("textbox", { name: "Search", exact: true }).fill("MAKO");
         }
-        // V2 has one pair of buttons, in the selected plugin's pane; elsewhere each card has its own.
-        if (uiStyle === "v2") await app.locator(".deckyhub-v2-row").filter({ hasText: "MAKO Decky" }).click();
-        const card =
-          uiStyle === "v2"
-            ? app.locator(".deckyhub-v2-page")
-            : app.getByRole("heading", { name: "MAKO Decky" }).locator("xpath=ancestor::*[.//button][1]");
+        const card = app.getByRole("heading", { name: "MAKO Decky" }).locator("xpath=ancestor::*[.//button][1]");
         const manage = card.getByRole("button", { name: "Manage", exact: true });
         await manage.scrollIntoViewIfNeeded();
         const width = () => card.evaluate((element) => element.getBoundingClientRect().width);
@@ -3771,9 +3832,10 @@ for (const uiStyle of ["default", "experimental", "v2"] as const)
         await manage.hover();
         await page.mouse.down();
         answer();
-        if (outcome === "Install") await expect(card.getByRole("button", { name: /^Install v/ })).toBeVisible();
+        if (outcome === "Install") await expect(card.getByText(/^(Latest: )?v\d/).first()).toBeVisible();
         await expect(card.getByRole("button", { name: "Checking…" })).toHaveCount(0);
         await page.mouse.up();
+        await mock(page).getByRole("menuitem", { name: "Manage" }).click();
         await expect(app.locator(".steam-modal")).toBeVisible();
         expect(await width()).toBeCloseTo(before, 0);
       } finally {
@@ -3791,6 +3853,7 @@ test("Release Page closes the Manage window before opening the page", async ({ p
     .locator("..")
     .getByRole("button", { name: "Manage", exact: true })
     .click();
+  await mock(page).getByRole("menuitem", { name: "Manage" }).click();
   const popupPromise = page.waitForEvent("popup");
   await app.locator(".steam-modal").getByRole("button", { name: "Release Page", exact: true }).click();
 
@@ -3820,7 +3883,6 @@ test("Compact interface shrinks DeckyHub's buttons and spacing, Default restores
       overwriteExisting: true,
       updateChannel: "stable",
       language: "auto",
-      columnsPerRow: 3,
       githubToken: "",
     });
     await app.getByRole("button", { name: "/deckyhub/settings" }).click();
@@ -3842,6 +3904,7 @@ test("Compact interface shrinks DeckyHub's buttons and spacing, Default restores
       .locator("..")
       .getByRole("button", { name: "Manage", exact: true })
       .click();
+    await mock(page).getByRole("menuitem", { name: "Manage" }).click();
     const close = app.locator(".steam-modal").getByRole("button", { name: "Close", exact: true });
     await expect.poll(() => minHeight(close)).toBe("28px");
     await close.click();
@@ -3855,7 +3918,6 @@ test("Compact interface shrinks DeckyHub's buttons and spacing, Default restores
       overwriteExisting: true,
       updateChannel: "stable",
       language: "auto",
-      columnsPerRow: 3,
       githubToken: "",
     });
   }
@@ -3903,6 +3965,7 @@ test("Discover's Details modal exposes every matching release asset", async ({ p
 
   const makoCard = app.getByRole("heading", { name: "MAKO Decky" }).locator("..");
   await makoCard.getByRole("button", { name: "Manage", exact: true }).click();
+  await mock(page).getByRole("menuitem", { name: "Manage" }).click();
 
   const modal = app.locator(".steam-modal");
   await expect(modal.getByRole("button", { name: "Download ZIP", exact: true })).toBeVisible();
@@ -3934,6 +3997,7 @@ test("Reopening Details within the cache window doesn't re-fetch its release lis
   const makoCard = app.getByRole("heading", { name: "MAKO Decky" }).locator("..");
 
   await makoCard.getByRole("button", { name: "Manage", exact: true }).click();
+  await mock(page).getByRole("menuitem", { name: "Manage" }).click();
   await expect(app.locator(".steam-modal").getByRole("button", { name: "Download ZIP", exact: true })).toBeVisible();
   await app.locator(".steam-modal").getByRole("button", { name: "Close", exact: true }).click();
 
@@ -3943,6 +4007,7 @@ test("Reopening Details within the cache window doesn't re-fetch its release lis
   const requestsAfterFirstOpen = requests;
   expect(requestsAfterFirstOpen).toBe(1);
   await makoCard.getByRole("button", { name: "Manage", exact: true }).click();
+  await mock(page).getByRole("menuitem", { name: "Manage" }).click();
   await expect(app.locator(".steam-modal").getByRole("button", { name: "Download ZIP", exact: true })).toBeVisible();
 
   expect(requests).toBe(requestsAfterFirstOpen);
@@ -4002,6 +4067,7 @@ test("Discover's Details modal lists versions for the selected channel", async (
   const app = mock(page);
   const makoCard = app.getByRole("heading", { name: "MAKO Decky" }).locator("..");
   await makoCard.getByRole("button", { name: "Manage", exact: true }).click();
+  await mock(page).getByRole("menuitem", { name: "Manage" }).click();
 
   // Every card on the page also has its own "Installed: —" line, so scope
   // assertions to the modal itself rather than the whole (iframe) document.
@@ -4032,6 +4098,7 @@ test("Discover's Details modal channel picker updates the card's Channel label",
 
   try {
     await makoCard.getByRole("button", { name: "Manage", exact: true }).click();
+    await mock(page).getByRole("menuitem", { name: "Manage" }).click();
     await app.getByLabel("Update Channel").selectOption({ label: "Pre-releases" });
     await expect(app.getByLabel("Version")).toHaveValue("plugin-v1.4.0-beta");
 
@@ -4124,6 +4191,7 @@ test("A plugin with only pre-releases offers them on the Stable channel, badged,
   await expect(makoCard.getByText("Latest: v1.4.0-beta.1", { exact: true })).toBeVisible();
   await expect(makoCard.getByText("Pre-release only", { exact: true })).toBeVisible();
   await makoCard.getByRole("button", { name: "Manage", exact: true }).click();
+  await mock(page).getByRole("menuitem", { name: "Manage" }).click();
   const channel = app.locator(".steam-modal").getByLabel("Update Channel");
   await expect(channel).toHaveValue("prerelease");
   await expect(channel.locator("option")).toHaveText(["Pre-releases"]);
@@ -4166,8 +4234,6 @@ test("A failed release check falls back to the cached releases", async ({ page }
   const app = mock(page);
   await app.getByRole("button", { name: "/deckyhub/discover" }).click();
   await browseAll(page, "MAKO");
-  // Cards (not the default list's rows) show the latest version.
-  await app.getByRole("button", { name: "Grid", exact: true }).click();
   const makoCard = app.getByRole("heading", { name: "MAKO Decky" }).locator("..");
   await expect(makoCard.getByText("Latest: v1.2.3", { exact: true })).toBeVisible();
 
@@ -4216,7 +4282,6 @@ test("Saving a GitHub token in Settings adds it to GitHub API requests", async (
       overwriteExisting: true,
       updateChannel: "stable",
       language: "auto",
-      columnsPerRow: 3,
       githubToken: "",
     });
   }
@@ -4228,7 +4293,6 @@ test("Settings loads a previously saved GitHub token and keeps Save disabled unt
       overwriteExisting: true,
       updateChannel: "stable",
       language: "auto",
-      columnsPerRow: 3,
       githubToken: "ghp_preexisting_token",
     });
 
@@ -4248,7 +4312,6 @@ test("Settings loads a previously saved GitHub token and keeps Save disabled unt
       overwriteExisting: true,
       updateChannel: "stable",
       language: "auto",
-      columnsPerRow: 3,
       githubToken: "",
     });
   }
@@ -4275,7 +4338,6 @@ test("Clearing a previously-saved GitHub token removes it from GitHub API reques
       overwriteExisting: true,
       updateChannel: "stable",
       language: "auto",
-      columnsPerRow: 3,
       githubToken: "ghp_temp_token",
     });
 
@@ -4294,6 +4356,7 @@ test("Clearing a previously-saved GitHub token removes it from GitHub API reques
     await browseAll(page, "MAKO");
     const makoCard = app.getByRole("heading", { name: "MAKO Decky" }).locator("..");
     await makoCard.getByRole("button", { name: "Manage", exact: true }).click();
+    await mock(page).getByRole("menuitem", { name: "Manage" }).click();
     const modal = app.locator(".steam-modal");
     await modal.getByRole("button", { name: "Check for Updates", exact: true }).click();
     await expect(modal.getByRole("button", { name: "Download ZIP", exact: true })).toBeVisible();
@@ -4304,7 +4367,6 @@ test("Clearing a previously-saved GitHub token removes it from GitHub API reques
       overwriteExisting: true,
       updateChannel: "stable",
       language: "auto",
-      columnsPerRow: 3,
       githubToken: "",
     });
   }
@@ -4322,7 +4384,6 @@ test("GitHub repository search also sends the saved token", async ({ page }) => 
       overwriteExisting: true,
       updateChannel: "stable",
       language: "auto",
-      columnsPerRow: 3,
       githubToken: "ghp_search_token",
     });
 
@@ -4337,7 +4398,6 @@ test("GitHub repository search also sends the saved token", async ({ page }) => 
       overwriteExisting: true,
       updateChannel: "stable",
       language: "auto",
-      columnsPerRow: 3,
       githubToken: "",
     });
   }
@@ -4440,14 +4500,10 @@ test("The D-pad moves left and right through every row of the new Discover, list
     // Home: category chips and shelves.
     await expect(app.getByRole("heading", { name: "Most popular", exact: true })).toBeVisible();
     expect(await sideBySideWithoutRightFlow(page)).toEqual([]);
-    // Browsing: the list (the default), then the grid, then back.
+    // Browsing.
     await browseAll(page);
     await expect(app.locator(".deckyhub-app-row").first()).toBeVisible();
     expect(await sideBySideWithoutRightFlow(page)).toEqual([]);
-    await app.getByRole("button", { name: "Grid", exact: true }).click();
-    await expect(app.locator(".deckyhub-app-row")).toHaveCount(0);
-    expect(await sideBySideWithoutRightFlow(page)).toEqual([]);
-    await app.getByRole("button", { name: "List", exact: true }).click();
     // Updates as a list.
     await app.getByRole("button", { name: "/deckyhub/updates" }).click();
     await expect(app.locator(".deckyhub-app-row")).toHaveCount(1);
@@ -4522,9 +4578,6 @@ test("Text stays readable at arm's length: nothing under 12px on the main screen
   await browseAll(page);
   await expect(app.locator(".deckyhub-app-row").first()).toBeVisible();
   expect(await tooSmall()).toEqual([]);
-  await app.getByRole("button", { name: "Grid", exact: true }).click();
-  await expect(app.locator(".deckyhub-app-row")).toHaveCount(0);
-  expect(await tooSmall()).toEqual([]);
   await page.goto("/?preview=/deckyhub/settings&bridge=http://127.0.0.1:8643");
   await expect(app.getByRole("heading", { name: "Settings", exact: true })).toBeVisible();
   expect(await tooSmall()).toEqual([]);
@@ -4540,14 +4593,15 @@ test("With motion allowed, windows pop in and switching views slides the list in
     .locator("..")
     .getByRole("button", { name: "Manage", exact: true })
     .click();
+  await mock(page).getByRole("menuitem", { name: "Manage" }).click();
   await expect
     .poll(() =>
       app.locator(".steam-modal .deckyhub-pop").evaluate((element) => getComputedStyle(element).animationName),
     )
     .toBe("deckyhub-pop");
   await app.locator(".steam-modal").getByRole("button", { name: "Close", exact: true }).click();
-  // Switching to the grid animates the list in place (Web Animations), without rebuilding it.
-  await app.getByRole("button", { name: "Grid", exact: true }).click();
+  // Sorting slides the list in place (Web Animations), without rebuilding it.
+  await app.getByLabel("Sort").selectOption("downloads");
   await expect.poll(() => pluginFrame(page).evaluate(() => document.getAnimations().length)).toBeGreaterThan(0);
 });
 
@@ -4578,7 +4632,6 @@ const defaultSettings = {
   overwriteExisting: true,
   updateChannel: "stable",
   language: "auto",
-  columnsPerRow: 3,
   githubToken: "",
   density: "default",
   haptics: true,
@@ -4728,6 +4781,7 @@ test("Every row of side-by-side controls lets the D-pad move left and right", as
     .locator("..")
     .getByRole("button", { name: "Manage", exact: true })
     .click();
+  await mock(page).getByRole("menuitem", { name: "Manage" }).click();
   await expect(
     app.locator(".steam-modal").getByRole("button", { name: "Check for Updates", exact: true }),
   ).toBeVisible();
@@ -4838,6 +4892,7 @@ test("The Manage window's Install button names the version picked in the dropdow
     .locator("..")
     .getByRole("button", { name: "Manage", exact: true })
     .click();
+  await mock(page).getByRole("menuitem", { name: "Manage" }).click();
   const modal = app.locator(".steam-modal");
   await expect(modal.getByRole("button", { name: "Install v1.2.3", exact: true })).toBeVisible();
   await modal.getByLabel("Version").selectOption("plugin-v1.2.2");
@@ -4854,6 +4909,7 @@ test("Check for Updates and Download ZIP keep the Manage window open", async ({ 
     .locator("..")
     .getByRole("button", { name: "Manage", exact: true })
     .click();
+  await mock(page).getByRole("menuitem", { name: "Manage" }).click();
   const modal = app.locator(".steam-modal");
   await modal.getByRole("button", { name: "Check for Updates", exact: true }).click();
   await expect(modal.getByRole("button", { name: "Check for Updates", exact: true })).toBeEnabled();
@@ -4885,75 +4941,6 @@ test("The Updates page offers Discover when everything is up to date", async ({ 
   await expect(app.getByRole("heading", { name: "Discover", exact: true })).toBeVisible();
 });
 
-test("Experimental V2 lists plugins beside the focused one's facts, under one tab bar", async ({ page, request }) => {
-  const headers = { Origin: "http://127.0.0.1:5183" };
-  const settings = async () =>
-    (await (await request.post(BRIDGE_URL, { data: { route: "get_settings", args: [] }, headers })).json()).result;
-  const setStyle = async (uiStyle: string) =>
-    request.post(BRIDGE_URL, { data: { route: "save_settings", args: [{ ...(await settings()), uiStyle }] }, headers });
-  await setStyle("v2");
-  try {
-    await page.goto("/?preview=/deckyhub/discover&bridge=http://127.0.0.1:8643");
-    const app = mock(page);
-    // The tab bar, the search field and the list with its detail pane.
-    for (const tab of ["Discover", "Updates", "Installed", "Search"])
-      await expect(app.getByRole("button", { name: tab }).first()).toBeVisible({ timeout: 60_000 });
-    await app.getByLabel("Search", { exact: true }).fill("MAKO");
-    const row = app.locator(".deckyhub-v2-row").filter({ hasText: "MAKO Decky" });
-    await expect(row).toHaveCount(1, { timeout: 30_000 });
-    // The focused plugin's facts and actions sit beside the list: its scan, and Manage.
-    const facts = app.locator(".deckyhub-v2-facts");
-    await expect(facts).toBeVisible();
-    await expect(app.getByRole("button", { name: "Manage", exact: true })).toBeVisible();
-    // Nothing installed has an update, so Updates says so and points back to Discover.
-    await app.getByRole("button", { name: "Updates", exact: true }).click();
-    await expect(app.getByRole("heading", { name: "DeckyHub has no updates to offer." })).toBeVisible({
-      timeout: 30_000,
-    });
-    await app.getByRole("button", { name: "Discover", exact: true }).last().click();
-    await expect(app.locator(".deckyhub-v2-row").first()).toBeVisible({ timeout: 30_000 });
-  } finally {
-    await setStyle("default");
-  }
-});
-
-test("Experimental V2 keeps its details pane in view, follows the selected row, loads more rows as focus nears the end and handles no results", async ({
-  page,
-  request,
-}) => {
-  const headers = { Origin: "http://127.0.0.1:5183" };
-  const settings = async () =>
-    (await (await request.post(BRIDGE_URL, { data: { route: "get_settings", args: [] }, headers })).json()).result;
-  const setStyle = async (uiStyle: string) =>
-    request.post(BRIDGE_URL, { data: { route: "save_settings", args: [{ ...(await settings()), uiStyle }] }, headers });
-  await setStyle("v2");
-  try {
-    await page.goto("/?preview=/deckyhub/discover&bridge=http://127.0.0.1:8643");
-    const app = mock(page);
-    const rows = app.locator(".deckyhub-v2-row");
-    await expect(rows.first()).toBeVisible({ timeout: 60_000 });
-    // The pane stays beside the list while it scrolls (it used to stay at the top with the first rows).
-    const pane = app.locator(".deckyhub-v2-facts").locator("xpath=..");
-    await expect(pane).toHaveCSS("position", "sticky");
-    // Selecting another row moves the pane to that plugin.
-    const second = rows.nth(1);
-    const name = (await second.locator("strong").innerText()).trim();
-    await second.focus();
-    await expect(pane.locator("strong").first()).toHaveText(name);
-    // The next batch (30 at a time) loads by itself as focus nears the end of the loaded rows.
-    if ((await rows.count()) === 30) {
-      await rows.nth(26).focus();
-      await expect(rows).toHaveCount(60);
-    }
-    // No results: the list and the pane both give way to the empty state.
-    await app.getByLabel("Search", { exact: true }).fill("zzzz-no-such-plugin-zzzz");
-    await expect(rows).toHaveCount(0);
-    await expect(app.locator(".deckyhub-v2-facts")).toHaveCount(0);
-  } finally {
-    await setStyle("default");
-  }
-});
-
 for (const style of ["default", "experimental"]) {
   test(`${style}: cards name the author and Manage offers more from them`, async ({ page, request }) => {
     const headers = { Origin: "http://127.0.0.1:5183" };
@@ -4977,6 +4964,7 @@ for (const style of ["default", "experimental"]) {
       let label = "";
       for (let i = 0; i < 30 && !label; i++) {
         await manage.nth(i).click();
+        await mock(page).getByRole("menuitem", { name: "Manage" }).click();
         await expect(app.locator(".steam-modal .deckyhub-details")).toBeVisible();
         if (await more.count()) label = (await more.innerText()).trim();
         else await app.locator(".steam-modal").getByRole("button", { name: "Close", exact: true }).click();
@@ -4995,97 +4983,6 @@ for (const style of ["default", "experimental"]) {
     }
   });
 }
-
-test("Experimental V2 shows each plugin's author and lists more from the same author", async ({ page, request }) => {
-  const headers = { Origin: "http://127.0.0.1:5183" };
-  const settings = async () =>
-    (await (await request.post(BRIDGE_URL, { data: { route: "get_settings", args: [] }, headers })).json()).result;
-  const setStyle = async (uiStyle: string) =>
-    request.post(BRIDGE_URL, { data: { route: "save_settings", args: [{ ...(await settings()), uiStyle }] }, headers });
-  await setStyle("v2");
-  try {
-    await page.goto("/?preview=/deckyhub/discover&bridge=http://127.0.0.1:8643");
-    const app = mock(page);
-    const rows = app.locator(".deckyhub-v2-row");
-    await expect(rows.first()).toBeVisible({ timeout: 60_000 });
-    // Every row says who made the plugin.
-    await expect(rows.first().locator("small")).toContainText(/^by \S+ · /);
-    // The first author with several plugins offers More from them.
-    const more = app.getByRole("button", { name: /^More from .+ \(\d+\)$/ });
-    for (let i = 0; i < 40 && !(await more.count()); i++) await rows.nth(i).focus();
-    await expect(more).toBeVisible();
-    const label = (await more.innerText()).trim();
-    const author = label.replace(/^More from /, "").replace(/ \(\d+\)$/, "");
-    const count = Number(label.match(/\((\d+)\)$/)![1]);
-    await more.click();
-    // The search is now that author, and every row left is theirs.
-    await expect(app.getByLabel("Search", { exact: true })).toHaveValue(`${author}/`);
-    await expect(rows).toHaveCount(count);
-    for (const small of await rows.locator("small").allInnerTexts()) expect(small).toContain(`by ${author} · `);
-  } finally {
-    await setStyle("default");
-  }
-});
-
-test("Experimental V2 shows the disclaimer and the badge notice side by side on its pages, with no info button", async ({
-  page,
-  request,
-}) => {
-  const headers = { Origin: "http://127.0.0.1:5183" };
-  const settings = async () =>
-    (await (await request.post(BRIDGE_URL, { data: { route: "get_settings", args: [] }, headers })).json()).result;
-  const setStyle = async (uiStyle: string) =>
-    request.post(BRIDGE_URL, { data: { route: "save_settings", args: [{ ...(await settings()), uiStyle }] }, headers });
-  await setStyle("v2");
-  try {
-    await page.goto("/?preview=/deckyhub/discover&bridge=http://127.0.0.1:8643");
-    const app = mock(page);
-    const disclaimer = app.locator(".deckyhub-disclaimer");
-    const badges = app.locator(".deckyhub-badge-notice");
-    await expect(disclaimer).toBeVisible({ timeout: 60_000 });
-    await expect(badges).toBeVisible();
-    // Side by side: the same row.
-    const [left, right] = await Promise.all([disclaimer.boundingBox(), badges.boundingBox()]);
-    expect(Math.abs(left!.y - right!.y)).toBeLessThan(40);
-    expect(right!.x).toBeGreaterThan(left!.x);
-    // The tab bar has no info button: the notices are on the page.
-    await expect(app.locator(".deckyhub-v2-tabs").getByRole("button", { name: /badges/ })).toHaveCount(0);
-    // More opens the legend inside the page, without breaking the list below.
-    await badges.getByRole("button", { name: "More", exact: true }).click();
-    await expect(badges.getByText("Runs as root", { exact: false }).first()).toBeVisible();
-    await expect(app.locator(".deckyhub-v2-row").first()).toBeVisible();
-  } finally {
-    await setStyle("default");
-  }
-});
-
-test("Experimental V2 shows Settings as a section list and a pane under its tab bar", async ({ page, request }) => {
-  const headers = { Origin: "http://127.0.0.1:5183" };
-  const settings = async () =>
-    (await (await request.post(BRIDGE_URL, { data: { route: "get_settings", args: [] }, headers })).json()).result;
-  const setStyle = async (uiStyle: string) =>
-    request.post(BRIDGE_URL, { data: { route: "save_settings", args: [{ ...(await settings()), uiStyle }] }, headers });
-  await setStyle("v2");
-  try {
-    await page.goto("/?preview=/deckyhub/settings&bridge=http://127.0.0.1:8643");
-    const app = mock(page);
-    // Settings is the fifth tab, active, with the sections listed and the first one's controls beside them.
-    for (const tab of ["Discover", "Updates", "Installed", "Search", "Settings"])
-      await expect(app.getByRole("button", { name: tab }).first()).toBeVisible({ timeout: 60_000 });
-    const sections = app.locator(".deckyhub-v2-section");
-    await expect(sections).toHaveCount(6);
-    await expect(app.locator(".deckyhub-settings-general")).toBeVisible();
-    // Choosing a section swaps the pane's content.
-    await sections.last().click();
-    await expect(app.locator(".deckyhub-settings-about")).toBeVisible();
-    await expect(app.locator(".deckyhub-settings-general")).toHaveCount(0);
-    // The other tabs still work from here.
-    await app.getByRole("button", { name: "Discover", exact: true }).first().click();
-    await expect(app.locator(".deckyhub-v2-row").first()).toBeVisible({ timeout: 30_000 });
-  } finally {
-    await setStyle("default");
-  }
-});
 
 test("In the Experimental style the Updates tab's Discover button switches to the Discover tab", async ({
   page,
@@ -5117,8 +5014,7 @@ test("A card says Installing… while Decky installs, then a notice says it's do
   await page.goto("/?preview=/deckyhub/discover&bridge=http://127.0.0.1:8643");
   const app = mock(page);
   const card = () => app.getByRole("heading", { name: "MAKO Decky" }).locator("..");
-  const install = card().getByRole("button", { name: "Install v1.2.3", exact: true });
-  await install.click();
+  await installFromCard(page, card(), "1.2.3");
   await acceptDisclaimer(page, "Install v1.2.3");
   await expect(app.locator(".qam-content")).toBeVisible();
 
@@ -5127,14 +5023,15 @@ test("A card says Installing… while Decky installs, then a notice says it's do
   await app.getByRole("button", { name: "/deckyhub/discover" }).click();
   await expect(card().getByText("Installing…", { exact: true })).toHaveCount(0);
   await emit(page, "loader/plugin_download_start", "MAKO - Frame Generation");
-  // The status pill and the button both say so, and the button can't be pressed again.
-  await expect(card().getByText("Installing…", { exact: true })).toHaveCount(2);
-  await expect(card().getByRole("button", { name: "Installing…", exact: true })).toBeDisabled();
+  // The status pill says so, and the menu's Install can't be pressed again.
+  await expect(card().getByText("Installing…", { exact: true })).toHaveCount(1);
+  await card().getByRole("button", { name: "Manage", exact: true }).click();
+  await expect(app.getByRole("menuitem", { name: "Install v1.2.3" })).toBeDisabled();
+  await app.getByRole("menuitem", { name: "Manage", exact: true }).press("Escape");
 
   await emit(page, "loader/plugin_download_finish", "MAKO - Frame Generation");
   await expect(app.getByText("MAKO - Frame Generation v1.2.3 installed.")).toBeVisible();
   await expect(card().getByText("Installing…", { exact: true })).toHaveCount(0);
-  await expect(install).toBeEnabled();
 });
 
 test("A stalled Decky install warns once its progress goes quiet, a finished one doesn't", async ({ page }) => {
@@ -5156,11 +5053,7 @@ test("A stalled Decky install warns once its progress goes quiet, a finished one
   const install = async () => {
     const before = await installCalls();
     await app.getByRole("button", { name: "/deckyhub/discover" }).click();
-    await app
-      .getByRole("heading", { name: "MAKO Decky" })
-      .locator("..")
-      .getByRole("button", { name: "Install v1.2.3", exact: true })
-      .click();
+    await installFromCard(page, app.getByRole("heading", { name: "MAKO Decky" }).locator(".."), "1.2.3");
     await acceptDisclaimer(page, "Install v1.2.3");
     await expect(app.locator(".qam-content")).toBeVisible();
     // Decky's events only count once DeckyHub listens, which it starts just before asking Decky to install.
@@ -5228,53 +5121,6 @@ test("Discover builds its list a batch at a time, adding more near the end", asy
   }
   // However long the list, there are no pages.
   await expect(app.getByRole("button", { name: "Next", exact: true })).toHaveCount(0);
-});
-
-test("Search and Updates open as lists, switch to the grid too, and remember it", async ({ page }) => {
-  await page.route("https://api.github.com/search/repositories**", (route) =>
-    route.fulfill({
-      json: {
-        items: Array.from({ length: 7 }, (_, index) => ({
-          full_name: `example/repo-${index}`,
-          description: "Test repository",
-          stargazers_count: index,
-        })),
-      },
-    }),
-  );
-  const removePlugin = seedPlugin("e2e-mako", "MAKO - Frame Generation", "1.0.0");
-  await mockMakoReleases(page, [makoRelease("plugin-v1.2.3", "c".repeat(64))]);
-  try {
-    // Search: all seven, as a list (the default) and as a grid.
-    await page.goto("/?preview=/deckyhub/search&bridge=http://127.0.0.1:8643");
-    const app = mock(page);
-    await app.getByLabel("Search GitHub").fill("example");
-    await app.getByRole("button", { name: "Search", exact: true }).click();
-    await expect(app.locator(".deckyhub-search-row")).toHaveCount(7);
-    await expect(
-      app
-        .getByRole("heading", { name: "example/repo-6" })
-        .locator("..")
-        .getByRole("button", { name: "Install", exact: true }),
-    ).toBeVisible();
-    await app.getByRole("button", { name: "Grid", exact: true }).click();
-    await expect(app.locator(".deckyhub-search-row")).toHaveCount(0);
-    await expect(app.getByRole("heading", { name: "example/repo-6" })).toBeVisible();
-
-    // Updates opens in the grid chosen on Search, and switches back to the list.
-    await app.getByRole("button", { name: "/deckyhub/updates" }).click();
-    await expect(app.locator(".deckyhub-app-row")).toHaveCount(0);
-    await expect(
-      app
-        .getByRole("heading", { name: "MAKO Decky" })
-        .locator("..")
-        .getByRole("button", { name: "Update to v1.2.3", exact: true }),
-    ).toBeVisible();
-    await app.getByRole("button", { name: "List", exact: true }).click();
-    await expect(app.locator(".deckyhub-app-row")).toHaveCount(1);
-  } finally {
-    removePlugin();
-  }
 });
 
 test("A repository added from search shows on Discover until it's removed", async ({ page }) => {
@@ -5548,69 +5394,20 @@ async function setScreen(page: Page, width: number, height: number) {
   );
 }
 
-// How many cards share the first row of the grid.
-const cardsInFirstRow = (page: Page) =>
-  mock(page)
-    .locator("body")
-    .evaluate(() => {
-      const tops = [...document.querySelectorAll(".deckyhub-focus-ring")].map(
-        (card) => card.getBoundingClientRect().top,
-      );
-      return tops.filter((top) => Math.abs(top - tops[0]) < 2).length;
-    });
-
-for (const [width, height, columns] of [
-  [1280, 800, 3],
-  [1920, 1080, 5],
-  [3840, 2160, 6],
-] as const) {
-  test(`Items per row: Auto fits ${columns} cards on a ${width}x${height} screen`, async ({ page }) => {
-    await bridgeCall(page, "save_settings", { columnsPerRow: 0, density: "default" });
-    await page.goto("/?preview=/deckyhub/discover&bridge=http://127.0.0.1:8643");
-    await setScreen(page, width, height);
-    const app = mock(page);
-    await browseAll(page);
-    await app.getByRole("button", { name: "Grid", exact: true }).click();
-    await expect.poll(() => cardsInFirstRow(page)).toBe(columns);
-  });
-}
-
-test("A number chosen for Items per row wins over the screen's width", async ({ page }) => {
+test("The Large interface scales the page up", async ({ page }) => {
   try {
-    await bridgeCall(page, "save_settings", { columnsPerRow: 2, density: "default" });
-    await page.goto("/?preview=/deckyhub/discover&bridge=http://127.0.0.1:8643");
-    await setScreen(page, 3840, 2160);
-    await browseAll(page);
-    await mock(page).getByRole("button", { name: "Grid", exact: true }).click();
-    await expect.poll(() => cardsInFirstRow(page)).toBe(2);
-  } finally {
-    await bridgeCall(page, "save_settings", { columnsPerRow: 0, density: "default" });
-  }
-});
-
-test("The Large interface scales the page up, and Auto counts the room that leaves", async ({ page }) => {
-  try {
-    await bridgeCall(page, "save_settings", { columnsPerRow: 0, density: "large" });
+    await bridgeCall(page, "save_settings", { density: "large" });
     await page.goto("/?preview=/deckyhub/discover&bridge=http://127.0.0.1:8643");
     await setScreen(page, 1920, 1080);
     const app = mock(page);
     await browseAll(page);
-    await app.getByRole("button", { name: "Grid", exact: true }).click();
     const page_ = app.locator("body");
     expect(await page_.evaluate(() => document.documentElement.style.getPropertyValue("--dh-scale"))).toBe("1.1");
     expect(
       await page_.evaluate(() => getComputedStyle(document.querySelector(".deckyhub-focus-ring button")!).minHeight),
     ).toBe("52px");
-    // 1920 px at 1.1x leaves 1745 px: four cards, where the normal size fits five.
-    await expect.poll(() => cardsInFirstRow(page)).toBe(4);
-    // Back to the normal size on the same screen.
-    await bridgeCall(page, "save_settings", { columnsPerRow: 0, density: "default" });
-    await page.reload();
-    await setScreen(page, 1920, 1080);
-    await browseAll(page);
-    await expect.poll(() => cardsInFirstRow(page)).toBe(5);
   } finally {
-    await bridgeCall(page, "save_settings", { columnsPerRow: 0, density: "default" });
+    await bridgeCall(page, "save_settings", { density: "default" });
   }
 });
 
@@ -5624,10 +5421,10 @@ const capBox = (page: Page) =>
       return { x, width, window: innerWidth };
     });
 
-for (const style of ["experimental", "v2"] as const) {
+for (const style of ["experimental"] as const) {
   test(`${style}: a 3840 px screen keeps the page to a readable width, centered`, async ({ page }) => {
     try {
-      await bridgeCall(page, "save_settings", { uiStyle: style, columnsPerRow: 0, density: "default" });
+      await bridgeCall(page, "save_settings", { uiStyle: style, density: "default" });
       await page.goto("/?preview=/deckyhub/discover&bridge=http://127.0.0.1:8643");
       // The Deck's own screen: the page fills it.
       await expect.poll(async () => (await capBox(page)).width).toBeGreaterThan(1100);
@@ -5637,54 +5434,10 @@ for (const style of ["experimental", "v2"] as const) {
       // Centered: the same margin on both sides.
       expect(Math.abs(box.x - (box.window - box.x - box.width))).toBeLessThan(4);
     } finally {
-      await bridgeCall(page, "save_settings", { uiStyle: "default", columnsPerRow: 0, density: "default" });
+      await bridgeCall(page, "save_settings", { uiStyle: "default", density: "default" });
     }
   });
 }
-
-test("V2's pane counts Decky store downloads and gives a store-only plugin no scan dot", async ({ page }) => {
-  const storeApp = {
-    id: "junkstore",
-    name: "Junk-Store",
-    repo: "ebenbruyns/junkstore",
-    category: "Game Libraries",
-    detect: { type: "decky-plugin", names: ["Junk-Store"] },
-    asset: { include: [".zip"], exclude: ["source"] },
-    assets: [],
-    installedVersion: null,
-    store: true,
-  };
-  await page.route(BRIDGE_URL, (route) => {
-    const request = route.request();
-    if (request.method() === "POST" && request.postDataJSON()?.route === "get_apps")
-      return route.fulfill({
-        json: { ok: true, result: { apps: [storeApp] } },
-        headers: { "Access-Control-Allow-Origin": "*" },
-      });
-    return route.continue();
-  });
-  const stats = (route: Route) =>
-    route.fulfill({
-      json: {
-        generatedAt: new Date().toISOString(),
-        plugins: { "ebenbruyns/junkstore": { downloads: 10, store: { downloads: 90 } } },
-      },
-    });
-  await page.route(PLUGIN_STATS_URL, stats);
-  await page.route(PRERELEASE_STATS_URL, stats);
-  const { result: before } = await bridgeCall(page, "get_settings");
-  try {
-    await bridgeCall(page, "save_settings", { ...before, uiStyle: "v2" });
-    await page.goto("/?preview=/deckyhub/discover&bridge=http://127.0.0.1:8643");
-    const app = mock(page);
-    await expect(app.getByText("↓ 100", { exact: false })).toBeVisible();
-    const line = app.getByText("Install this plugin from Decky Loader's Store.", { exact: true });
-    await expect(line).toBeVisible();
-    await expect(line.locator("span")).toHaveCount(0);
-  } finally {
-    await bridgeCall(page, "save_settings", before);
-  }
-});
 
 test("A plugin the Decky store lists updates from the store until the user chooses GitHub for it", async ({ page }) => {
   const plugin = (name: string, installedVersion: string | null) => ({
@@ -5738,6 +5491,7 @@ test("A plugin the Decky store lists updates from the store until the user choos
   await expect(card("githubcopy").getByRole("button", { name: /^(Install|Update)/ })).toHaveCount(0);
   // The Manage window of a store copy offers no install of any kind, and no Skip version.
   await card("storecopy").getByRole("button", { name: "Manage", exact: true }).click();
+  await mock(page).getByRole("menuitem", { name: "Manage" }).click();
   const modal = app.locator(".steam-modal");
   await expect(modal.getByText(managed).first()).toBeVisible();
   await expect(modal.getByRole("button", { name: "Pin at v1.0.0" })).toBeVisible();
@@ -5815,7 +5569,7 @@ test("Settings offers the Large interface, which makes controls and text bigger"
       .poll(() => app.locator("body").evaluate(() => document.documentElement.style.getPropertyValue("--dh-scale")))
       .toBe("");
   } finally {
-    await bridgeCall(page, "save_settings", { columnsPerRow: 0, density: "default" });
+    await bridgeCall(page, "save_settings", { density: "default" });
   }
 });
 

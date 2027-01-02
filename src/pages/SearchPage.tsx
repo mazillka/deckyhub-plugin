@@ -5,7 +5,6 @@ import { ExpSearchBar } from "../components/experimental/ExpSearchBar";
 import { ExpSearchResults } from "../components/experimental/ExpSearchResults";
 import { useUiStyle } from "../uiStyle";
 import { PageHeader, useSwapAnimation } from "../components/Card";
-import { useLayout } from "../components/LayoutToggle";
 import { RateLimitBanner } from "../components/RateLimitBanner";
 import { SearchBox } from "../components/SearchBox";
 import { useEffect, useState } from "react";
@@ -24,18 +23,12 @@ export function SearchPage() {
   // Experimental: its own search banner and result tiles.
   const style = useUiStyle();
   const experimental = style === "experimental";
-  // Both Experimental styles list results; only the Default style offers the grid.
-  const listOnly = style !== "default";
   const Results = experimental ? ExpSearchResults : SearchResults;
   const found = useRepoSearch();
   const actions = useSearchActions(t, found.track);
   const [hiddenButtons, setHiddenButtons] = useState<HideableButton[]>([]);
-  // Shared with Discover and Updates; both show every result.
-  const [chosenLayout, setLayout] = useLayout();
-  // The Experimental style has no grid: its results are always rows.
-  const layout = listOnly ? "list" : chosenLayout;
-  // Slides new results, pages and layouts in.
-  const resultsRef = useSwapAnimation([found.results, layout]);
+  // Slides new results and pages in.
+  const resultsRef = useSwapAnimation([found.results]);
 
   useEffect(() => {
     void getSettings().then((settings) => setHiddenButtons(settings.hiddenButtons ?? []));
@@ -79,14 +72,11 @@ export function SearchPage() {
           searching={found.searching}
           onSearch={() => void found.search()}
           error={found.searchError}
-          layout={listOnly ? undefined : layout}
-          onLayout={setLayout}
         />
       )}
       <div ref={resultsRef}>
         <Results
           results={found.results}
-          layout={layout}
           isAdded={(repo) => found.existingRepos.has(repo.toLowerCase())}
           isInstalled={(repo) => found.installedRepos.has(repo.toLowerCase())}
           inRegistry={(repo) => found.registryRepos.has(repo.toLowerCase())}

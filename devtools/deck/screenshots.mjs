@@ -50,16 +50,14 @@ const page = async (name) => {
   await sleep(3000);
 };
 
-const layout = await main.eval(`localStorage.getItem("deckyhub-layout")`);
 try {
-  // Also the grid layout and default density, as a first-time user sees them (list + compact come back at the end).
+  // Also the default density, as a first-time user sees it (yours comes back at the end).
   await callPlugin("save_settings", {
     ...original,
     registryChannel: "stable",
     updateChannel: "stable",
     density: "default",
   });
-  await main.eval(`localStorage.setItem("deckyhub-layout", "grid"); true`);
   await sleep(15000); // the stable list loads in the background
   await page("discover");
   await shot("discover");
@@ -80,6 +78,11 @@ try {
   await sleep(2500);
   await main.eval(
     `(() => { const h = [...document.querySelectorAll(".deckyhub-motion h3")].find((x) => new RegExp(${quote(SCAN_NAME)}, "i").test(x.textContent)); let card = h; const isM = (b) => b.textContent.trim() === "Manage" || b.getAttribute("aria-label") === "Manage"; while (card && ![...card.querySelectorAll("button, .DialogButton")].some(isM)) card = card.parentElement; [...card.querySelectorAll("button, .DialogButton")].find(isM).click(); return true; })()`,
+  );
+  // The card's button opens its menu; Manage is an item in it.
+  await sleep(800);
+  await main.eval(
+    `(() => { const item = [...document.querySelectorAll('[role="menuitem"], [class*="contextMenuItem"]')].find((x) => x.textContent.trim() === "Manage"); item.click(); return true; })()`,
   );
   await waitFor(
     main,
@@ -130,11 +133,6 @@ try {
   quickAccess.close();
 } finally {
   await callPlugin("save_settings", original).catch(() => {});
-  await main
-    .eval(
-      `${layout === null ? 'localStorage.removeItem("deckyhub-layout")' : `localStorage.setItem("deckyhub-layout", ${quote(layout)})`}; true`,
-    )
-    .catch(() => {});
   await resetFocus(shared, startPath || "/library/home").catch(() => {});
   shared.close();
   main.close();

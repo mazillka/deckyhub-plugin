@@ -13,7 +13,6 @@ The user picks a style for how it looks, never for how much it tells them. The `
 | ------- | ---------------------------------------------------------- | --------------------------------------- |
 | Classic | `components/AppCard.tsx` (tile and row)                    | Manage window                           |
 | Cards   | `components/experimental/ExpAppCard.tsx` (row and tile)    | Manage window (`ExpDetailsLayout.tsx`)  |
-| Split   | `components/v2/V2Parts.tsx` (`Row`)                        | `Detail`, the pane beside the list      |
 
 `AppBadges`, `AppStats` and `FindingsSummary` are shared. Split's pane does **not** use `AppBadges`: it lists the badges and findings itself, so a new one added there reaches Classic and Cards only.
 

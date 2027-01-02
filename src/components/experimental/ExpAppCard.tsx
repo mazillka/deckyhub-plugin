@@ -1,10 +1,9 @@
 import { DialogButtonPrimary as Button, Focusable } from "@decky/ui";
-import { FaCog } from "react-icons/fa";
+import { FaEllipsisH } from "react-icons/fa";
 import { cardDescriptionStyle, ellipsis, statusKey, visuallyHidden } from "../../utils";
 import { displayVersion } from "../../version";
 import { AppBadges } from "../AppBadges";
-import { DeclaredFork } from "../DeclaredFork";
-import { AppMonogram, categoryHue } from "../AppIdentity";
+import { AppMonogram } from "../AppIdentity";
 import { AppStats } from "../AppStats";
 import { latestVersionText, storeRuleNote, type CardActions } from "../AppCardParts";
 import { ownerOf, titleOf } from "../../author";
@@ -36,20 +35,19 @@ function Version({ app, a }: { app: App; a: CardActions }) {
 }
 
 function Buttons({ a }: { a: CardActions }) {
-  const { t, quickAction: quick, isUpdate, QuickIcon, busyLabel, quickLabel, quickButtonProps, openManage } = a;
+  const { t, quickAction: quick, QuickIcon, busyLabel, quickLabel, quickButtonProps, menuShortcuts, openMenu } = a;
   return (
     <Focusable flow-children="right" className="dh-exp-buttons">
       {quick && (
         <div className="dh-exp-primary" style={{ flex: 1, minWidth: 0 }}>
           <Button aria-label={busyLabel ?? quickLabel} {...quickButtonProps}>
-            <QuickIcon />{" "}
-            <span style={ellipsis}>{busyLabel ?? t(isUpdate ? "appcard.update" : "appcard.install")}</span>
+            <QuickIcon /> <span style={ellipsis}>{busyLabel ?? t("appcard.update")}</span>
           </Button>
         </div>
       )}
-      <div style={quick ? { flex: "0 0 48px" } : { flex: 1 }}>
-        <Button onClick={openManage}>
-          <FaCog /> <span style={quick ? visuallyHidden : undefined}>{t("appcard.manage")}</span>
+      <div style={{ flex: "0 0 48px", marginLeft: "auto" }}>
+        <Button style={{ padding: 0 }} onClick={openMenu} {...menuShortcuts}>
+          <FaEllipsisH /> <span style={visuallyHidden}>{t("appcard.manage")}</span>
         </Button>
       </div>
     </Focusable>
@@ -100,52 +98,6 @@ function Row({ app, a }: { app: App; a: CardActions }) {
         </small>
         <AppBadges app={app} t={a.t} />
       </div>
-      <DeclaredFork t={a.t} app={app} style={{ gridColumn: "2 / -1", gridRow: 4 }} />
-    </div>
-  );
-}
-
-function Tile({ app, a }: { app: App; a: CardActions }) {
-  const hue = categoryHue(app.category);
-  return (
-    <div className="dh-exp-card deckyhub-focus-ring">
-      <div
-        className="dh-exp-cover"
-        style={{ background: `linear-gradient(135deg, hsl(${hue} 60% 38%), hsl(${(hue + 50) % 360} 55% 22%))` }}
-      >
-        <AppMonogram
-          app={app}
-          style={{
-            width: 48,
-            height: 48,
-            borderRadius: 14,
-            marginBottom: -30,
-            border: "3px solid #121826",
-            boxShadow: "0 6px 16px rgba(0,0,0,.35)",
-          }}
-        />
-        <Status app={app} a={a} />
-      </div>
-      {/* The name stays a direct child of the card: tests and screen readers find its buttons from it. */}
-      <h3 style={{ padding: "26px 14px 0" }}>{titleOf(app, a.t)}</h3>
-      <div className="dh-exp-body">
-        <div className="dh-exp-meta">
-          <span style={{ textTransform: "uppercase", letterSpacing: "0.04em" }}>{app.category}</span>
-          <AppStats app={app} t={a.t} />
-        </div>
-        <small style={{ ...cardDescriptionStyle, color: app.error ? "#ff6b6b" : "#c7d4e0", overflowWrap: "anywhere" }}>
-          {textOf(app, a)}
-        </small>
-        <div>
-          <Version app={app} a={a} />
-        </div>
-        <div>
-          <AppBadges app={app} t={a.t} />
-        </div>
-        <div className="dh-exp-spacer" />
-        <DeclaredFork t={a.t} app={app} />
-        <Buttons a={a} />
-      </div>
     </div>
   );
 }
@@ -155,5 +107,5 @@ function Tile({ app, a }: { app: App; a: CardActions }) {
 // (useCardActions): Install / Update with Y / X / Menu on it, and Manage.
 export function ExpAppCard(props: AppCardProps) {
   const a = useCardActions(props);
-  return props.layout === "row" ? <Row app={props.app} a={a} /> : <Tile app={props.app} a={a} />;
+  return <Row app={props.app} a={a} />;
 }

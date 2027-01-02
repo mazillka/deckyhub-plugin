@@ -29,6 +29,8 @@ export type App = {
   pluginName?: string | null;
   // Set when identityUnverified: the one name Decky Loader can remove it by (see apps.py).
   uninstallName?: string | null;
+  // Switched off in Decky Loader: hydrate offers no updates for it.
+  pluginDisabled?: boolean;
   // The user chose to trust an unverified plugin (RepoPreference.trustedIdentity): hydrate treats it as verified.
   identityTrusted?: boolean;
   identityUnverified?: boolean;
@@ -37,7 +39,6 @@ export type App = {
   // Set when identityUnverified: the unlisted repository the installed copy says it comes from (see apps.py).
   declaredRepo?: string | null;
   /** Set on the card made for an installed fork nobody tracks yet: the repository it is a fork of. */
-  untrackedForkOf?: string;
   latestVersion?: string | null;
   // Whether the hydrated card asset comes from a prerelease, independent of the user's filter preference.
   latestPrerelease?: boolean;
@@ -216,8 +217,7 @@ export type VirusScan = ScanVerdict & {
 export type HideableButton = "downloadZip" | "install" | "update" | "releasePage";
 
 // Quick Access' UI Style: the classic look, or the Experimental redesign.
-// "v2": Experimental V2, the two-pane list and detail layout (src/components/v2/).
-export type UiStyle = "default" | "experimental" | "v2";
+export type UiStyle = "default" | "experimental";
 
 export type Settings = {
   overwriteExisting: boolean;
@@ -226,8 +226,6 @@ export type Settings = {
   updateChannel: UpdateChannel;
   registryChannel: UpdateChannel;
   language: string;
-  // 0: Auto, as many as the window's width fits (src/columns.ts).
-  columnsPerRow: 0 | 1 | 2 | 3 | 4;
   githubToken: string;
   density: "default" | "compact" | "large";
   showPluginIcons: boolean;

@@ -4,7 +4,6 @@ import { useT } from "../../i18n";
 import type { SortOrder } from "../../sorting";
 import type { App } from "../../types";
 import { categoryHue } from "../AppIdentity";
-import type { CardLayout } from "../../hooks/useCardActions";
 import { keepInView } from "../KeepInView";
 
 // No Most popular shelf here: the same few big plugins topped it every time.
@@ -29,7 +28,7 @@ export function ExpDiscoverHome({
   categories: (readonly [string, number])[];
   shelf: (order: SortOrder, size: number) => App[];
   onBrowse: (category: string, sort?: SortOrder) => void;
-  renderCard: (app: App, layout?: CardLayout) => ReactNode;
+  renderCard: (app: App) => ReactNode;
 }) {
   const t = useT();
   return (
@@ -57,7 +56,7 @@ export function ExpDiscoverHome({
           <Focusable flow-children="down" style={{ display: "grid", gap: 8 }}>
             {shelf(order, SHELF_SIZE).map((app) => (
               <Focusable key={app.id} flow-children="down" onFocus={keepInView}>
-                {renderCard(app, "row")}
+                {renderCard(app)}
               </Focusable>
             ))}
             <div className="dh-exp-see-all" onFocus={keepInView}>
